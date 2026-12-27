@@ -192,7 +192,7 @@ tale("isles",0,"The Drowned Town Company","Salvagers are holding back the sea an
  "The tide has stopped reaching the northern flats. It’s good for the salvagers, who work a drowned town by lamplight, and bad for everyone who lives behind the wall of rotting ships that keeps the water out.",
  "When the town went under, the owners were paid by an insurer, and the insurer went under next. In law, everything down there belongs to nobody, or to all of them.",
  "Old people sit on the dike and point out to the salvagers where they used to live. Some of them are given a cup or a door handle and go home without a word.",
- "“They pay four times what a boat does,” says a boat caulker.","“I’ve seen how those hulks are tied. I have moved my bed upstairs,” says a sail mender.",
+ "“They pay four times what a boat owner does,” says a boat caulker.","“I’ve seen how those hulks are tied. I have moved my bed upstairs,” says a sail mender.",
  "The Breakwater Gang")
 tale("isles",1,"The Second Moon’s Harvest","A second moon has risen, and only the sea can feel it",
  "On some nights the water climbs toward an empty part of the sky. Boats lean the wrong way at anchor, and the salt pans fill with something that is not quite salt.",
@@ -509,7 +509,7 @@ tale("salt",1,"The Sea Wants Its Bed Back","Fish appear in the dry flats and mir
 tale("salt",0,"The Harbor With No Sea","Plots beside a sea that does not exist are selling fast",
  "An office in the market sells land on the new waterfront. There is no water within ninety miles. The buyers have seen it, however: a line of blue out on the flats, a bit wider each week.",
  "The salt is nearly worked out, and everybody knows it. People will believe a great deal when they own a house in a town that’s finished.",
- "Someone has opened a chandler’s shop. Well water has started to taste, and the guards at the wells have been told not to discuss it.",
+ "Someone has opened a chandler’s shop. Well water has started to taste of salt, and the guards at the wells have been told not to discuss it.",
  "“I’ve put my savings in berth nineteen,” says a meat curer.","“That water is coming from somewhere, and it’s our wells that are dropping,” says a spring finder.",
  "The Pump House")
 tale("salt",1,"The People of the Glare","There are people in the reflection who are not on the flats",
