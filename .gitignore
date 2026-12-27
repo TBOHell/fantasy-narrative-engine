@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+/new-world.sqlite
+/new-world.sqlite-*

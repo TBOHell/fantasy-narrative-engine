@@ -1,0 +1,1027 @@
+{
+  "release_id": "starter.v1",
+  "status": "candidate; not executable generator",
+  "types": {
+    "world": "world",
+    "realm": "realm",
+    "location": "entity",
+    "being": "entity",
+    "deity": "entity",
+    "community": "entity",
+    "monument": "entity",
+    "technique": "entity",
+    "institution": "entity",
+    "resource": "entity",
+    "concept": "entity",
+    "scope": "scope",
+    "time_domain": "time_domain",
+    "law": "law",
+    "exception": "exception",
+    "event": "event",
+    "constraint": "constraint",
+    "reservation": "reservation",
+    "thread": "thread"
+  },
+  "predicates": {
+    "topology": [
+      {
+        "key": "realm",
+        "mode": "record",
+        "target_kind": "realm",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "description",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "located_in": [
+      {
+        "key": "subject",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "place",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "route": [
+      {
+        "key": "origin",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "destination",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "condition",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 0,
+        "max": 1
+      }
+    ],
+    "sustained_by": [
+      {
+        "key": "consumer",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "resource",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "depends_on_weather": [
+      {
+        "key": "subject",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "condition",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "practices": [
+      {
+        "key": "community",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "practice",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "treats_as": [
+      {
+        "key": "actor",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "target",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "treatment",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "uses_technique": [
+      {
+        "key": "actor",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "technique",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "access_to": [
+      {
+        "key": "actor",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "technique",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "condition",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "capability": [
+      {
+        "key": "actor",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "capacity",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "worships": [
+      {
+        "key": "community",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "subject",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "built_by": [
+      {
+        "key": "structure",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "builder",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "state": [
+      {
+        "key": "subject",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "property",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "value",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "affected_by": [
+      {
+        "key": "subject",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "event",
+        "mode": "record",
+        "target_kind": "event",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "exchanges_with": [
+      {
+        "key": "actor",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "partner",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "resource",
+        "mode": "record",
+        "target_kind": null,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "key": "condition",
+        "mode": "scalar",
+        "target_kind": null,
+        "min": 0,
+        "max": 1
+      }
+    ]
+  },
+  "patterns": [
+    {
+      "id": "topology.impossible_interior",
+      "version": 1,
+      "family": "topology",
+      "intents": [
+        "realm_expansion"
+      ],
+      "roles": [
+        {
+          "name": "realm",
+          "source": "existing",
+          "type": "type.realm"
+        },
+        {
+          "name": "shape",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved",
+        "compatible_scoped_laws"
+      ],
+      "effects": [
+        {
+          "op": "add_assertion",
+          "predicate": "topology",
+          "polarity": "positive",
+          "bindings": {
+            "realm": "$realm",
+            "description": "$shape"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "Euclidean dimensions",
+        "inhabitants",
+        "portal",
+        "creator"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": "Explicit premise may be opaque. No forced explanation."
+    },
+    {
+      "id": "topology.conditional_route",
+      "version": 1,
+      "family": "topology",
+      "intents": [
+        "realm_expansion"
+      ],
+      "roles": [
+        {
+          "name": "origin",
+          "source": "existing"
+        },
+        {
+          "name": "destination",
+          "source": "existing"
+        },
+        {
+          "name": "condition",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "add_assertion",
+          "predicate": "route",
+          "polarity": "positive",
+          "bindings": {
+            "origin": "$origin",
+            "destination": "$destination",
+            "condition": "$condition"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "reverse route",
+        "shared law",
+        "ordinary distance"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": ""
+    },
+    {
+      "id": "ecology.local_dependence",
+      "version": 1,
+      "family": "subsistence",
+      "intents": [
+        "world_brief"
+      ],
+      "roles": [
+        {
+          "name": "community",
+          "source": "existing",
+          "type": "type.community"
+        },
+        {
+          "name": "resource",
+          "source": "existing",
+          "type": "type.resource"
+        },
+        {
+          "name": "weather",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved",
+        "applicability_known"
+      ],
+      "effects": [
+        {
+          "op": "add_assertion",
+          "predicate": "sustained_by",
+          "polarity": "positive",
+          "bindings": {
+            "consumer": "$community",
+            "resource": "$resource"
+          }
+        },
+        {
+          "op": "add_assertion",
+          "predicate": "depends_on_weather",
+          "polarity": "positive",
+          "bindings": {
+            "subject": "$resource",
+            "condition": "$weather"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "universal hunger",
+        "necessary scarcity",
+        "civilizational collapse"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 2,
+        "max_new_records": 2
+      },
+      "note": ""
+    },
+    {
+      "id": "society.shared_practice",
+      "version": 1,
+      "family": "culture",
+      "intents": [
+        "world_brief"
+      ],
+      "roles": [
+        {
+          "name": "community",
+          "source": "existing",
+          "type": "type.community"
+        },
+        {
+          "name": "practice",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "add_assertion",
+          "predicate": "practices",
+          "polarity": "positive",
+          "bindings": {
+            "community": "$community",
+            "practice": "$practice"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "biological ancestry",
+        "every individual's practice",
+        "moral superiority"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": ""
+    },
+    {
+      "id": "society.unequal_access",
+      "version": 1,
+      "family": "culture",
+      "intents": [
+        "society_expansion"
+      ],
+      "roles": [
+        {
+          "name": "actor",
+          "source": "existing"
+        },
+        {
+          "name": "target",
+          "source": "existing"
+        },
+        {
+          "name": "treatment",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "add_assertion",
+          "predicate": "treats_as",
+          "polarity": "positive",
+          "bindings": {
+            "actor": "$actor",
+            "target": "$target",
+            "treatment": "$treatment"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "inherent inferiority",
+        "universal hostility",
+        "inevitable war"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": ""
+    },
+    {
+      "id": "magic.restricted_technique",
+      "version": 1,
+      "family": "magic_technology",
+      "intents": [
+        "world_brief"
+      ],
+      "roles": [
+        {
+          "name": "actor",
+          "source": "existing"
+        },
+        {
+          "name": "technique",
+          "source": "existing",
+          "type": "type.technique"
+        },
+        {
+          "name": "condition",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "add_assertion",
+          "predicate": "access_to",
+          "polarity": "positive",
+          "bindings": {
+            "actor": "$actor",
+            "technique": "$technique",
+            "condition": "$condition"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "species-wide skill",
+        "magic equals religion",
+        "industrial revolution"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": ""
+    },
+    {
+      "id": "power.indifferent_colossus",
+      "version": 1,
+      "family": "magic_technology",
+      "intents": [
+        "world_brief"
+      ],
+      "roles": [
+        {
+          "name": "being",
+          "source": "new",
+          "type": "type.being"
+        },
+        {
+          "name": "name",
+          "source": "author_value"
+        },
+        {
+          "name": "capacity",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "add_record",
+          "role": "being",
+          "type": "type.being",
+          "label": "$name",
+          "body": {}
+        },
+        {
+          "op": "add_assertion",
+          "predicate": "capability",
+          "polarity": "positive",
+          "bindings": {
+            "actor": "$being",
+            "capacity": "$capacity"
+          }
+        },
+        {
+          "op": "add_assertion",
+          "predicate": "state",
+          "polarity": "positive",
+          "bindings": {
+            "subject": "$being",
+            "property": "interest_in_local_affairs",
+            "value": "indifferent"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "action taken",
+        "inevitable catastrophe",
+        "vulnerability",
+        "divinity"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 3,
+        "max_new_records": 3
+      },
+      "note": ""
+    },
+    {
+      "id": "divinity.attributed_creator",
+      "version": 1,
+      "family": "divinity",
+      "intents": [
+        "history_expansion"
+      ],
+      "roles": [
+        {
+          "name": "structure",
+          "source": "existing",
+          "type": "type.monument"
+        },
+        {
+          "name": "candidate",
+          "source": "existing"
+        },
+        {
+          "name": "attribution",
+          "source": "author_value"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "add_claim",
+          "predicate": "built_by",
+          "polarity": "positive",
+          "bindings": {
+            "structure": "$structure",
+            "builder": "$candidate"
+          },
+          "attribution": "$attribution"
+        }
+      ],
+      "does_not_entail": [
+        "actual creator",
+        "actual deity",
+        "resolution of reserved origin"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": ""
+    },
+    {
+      "id": "divinity.explicit_absence_policy",
+      "version": 1,
+      "family": "divinity",
+      "intents": [
+        "world_brief"
+      ],
+      "roles": [
+        {
+          "name": "constraint",
+          "source": "new",
+          "type": "type.constraint"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved",
+        "explicit_author_policy_authorization"
+      ],
+      "effects": [
+        {
+          "op": "add_record",
+          "role": "constraint",
+          "type": "type.constraint",
+          "label": "No objective gods in this scope",
+          "body": {
+            "policy": "forbid_type",
+            "target_type": "type.deity"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "absence of religion",
+        "absence of magic",
+        "absence of attributed beliefs"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 1
+      },
+      "note": "Scope is author-selected; policy is not automatically a negative proposition."
+    },
+    {
+      "id": "history.ruin_unknown_origin",
+      "version": 1,
+      "family": "history",
+      "intents": [
+        "history_expansion"
+      ],
+      "roles": [
+        {
+          "name": "ruin",
+          "source": "new",
+          "type": "type.monument"
+        },
+        {
+          "name": "name",
+          "source": "author_value"
+        },
+        {
+          "name": "reservation",
+          "source": "new",
+          "type": "type.reservation"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved",
+        "reservation_authorized"
+      ],
+      "effects": [
+        {
+          "op": "add_record",
+          "role": "ruin",
+          "type": "type.monument",
+          "label": "$name",
+          "body": {}
+        },
+        {
+          "op": "add_assertion",
+          "predicate": "state",
+          "polarity": "positive",
+          "bindings": {
+            "subject": "$ruin",
+            "property": "condition",
+            "value": "ruined"
+          }
+        },
+        {
+          "op": "add_record",
+          "role": "reservation",
+          "type": "type.reservation",
+          "label": "Origin deliberately unsettled",
+          "body": {
+            "predicate": "built_by",
+            "status": "open"
+          }
+        },
+        {
+          "op": "add_link",
+          "from": "$reservation",
+          "link_kind": "targets",
+          "to": "$ruin"
+        }
+      ],
+      "does_not_entail": [
+        "extinct builders",
+        "advanced technology",
+        "past apocalypse"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 4,
+        "max_new_records": 3
+      },
+      "note": ""
+    },
+    {
+      "id": "history.catastrophe_state",
+      "version": 1,
+      "family": "history",
+      "intents": [
+        "history_expansion"
+      ],
+      "roles": [
+        {
+          "name": "event",
+          "source": "new",
+          "type": "type.event"
+        },
+        {
+          "name": "name",
+          "source": "author_value"
+        },
+        {
+          "name": "phase",
+          "source": "author_value"
+        },
+        {
+          "name": "subject",
+          "source": "existing"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved",
+        "catastrophe_phase_and_effect_authorized"
+      ],
+      "effects": [
+        {
+          "op": "add_record",
+          "role": "event",
+          "type": "type.event",
+          "label": "$name",
+          "body": {
+            "temporal_phase": "$phase"
+          }
+        },
+        {
+          "op": "add_assertion",
+          "predicate": "affected_by",
+          "polarity": "positive",
+          "bindings": {
+            "subject": "$subject",
+            "event": "$event"
+          }
+        }
+      ],
+      "does_not_entail": [
+        "global extinction",
+        "recovery",
+        "heroic resolution"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 2,
+        "max_new_records": 2
+      },
+      "note": "Author provides before/during/after-relative premise; timing and effects need specific validation."
+    },
+    {
+      "id": "narrative.quiet_observation",
+      "version": 1,
+      "family": "narrative",
+      "intents": [
+        "narrative_view"
+      ],
+      "roles": [
+        {
+          "name": "subject",
+          "source": "existing"
+        }
+      ],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved",
+        "disclosure_permitted"
+      ],
+      "effects": [
+        {
+          "op": "select_view",
+          "record": "$subject",
+          "mode": "reference",
+          "device": "quiet_observation"
+        }
+      ],
+      "does_not_entail": [
+        "new crisis",
+        "new historical event",
+        "plot convergence"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 0
+      },
+      "note": ""
+    },
+    {
+      "id": "control.hold_open",
+      "version": 1,
+      "family": "control",
+      "intents": [
+        "world_brief"
+      ],
+      "roles": [],
+      "guards": [
+        "authorized_scope",
+        "allowed_effects",
+        "protected_facts_preserved"
+      ],
+      "effects": [
+        {
+          "op": "hold",
+          "reason": "Leave unrequested dimensions open"
+        }
+      ],
+      "does_not_entail": [
+        "missing required output is satisfied"
+      ],
+      "failure": {
+        "optional": "skip_or_hold",
+        "required": "unresolved_with_findings"
+      },
+      "limits": {
+        "max_effects": 1,
+        "max_new_records": 0
+      },
+      "note": "Only optional/deferred or already satisfied slots may return successful hold."
+    }
+  ]
+}
