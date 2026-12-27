@@ -15,7 +15,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,environments,gazetteer,geography,terrain,themes,world
+import atlas,chronicle,connections,direction,discoveries,districts,environments,gazetteer,geography,stories,terrain,themes,ties,world
 from desktop_map import Map
 from graph_view import NAMES,graph_text
 from semantics import payload
@@ -35,6 +35,7 @@ QTabBar::tab {padding:9px 11px;border-bottom:2px solid transparent}
 QTabBar::tab:selected {border-bottom:3px solid #b8763e;font-weight:bold}
 QTabWidget::pane,QScrollArea {border:none}
 QLabel#heading {font: bold 21px Georgia,serif;color:#1d4940}
+QLabel#premise {font: 16px Georgia,serif;color:#3d2412;background:#fbe9bd;border-left:4px solid #c98a1b;padding:8px 10px}
 QLabel#caption {font-weight:bold;color:#8b4e2c}
 QSplitter::handle {background:#d1cab6}
 QGraphicsView {border:none}
@@ -95,6 +96,7 @@ class Settings(QWidget):
             ("scale","Map size",atlas.SCALES),("population","Local cast",gazetteer.COUNT),
             ("density","Sites per major place",districts.DENSITY),
             ("discoveries","Independent discoveries",discoveries.DENSITY),
+            ("ties","Relationships",ties.DENSITY),
             ("diversity","Environment variety",environments.MODES),
             ("landscape","Home environment",{"open":"Choose from seed",**{k:v[0] for k,v in environments.BIOMES.items()}}),
             ("boundary","Region borders",environments.CAUSES)]:
@@ -178,7 +180,7 @@ class Settings(QWidget):
 
     def load(self,b):
         data=b.get("direction",{})
-        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal")
+        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal")
         d.update({**b,**data,**b.get("themes",{}),**{"pick_"+k:v for k,v in data.get("picks",{}).items()}})
         for k,w in self.fields.items():
             if isinstance(w,QComboBox):
@@ -233,6 +235,8 @@ class Editor(QMainWindow):
         for title,fn in [("−",lambda:self.canvas.zoom(.8)),("＋",lambda:self.canvas.zoom(1.25)),("Fit",self.canvas.fit)]:
             row.addWidget(button(title,fn))
         box.addLayout(row)
+        self.premise=label("","premise")
+        box.addWidget(self.premise)
         self.filter=QComboBox()
         self.filter.currentIndexChanged.connect(self.redraw)
         box.addWidget(self.filter)
@@ -241,15 +245,18 @@ class Editor(QMainWindow):
         box.addWidget(self.canvas,1)
         self.altitude=label("Elevation")
         row=QHBoxLayout()
-        for k,name in [("contours","Contours"),("biomes","Biomes"),("roads","Routes"),("sites","Places"),("stops","◆ Stops"),("wild","✦ Wild"),("districts","▪ Local sites")]:
+        for k,name in [("stories","★ Stories"),("ties","All ties"),("contours","Contours"),("biomes","Environments"),("roads","Routes"),("sites","Places"),("stops","◆ Stops"),("wild","✦ Wild"),("districts","▪ Local sites")]:
             c=QCheckBox(name)
-            c.setChecked(k!="biomes")
+            c.setChecked(k!="ties")
             c.toggled.connect(lambda state,key=k:self.layer(key,state))
             row.addWidget(c)
         row.addStretch()
         box.addLayout(row)
         self.legend=label("")
         box.addWidget(self.legend)
+        self.key=QLabel("  ".join(f'<span style="color:{ties.COLORS[k]}">━</span> {name}' for k,name in
+            [("kin","family"),("owes","debt"),("rival","rivals"),("trusts","trust"),("suspects","suspicion"),("teaches","teaching")])+"  ┄ clue")
+        box.addWidget(self.key)
         box.addWidget(self.altitude)
         self.right=QTabWidget()
         self.right.setMinimumWidth(290)
@@ -384,7 +391,13 @@ class Editor(QMainWindow):
         for p in self.meta.get("districts",[]):
             self.local[p["parent"]].append(p)
         # Each major place is followed by its own sites, in lists and exports.
-        self.pages={}
+        self.web=ties.Web(doc,self.meta) if self.meta.get("web") else None
+        self.tales=stories.overview(doc,self.meta,self.web) if self.web else []
+        self.premise.setVisible(bool(self.tales))
+        self.key.setVisible(bool(self.web))
+        self.premise.setText(self.tales[0]["title"]+" — "+self.tales[0]["premise"] if self.tales else "")
+        # The stories come first: they explain why the rest of the map matters.
+        self.pages={t["id"]:t for t in self.tales}
         for k,site in self.sites.items():
             self.pages[k]=site
             self.pages.update({p["id"]:p for p in self.local[k]})
@@ -401,7 +414,7 @@ class Editor(QMainWindow):
         self.combo.clear()
         numbers={k:f"{i}." for i,k in enumerate(self.sites,1)}
         for k,p in self.pages.items():
-            marker=numbers.get(k) or ("      ▪" if "parent" in p else "✦" if k.startswith("wild.") else "◆")
+            marker=numbers.get(k) or ("★" if p.get("main") else "☆" if "tale" in p and "beats" in p else "      ▪" if "parent" in p else "✦" if k.startswith("wild.") else "◆")
             self.combo.addItem(marker+" "+self.rows[k]["label"],k)
         self.combo.blockSignals(False)
         self.redraw()
@@ -414,7 +427,12 @@ class Editor(QMainWindow):
                 self.right.setCurrentIndex(previous_tab)
         else:
             self.right.setCurrentIndex(2)
-        lines=[b["title"],"Seed  "+b["seed"]]
+        lines=[b["title"],"Seed  "+b["seed"],*stories.outline(self.tales)]
+        if self.web:
+            lines.append("WHO IS TIED TO WHOM")
+            lines.extend(self.web.sentence(e) for e in self.web.edges)
+            lines.append("CLUES")
+            lines.extend(c[2] for c in self.web.clues)
         lines.extend(themes.render(doc).values())
         lines.extend(name+"  ·  "+text for name,text in direction.display(doc,b))
         lines.extend(world.project(doc).values())
@@ -424,8 +442,9 @@ class Editor(QMainWindow):
         self.legend.setText("  ·  ".join(dict.fromkeys(environments.BIOMES[p["biome"]][0] for p in self.meta.get("sites",[]) if "biome" in p)))
         top=self.meta.get("topography")
         self.altitude.setText(f'Peak {top["peak"]:,} m' if top else "")
+        people=f"    •    {len(self.web.home)} people, {len(self.web.edges)} ties, {len(self.web.clues)} clues" if self.web else ""
         label_state="Saved "+doc["revision"][:8] if saved else "Unsaved preview"
-        self.statusBar().showMessage(f'  {label_state}    •    {len(self.sites)} major places    •    {len(self.meta.get("districts",[]))} local sites    •    {len(self.meta.get("stops",[]))} stops    •    {len(self.meta.get("wild",[]))} discoveries    •    Scroll to zoom, drag to pan')
+        self.statusBar().showMessage(f'  {label_state}    •    {len(self.sites)} major places    •    {len(self.meta.get("districts",[]))} local sites    •    {len(self.meta.get("stops",[]))} stops    •    {len(self.meta.get("wild",[]))} discoveries{people}    •    Scroll to zoom, drag to pan')
         if not keep:
             self.canvas.fit()
 
@@ -441,7 +460,7 @@ class Editor(QMainWindow):
         allowed={s for s,p in self.sites.items() if any(g["owner"]==k for g in p["goals"])} if k else None
         if k:
             allowed|={p["id"] for p in self.meta.get("districts",[]) if p["owner"]==k}
-        self.canvas.draw(self.meta,self.rows,allowed)
+        self.canvas.draw(self.meta,self.rows,allowed,self.web,self.tales)
 
     def select(self,key):
         if not key or key not in self.pages:
@@ -461,6 +480,7 @@ class Editor(QMainWindow):
                 widget.hide()
                 widget.deleteLater()
         p=self.pages[key]
+        tale=key.startswith("story.")
         name=self.rows[key]["label"]
         self.note_title.setText(name)
         self.right.setTabEnabled(1,"page" in p)
@@ -472,6 +492,8 @@ class Editor(QMainWindow):
         put=self.info.addWidget
         put(label(name,"heading"))
         kind=p.get("kind","Discovery" if "path" not in p else "Wayside stop")
+        if tale:
+            kind="The main story" if p["main"] else "Regional story · "+environments.BIOMES[p["tale"]][0]
         if "parent" in p:
             kind=kind.title()+" · "+self.rows[p["parent"]]["label"]
         if "biome" in p:
@@ -480,9 +502,39 @@ class Editor(QMainWindow):
             kind+=" · "+(f'{p["elevation"]:,} m' if p["elevation"]>0 else "At sea")
         put(label(kind,"caption"))
         if "page" in p:
-            put(button("Write at this place",lambda:self.right.setCurrentIndex(1)))
-        if key in self.sites:
+            put(button("Write this story" if tale else "Write at this place",lambda:self.right.setCurrentIndex(1)))
+        def visit(place):
+            put(button(self.rows[place]["label"]+"  →",lambda:self.select(place)))
+        if tale:
+            put(label(p["premise"] if p["main"] else p["text"]))
+            put(label(p["text"] if p["main"] else p["bridge"]))
+            for n,(place,title,text) in enumerate(p["beats"]):
+                put(label((("I","II","III","IV")[n]+" · " if p["main"] else "")+title.upper(),"caption"))
+                put(label(text))
+                visit(place)
+            put(label("WITNESS","caption"))
+            put(label(p["witness_text"]))
+            visit(self.web.home[p["witness"]])
+            if p.get("plots"):
+                put(label("WHAT COULD HAPPEN BETWEEN PEOPLE","caption"))
+            for plot in p.get("plots",[]):
+                put(label(plot["title"],"caption"))
+                put(label(plot["text"]))
+                for place in plot["places"]:
+                    visit(place)
+            others=[t for t in self.tales if t is not p]
+            if others:
+                put(label("OTHER STORIES IN THIS WORLD","caption"))
+            for t in others:
+                visit(t["id"])
+            exits=[]
+        elif key in self.sites:
             put(label(p["description"]))
+            for t in self.tales:
+                if key in t["places"]:
+                    put(label("THE STORY HERE","caption"))
+                    put(label(t["text"]))
+                    visit(t["id"])
             if "opening" in p:
                 put(label("OPENING SCENE","caption"))
                 put(label(p["opening"]))
@@ -521,6 +573,24 @@ class Editor(QMainWindow):
                 put(label(self.groups[g["owner"]]+" · "+g["title"],"caption"))
                 put(label(g["context"] or g["reason"]))
                 exits=[p["source"],p["target"]]
+        if self.web and not tale:
+            if p.get("tale"):
+                visit("story."+p["tale"])
+            around=self.web.around(key)
+            if around:
+                put(label("TIES & SECRETS","caption"))
+            for text,other in around:
+                put(label(text))
+                if other!=key:
+                    visit(other)
+            for text in self.web.loyal(key):
+                put(label(text))
+            leads=self.web.leads(key)
+            if leads:
+                put(label("CLUES","caption"))
+            for text,other in leads:
+                put(label(text))
+                visit(other)
         if exits:
             put(label("CONNECTED PLACES","caption"))
             for target in exits:

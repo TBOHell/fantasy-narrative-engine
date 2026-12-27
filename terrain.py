@@ -109,19 +109,122 @@ def settings(brief,layout):
     return dict(seed=seed,form=actual,sea=sea,peak=max(z),version=1)
 
 
+# What each environment looks for: (elevation rank, weight), (steepness, weight),
+# (nearness to water, weight), weight of nearness to the sea, weight of being north.
+GROUND={
+ "marsh":((0,1.7),(0,.7),(1,1.1),0,0),"desert":((.35,.9),(.15,.7),(0,1.1),0,-.35),
+ "salt":((.12,1.4),(0,.9),(.3,.4),0,-.1),"isles":((0,1.4),(.2,.2),(.8,.5),1,0),
+ "city":((.25,.9),(.1,.8),(.8,.5),0,0),"forest":((.42,.9),(.45,.3),(.6,.4),0,0),
+ "fungi":((.3,.8),(.3,.3),(.8,.6),0,0),"steppe":((.5,1),(.1,1),(.2,.5),0,0),
+ "crystal":((.72,1.1),(.9,.8),(.5,.1),0,0),"ash":((.82,1.2),(.7,.5),(0,.2),0,0),
+ "tundra":((.75,.8),(.35,.2),(.3,.1),0,.9),"peaks":((1,1.8),(.9,.6),(0,.1),0,0)}
+PULL=26000
+
+
+@lru_cache(maxsize=16)
+def ground(seed,form,sea):
+    """Elevation rank, steepness rank, nearness to water and nearness to the sea, 0 to 1."""
+    _,z=grid(seed,form,sea)
+    land=[i for i,h in enumerate(z) if h>0]
+    def ranked(value):
+        rank=[0.]*len(z)
+        order=sorted(land,key=value)
+        for n,i in enumerate(order):
+            rank[i]=n/len(order)
+        return rank
+    def slope(i):
+        x,y=i%W,i//W
+        return (abs(max(0,z[i+min(2,W-1-x)])-max(0,z[i-min(2,x)]))+
+                abs(max(0,z[i+W*min(2,H-1-y)])-max(0,z[i-W*min(2,y)])))
+    def near(starts,reach):
+        left=[0.]*len(z)
+        layer=list(starts)
+        for i in layer:
+            left[i]=1.
+        for step in range(1,reach):
+            after=[]
+            for i in layer:
+                for j in (i-1,i+1,i-W,i+W):
+                    if 0<=j<len(z) and abs(j%W-i%W)<=1 and not left[j]:
+                        left[j]=1-step/reach
+                        after.append(j)
+            layer=after
+        return left
+    sea_cells=[i for i,h in enumerate(z) if h<=0]
+    flow=currents(seed,form,sea)[0]
+    rivers=[i for i in land if flow[i]>=65]
+    return ranked(z.__getitem__),ranked(slope),near(sea_cells+rivers,14),near(sea_cells,20)
+
+
+@lru_cache(maxsize=96)
+def misfit(biome,seed,form,sea):
+    """How badly each cell suits an environment. Zero is ideal."""
+    (h,hw),(s,sw),(w,ww),cw,nw=GROUND[biome]
+    high,steep,wet,coast=ground(seed,form,sea)
+    if not any(coast):
+        cw=0
+    result=[]
+    for i in range(W*H):
+        north=1-(i//W)/(H-1)
+        result.append(hw*abs(high[i]-h)+sw*abs(steep[i]-s)+ww*abs(wet[i]-w)
+                      +cw*(1-coast[i])+(nw*(1-north) if nw>0 else -nw*north))
+    return result
+
+
+@lru_cache(maxsize=32)
+def _regions(args,sites):
+    from environments import BIOMES
+    names=list(BIOMES)
+    _,z=grid(*args)
+    centers=[(x,y,names.index(b),misfit(b,*args)) for x,y,b in sites]
+    result=bytearray([255])*len(z)
+    for i,h in enumerate(z):
+        if h<=0:
+            continue
+        a,b=xy(i)
+        best=1e20
+        for x,y,code,bad in centers:
+            d=(a-x)**2+(b-y)**2
+            # Close to a settlement its own environment always wins.
+            cost=d+PULL*bad[i]*min(1,d/9000)
+            if cost<best:
+                best=cost
+                result[i]=code
+    for _ in range(2):
+        before=bytes(result)
+        for i in range(W+1,len(z)-W-1):
+            if before[i]==255:
+                continue
+            around=[c for c in (before[i-1],before[i+1],before[i-W],before[i+W],
+                                before[i-W-1],before[i-W+1],before[i+W-1],before[i+W+1]) if c!=255]
+            if around:
+                common=max(around,key=around.count)
+                if around.count(common)>=5:
+                    result[i]=common
+    return bytes(result)
+
+
+def regions(settings,sites):
+    """Environment of each cell as an index into BIOMES. 255 is water."""
+    return _regions((settings["seed"],settings["form"],settings["sea"]),
+                    tuple((p["x"],p["y"],p["biome"]) for p in sites))
+
+
 def place(pins,settings):
     """Fit sites to the nearest available dry, low-gradient terrain."""
-    _,z=grid(settings["seed"],settings["form"],settings["sea"])
+    args=settings["seed"],settings["form"],settings["sea"]
+    _,z=grid(*args)
     used=[]
     land=[(i,4*(i%W),round((i//W)*554/(H-1))) for i in range(0,len(z),7) if z[i]>18]
     for pin in pins:
         x,y=pin["x"],pin["y"]
         high=pin["kind"] in ("Observatory","Lookout","Crossing")
+        bad=misfit(pin["biome"],*args) if pin.get("biome") else None
         def score(p):
             i,a,b=p
             gradient=abs(z[i+1]-z[i-1])+abs(z[i+W]-z[i-W])
             return ((a-x)**2+(b-y)**2 + min(gradient,800)*4
-                    + (0 if high else z[i]*1.35)
+                    + (PULL*bad[i] if bad else 0 if high else z[i]*1.35)
                     + sum(max(0,1-((a-u)/163)**2-((b-v)/91)**2)*120000 for u,v in used))
         candidates=[p for p in land if 80<=p[1]<=780 and 58<=p[2]<=492
                     and all((p[1]-a)**2+(p[2]-b)**2>68**2 for a,b in used)]
@@ -130,8 +233,23 @@ def place(pins,settings):
         used.append((a,b))
 
 
+def orient(pins,settings):
+    """Turn the travel plan so that its environments start near suitable ground."""
+    args=settings["seed"],settings["form"],settings["sea"]
+    def cost(flip):
+        total=0
+        for p in pins:
+            x=860-p["x"] if flip[0] else p["x"]
+            y=554-p["y"] if flip[1] else p["y"]
+            total+=misfit(p["biome"],*args)[min(H-1,round(y*(H-1)/554))*W+min(W-1,round(x/4))]
+        return total
+    a,b=min(((0,0),(0,1),(1,0),(1,1)),key=cost)
+    for p in pins:
+        p.update(x=860-p["x"] if a else p["x"],y=554-p["y"] if b else p["y"])
+
+
 @lru_cache(maxsize=16)
-def drainage(seed,form,sea):
+def currents(seed,form,sea):
     """Priority flood drains enclosed basins over their lowest spill point."""
     _,z=grid(seed,form,sea)
     seen=bytearray(len(z))
@@ -160,6 +278,13 @@ def drainage(seed,form,sea):
     flow=[1]*len(z)
     for i in reversed(order):
         flow[downstream[i]]+=flow[i]
+    return flow,downstream,order
+
+
+@lru_cache(maxsize=16)
+def drainage(seed,form,sea):
+    """River lines in three widths."""
+    flow,downstream,order=currents(seed,form,sea)
     groups=[[],[],[]]
     def point(i):
         return f"{4*(i%W)} {round((i//W)*554/(H-1))}"
@@ -213,11 +338,15 @@ def xy(i):
     return (4*(i%W),round((i//W)*554/(H-1)))
 
 
-def contours_svg(settings,sites):
+def contours_svg(settings,sites,fitted=False):
     from environments import BIOMES
     pins=";".join(f'{s["x"]},{s["y"]},{BIOMES[s["biome"]][1][1:]}' for s in sites.values())
     parts=base(settings,sites)
     parts[0]=parts[0].replace('class="relief"',f'class="relief" data-colors="{pins}"')
+    if fitted:
+        area=base64.b64encode(regions(settings,list(sites.values()))).decode("ascii")
+        palette=",".join(b[1][1:] for b in BIOMES.values())
+        parts[0]=parts[0].replace('class="relief"',f'class="relief" data-area="{area}" data-palette="{palette}"')
     return parts
 
 SCRIPT=r"""
@@ -226,6 +355,7 @@ document.querySelectorAll('.relief').forEach(img=>{
  const raw=atob(img.dataset.grid),grid=new Int16Array(nx*ny);
  for(let i=0;i<grid.length;i++)grid[i]=raw.charCodeAt(2*i)+256*raw.charCodeAt(2*i+1);
  const colors=img.dataset.colors.split(';').map(s=>{const [x,y,c]=s.split(',');return [+x,+y,c.match(/../g).map(n=>parseInt(n,16))]});
+ const area=img.dataset.area&&atob(img.dataset.area),hue=c=>c.match(/../g).map(n=>parseInt(n,16)),palette=area&&img.dataset.palette.split(',').map(hue);
  const canvas=document.createElement('canvas'),w=canvas.width=1290,h=canvas.height=831;
  const ctx=canvas.getContext('2d'), data=ctx.createImageData(w,h),pix=data.data;
  const z=new Float32Array(w*h);
@@ -251,7 +381,11 @@ document.querySelectorAll('.relief').forEach(img=>{
       if(biomes){
         let best=Infinity, c;
         const a=x/1.5-8*Math.sin(y/34.5)-3*Math.sin((x+y)/10.5),d=y/1.5-7*Math.cos(x/40.5)-3*Math.sin((x-y)/9);
-        for(const p of colors){let f=(a-p[0])**2+(d-p[1])**2;if(f<best){best=f;c=p[2]}}
+        if(area){
+          const i=Math.max(0,Math.min(nx-1,Math.round((x/1.5+3*Math.sin(y/9)+2*Math.sin((x+y)/5))/4))),j=Math.max(0,Math.min(ny-1,Math.round((y/1.5+3*Math.cos(x/9))*(ny-1)/554)));
+          c=palette[area.charCodeAt(j*nx+i)];
+        }
+        if(!c)for(const p of colors){let f=(a-p[0])**2+(d-p[1])**2;if(f<best){best=f;c=p[2]}}
         [r,g,b]=c;
       }else{
         let k=1;while(k<ramp.length-1&&ramp[k][0]<v)k++;
@@ -283,13 +417,15 @@ document.querySelectorAll('.relief').forEach(img=>{
 
 @lru_cache(maxsize=64)
 def positions(seed,form,sea,locations):
-    pins=[dict(x=x,y=y,kind=k) for x,y,k in locations]
+    pins=[dict(x=x,y=y,kind=k,biome=b) for x,y,k,b in locations]
     place(pins,dict(seed=seed,form=form,sea=sea))
     return tuple((p["x"],p["y"],p["cell"],p["elevation"]) for p in pins)
 
 
-def apply(pins,meta):
-    original=tuple((p["x"],p["y"],p["kind"]) for p in pins)
+def apply(pins,meta,fitted=False):
+    if fitted:
+        orient(pins,meta)
+    original=tuple((p["x"],p["y"],p["kind"],p["biome"] if fitted else None) for p in pins)
     for p,(x,y,i,z) in zip(pins,positions(meta["seed"],meta["form"],meta["sea"],original)):
         p.update(x=x,y=y,cell=i,elevation=z)
 

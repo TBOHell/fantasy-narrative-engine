@@ -53,7 +53,7 @@ def populate(doc,brief,pins,anchor):
         link(doc,page,"targets",pin["id"])
 
 
-def describe(rows,sites,layout):
+def describe(rows,sites,layout,fitted=False):
     for key,s in sites.items():
         if "cast" not in s:
             continue
@@ -64,7 +64,8 @@ def describe(rows,sites,layout):
         other=rows[dest["cast"][0]]["label"]
         scene=SCENES[s["kind"]][1].format(a=first,b=other,place=dest["name"])
         if s["kind"]=="Crossing":
-            scene=OPENINGS[layout]+" "+scene
+            opening="Both ends of the crossing are blocked before noon." if fitted and layout=="pass" else OPENINGS[layout]
+            scene=opening+" "+scene
         s["opening"]=scene
         s["author"]=payload(rows[s["page"]])
 
@@ -72,7 +73,7 @@ def describe(rows,sites,layout):
 def edit(doc,trace,form):
     atlas=(trace.get("graph") or {}).get("atlas",{})
     rows={r["record_id"]:r for r in doc["record_snapshot"]}
-    for pin in atlas.get("sites",[])+atlas.get("wild",[])+atlas.get("stops",[])+atlas.get("districts",[]):
+    for pin in atlas.get("sites",[])+atlas.get("wild",[])+atlas.get("stops",[])+atlas.get("districts",[])+atlas.get("stories",[]):
         if "page" not in pin:
             continue
         key=pin["page"]

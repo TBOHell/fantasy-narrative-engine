@@ -4,6 +4,7 @@ from random import Random
 import terrain as topo
 import waypoints, discoveries
 import districts
+import habitats, stories, ties
 import geography
 import environments as env
 import gazetteer
@@ -57,6 +58,7 @@ def generate(doc,brief,rows,fact,anchor):
         fixed[2]="mill"
     if use_ruin:
         fixed[3]="gen.ruin.ruin"
+    fitted=bool(brief.get("habitats") and brief.get("topography") and brief.get("environments"))
     flip_x,flip_y = rng.choice([True,False]),rng.choice([True,False])
     for i,(x,y) in enumerate(cells[:count]):
         x = 860-x if flip_x else x
@@ -77,9 +79,11 @@ def generate(doc,brief,rows,fact,anchor):
     relief=None
     if brief.get("topography"):
         relief=topo.settings(brief,layout)
-        topo.apply(pins,relief)
+        topo.apply(pins,relief,fitted)
         record(doc,"atlas.terrain","type.concept","Topographic survey","home",relief,origin)
         link(doc,"atlas.terrain","targets","realm")
+    if fitted:
+        christen(rows,pins,layout,brief)
     gazetteer.populate(doc,brief,pins,anchor)
     ids=[p["id"] for p in pins]
     fact("atlas.home","located_in",subject="folk",place=ids[0])
@@ -94,7 +98,7 @@ def generate(doc,brief,rows,fact,anchor):
         if max(a,b)>=count:
             continue
         key=f"atlas.road.{a}.{b}"
-        fact(key,"route",origin=ids[a],destination=ids[b],condition=env.passage(pins[a],pins[b],layout) if regions else geography.TRAVEL[layout])
+        fact(key,"route",origin=ids[a],destination=ids[b],condition=env.passage(pins[a],pins[b],"plain" if fitted and layout=="pass" else layout) if regions else geography.TRAVEL[layout])
         roads.append("local."+key)
 
     def goal(owner,site,title,reason,basis=None):
@@ -118,7 +122,10 @@ def generate(doc,brief,rows,fact,anchor):
         goal(scout,3,"Survey the ruins","Compare the masonry with the ferry keepers’ account. The builder is still unknown.","gen.maker.0")
     else:
         goal(scout,3,"Watch the horizon","Record the first sign of the weather the harvest depends on.","gen.weather.1")
-    survey=goal(scout,4,*geography.CROSSINGS[layout][1:],"local.route")
+    crossing=geography.CROSSINGS[layout]
+    if fitted and layout in ("pass","plain"):
+        crossing=habitats.LAND[pins[4]["biome"]]["crossing"]
+    survey=goal(scout,4,*crossing[1:],"local.route")
     tension=data.get("tension","open")
     if tension in ("rivals","war","uneasy"):
         passage=goal("neighbor",4,"Restrict passage","Keep the survey private and allow only registered caravans across.","local.setting.tension")
@@ -149,16 +156,41 @@ def generate(doc,brief,rows,fact,anchor):
         hook=rows["thread."+thread]
         goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
              payload(hook)["hook"],"thread."+thread)
-    stops,wild,local,exits=[],[],[],[]
+    stops,wild,local,exits,tales,web=[],[],[],[],[],None
     if relief:
         stops=waypoints.generate(doc,brief,pins,roads,relief)
-        wild=discoveries.scatter(doc,brief,pins,stops,relief)
+        if fitted:
+            order=stories.plan(brief,pins)
+            wild=discoveries.settle(doc,brief,pins,stops,relief,order)
+        else:
+            wild=discoveries.scatter(doc,brief,pins,stops,relief)
         if brief.get("districts"):
-            local=districts.generate(doc,brief,pins,stops,wild,relief,fact)
+            local=districts.generate(doc,brief,pins,stops,wild,relief,fact,fitted)
             exits=topo.outward_roads(relief,pins)
-        discoveries.pages(doc,stops+wild+local)
-    return dict(version=5,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+        if fitted:
+            tales=stories.generate(doc,brief,pins,stops+wild,order,relief)
+            web=ties.generate(doc,brief,pins,wild,local,tales,rows,fact)
+        discoveries.pages(doc,stops+wild+local+tales)
+    return dict(version=6,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
                 opposed=[passage] if tension in ("rivals","war","uneasy") else [])
+
+
+def christen(rows,pins,layout,brief):
+    """Name the settlements after the ground they stand on."""
+    rng=Random("names:"+brief["seed"])
+    taken=set()
+    for i,p in enumerate(pins):
+        land=habitats.LAND[p["biome"]]
+        row=rows[p["id"]]
+        if not p["id"].startswith("atlas.site.") or i==6 and "local.fall" in rows:
+            continue
+        if i==4 and layout in ("pass","plain"):
+            row["label"]=land["crossing"][0]
+        elif i!=4:
+            words={w for name in taken for w in name.split()}
+            fresh=[n for n in land["names"] if not words&set(n.split())]
+            row["label"]=rng.choice(fresh or [n for n in land["names"] if n not in taken])
+        taken.add(row["label"])
 
 
 def resolve(doc,atlas):
@@ -232,7 +264,7 @@ def resolve(doc,atlas):
     }
     for site in sites.values():
         site["description"]=descriptions[site["kind"]]
-    gazetteer.describe(rows,sites,atlas.get("layout","plain"))
+    gazetteer.describe(rows,sites,atlas.get("layout","plain"),bool(atlas.get("stories")))
     env.describe(sites,rows)
     return sites,groups
 

@@ -3,6 +3,8 @@ from random import Random
 from math import hypot
 import terrain
 import districts
+import environments
+import habitats
 from composer import record,link
 from semantics import check,payload
 from html import escape
@@ -47,6 +49,67 @@ DETAILS={
  "The Borrowed Moon":"A child has left a row of empty pails by the water, arranged from new moon to full.",
  "The Empty Saddle":"There is a lullaby stitched along the strap in a dozen uneven stitches. Someone has worn away the last line."
 }
+
+
+def cast(tales,count,fantasy,rng):
+    """Choose stories for the regions: every lair first, then curiosities in turn."""
+    piles={b:habitats.stories(b,fantasy not in ("grounded","low"),rng) for b in tales}
+    if fantasy=="low":
+        # One real wonder per region; everything around it stays ordinary.
+        for b in tales:
+            piles[b][0]=habitats.LAND[b]["lair"]
+    chosen=[(b,*piles[b].pop(0)) for b in tales]
+    while any(piles.values()):
+        chosen+=[(b,*piles[b].pop(0)) for b in tales if piles[b]]
+    extra=[(n,s,"",spot) for n,s,spot,odd in habitats.ANYWHERE if not odd or fantasy not in ("grounded","low")]
+    rng.shuffle(extra)
+    for n,e in enumerate(extra):
+        chosen.append((tales[n%len(tales)],*e))
+    # A few places that fit anywhere keep a small region from feeling sorted.
+    if count>len(tales)+3:
+        chosen.insert(count-1,(tales[0],*extra[0]))
+        chosen=[c for n,c in enumerate(chosen) if c[1] not in [x[1] for x in chosen[:n]]]
+    return chosen[:count]
+
+
+def settle(doc,brief,sites,stops,settings,tales):
+    """Place each story on ground that suits it, inside its own environment."""
+    density=brief["direction"].get("discoveries","normal")
+    check(density in DENSITY,"unknown discovery density")
+    count={"none":0,"sparse":3,"normal":7,"many":12}[density]
+    rng=Random("curiosities-v2:"+brief["seed"])
+    args=settings["seed"],settings["form"],settings["sea"]
+    z=terrain.grid(*args)[1]
+    high,_,wet,_=terrain.ground(*args)
+    region=terrain.regions(settings,sites)
+    codes={b:n for n,b in enumerate(environments.BIOMES)}
+    used=[(p["x"],p["y"]) for p in sites+stops]
+    roads=[xy for s in stops for xy in s["path"][::5]]
+    land=[i for i,h in enumerate(z) if h>0 and 6<i%terrain.W<terrain.W-7 and 6<i//terrain.W<terrain.H-7]
+    def clearance(i,points):
+        a,b=terrain.xy(i)
+        return min((hypot(a-x,b-y) for x,y in points),default=200)
+    out=[]
+    for j,(biome,name,story,detail,spot) in enumerate(cast(tales,count,brief["themes"]["fantasy"],rng)):
+        code=codes[biome]
+        cells=[i for i in land if region[i]==code] or land
+        cells=rng.sample(cells,min(260,len(cells)))
+        bad=terrain.misfit(biome,*args)
+        def score(i):
+            fit={"w":wet[i],"h":high[i],"l":1-high[i],"":0}[spot]
+            gap=clearance(i,used)
+            return min(75,gap)+.4*min(60,clearance(i,roads))-(200 if gap<34 else 0)+75*fit-55*bad[i]
+        cell=max(cells,key=score)
+        x,y=terrain.xy(cell)
+        used.append((x,y))
+        key=f"wild.{j}"
+        record(doc,key,"type.location",name,"home",dict(story=story,detail=detail or DETAILS.get(name,"")),{"origin":"connections-v1"})
+        link(doc,key,"scope_anchor","realm")
+        place=dict(id=key,x=x,y=y,elevation=z[cell],biome=biome)
+        if j<len(tales):
+            place["tale"]=biome
+        out.append(place)
+    return out
 
 
 def scatter(doc,brief,sites,stops,settings):
@@ -94,7 +157,15 @@ def pages(doc,places):
         link(doc,key,"targets",p["id"])
 
 
-def panel(doc,meta,sites,groups,live):
+def notes(rows,page,live):
+    """The author's own writing for a place or story."""
+    note=payload(rows[page])["prose"]
+    if live:
+        return f'<label>Your story &amp; lore<textarea rows="4" maxlength="30000" name="{page}.prose">{escape(note)}</textarea></label><button name="action" value="save" class="small page-save" formaction="/#atlas">Save world &amp; writing</button>'
+    return f'<p style="white-space:pre-wrap">{escape(note)}</p>' if note else ""
+
+
+def panel(doc,meta,sites,groups,live,extra=lambda key:""):
     rows={r["record_id"]:r for r in doc["record_snapshot"]}
     markers=[]
     panels=[]
@@ -132,10 +203,7 @@ def panel(doc,meta,sites,groups,live):
         if parent:
             text+="".join(f"<p>{escape(line)}</p>" for line in districts.context(p,rows))
             text+=f'<button type="button" class="small" data-go="{parent["id"]}">{escape(parent["name"])} ↗</button> '
-        note=payload(rows[p["page"]])["prose"]
-        if live:
-            text+=f'<label>Your story &amp; lore<textarea rows="4" maxlength="30000" name="{p["page"]}.prose">{escape(note)}</textarea></label><button name="action" value="save" class="small page-save" formaction="/#atlas">Save world &amp; writing</button>'
-        elif note:
-            text+=f'<p style="white-space:pre-wrap">{escape(note)}</p>'
+        text+=extra(key)
+        text+=notes(rows,p["page"],live)
         panels.append(text+"</div>")
     return "".join(markers),"".join(panels)

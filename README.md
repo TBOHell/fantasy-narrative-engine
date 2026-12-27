@@ -90,3 +90,11 @@ Diamonds mark small route stories connected to an objective. Stars are independe
 Every major place has its own smaller sites to explore: always a signature site, a cave system with named chambers and a shrine, plus others such as watchtowers, saltworks, gardens and dens. Sites per major place selects 3, 5 or 8. Each site belongs to a local faction, names a contact who lives at the parent place, supports one of that place's objectives and has its own writing page. Selecting a place draws lines to its sites. In the desktop editor their names appear as you zoom in, and Local sites hides them.
 
 Continental interior and Continental coast fill the frame with land that carries on past the map. Rivers and roads leave through its open edges. Continental interior is the default for new worlds. Random island formation keeps the earlier behavior, and Random · all formations draws from both. Worlds saved before this version keep their original map and have no local sites.
+
+## Stories, ties and clues
+
+Every world has one main story and a regional story for each environment. The banner above the map states the main story in a few sentences, a gold path numbers its four steps, and each regional story is titled on its own ground. Stories come first in the place list and have their own writing pages.
+
+Environments and creatures are fitted to the land. Marshes settle in low wet ground, dunes in dry country, tundra to the north and peaks on the heights, and each region's lair and curiosities are placed inside it. Grounded worlds replace every magical creature with an ordinary cause, and tell the story as a rumor.
+
+Residents are tied to one another by family, debt, rivalry, trust, suspicion and teaching, and many side with a faction. Clues at local sites lead to discoveries and to other settlements. Relationships sets how dense this web is. Selecting a place draws its ties on the map, and All ties shows the whole web. Situations such as a divided family, a go-between or a chain of debts are worked out from the stored links rather than written in advance. New terrain keeps all stories, names and ties. Worlds saved before this version are unchanged.

@@ -4,6 +4,7 @@ from random import Random
 from functools import lru_cache
 from composer import record,link
 from semantics import check,payload
+import habitats
 import terrain
 
 DENSITY={"light":"Light · 3 per place","dense":"Dense · 5 per place","packed":"Packed · 8 per place"}
@@ -94,7 +95,7 @@ def placement(seed,form,sea,n,sites,other):
     return [assign_positions(p,pins,occupied,n,z,Random(seed+p["id"])) for p in pins]
 
 
-def generate(doc,brief,pins,stops,wild,settings,fact):
+def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
     density=brief["direction"].get("density","dense")
     check(density in DENSITY,"unknown local density")
     n={"light":3,"dense":5,"packed":8}[density]
@@ -107,6 +108,13 @@ def generate(doc,brief,pins,stops,wild,settings,fact):
              if e["link_kind"]=="targets" and e["from_record_id"].startswith("atlas.goal.")}
     owners={e["from_record_id"]:e["to_record_id"] for e in doc["record_link"] if e["link_kind"]=="participant"}
     out=[]
+    # Each regional site and cave is used once; common sites fill the rest.
+    fresh={}
+    for p in pins if fitted else []:
+        if p["biome"] not in fresh:
+            land=habitats.LAND[p["biome"]]
+            fresh[p["biome"]]=([s for s in land["sites"] if magic or s[1] not in habitats.UNCANNY],[land["cave"]])
+            Random("sites:"+brief["seed"]+p["biome"]).shuffle(fresh[p["biome"]][0])
     for i,p in enumerate(pins):
         rng=Random("district-v1:"+brief["seed"]+":"+p["id"])
         positions=locations[i]
@@ -122,6 +130,16 @@ def generate(doc,brief,pins,stops,wild,settings,fact):
                  ("shrine","Shrine of the "+roots[2]+" "+shrine,shrine_story,shrine_task,"")]
         for j,(k,label,story,task) in enumerate(rng.sample(EXTRA,n-3),3):
             options.append((k,roots[j]+" "+label,story,task,""))
+        if fitted:
+            own,caves=fresh[p["biome"]]
+            if caves:
+                cave,cave_story,rooms,cave_task=caves.pop()
+                options[1]=("cave",roots[1]+" "+cave,cave_story,cave_task,rooms)
+            # Leave some for the region's other settlements.
+            for slot in range(n-1,1,-1)[:max(1,(n-1)//2)]:
+                if own:
+                    options[slot]=(*own.pop(),"")
+            positions=match(options,positions,z)
         goals=[k for k,dest in targets.items() if dest==p["id"]]
         for j,(kind,name,story,task,rooms) in enumerate(options):
             key=f"district.{i}.{j}"
@@ -138,6 +156,18 @@ def generate(doc,brief,pins,stops,wild,settings,fact):
             out.append(dict(id=key,parent=p["id"],owner=owner,contact=contact,goal=goal,
                             kind=kind,x=x,y=y,elevation=z[cell]))
     return out
+
+
+HEIGHT={"cave":3,"mine":3,"watch":4,"den":2,"shrine":2,"ruin":1,"gate":1,"camp":1,"trade":0,"garden":0,"mill":-1}
+
+
+def match(options,positions,z):
+    """Watches, mines and caves take the higher spots, gardens and mills the lower ones."""
+    order=sorted(range(len(options)),key=lambda j:HEIGHT[options[j][0]])
+    result=[None]*len(options)
+    for j,spot in zip(order,sorted(positions,key=lambda p:z[p[0]])):
+        result[j]=spot
+    return result
 
 
 # Small map symbols on a 12 unit square: moves, lines and closures only.

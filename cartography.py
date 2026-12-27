@@ -8,6 +8,7 @@ import terrain as topo
 import discoveries
 import environments as env
 import gazetteer
+import stories, ties
 
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
@@ -19,6 +20,12 @@ STYLE = """
 .atlas.biome .scale,.atlas:not(.biome) .legend.topo{display:none}
 .atlas .alt{display:flex;justify-content:space-between;font-size:11px;padding:3px 10px}
 .atlas.biome .alt{display:none}
+.premise{background:#fbe9bd;border-bottom:3px solid #c98a1b;padding:14px 18px;color:#3d2412}.premise p{font:18px/1.45 Georgia;margin:6px 0 10px}
+.atlas .trail{fill:none;stroke:#ffcf4d;stroke-width:4;paint-order:stroke;filter:drop-shadow(0 0 1.5px #3c190a)}
+.atlas .beat circle{fill:#ffcf4d;stroke:#5a2a0c;stroke-width:1.4}.atlas .beat text{font:bold 10px Georgia;fill:#4a1f06}.atlas .beat{pointer-events:none}
+.atlas .tale text{font:italic bold 14px Georgia;fill:#f6e6ff;stroke:#2b1c33;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.atlas .tale.chief text{font-size:18px;fill:#ffd970;stroke:#4a1606}.atlas .tale:hover text,.atlas .tale:focus text,.atlas .tale.active text{fill:#fff}
+.atlas.notales .tales{display:none}
 .atlas .minor p{margin:10px 0}
 
 .atlas{margin:18px 0 26px;border:1px solid #c3b898;border-radius:9px;overflow:hidden;background:#f5efdf}
@@ -64,6 +71,8 @@ document.querySelectorAll('.atlas').forEach(root=>{
  const details=[...root.querySelectorAll('.minor')];
  const wild=root.querySelector('.showwild');
  if(wild)wild.onchange=()=>root.classList.toggle('nowild',!wild.checked);
+ const tales=root.querySelector('.showtales');
+ if(tales)tales.onchange=()=>root.classList.toggle('notales',!tales.checked);
  const sub=root.querySelector('.showsub');
  if(sub)sub.onchange=()=>root.classList.toggle('nosub',!sub.checked);
  function select(key) {
@@ -144,7 +153,7 @@ def draw_map(sites,terrain,seed,layout="plain",meta=None,markers=""):
          '<rect width="860" height="554" fill="#91baba"/><rect width="860" height="554" fill="url(#waves)"/>']
     relief=(meta or {}).get("topography")
     if relief:
-        svg.extend(topo.contours_svg(relief,sites))
+        svg.extend(topo.contours_svg(relief,sites,bool(meta.get("stories"))))
         svg.append('<g class="paths">')
         for stop in meta["stops"]:
             d="M"+" ".join(f"{x},{y}" for x,y in stop["path"])
@@ -219,16 +228,75 @@ def draw_map(sites,terrain,seed,layout="plain",meta=None,markers=""):
     return "".join(svg)+"</svg>"
 
 
+def go(key,name):
+    return f'<button type="button" class="small" data-go="{key}">{escape(name)} ↗</button>'
+
+
+def linked(web,key):
+    """Relationships and clues that lead away from one place."""
+    around=[(t,p) for t,p in web.around(key)]+[(t,None) for t in web.loyal(key)]
+    text=""
+    for title,items in (("Ties &amp; secrets",around),("Clues",web.leads(key))):
+        if items:
+            text+=f'<div class="nearby"><b>{title}</b>'+"".join(
+                f'<p>{escape(t)} {go(p,web.name(p)) if p and p!=key else ""}</p>' for t,p in items)+"</div>"
+    return text
+
+
+def headline_story(tales):
+    main=tales[0]
+    steps="".join(f'<li>{escape(text)} {go(place,"Show")}</li>' for place,_,text in main["beats"])
+    others=" ".join(go(t["id"],t["title"]) for t in tales[1:])
+    return f'''<div class="premise"><small>The main story</small><h2>{escape(main["title"])}</h2><p>{escape(main["premise"])}</p>
+    {go(main["id"],"Read the story")}<details><summary>Four steps</summary><ol type="I">{steps}</ol></details>
+    {"<div class=nearby>Regional stories<br>"+others+"</div>" if others else ""}</div>'''
+
+
+def tell(doc,meta,tales,web,live):
+    """Story path and titles for the map, and a panel for each story."""
+    spots={p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts") for p in meta.get(k,[])}
+    beats=[spots[p] for p,_,_ in tales[0]["beats"]]
+    path=""
+    for (a,b),(x,y) in zip(beats,beats[1:]):
+        path+=f'<path class="trail" d="M{a} {b}Q{(a+x)/2-(y-b)*.12:.0f} {(b+y)/2+(x-a)*.12:.0f} {x} {y}"/>'
+    titles=""
+    for (x,y),n in zip(beats,("I","II","III","IV")):
+        titles+=f'<g class="beat" transform="translate({x+16} {y-16})"><circle r="9"/><text y="4" text-anchor="middle">{n}</text></g>'
+    panels=""
+    rows=web.rows
+    for t in tales:
+        title=escape(t["title"])
+        titles+=(f'<g class="extra tale{" chief" if t["main"] else ""}" role="button" tabindex="0" aria-label="{title}" data-extra="{t["id"]}" '
+                 f'transform="translate({t["x"]} {t["y"]})"><title>{escape(t["short"])}</title><text text-anchor="middle">{"★ " if t["main"] else ""}{title}</text></g>')
+        text=f'<div hidden class="info minor" data-detail="{t["id"]}"><small>{"The main story" if t["main"] else "Regional story"}</small><h2>{title}</h2>'
+        text+=f'<p>{escape(t["text"])}</p>'+(f'<p>{escape(t["bridge"])}</p>' if t.get("bridge") else "")
+        text+="".join(f'<p><b>{escape(name)}</b><br>{escape(line)} {go(place,web.name(place))}</p>' for place,name,line in t["beats"])
+        text+=f'<p>{escape(t["witness_text"])} {go(web.home[t["witness"]],web.name(web.home[t["witness"]]))}</p>'
+        for p in t.get("plots",[]):
+            text+=f'<div class="scene"><small>{escape(p["title"])}</small><p>{escape(p["text"])}</p>{" ".join(go(k,web.name(k)) for k in p["places"])}</div>'
+        text+=discoveries.notes(rows,t["page"],live)
+        panels+=text+"</div>"
+    return ('<g class="tales">'+path+"</g>",'<g class="tales">'+titles+"</g>"),panels
+
+
 def panel(doc,trace,focus=None,live=True):
     atlas=(trace.get("graph") or {}).get("atlas")
     if not atlas:
         return ""
     sites,groups=resolve(doc,atlas)
     layout=atlas.get("layout","plain")
+    web=ties.Web(doc,atlas) if atlas.get("web") else None
+    tales=stories.overview(doc,atlas,web) if web else []
     choices=''.join(f'<option value="{k}">{escape(v)}</option>' for k,v in groups.items())
     place_options=''.join(f'<option value="{k}" {"selected" if k==focus else ""}>{i}. {escape(v["name"])}</option>'
                           for i,(k,v) in enumerate(sites.items(),1))
-    markers,panels=discoveries.panel(doc,atlas,sites,groups,live)
+    markers,panels=discoveries.panel(doc,atlas,sites,groups,live,lambda key:linked(web,key) if web else "")
+    lead=""
+    if tales:
+        art,texts=tell(doc,atlas,tales,web,live)
+        markers=art[0]+markers+art[1]
+        panels+=texts
+        lead=headline_story(tales)
     layers=""
     relief=atlas.get("topography")
     if relief:
@@ -240,12 +308,15 @@ def panel(doc,trace,focus=None,live=True):
         for item in atlas.get("districts",[]):
             key=item["id"]
             place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>▪ {escape(sites[item["parent"]]["name"])} · {escape(rows[key]["label"])}</option>'
+        for t in tales:
+            place_options+=f'<option value="{t["id"]}">{"★" if t["main"] else "☆"} {escape(t["title"])}</option>'
         local=f'<label><input class="showsub" type=checkbox checked>▪ {len(atlas["districts"])} local sites</label>' if atlas.get("districts") else ""
         roll='<button class="small" name="action" value="terrain" formaction="/#atlas">⚄ Randomize terrain</button>' if live else ""
         layers=f"""<div class="layers">{roll}<output>Peak {relief["peak"]:,} m</output></div>
         <div class="scale"></div><div class="alt"><span>Deep sea</span><span>0 m</span><span>550</span><span>1,600</span><span>2,300</span><span>3,500 m</span></div>
         <div class="layers"><label><input class="isolines" type=checkbox checked>250 m contours</label>
-        <label><input class="tint" type=checkbox>Environments</label>
+        <label><input class="tint" type=checkbox{" checked" if tales else ""}>Environments</label>
+        {"<label><input class=showtales type=checkbox checked>★ Stories</label>" if tales else ""}
         <label><input class="showplaces" type=checkbox checked>Places</label>
         <label><input class="showstops" type=checkbox checked>◆ {len(atlas["stops"])} stops</label>
         <label><input class="showwild" type=checkbox checked>✦ {len(atlas["wild"])} discoveries</label>{local}</div>"""
@@ -260,7 +331,7 @@ def panel(doc,trace,focus=None,live=True):
     if relief:
         legend=legend.replace('class="legend"','class="legend topo"')
     headline=topo.FORMS[relief["form"]] if relief else geography.LAYOUTS[layout]
-    html=[f'''<div class="atlas" id="atlas"><div class="toolbar"><strong>{headline}</strong>
+    html=[f'''<div class="atlas" id="atlas">{lead}<div class="toolbar"><strong>{headline}</strong>
     <select class="group" aria-label="Filter by faction"><option value="">All factions &amp; entities</option>{choices}</select></div>
     <div class="scroll">{draw_map(sites,atlas["terrain"],trace["brief"]["seed"],layout,atlas,markers)}</div>{layers}
     {legend}<div class="meta">{len(sites)} places · {len(atlas["roads"])} routes · {len(groups)} actors · {done} of {len(atlas["goals"])} objectives complete</div>
@@ -272,6 +343,11 @@ def panel(doc,trace,focus=None,live=True):
             region+=f' · {site["elevation"]:,} m'
         html.append(f'<div class="info" data-site="{key}" hidden><small>{site["kind"]}{region}</small><h2>{escape(site["name"])}</h2><div class="why">{escape(site["description"])}</div>')
         html.append(gazetteer.panel(site,live))
+        if web:
+            for t in tales:
+                if key in t["places"]:
+                    html.append(f'<div class="nearby">{escape(t["text"])} {go(t["id"],t["title"])}</div>')
+            html.append(linked(web,key))
         nearby=[p for p in atlas.get("districts",[]) if p["parent"]==key]
         if nearby:
             html.append('<div class="nearby">Sites to explore<br>'+"".join(
