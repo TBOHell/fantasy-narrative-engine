@@ -180,3 +180,35 @@ class DesktopTests(unittest.TestCase):
         self.assertNotEqual(e.trace["brief"]["seed"],old)
         self.assertEqual(e.settings.read()["seed"],e.trace["brief"]["seed"])
         self.assertEqual(e.trail,[])
+
+    def test_an_untouched_world_is_replaced_without_a_question(self):
+        from unittest.mock import patch
+        from desktop import QMessageBox
+        e=self.editor
+        with patch.object(QMessageBox,"question",return_value=QMessageBox.StandardButton.Cancel) as asked:
+            seeds=[e.trace["brief"]["seed"]]
+            for _ in range(2):
+                e.surprise()
+                seeds.append(e.trace["brief"]["seed"])
+            self.assertTrue(e.dirty)
+            asked.assert_not_called()
+            e.world_before()
+            self.assertEqual(e.trace["brief"]["seed"],seeds[1])
+            e.world_before()
+            self.assertEqual(e.trace["brief"]["seed"],seeds[0])
+            self.assertEqual(e.before,[])
+            asked.assert_not_called()
+            # Writing of one's own is never thrown away without asking.
+            e.writing.setPlainText("The mill has a second door.")
+            e.surprise()
+            asked.assert_called_once()
+            self.assertEqual(e.trace["brief"]["seed"],seeds[0])
+            asked.return_value=QMessageBox.StandardButton.Discard
+            e.surprise()
+            e.world_before()
+            self.assertTrue(e.edited)
+            self.assertIn("second door",e.writing.toPlainText())
+            # So is a choice made in a story.
+            e.surprise()
+            e.settle("event.0",e.journal.choices("event.0")[0][0])
+            self.assertTrue(e.edited)

@@ -278,6 +278,9 @@ class Editor(QMainWindow):
         super().__init__()
         self.engine=Studio(path)
         self.dirty=False
+        # True once there is writing or a story choice of one's own that is not saved.
+        self.edited=False
+        self.before=[]
         self.current=None
         self.meta={}
         self.doc=None
@@ -333,7 +336,7 @@ class Editor(QMainWindow):
         more=tool("More  ▾","Other things to do",lambda:None)
         more.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu=QMenu(more)
-        for title,shortcut,fn in [("New terrain, same stories","Ctrl+R",lambda:self.reroll("terrain")),
+        for title,shortcut,fn in [("Back to the world before","Ctrl+B",self.world_before),("New terrain, same stories","Ctrl+R",lambda:self.reroll("terrain")),
             ("Change one detail…","",self.pick_reroll),("Read everything as text","Ctrl+T",self.read_all),
             ("Export map, text or data…","Ctrl+E",self.export),
             ("Full screen","F11",lambda:self.showNormal() if self.isFullScreen() else self.showFullScreen())]:
@@ -602,11 +605,12 @@ class Editor(QMainWindow):
             QApplication.restoreOverrideCursor()
 
     def modified(self):
-        self.dirty=True
+        self.dirty=self.edited=True
         self.setWindowModified(True)
 
-    def confirm(self):
-        if not self.dirty:
+    def confirm(self,closing=False):
+        """Ask before work is lost. A world nobody has touched can be replaced without a question."""
+        if not (self.dirty if closing else self.edited):
             return True
         ask=QMessageBox.StandardButton
         answer=QMessageBox.question(self,"Worldbook","Save this world and your writing first?",ask.Save|ask.Discard|ask.Cancel)
@@ -642,7 +646,7 @@ class Editor(QMainWindow):
         self.flush()
         if self.doc["revision"]!="preview" and self.doc==self.engine.db.export(self.doc["project"],self.doc["revision"]):
             self.setWindowModified(False)
-            self.dirty=False
+            self.dirty=self.edited=False
             return True
         self.set_world(*self.act("save"),saved=True,keep=True)
         return True
@@ -661,11 +665,27 @@ class Editor(QMainWindow):
 
     def reroll(self,action):
         self.set_world(*self.act(action),saved=False,keep=True)
+        self.edited|=action.startswith("play:")
         if action=="terrain":
             self.canvas.fit()
 
+    def world_before(self):
+        """Back to the world that was on the screen before this one."""
+        if self.before:
+            earlier=self.before[:-1]
+            doc,trace,dirty,edited=self.before[-1]
+            if self.confirm():
+                self.set_world(doc,trace,saved=not dirty)
+                self.edited=edited
+                self.before=earlier
+                self.actions["Back to the world before"].setEnabled(bool(earlier))
+
     def set_world(self,doc,trace,saved,keep=False):
         old=self.current if keep else None
+        if self.doc and not keep:
+            self.flush()
+            self.before=[*self.before,(self.doc,self.trace,self.dirty,self.edited)][-20:]
+        self.actions["Back to the world before"].setEnabled(bool(self.before))
         if not keep:
             self.trail=[]
             self.shown_event=None
@@ -682,6 +702,8 @@ class Editor(QMainWindow):
         self.heading.setText(b["title"])
         self.setWindowTitle(b["title"]+"[*] — Worldbook")
         self.dirty=not saved
+        if saved or not keep:
+            self.edited=False
         self.setWindowModified(not saved)
         self.sites,self.groups=atlas.resolve(doc,self.meta) if self.meta else ({},{})
         self.local={k:[] for k in [*self.sites,*(p["id"] for p in self.meta.get("wild",[]))]}
@@ -1215,7 +1237,7 @@ class Editor(QMainWindow):
         self.statusBar().showMessage("Compiled everything into "+path+(f"  ·  {pages} pages" if pages else ""))
 
     def closeEvent(self,event):
-        if self.confirm():
+        if self.confirm(closing=True):
             self.engine.db.close()
             event.accept()
         else:

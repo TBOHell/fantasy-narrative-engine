@@ -8,12 +8,12 @@ Run `python3 desktop.py` from source or `python3 Worldbook.pyz --desktop` with P
 
 The map takes most of the window. Click a place to read about it, scroll to zoom and drag to move.
 
-- **New world…** opens the settings. The five main ones are at the top and the rest are folded away in groups. **Surprise me** makes a random world in one click.
+- **New world…** opens the settings. The five main ones are at the top and the rest are folded away in groups. **Surprise me** makes a random world in one click, and asks first only if you have unsaved writing or story choices.
 - **Contents** lists every story, place and event. The search box (Ctrl+F) looks through names and texts.
 - **Read** shows the chosen page in sections that fold. Sections you open stay open on the next page. The arrow, or Alt+Left, goes back.
 - **Long stories** and **Write** are the other two tabs.
 - **Map options**, below the map, chooses what the map shows and explains the lines.
-- **More** has New terrain, Change one detail, Read everything as text, Export and Full screen (F11). Export saves the map as PNG, the data as JSON or your writing as Markdown.
+- **More** has Back to the world before (Ctrl+B), New terrain, Change one detail, Read everything as text, Export and Full screen (F11). Export saves the map as PNG, the data as JSON or your writing as Markdown.
 
 Worlds from before map generation retain their original content. Generate a new world for the current terrain features. The browser still supports viewing older schematic atlases. The desktop editor requires the optional GUI dependencies and has been tested on Linux.
 
