@@ -1,0 +1,173 @@
+"""Native shaded relief and map interaction. No web view or HTTP service."""
+import re
+from struct import pack
+from PyQt6.QtCore import Qt, QPointF, QRectF, pyqtSignal
+from PyQt6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPixmap
+from PyQt6.QtWidgets import QGraphicsScene,QGraphicsView
+from PIL import Image,ImageDraw,ImageChops,ImageFilter,ImageOps
+from PIL.ImageQt import ImageQt
+from environments import BIOMES,cell
+import terrain
+
+
+def relief(meta,colors,contour):
+    data=meta["topography"]
+    args=data["seed"],data["form"],data["sea"]
+    _,z=terrain.grid(*args)
+    w,h=terrain.W,terrain.H
+    size=(1720,1108)
+    source=Image.frombytes("I",(w,h),pack(f"<{len(z)}i",*z),"raw","I;32S")
+    height=source.resize(size,Image.Resampling.BICUBIC)
+    water=height.point(lambda v: -v*0.14).convert("L")
+    land=height.point(lambda v: v*0.071).convert("L")
+    mask=land.point(lambda v:255 if v>0 else 0)
+    sea=ImageOps.colorize(water,"#81c0be","#163d59",mid="#337991",midpoint=65)
+    if colors:
+        surface=Image.new("RGB",size,"#e1cda4")
+        draw=ImageDraw.Draw(surface)
+        for s in meta["sites"]:
+            points=[(2*float(x),2*float(y)) for x,y in re.findall(r"([-\d.]+),([-\d.]+)",cell(s,meta["sites"]))]
+            draw.polygon(points,fill=BIOMES[s["biome"]][1])
+    else:
+        low=ImageOps.colorize(land,"#e6dfa3","#bfaa77",mid="#669069",midpoint=42,whitepoint=112)
+        high=ImageOps.colorize(land,"#bfaa77","#fff9ed",mid="#96765e",blackpoint=112,midpoint=158)
+        surface=Image.composite(high,low,land.point(lambda v:255 if v>112 else 0))
+    shade=ImageChops.subtract(ImageChops.offset(land,1,1),ImageChops.offset(land,-1,-1),scale=.17,offset=128)
+    shade=shade.point(lambda v:min(216,max(40,v)))
+    surface=ImageChops.overlay(surface,Image.merge("RGB",(shade,shade,shade)))
+    if contour:
+        bands=land.point(lambda v:int(v/(250*.071))*14)
+        edge=ImageChops.difference(bands,ImageChops.offset(bands,1,0))
+        edge=ImageChops.lighter(edge,ImageChops.difference(bands,ImageChops.offset(bands,0,1)))
+        surface.paste("#4f3527",mask=edge.point(lambda v:min(100,v*6)))
+    image=Image.composite(surface,sea,mask)
+    draw=ImageDraw.Draw(image)
+    for width,path in enumerate(terrain.drainage(*args),2):
+        for x,y,u,v in re.findall(r"M(\d+) (\d+)L(\d+) (\d+)",path):
+            draw.line(tuple(int(t)*2 for t in (x,y,u,v)),fill="#267991",width=width)
+    return image
+
+
+class Map(QGraphicsView):
+    selected=pyqtSignal(str)
+    reading=pyqtSignal(str)
+
+    def __init__(self):
+        super().__init__()
+        self.setScene(QGraphicsScene(self))
+        self.setSceneRect(0,0,860,554)
+        self.setRenderHints(QPainter.RenderHint.Antialiasing|QPainter.RenderHint.SmoothPixmapTransform)
+        self.setTransformationAnchor(self.ViewportAnchor.AnchorUnderMouse)
+        self.setDragMode(self.DragMode.ScrollHandDrag)
+        self.setBackgroundBrush(QColor("#122c30"))
+        self.setMouseTracking(True)
+        self.meta={}
+        self.contours=True
+        self.biomes=False
+        self.layers={"sites":True,"wild":True,"stops":True,"roads":True}
+        self.active=""
+        self.current_image=None
+        self.items_by_key={}
+
+    def fit(self):
+        self.fitInView(self.sceneRect(),Qt.AspectRatioMode.KeepAspectRatio)
+
+    def zoom(self,k):
+        if .18<self.transform().m11()*k<14:
+            self.scale(k,k)
+
+    def wheelEvent(self,event):
+        self.zoom(1.2 if event.angleDelta().y()>0 else 1/1.2)
+
+    def mousePressEvent(self,event):
+        self.down=event.position()
+        super().mousePressEvent(event)
+
+    def mouseReleaseEvent(self,event):
+        super().mouseReleaseEvent(event)
+        if (event.position()-self.down).manhattanLength()<6:
+            for item in self.items(event.position().toPoint()):
+                if item.data(0):
+                    self.selected.emit(item.data(0))
+                    break
+
+    def mouseMoveEvent(self,event):
+        super().mouseMoveEvent(event)
+        if self.meta.get("topography"):
+            p=self.mapToScene(event.position().toPoint())
+            if self.sceneRect().contains(p):
+                i=round(p.x()/4)+terrain.W*round(p.y()/554*(terrain.H-1))
+                self.reading.emit(f"{self.z[i]:,} m")
+
+    def mark(self,key):
+        self.active=key
+        self.ring.setVisible(key in self.items_by_key)
+        if key in self.items_by_key:
+            self.ring.setPos(*self.items_by_key[key])
+
+    def draw(self,meta,rows,allowed=None):
+        self.meta=meta or {}
+        self.items_by_key={}
+        scene=self.scene()
+        scene.clear()
+        self.ring=scene.addEllipse(-21,-21,42,42,QPen(QColor("#ffb24b"),3))
+        self.ring.setZValue(6)
+        self.ring.hide()
+        data=self.meta.get("topography")
+        if not data:
+            text=scene.addText("Generate a new world to create terrain.")
+            text.setDefaultTextColor(QColor("white"))
+            return
+        args=data["seed"],data["form"],data["sea"]
+        self.z=terrain.grid(*args)[1]
+        key=(args,self.biomes,self.contours,tuple((p["x"],p["y"],p["biome"]) for p in meta["sites"]))
+        if key!=self.current_image:
+            image=relief(meta,self.biomes,self.contours)
+            self.background=QPixmap.fromImage(ImageQt(image).copy())
+            self.current_image=key
+        scene.addPixmap(self.background).setScale(.5)
+        if self.layers["roads"]:
+            for stop in meta["stops"]:
+                path=QPainterPath(QPointF(*stop["path"][0]))
+                for x,y in stop["path"][1:]:
+                    path.lineTo(x,y)
+                scene.addPath(path,QPen(QColor("#f9e8c5"),3))
+                scene.addPath(path,QPen(QColor("#874928"),1.6,Qt.PenStyle.DashLine))
+        for layer,color in [("wild","#6f3c79"),("stops","#ae4d1e"),("sites","#173f39")]:
+            if not self.layers[layer]:
+                continue
+            for i,p in enumerate(meta[layer],1):
+                name=rows[p["id"]]["label"]
+                x,y=p["x"],p["y"]
+                opacity=.34 if layer=="sites" and allowed is not None and p["id"] not in allowed else 1
+                items=[]
+                pen=QPen(QColor("#fff5db"),2)
+                if layer=="sites":
+                    items.append(scene.addEllipse(-15,-15,30,30,pen,QColor(color)))
+                    number=scene.addSimpleText(str(i),QFont("Sans Serif",10,QFont.Weight.Bold))
+                    number.setBrush(QColor("white"))
+                    number.setPos(-number.boundingRect().width()/2,-number.boundingRect().height()/2)
+                    items.append(number)
+                    title=QPainterPath()
+                    title.addText(0,0,QFont("Serif",10,QFont.Weight.Bold),name)
+                    title.translate(-title.boundingRect().width()/2,32 if y<420 else -21)
+                    items.append(scene.addPath(title,QPen(QColor("#fdf2cf"),3)))
+                    items.append(scene.addPath(title,QPen(Qt.PenStyle.NoPen),QColor("#203d32")))
+                elif layer=="stops":
+                    item=scene.addRect(-6,-6,12,12,pen,QColor(color))
+                    item.setRotation(45)
+                    items.append(item)
+                else:
+                    shape=QPainterPath(QPointF(0,-11))
+                    for xy in [(3,-3),(11,0),(3,3),(0,11),(-3,3),(-11,0),(-3,-3)]:
+                        shape.lineTo(*xy)
+                    shape.closeSubpath()
+                    items.append(scene.addPath(shape,pen,QColor(color)))
+                for item in items:
+                    item.moveBy(x,y)
+                    item.setData(0,p["id"])
+                    item.setToolTip(name)
+                    item.setOpacity(opacity)
+                    item.setCursor(Qt.CursorShape.PointingHandCursor)
+                self.items_by_key[p["id"]]=(x,y)
+        self.mark(self.active)

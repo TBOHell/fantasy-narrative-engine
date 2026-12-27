@@ -1,6 +1,14 @@
 # Worldbook
 
-A single-author fantasy world composer built on the Phase 38 SQLite schema. It runs offline using Python 3.11+ with SQLite 3.38+ and JSON support. Tested with Python 3.14 on Linux. No package installation, accounts, AI or simulation services are required.
+A single-author fantasy world composer built on the Phase 38 SQLite schema. It runs offline using Python 3.11+ with SQLite 3.38+ and JSON support. Tested with Python 3.14 on Linux. The terminal and browser use only the Python standard library. The native editor additionally uses PyQt6 and Pillow. All three interfaces run locally.
+
+## Native desktop editor
+
+Run `python3 desktop.py` from source or `python3 Worldbook.pyz --desktop` with PyQt6 and Pillow installed. On Linux, `python3 install_desktop.py` adds a Worldbook launcher to your application menu and desktop. It points to this checkout, so rerun the installer if you move the folder. Launching again activates the existing editor. No browser, server or network connection is needed.
+
+The left panel configures the next world. Choose a map size, environment variety, story themes and land formation, then generate. Scroll over the map to zoom and drag to pan. Use the right pane to explore a place, write, or review the world. Choose New terrain to retain your world and writing while reshaping its land. Save revisions with Ctrl+S and reopen projects with Ctrl+O. F11 toggles full screen. Ctrl+1 and Ctrl+2 hide the side panels. Export saves the map to PNG, the world data to JSON or your prose to Markdown.
+
+Worlds from before map generation retain their original content. Generate a new world for the current terrain features. The browser still supports viewing older schematic atlases. The desktop editor requires the optional GUI dependencies and has been tested on Linux.
 
 ## First world
 
@@ -19,7 +27,7 @@ python3 play.py --list
 python3 play.py --open PROJECT_ID --reroll maker --save --export account.json --once
 ```
 
-Replace PROJECT_ID with an ID from the list. Use a fresh export filename. Both interfaces use ~/worldbook.sqlite3 by default. Use --db to choose another fresh database. Keep historical research databases separate. JSON downloads include a snapshot and a generation trace. They are inspection copies. Reopen the project from its database to continue editing.
+Replace PROJECT_ID with an ID from the list. Use a fresh export filename. All interfaces use ~/worldbook.sqlite3 by default. Use --db to choose another fresh database. Keep historical research databases separate. JSON downloads include a snapshot and a generation trace. They are inspection copies. Reopen the project from its database to continue editing.
 
 ## What is implemented
 

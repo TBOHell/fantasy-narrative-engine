@@ -2,7 +2,10 @@
 import runpy
 import sys
 
-if "--browser" in sys.argv:
+if "--desktop" in sys.argv:
+    sys.argv.remove("--desktop")
+    runpy.run_module("desktop",run_name="__main__")
+elif "--browser" in sys.argv:
     sys.argv.remove("--browser")
     runpy.run_module("studio",run_name="__main__")
 else:

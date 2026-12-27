@@ -35,6 +35,19 @@ ORDINARY=[
  ("The Last Bench","A low bench has been carved directly into the ridge. Someone comes here often enough to keep it swept.","high")]
 
 
+DETAILS={
+ "Witch’s Bog":"The stopper is warm. Inside the bottle, a boy is trying to teach a dog to swim. The witch keeps turning the label toward the wall.",
+ "The Cursed Fen":"The final print is a bare left foot. It shows a hand offering a lantern. Beyond the reeds a lantern swings, though no one holds it.",
+ "The Molt":"A tiny coat hangs beside the entrance. Each pocket holds a polished tooth bigger than its owner’s head.",
+ "The Paper Nest":"One line reads, ‘If she asks, tell her I took the river road.’ The rest of the page is still being chewed.",
+ "The Blue Kettle":"The underside bears a dozen pairs of initials, each set scratched over the last. Only the first pair has been filled with gold.",
+ "Foxglove Hollow":"The missing suit is pinned to the underside of a nearby log. There is fresh mud on the queen’s face.",
+ "Singing Teeth":"A folded note beneath the door asks visitors to knock very quietly. The handwriting is enormous.",
+ "The Borrowed Moon":"A child has left a row of empty pails by the water, arranged from new moon to full.",
+ "The Empty Saddle":"There is a lullaby stitched along the strap in a dozen uneven stitches. Someone has worn away the last line."
+}
+
+
 def scatter(doc,brief,sites,stops,settings):
     density=brief["direction"].get("discoveries","normal")
     check(density in DENSITY,"unknown discovery density")
@@ -66,7 +79,7 @@ def scatter(doc,brief,sites,stops,settings):
         for i in sample:
             gaps[i]=min(gaps[i],clearance(i,[(x,y)]))
         key=f"wild.{j}"
-        record(doc,key,"type.location",name,"home",dict(story=story),{"origin":"connections-v1"})
+        record(doc,key,"type.location",name,"home",dict(story=story,detail=DETAILS.get(name,"")),{"origin":"connections-v1"})
         link(doc,key,"scope_anchor","realm")
         out.append(dict(id=key,x=x,y=y,elevation=z[cell]))
     return out
@@ -102,6 +115,8 @@ def panel(doc,meta,sites,groups,live):
             goal=b["goals"][0]
             text+=f'<small>{escape(a["name"])} → {escape(b["name"])}</small>'
         text+='<p>'+escape(body["story"])+'</p>'
+        if body.get("detail"):
+            text+='<details><summary>Look closer</summary><p>'+escape(body["detail"])+'</p></details>'
         if road:
             text+=f'<p>{escape(body["task"])}</p><div class="scene"><small>{escape(groups[goal["owner"]])} · {escape(goal["title"])}</small><p>{escape(goal["context"] or goal["reason"])}</p></div>'
             for site in (a,b):
