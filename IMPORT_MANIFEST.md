@@ -1,6 +1,6 @@
 # Research import manifest
 
-38 distinct source artifacts transferred with byte-identical Git blob hashes checked against the original files. Duplicate Library aliases were not imported twice. Archived master revisions are retained; Phase 36 is the current research master. The current design is v0.2 plus ADR 001. Research proposals are not automatically approved requirements.
+41 distinct source artifacts transferred with byte-identical Git blob hashes checked against the original files. Duplicate Library aliases were not imported twice. Archived master revisions are retained; Phase 36 is the current research master. The current design is v0.2 plus ADR 001. Research proposals are not automatically approved requirements.
 
 | Repository path | Verified Git blob SHA-1 |
 |---|---|
@@ -42,13 +42,12 @@
 | `archive/Holistic_Fantasy_Worldbuilding_Master_Research_Phase_26.md` | `63e40890b34e568ba3ff46af55f58e3abf831b24` |
 | `archive/Holistic_Fantasy_Worldbuilding_Master_Research_Phase_31.md` | `5f3a549f443d53096aa4f924f96a2b03e276008b` |
 | `archive/Holistic_Fantasy_Worldbuilding_Master_Research_Phase_32.md` | `fcc7e7057ae866f9a5abab4b957582d3231285f6` |
+| `research/data/Fantasy Worldbuilding Knowledge Graph.sqlite` | `1ee7bcec97b8a601804e7ac4043d6e3ddacf5787` |
+| `experiments/Phase_8_Causal_Laboratory_Results.csv` | `1da6defee18cbec07c4e9d78a158e12aaee9d642` |
+| `experiments/Phase_9_Causal_Laboratory_Results.csv` | `b58fe760b837db4c09a0635b0ac3b5dfd4475eb6` |
 
-## Outstanding original files
+## Data supplement completion
 
-The file connector cannot transmit the raw SQLite binary and reformats CSV data during text extraction. The following originals remain in the supplied separate data supplement, not substituted with altered data:
-
-- `research/data/Fantasy Worldbuilding Knowledge Graph.sqlite`
-- `experiments/Phase_8_Causal_Laboratory_Results.csv`
-- `experiments/Phase_9_Causal_Laboratory_Results.csv`
+All three previously outstanding originals have been transferred without conversion, with matching source SHA-256 and Git blob hashes. The original SQLite file passed a read-only integrity check. The two CSV result files were transferred byte-for-byte. No source artifacts remain outstanding in this manifest.
 
 The original knowledge graph JSON and builder, historical simulation JSON and prototype, and both causal laboratory scripts are included. No simulations or production implementation were executed during the import.
