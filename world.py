@@ -34,6 +34,10 @@ def create_brief(seed, mode, title, people, godless=False, controls=None, **pref
     for s in (seed,title,people):
         check(len(identifier(s)) <= 80, "use 1–80 characters")
     settings = direction.normalize(controls,OPTIONS)
+    # Continue the land past the frame unless the author asked for islands.
+    if "formation" not in (controls or {}):
+        islands=settings.get("layout")=="islands" or settings.get("landscape")=="isles"
+        settings["formation"]="auto" if islands else "mainland"
     slots = list(MODES[mode])
     if preferences.get("fantasy") in ("low","grounded","everyday"):
         slots = [k for k in slots if k not in ("shape","gift","craft")]
@@ -41,7 +45,7 @@ def create_brief(seed, mode, title, people, godless=False, controls=None, **pref
             slots.append("weather")
     if preferences.get("fantasy")=="grounded":
         settings["price"]="open"
-    return dict(topography=True,environments=True,atlas=True,direction=settings,seed=seed,mode=mode,title=title,people=people,godless=bool(godless),
+    return dict(districts=True,topography=True,environments=True,atlas=True,direction=settings,seed=seed,mode=mode,title=title,people=people,godless=bool(godless),
                 themes=themes.normalize(preferences),connections=1,chronicle=mode=="woven",turns={k:0 for k in slots},locked=[k for k in slots if k in settings.get("picks",{})])
 
 

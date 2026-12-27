@@ -8,8 +8,9 @@ from struct import pack
 from semantics import check
 
 W,H=216,140
-FORMS={"random":"Random land formation","massif":"Mountain continent","chain":"Island arc",
-       "basin":"Inland sea","rift":"Rift valley","shield":"Volcanic caldera","neck":"Isthmus"}
+FORMS={"random":"Random island formation","massif":"Mountain continent","chain":"Island arc",
+       "basin":"Inland sea","rift":"Rift valley","shield":"Volcanic caldera","neck":"Isthmus",
+       "mainland":"Continental interior","coast":"Continental coast","varied":"Random · all formations"}
 SEA={"normal":"Balanced","high":"High water","low":"Low water"}
 
 
@@ -31,8 +32,11 @@ def noise(rng,span):
 @lru_cache(maxsize=32)
 def grid(seed,form,sea):
     rng=Random("relief2/"+seed)
+    if form=="varied":
+        form=Random("formation:"+seed).choice(list(FORMS)[1:-1])
     if form=="random":
-        form=rng.choice(list(FORMS)[1:])
+        form=rng.choice(list(FORMS)[1:7])
+    mainland=form in ("mainland","coast")
     warp=noise(rng,36)
     tilt=noise(rng,44)
     rough=[0.]*(W*H)
@@ -53,7 +57,14 @@ def grid(seed,form,sea):
         edge=max(abs(x),abs(y))
         rim=max(0,edge-.8)*4.6
         ridge=ridges[i]
-        if form=="massif":
+        if mainland:
+            # Sample across the frame instead of tapering a continent to sea level.
+            rim=0
+            band=u*cos(phase)+v*sin(phase)
+            h=.36*exp(-14*(band+.21*sin(v*4))**2)+.18*sin(3*u+v+phase)
+            if form=="coast":
+                h+=.96*(u if phase>0 else -u)
+        elif form=="massif":
             a=abs(u-.14*sin(5*v+phase))
             h=.63-.53*r+.62*exp(-a*8)-.32*exp(-20*(v*v+a*a))
         elif form=="chain":
@@ -69,6 +80,8 @@ def grid(seed,form,sea):
         values.append(h+n*(1.45 if form=="chain" else .94)+.3*(ridge-.35)-rim)
     # Quantile sea level ensures usable land even on a fragmented map.
     ocean={"high":.63,"normal":.40,"low":.22}[sea]+(.08 if form=="chain" else 0)
+    if form=="mainland":
+        ocean={"high":.14,"normal":.048,"low":.008}[sea]
     ordered=sorted(values)
     level=ordered[int(len(values)*ocean)]
     factor=rng.uniform(2250,4350)/max(.01,ordered[-1]-level)
@@ -76,7 +89,7 @@ def grid(seed,form,sea):
     for i,h in enumerate(values):
         d=min(i%W,W-1-i%W,i//W,H-1-i//W)
         m=(h-level)*factor
-        if d<4:
+        if not mainland and d<4:
             m=min(m,(d-3)*240)
         heights.append(round(m if m>=0 else max(-3900,m*.72)))
     return form,tuple(heights)
@@ -90,6 +103,8 @@ def settings(brief,layout):
     sea=data.get("sea","normal")
     check(form in FORMS and sea in SEA,"unknown terrain controls")
     seed=brief["seed"]+"/"+str(brief.get("relief",0))
+    if form=="varied":
+        form=Random("formation:"+seed).choice(list(FORMS)[1:-1])
     actual,z=grid(seed,form,sea)
     return dict(seed=seed,form=actual,sea=sea,peak=max(z),version=1)
 
@@ -125,15 +140,19 @@ def drainage(seed,form,sea):
     order=[]
     offsets=(1,-1,W,-W,W+1,W-1,-W+1,-W-1)
     for i,h in enumerate(z):
-        if h<=0:
+        boundary=i%W in (0,W-1) or i<W or i>=len(z)-W
+        if boundary and h>0:
             seen[i]=1
-            if 0<i%W<W-1 and W<=i<len(z)-W and any(z[i+d]>0 for d in offsets):
+            heappush(q,(h,i))
+        elif h<=0:
+            seen[i]=1
+            if boundary or any(z[i+d]>0 for d in offsets):
                 heappush(q,(0,i))
     while q:
         level,i=heappop(q)
         for d in offsets:
             j=i+d
-            if not seen[j]:
+            if 0<=j<len(z) and abs(j%W-i%W)<=1 and not seen[j]:
                 seen[j]=1
                 downstream[j]=i
                 order.append(j)
@@ -273,3 +292,26 @@ def apply(pins,meta):
     original=tuple((p["x"],p["y"],p["kind"]) for p in pins)
     for p,(x,y,i,z) in zip(pins,positions(meta["seed"],meta["form"],meta["sea"],original)):
         p.update(x=x,y=y,cell=i,elevation=z)
+
+
+def outward_roads(meta,pins):
+    """Roads leave this regional map through low, dry points on open borders."""
+    if meta["form"] not in ("mainland","coast"):
+        return []
+    args=meta["seed"],meta["form"],meta["sea"]
+    z=grid(*args)[1]
+    edges={"North":(range(12,W-12),W),"South":(range(W*(H-1)+12,W*H-12),-W),
+           "West":(range(12*W,W*(H-12),W),1),"East":(range(13*W-1,W*(H-12),W),-1)}
+    result=[]
+    for name,(indices,step) in edges.items():
+        choices=[i for i in indices if min(z[i],z[i+step],z[i+2*step])>0]
+        if not choices:
+            continue
+        def distance(i,p):
+            x,y=xy(i)
+            return hypot(x-p["x"],y-p["y"])
+        end=min(choices,key=lambda i:z[i]*.06+min(distance(i,p) for p in pins))
+        start=min(pins,key=lambda p:distance(end,p))
+        path=route(*args,start["cell"],end+step)
+        result.append(dict(side=name,origin=start["id"],path=[xy(i) for i in (*path,end)]))
+    return result

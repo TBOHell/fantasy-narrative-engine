@@ -15,7 +15,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog
 )
 
-import atlas,chronicle,connections,direction,discoveries,environments,gazetteer,geography,terrain,themes,world
+import atlas,chronicle,connections,direction,discoveries,districts,environments,gazetteer,geography,terrain,themes,world
 from desktop_map import Map
 from graph_view import NAMES,graph_text
 from semantics import payload
@@ -93,6 +93,7 @@ class Settings(QWidget):
             ("formation","Land formation",{"auto":"Match layout",**terrain.FORMS}),
             ("sea","Sea level",terrain.SEA),("layout","Travel network",geography.LAYOUTS),
             ("scale","Map size",atlas.SCALES),("population","Local cast",gazetteer.COUNT),
+            ("density","Sites per major place",districts.DENSITY),
             ("discoveries","Independent discoveries",discoveries.DENSITY),
             ("diversity","Environment variety",environments.MODES),
             ("landscape","Home environment",{"open":"Choose from seed",**{k:v[0] for k,v in environments.BIOMES.items()}}),
@@ -177,7 +178,7 @@ class Settings(QWidget):
 
     def load(self,b):
         data=b.get("direction",{})
-        d=dict(formation="random",layout="auto",scale="region",diversity="regional",discoveries="normal")
+        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal")
         d.update({**b,**data,**b.get("themes",{}),**{"pick_"+k:v for k,v in data.get("picks",{}).items()}})
         for k,w in self.fields.items():
             if isinstance(w,QComboBox):
@@ -240,7 +241,7 @@ class Editor(QMainWindow):
         box.addWidget(self.canvas,1)
         self.altitude=label("Elevation")
         row=QHBoxLayout()
-        for k,name in [("contours","Contours"),("biomes","Biomes"),("roads","Routes"),("sites","Places"),("stops","◆ Stops"),("wild","✦ Wild")]:
+        for k,name in [("contours","Contours"),("biomes","Biomes"),("roads","Routes"),("sites","Places"),("stops","◆ Stops"),("wild","✦ Wild"),("districts","▪ Local sites")]:
             c=QCheckBox(name)
             c.setChecked(k!="biomes")
             c.toggled.connect(lambda state,key=k:self.layer(key,state))
@@ -285,7 +286,7 @@ class Editor(QMainWindow):
         self.overview.setReadOnly(True)
         self.right.addTab(self.overview,"World")
         self.statusBar().showMessage("Preparing the atlas…")
-        self.settings.load(world.create_brief("reed","woven","The Hollow Sea","The coast dwellers",controls={"formation":"random","scale":"region","population":"three"}))
+        self.settings.load(world.create_brief("reed","woven","The Hollow Sea","The coast dwellers",controls={"formation":"mainland","density":"dense","scale":"region","population":"three"}))
         self.generate()
         self.dirty=False
         self.setWindowModified(False)
@@ -379,7 +380,15 @@ class Editor(QMainWindow):
         self.dirty=not saved
         self.setWindowModified(not saved)
         self.sites,self.groups=atlas.resolve(doc,self.meta) if self.meta else ({},{})
-        self.pages={**self.sites,**{p["id"]:p for layer in ("stops","wild") for p in self.meta.get(layer,[])}}
+        self.local={k:[] for k in self.sites}
+        for p in self.meta.get("districts",[]):
+            self.local[p["parent"]].append(p)
+        # Each major place is followed by its own sites, in lists and exports.
+        self.pages={}
+        for k,site in self.sites.items():
+            self.pages[k]=site
+            self.pages.update({p["id"]:p for p in self.local[k]})
+        self.pages.update({p["id"]:p for layer in ("stops","wild") for p in self.meta.get(layer,[])})
         actor=self.filter.currentData() if keep else None
         self.filter.blockSignals(True)
         self.filter.clear()
@@ -390,8 +399,9 @@ class Editor(QMainWindow):
         self.filter.blockSignals(False)
         self.combo.blockSignals(True)
         self.combo.clear()
-        for i,k in enumerate(self.pages,1):
-            marker=str(i)+"." if k in self.sites else "✦" if k.startswith("wild.") else "◆"
+        numbers={k:f"{i}." for i,k in enumerate(self.sites,1)}
+        for k,p in self.pages.items():
+            marker=numbers.get(k) or ("      ▪" if "parent" in p else "✦" if k.startswith("wild.") else "◆")
             self.combo.addItem(marker+" "+self.rows[k]["label"],k)
         self.combo.blockSignals(False)
         self.redraw()
@@ -415,7 +425,7 @@ class Editor(QMainWindow):
         top=self.meta.get("topography")
         self.altitude.setText(f'Peak {top["peak"]:,} m' if top else "")
         label_state="Saved "+doc["revision"][:8] if saved else "Unsaved preview"
-        self.statusBar().showMessage(f'  {label_state}    •    {len(self.sites)} major places    •    {len(self.meta.get("stops",[]))} stops    •    {len(self.meta.get("wild",[]))} discoveries    •    Scroll to zoom, drag to pan')
+        self.statusBar().showMessage(f'  {label_state}    •    {len(self.sites)} major places    •    {len(self.meta.get("districts",[]))} local sites    •    {len(self.meta.get("stops",[]))} stops    •    {len(self.meta.get("wild",[]))} discoveries    •    Scroll to zoom, drag to pan')
         if not keep:
             self.canvas.fit()
 
@@ -429,6 +439,8 @@ class Editor(QMainWindow):
     def redraw(self,*args):
         k=self.filter.currentData()
         allowed={s for s,p in self.sites.items() if any(g["owner"]==k for g in p["goals"])} if k else None
+        if k:
+            allowed|={p["id"] for p in self.meta.get("districts",[]) if p["owner"]==k}
         self.canvas.draw(self.meta,self.rows,allowed)
 
     def select(self,key):
@@ -446,6 +458,7 @@ class Editor(QMainWindow):
         while self.info.count():
             widget=self.info.takeAt(0).widget()
             if widget:
+                widget.hide()
                 widget.deleteLater()
         p=self.pages[key]
         name=self.rows[key]["label"]
@@ -459,6 +472,8 @@ class Editor(QMainWindow):
         put=self.info.addWidget
         put(label(name,"heading"))
         kind=p.get("kind","Discovery" if "path" not in p else "Wayside stop")
+        if "parent" in p:
+            kind=kind.title()+" · "+self.rows[p["parent"]]["label"]
         if "biome" in p:
             kind+=" · "+environments.BIOMES[p["biome"]][0]
         if "elevation" in p:
@@ -474,6 +489,10 @@ class Editor(QMainWindow):
                 put(label("LOCAL PEOPLE","caption"))
                 for person in p["characters"]:
                     put(label(person))
+            if self.local[key]:
+                put(label("SITES TO EXPLORE","caption"))
+                for site in self.local[key]:
+                    put(button(self.rows[site["id"]]["label"]+"  →",lambda k=site["id"]:self.select(k)))
             for g in p["goals"]:
                 put(label(self.groups[g["owner"]]+"  ·  "+g["title"],"caption"))
                 put(label(g["reason"]+" "+g["context"]))
@@ -491,7 +510,11 @@ class Editor(QMainWindow):
                 put(button("Look closer",lambda:hint.setVisible(hint.isHidden())))
                 put(hint)
             exits=[]
-            if "task" in content:
+            if "parent" in p:
+                for line in districts.context(p,self.rows):
+                    put(label(line))
+                exits=[p["parent"]]
+            elif "task" in content:
                 dest=self.sites[p["target"]]
                 g=dest["goals"][0]
                 put(label(content["task"]))

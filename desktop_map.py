@@ -7,7 +7,11 @@ from PyQt6.QtWidgets import QGraphicsScene,QGraphicsView
 from PIL import Image,ImageDraw,ImageChops,ImageFilter,ImageOps
 from PIL.ImageQt import ImageQt
 from environments import BIOMES,cell
+from districts import SHAPES
 import terrain
+
+
+LABEL_ZOOM=1.9
 
 
 def relief(meta,colors,contour):
@@ -48,6 +52,16 @@ def relief(meta,colors,contour):
     return image
 
 
+def symbol(d):
+    """Convert one of the shared M/L/Z marker outlines."""
+    points=[QPointF(float(x),float(y)) for x,y in re.findall(r"(-?\d+) (-?\d+)",d)]
+    path=QPainterPath(points[0])
+    for p in points[1:]:
+        path.lineTo(p)
+    path.closeSubpath()
+    return path
+
+
 class Map(QGraphicsView):
     selected=pyqtSignal(str)
     reading=pyqtSignal(str)
@@ -64,17 +78,27 @@ class Map(QGraphicsView):
         self.meta={}
         self.contours=True
         self.biomes=False
-        self.layers={"sites":True,"wild":True,"stops":True,"roads":True}
+        self.layers={"sites":True,"wild":True,"stops":True,"roads":True,"districts":True}
         self.active=""
         self.current_image=None
         self.items_by_key={}
+        self.small_labels=[]
+        self.spokes=None
 
     def fit(self):
         self.fitInView(self.sceneRect(),Qt.AspectRatioMode.KeepAspectRatio)
+        self.detail()
+
+    def detail(self):
+        """Name the small sites only once there is room to read them."""
+        close=self.transform().m11()>=LABEL_ZOOM
+        for item in self.small_labels:
+            item.setVisible(close)
 
     def zoom(self,k):
         if .18<self.transform().m11()*k<14:
             self.scale(k,k)
+            self.detail()
 
     def wheelEvent(self,event):
         self.zoom(1.2 if event.angleDelta().y()>0 else 1/1.2)
@@ -104,12 +128,26 @@ class Map(QGraphicsView):
         self.ring.setVisible(key in self.items_by_key)
         if key in self.items_by_key:
             self.ring.setPos(*self.items_by_key[key])
+        # Tie a major place to its own sites, whichever of them is selected.
+        path=QPainterPath()
+        if self.layers["districts"]:
+            local=self.meta.get("districts",[])
+            parent=next((p["parent"] for p in local if p["id"]==key),key)
+            home=next((p for p in self.meta.get("sites",[]) if p["id"]==parent),None)
+            for p in local if home else []:
+                if p["parent"]==parent:
+                    path.moveTo(home["x"],home["y"])
+                    path.lineTo(p["x"],p["y"])
+        self.spokes.setPath(path)
 
     def draw(self,meta,rows,allowed=None):
         self.meta=meta or {}
         self.items_by_key={}
         scene=self.scene()
         scene.clear()
+        self.small_labels=[]
+        self.spokes=scene.addPath(QPainterPath(),QPen(QColor("#fff3cf"),1.4,Qt.PenStyle.DotLine))
+        self.spokes.setZValue(-1)
         self.ring=scene.addEllipse(-21,-21,42,42,QPen(QColor("#ffb24b"),3))
         self.ring.setZValue(6)
         self.ring.hide()
@@ -125,21 +163,23 @@ class Map(QGraphicsView):
             image=relief(meta,self.biomes,self.contours)
             self.background=QPixmap.fromImage(ImageQt(image).copy())
             self.current_image=key
-        scene.addPixmap(self.background).setScale(.5)
+        backdrop=scene.addPixmap(self.background)
+        backdrop.setScale(.5)
+        backdrop.setZValue(-3)
         if self.layers["roads"]:
-            for stop in meta["stops"]:
+            for stop in meta["stops"]+meta.get("beyond",[]):
                 path=QPainterPath(QPointF(*stop["path"][0]))
                 for x,y in stop["path"][1:]:
                     path.lineTo(x,y)
-                scene.addPath(path,QPen(QColor("#f9e8c5"),3))
-                scene.addPath(path,QPen(QColor("#874928"),1.6,Qt.PenStyle.DashLine))
-        for layer,color in [("wild","#6f3c79"),("stops","#ae4d1e"),("sites","#173f39")]:
+                scene.addPath(path,QPen(QColor("#f9e8c5"),3)).setZValue(-2)
+                scene.addPath(path,QPen(QColor("#874928"),1.6,Qt.PenStyle.DashLine)).setZValue(-2)
+        for layer,color in [("districts",""),("wild","#6f3c79"),("stops","#ae4d1e"),("sites","#173f39")]:
             if not self.layers[layer]:
                 continue
-            for i,p in enumerate(meta[layer],1):
+            for i,p in enumerate(meta.get(layer,[]),1):
                 name=rows[p["id"]]["label"]
                 x,y=p["x"],p["y"]
-                opacity=.34 if layer=="sites" and allowed is not None and p["id"] not in allowed else 1
+                opacity=.34 if layer in ("sites","districts") and allowed is not None and p["id"] not in allowed else 1
                 items=[]
                 pen=QPen(QColor("#fff5db"),2)
                 if layer=="sites":
@@ -153,6 +193,19 @@ class Map(QGraphicsView):
                     title.translate(-title.boundingRect().width()/2,32 if y<420 else -21)
                     items.append(scene.addPath(title,QPen(QColor("#fdf2cf"),3)))
                     items.append(scene.addPath(title,QPen(Qt.PenStyle.NoPen),QColor("#203d32")))
+                elif layer=="districts":
+                    tint,d=SHAPES[p["kind"]]
+                    # An invisible disc keeps small symbols easy to click.
+                    items.append(scene.addEllipse(-8,-8,16,16,QPen(Qt.PenStyle.NoPen),QColor(0,0,0,1)))
+                    items.append(scene.addPath(symbol(d),QPen(QColor("#fff5db"),2.4)))
+                    items.append(scene.addPath(symbol(d),QPen(Qt.PenStyle.NoPen),QColor(tint)))
+                    title=QPainterPath()
+                    title.addText(0,0,QFont("Serif",5),name)
+                    title.translate(-title.boundingRect().width()/2,14)
+                    names=[scene.addPath(title,QPen(QColor("#fdf2cf"),1.8)),
+                           scene.addPath(title,QPen(Qt.PenStyle.NoPen),QColor("#3b3226"))]
+                    self.small_labels.extend(names)
+                    items.extend(names)
                 elif layer=="stops":
                     item=scene.addRect(-6,-6,12,12,pen,QColor(color))
                     item.setRotation(45)
@@ -170,4 +223,5 @@ class Map(QGraphicsView):
                     item.setOpacity(opacity)
                     item.setCursor(Qt.CursorShape.PointingHandCursor)
                 self.items_by_key[p["id"]]=(x,y)
+        self.detail()
         self.mark(self.active)

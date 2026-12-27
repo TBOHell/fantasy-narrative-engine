@@ -196,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             size = int(self.headers.get("Content-Length","0"))
             check(0 < size <= 18000000, "bad form length")
-            data = parse_qs(self.rfile.read(size).decode(),max_num_fields=128)
+            data = parse_qs(self.rfile.read(size).decode(),max_num_fields=512)
             form = {k:v[0] for k,v in data.items()}
             doc,trace = app.action(form)
             target=form.get("focus")

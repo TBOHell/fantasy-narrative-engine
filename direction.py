@@ -1,6 +1,6 @@
 """Independent author controls for premise, society and narrative threads."""
 from html import escape
-import terrain, discoveries
+import terrain, discoveries, districts
 from atlas import SCALES
 import environments as env
 from geography import LAYOUTS
@@ -75,7 +75,7 @@ AXES["landscape"]=("Home environment",{key:(b[0],b[2]) for key,b in env.BIOMES.i
 
 def preferences(form, options):
     result = {k:form[k] for k in AXES if k!="era" and k in form}
-    for field,default in (("formation","random"),("sea","normal"),("discoveries","normal")):
+    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal")):
         result[field]=form.get(field,default)
     result["diversity"]=form.get("diversity","regional")
     result["boundary"]=form.get("boundary","auto")
@@ -116,7 +116,8 @@ def fields(brief,options,names):
         checked="checked" if k in d.get("biomes",[]) else ""
         env_fields+=f'<label><input type=checkbox name="biome_{k}" {checked}>{b[0]}</label>'
     env_fields+='</div>'+select("boundary","Why the borders change",env.CAUSES,d.get("boundary","auto"))+'</details>'
-    topo=select("formation","Land formation",{"auto":"Match layout",**terrain.FORMS},d.get("formation","random"))
+    topo=select("formation","Land formation",{"auto":"Match layout",**terrain.FORMS},d.get("formation","mainland"))
+    topo+=select("density","Sites per major place",districts.DENSITY,d.get("density","dense"))
     topo+=select("sea","Sea level",terrain.SEA,d.get("sea","normal"))
     topo+=select("discoveries","Independent discoveries",discoveries.DENSITY,d.get("discoveries","normal"))
     html=select("layout","Map layout",LAYOUTS,d.get("layout","auto"))+select("scale","Map size",SCALES,d.get("scale","region"))+topo+env_fields+select("population","Population",COUNT,d.get("population","one"))+'<details open><summary>Story themes · mix freely</summary><div class="threads">'

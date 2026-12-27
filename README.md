@@ -84,3 +84,9 @@ Choose a land formation and sea level. Terrain is a 216 × 140 seeded height fie
 Switch on Environments to compare a single landscape, broad regions or tightly packed contrasting environments. A selected home environment takes priority. The border premise describes why contrasting environments coexist.
 
 Diamonds mark small route stories connected to an objective. Stars are independent discoveries placed in open terrain. Each has its own writing page. Set Independent discoveries to None for an atlas without them.
+
+## Local sites and continents
+
+Every major place has its own smaller sites to explore: always a signature site, a cave system with named chambers and a shrine, plus others such as watchtowers, saltworks, gardens and dens. Sites per major place selects 3, 5 or 8. Each site belongs to a local faction, names a contact who lives at the parent place, supports one of that place's objectives and has its own writing page. Selecting a place draws lines to its sites. In the desktop editor their names appear as you zoom in, and Local sites hides them.
+
+Continental interior and Continental coast fill the frame with land that carries on past the map. Rivers and roads leave through its open edges. Continental interior is the default for new worlds. Random island formation keeps the earlier behavior, and Random · all formations draws from both. Worlds saved before this version keep their original map and have no local sites.

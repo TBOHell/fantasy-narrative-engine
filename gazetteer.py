@@ -72,7 +72,7 @@ def describe(rows,sites,layout):
 def edit(doc,trace,form):
     atlas=(trace.get("graph") or {}).get("atlas",{})
     rows={r["record_id"]:r for r in doc["record_snapshot"]}
-    for pin in atlas.get("sites",[])+atlas.get("wild",[])+atlas.get("stops",[]):
+    for pin in atlas.get("sites",[])+atlas.get("wild",[])+atlas.get("stops",[])+atlas.get("districts",[]):
         if "page" not in pin:
             continue
         key=pin["page"]

@@ -3,6 +3,7 @@ from collections import defaultdict
 from random import Random
 import terrain as topo
 import waypoints, discoveries
+import districts
 import geography
 import environments as env
 import gazetteer
@@ -148,12 +149,15 @@ def generate(doc,brief,rows,fact,anchor):
         hook=rows["thread."+thread]
         goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
              payload(hook)["hook"],"thread."+thread)
-    stops,wild=[],[]
+    stops,wild,local,exits=[],[],[],[]
     if relief:
         stops=waypoints.generate(doc,brief,pins,roads,relief)
         wild=discoveries.scatter(doc,brief,pins,stops,relief)
-        discoveries.pages(doc,stops+wild)
-    return dict(version=4,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+        if brief.get("districts"):
+            local=districts.generate(doc,brief,pins,stops,wild,relief,fact)
+            exits=topo.outward_roads(relief,pins)
+        discoveries.pages(doc,stops+wild+local)
+    return dict(version=5,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
                 opposed=[passage] if tension in ("rivals","war","uneasy") else [])
 
 

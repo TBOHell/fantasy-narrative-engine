@@ -58,3 +58,30 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(len(e.pages),len(e.canvas.items_by_key))
         e.layer("wild",False)
         self.assertNotIn("wild.0",e.canvas.items_by_key)
+
+    def test_local_sites(self):
+        e=self.editor
+        self.assertEqual(e.meta["topography"]["form"],"mainland")
+        self.assertEqual(len(e.meta["districts"]),40)
+        p=e.meta["districts"][0]
+        e.select(p["id"])
+        self.assertFalse(e.canvas.spokes.path().isEmpty())
+        e.writing.setPlainText("A buried street")
+        e.reroll("terrain")
+        self.assertEqual(e.writing.toPlainText(),"A buried street")
+        e.canvas.fit()
+        e.canvas.zoom(4)
+        self.assertTrue(all(i.isVisible() for i in e.canvas.small_labels))
+        e.layer("districts",False)
+        self.assertNotIn(p["id"],e.canvas.items_by_key)
+
+    def test_older_world(self):
+        e=self.editor
+        brief=e.settings.read()
+        del brief["districts"]
+        doc,trace=e.engine.preview(brief)
+        for key in ("districts","beyond"):
+            del trace["graph"]["atlas"][key]
+        e.set_world(doc,trace,saved=False)
+        e.canvas.fit()
+        self.assertEqual(len(e.pages),len(e.canvas.items_by_key))

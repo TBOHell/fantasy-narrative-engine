@@ -12,7 +12,7 @@ import gazetteer
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
 .atlas .extra.active circle,.atlas .extra:focus circle,.atlas .extra:hover circle{stroke:#fff4c8;stroke-width:3;fill:#402e28aa}
-.atlas.bare .pin,.atlas.bare .extra,.atlas.bare .paths,.atlas.nostops .way,.atlas.nowild .wild{display:none}
+.atlas.bare .pin,.atlas.bare .extra,.atlas.bare .paths,.atlas.nostops .way,.atlas.nowild .wild,.atlas.nosub .sub{display:none}
 .atlas .layers{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:13px;padding:8px 12px}
 .layers label{margin:0}.layers output{margin-left:auto;font-weight:600}
 .atlas .scale{height:9px;background:linear-gradient(to right,#32758c,#8dc4c3 16%,#d7d399 16%,#69966a 34%,#bda775 62%,#a18470 78%,#f5f6ec)}
@@ -64,6 +64,8 @@ document.querySelectorAll('.atlas').forEach(root=>{
  const details=[...root.querySelectorAll('.minor')];
  const wild=root.querySelector('.showwild');
  if(wild)wild.onchange=()=>root.classList.toggle('nowild',!wild.checked);
+ const sub=root.querySelector('.showsub');
+ if(sub)sub.onchange=()=>root.classList.toggle('nosub',!sub.checked);
  function select(key) {
     places.value=key;
     extras.forEach(el=>el.classList.toggle('active',el.dataset.extra===key));
@@ -147,6 +149,9 @@ def draw_map(sites,terrain,seed,layout="plain",meta=None,markers=""):
         for stop in meta["stops"]:
             d="M"+" ".join(f"{x},{y}" for x,y in stop["path"])
             svg.append(f'<path d="{d}" stroke="#fff0ca" fill="none" stroke-width="4"/><path d="{d}" class="road" data-ends="{stop["source"]} {stop["target"]}"/>')
+        for leave in meta.get("beyond",[]):
+            d="M"+" ".join(f"{x},{y}" for x,y in leave["path"])
+            svg.append(f'<path d="{d}" stroke="#fff0ca" fill="none" stroke-width="4"/><path d="{d}" class="road beyond" data-ends="{leave["origin"]}"><title>{leave["side"]} road · continues beyond this map</title></path>')
         svg.append("</g>"+markers)
     else:
         # The broad coast keeps all pins inland, with independent coves on each seed.
@@ -232,6 +237,10 @@ def panel(doc,trace,focus=None,live=True):
             key=item["id"]
             icon="◆" if "path" in item else "✦"
             place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>{icon} {escape(rows[key]["label"])}</option>'
+        for item in atlas.get("districts",[]):
+            key=item["id"]
+            place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>▪ {escape(sites[item["parent"]]["name"])} · {escape(rows[key]["label"])}</option>'
+        local=f'<label><input class="showsub" type=checkbox checked>▪ {len(atlas["districts"])} local sites</label>' if atlas.get("districts") else ""
         roll='<button class="small" name="action" value="terrain" formaction="/#atlas">⚄ Randomize terrain</button>' if live else ""
         layers=f"""<div class="layers">{roll}<output>Peak {relief["peak"]:,} m</output></div>
         <div class="scale"></div><div class="alt"><span>Deep sea</span><span>0 m</span><span>550</span><span>1,600</span><span>2,300</span><span>3,500 m</span></div>
@@ -239,7 +248,7 @@ def panel(doc,trace,focus=None,live=True):
         <label><input class="tint" type=checkbox>Environments</label>
         <label><input class="showplaces" type=checkbox checked>Places</label>
         <label><input class="showstops" type=checkbox checked>◆ {len(atlas["stops"])} stops</label>
-        <label><input class="showwild" type=checkbox checked>✦ {len(atlas["wild"])} discoveries</label></div>"""
+        <label><input class="showwild" type=checkbox checked>✦ {len(atlas["wild"])} discoveries</label>{local}</div>"""
     done=sum(g["status"]=="done" for s in sites.values() for g in s["goals"])
     legend=""
     regions=atlas.get("regions")
@@ -263,6 +272,10 @@ def panel(doc,trace,focus=None,live=True):
             region+=f' · {site["elevation"]:,} m'
         html.append(f'<div class="info" data-site="{key}" hidden><small>{site["kind"]}{region}</small><h2>{escape(site["name"])}</h2><div class="why">{escape(site["description"])}</div>')
         html.append(gazetteer.panel(site,live))
+        nearby=[p for p in atlas.get("districts",[]) if p["parent"]==key]
+        if nearby:
+            html.append('<div class="nearby">Sites to explore<br>'+"".join(
+                f'<button type="button" class="small" data-go="{p["id"]}">{escape(rows[p["id"]]["label"])} ↗</button> ' for p in nearby)+"</div>")
         for g in site["goals"]:
             complete=g["status"]=="done"
             button=""

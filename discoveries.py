@@ -2,6 +2,7 @@
 from random import Random
 from math import hypot
 import terrain
+import districts
 from composer import record,link
 from semantics import check,payload
 from html import escape
@@ -97,17 +98,24 @@ def panel(doc,meta,sites,groups,live):
     rows={r["record_id"]:r for r in doc["record_snapshot"]}
     markers=[]
     panels=[]
-    for p in meta.get("stops",[])+meta.get("wild",[]):
+    for p in meta.get("stops",[])+meta.get("wild",[])+meta.get("districts",[]):
         key=p["id"]
         item=rows[key]
         body=payload(item)
         road="path" in p
+        parent=sites.get(p.get("parent"))
         color="#b35a23" if road else "#643967"
         shape='<path d="M0 -10L10 0 0 10 -10 0Z"/>' if road else '<path d="M0 -11L3 -3 11 0 3 3 0 11 -3 3 -11 0 -3 -3Z"/>'
         category="way" if road else "wild"
+        if parent:
+            color,d=districts.SHAPES[p["kind"]]
+            shape=f'<path d="{d}"/>'
+            category="sub"
         name=escape(item["label"])
         markers.append(f'<g class="extra {category}" role="button" tabindex="0" aria-label="{name}" data-extra="{key}" transform="translate({p["x"]} {p["y"]})"><title>{name}</title><circle r="14" fill="transparent"/><g fill="{color}" stroke="#fff6dc" stroke-width="1.6">{shape}</g></g>')
         tag="Independent discovery" if not road else ("Sea crossing" if p["elevation"]<=0 else "Wayside stop")
+        if parent:
+            tag=p["kind"].title()+" · "+escape(parent["name"])
         address=f'{p["elevation"]:,} m' if p["elevation"]>0 else "At sea"
         text=f'<div hidden class="info minor" data-detail="{key}"><small>{tag} · {address}</small><h2>{name}</h2>'
         if road:
@@ -121,6 +129,9 @@ def panel(doc,meta,sites,groups,live):
             text+=f'<p>{escape(body["task"])}</p><div class="scene"><small>{escape(groups[goal["owner"]])} · {escape(goal["title"])}</small><p>{escape(goal["context"] or goal["reason"])}</p></div>'
             for site in (a,b):
                 text+=f'<button type="button" class="small" data-go="{site["id"]}">{escape(site["name"])} ↗</button> '
+        if parent:
+            text+="".join(f"<p>{escape(line)}</p>" for line in districts.context(p,rows))
+            text+=f'<button type="button" class="small" data-go="{parent["id"]}">{escape(parent["name"])} ↗</button> '
         note=payload(rows[p["page"]])["prose"]
         if live:
             text+=f'<label>Your story &amp; lore<textarea rows="4" maxlength="30000" name="{p["page"]}.prose">{escape(note)}</textarea></label><button name="action" value="save" class="small page-save" formaction="/#atlas">Save world &amp; writing</button>'
