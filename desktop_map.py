@@ -107,7 +107,7 @@ class Map(QGraphicsView):
         self.setRenderHints(QPainter.RenderHint.Antialiasing|QPainter.RenderHint.SmoothPixmapTransform)
         self.setTransformationAnchor(self.ViewportAnchor.AnchorUnderMouse)
         self.setDragMode(self.DragMode.ScrollHandDrag)
-        self.setBackgroundBrush(QColor("#122c30"))
+        self.setBackgroundBrush(QColor("#e4e7eb"))
         self.setMouseTracking(True)
         self.meta={}
         self.contours=True
@@ -121,8 +121,15 @@ class Map(QGraphicsView):
         self.items_by_key={}
         self.small_labels=[]
         self.spokes=None
+        self.whole=True
+
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if self.whole:
+            self.fit()
 
     def fit(self):
+        self.whole=True
         self.fitInView(self.sceneRect(),Qt.AspectRatioMode.KeepAspectRatio)
         self.detail()
 
@@ -134,6 +141,7 @@ class Map(QGraphicsView):
 
     def zoom(self,k):
         if .18<self.transform().m11()*k<14:
+            self.whole=False
             self.scale(k,k)
             self.detail()
 
@@ -257,7 +265,7 @@ class Map(QGraphicsView):
         data=self.meta.get("topography")
         if not data:
             text=scene.addText("Generate a new world to create terrain.")
-            text.setDefaultTextColor(QColor("white"))
+            text.setDefaultTextColor(QColor("#23262b"))
             return
         args=data["seed"],data["form"],data["sea"]
         self.z=terrain.grid(*args)[1]

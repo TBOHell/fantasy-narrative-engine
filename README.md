@@ -6,7 +6,14 @@ A single-author fantasy world composer built on the Phase 38 SQLite schema. It r
 
 Run `python3 desktop.py` from source or `python3 Worldbook.pyz --desktop` with PyQt6 and Pillow installed. On Linux, `python3 install_desktop.py` adds a Worldbook launcher to your application menu and desktop. It points to this checkout, so rerun the installer if you move the folder. Launching again activates the existing editor. No browser, server or network connection is needed.
 
-The left panel configures the next world. Choose a map size, environment variety, story themes and land formation, then generate. Scroll over the map to zoom and drag to pan. Use the right pane to explore a place, write, or review the world. Choose New terrain to retain your world and writing while reshaping its land. Save revisions with Ctrl+S and reopen projects with Ctrl+O. F11 toggles full screen. Ctrl+1 and Ctrl+2 hide the side panels. Export saves the map to PNG, the world data to JSON or your prose to Markdown.
+The map takes most of the window. Click a place to read about it, scroll to zoom and drag to move.
+
+- **New world…** opens the settings. The five main ones are at the top and the rest are folded away in groups. **Surprise me** makes a random world in one click.
+- **Contents** lists every story, place and event. The search box (Ctrl+F) looks through names and texts.
+- **Read** shows the chosen page in sections that fold. Sections you open stay open on the next page. The arrow, or Alt+Left, goes back.
+- **Long stories** and **Write** are the other two tabs.
+- **Map options**, below the map, chooses what the map shows and explains the lines.
+- **More** has New terrain, Change one detail, Read everything as text, Export and Full screen (F11). Export saves the map as PNG, the data as JSON or your writing as Markdown.
 
 Worlds from before map generation retain their original content. Generate a new world for the current terrain features. The browser still supports viewing older schematic atlases. The desktop editor requires the optional GUI dependencies and has been tested on Linux.
 
@@ -87,7 +94,7 @@ Diamonds mark small route stories connected to an objective. Stars are independe
 
 ## Local sites and continents
 
-Every major place has its own smaller sites to explore: always a signature site, a cave system with named chambers and a shrine, plus others such as watchtowers, saltworks, gardens and dens. Sites per major place selects 3, 5 or 8. Each site belongs to a local faction, names a contact who lives at the parent place, supports one of that place's objectives and has its own writing page. Selecting a place draws lines to its sites. In the desktop editor their names appear as you zoom in, and Local sites hides them.
+Every major place has its own smaller sites to explore: always a signature site, a cave system with named chambers and a shrine, plus others such as watchtowers, saltworks, gardens and dens. Sites per major place selects 3, 5 or 8. Each site belongs to a local faction, names a contact who lives at the parent place, supports one of that place's objectives and has its own writing page. Selecting a place draws lines to its sites. In the desktop editor their names appear as you zoom in, and Small places, under Map options, hides them.
 
 Continental interior and Continental coast fill the frame with land that carries on past the map. Rivers and roads leave through its open edges. Continental interior is the default for new worlds. Random island formation keeps the earlier behavior, and Random · all formations draws from both. Worlds saved before this version keep their original map and have no local sites.
 
@@ -97,7 +104,17 @@ Every world has one main story and a regional story for each environment. The ba
 
 Environments and creatures are fitted to the land. Marshes settle in low wet ground, dunes in dry country, tundra to the north and peaks on the heights, and each region's lair and curiosities are placed inside it. Grounded worlds replace every magical creature with an ordinary cause, and tell the story as a rumor.
 
-Residents are tied to one another by family, debt, rivalry, trust, suspicion and teaching, and many side with a faction. Clues at local sites lead to discoveries and to other settlements. Relationships sets how dense this web is. Selecting a place draws its ties on the map, and All ties shows the whole web. Situations such as a divided family, a go-between or a chain of debts are worked out from the stored links rather than written in advance. New terrain keeps all stories, names and ties. Worlds saved before this version are unchanged.
+Residents are tied to one another by family, debt, rivalry, trust, suspicion and teaching, and many side with a faction. Clues at local sites lead to discoveries and to other settlements. Relationships sets how dense this web is. Selecting a place draws its ties on the map, and All ties between people, under Map options, shows the whole web. Situations such as a divided family, a go-between or a chain of debts are worked out from the stored links rather than written in advance. New terrain keeps all stories, names and ties. Worlds saved before this version are unchanged.
+
+## Environments, regional stories and daily life
+
+There are 20 environments and 100 regional stories, five for each environment. A regional story says what came before it and how people live with it, so it can be felt in more than one place.
+
+`lore.py` adds daily life to each place: how people make a living, an ordinary day, what they remember and what worries them.
+
+Places and people go by what they are, such as the Ink Market or the patient night porter, so a story can be moved into another setting. Low and grounded worlds use stories with ordinary causes.
+
+To add a regional story, add a `tale` to `regions.py`. `environments.py` and `outlands.py` hold the environments.
 
 ## Small stories
 
@@ -123,11 +140,11 @@ Swap for another changes one theme, turn, land or place feature and leaves the r
 
 ## Compile all
 
-Compile all gathers every story, place, event, tie, map and detail into one document. On the desktop it is in the menu, or press Ctrl+Shift+E. In the browser it is a link beside Export JSON, and downloads a single web page.
+Compile all gathers every story, place, event, tie, map and detail into one document. On the desktop it is a button at the top right, or press Ctrl+Shift+E. In the browser it is a link beside Export JSON, and downloads a single web page.
 
 ## Long stories that change each other
 
-The Stories tab of the desktop program holds stories in several steps. Each step gives two choices, and each story has three endings, one of them hidden.
+The Long stories tab of the desktop program holds stories in several steps. Each step gives two choices, and each story has three endings, one of them hidden.
 
 - **Conditions.** A story, a step or a hidden ending can be closed until something else has happened: an event settled, a small story finished, another long story ended in a certain way, the main story reached a certain step. A closed story says what it needs and has a button that goes there.
 - **One story affects another.** An ending can open a story that was closed. Every story stays in the world until you play it, and nothing moves by itself.

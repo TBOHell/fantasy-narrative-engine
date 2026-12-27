@@ -102,7 +102,7 @@ tale("forest",1,"The Wolf Who Keeps the Law","A wolf has begun to judge the vill
   ("ruin","The Overturned Cart","The judge’s cart lies in a ditch with ferns growing through the wheels. Both reins were cut.","A thumb of dried sealing wax sticks to the brake. Only one family in the district uses green.","Pocket it, or leave it for the wolf."),
   ("camp","The Confessors’ Queue","Seven people wait on a log, each a little apart from the next.","Only two have done anything. The others want to be told that they have not.","Hear them out in place of the wolf.")))
 tale("forest",0,"The Company Wood","The forest has been sold and the people in it were not told",
- "Red paint has appeared on every tenth tree. The paper that explains it says the wood belongs to a timber company, and that anyone living there owes rent since last year.",
+ "Red paint has appeared on every tenth tree. The paper that explains it says the wood belongs to a timber company, and that anyone living there has owed rent since last year.",
  "The families here never had deeds. Their grandparents were told that no one would ever want this land, and it was true until the shipyards ran short of oak.",
  "Half the young people have taken jobs with the company, at good pay. At supper nobody asks what they did today.",
  "“They pay on Fridays. The forest never paid me on a Friday,” says a young forester.","“I know which tree my mother is under. It has a red mark on it,” says a charcoal burner.",

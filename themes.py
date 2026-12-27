@@ -5,7 +5,7 @@ from composer import record, link
 from semantics import check, roles, payload
 
 CONTROLS = {
-    "fantasy": ("Magic", {"classic":"Brief default","grounded":"Grounded · no magic","low":"Low fantasy","high":"High fantasy","everyday":"Everyday magic"}),
+    "fantasy": ("Magic", {"classic":"Classic · some magic","grounded":"Grounded · no magic","low":"Low · magic is rare","high":"High · magic everywhere","everyday":"Everyday magic"}),
     "era": ("World era", {"open":"Open era",**{k:v[0] for k,v in AXES["era"][1].items()},"after":"Post-apocalypse"}),
     "fall": ("Cause of the apocalypse", {"seeded":"Choose from seed","stars":"Shattered sky",
                                           "sea":"Drowned kingdoms","ash":"Ash winter"}),

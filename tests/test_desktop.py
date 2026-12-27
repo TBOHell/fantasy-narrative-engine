@@ -46,7 +46,7 @@ class DesktopTests(unittest.TestCase):
                 self.fail(f"{target} cannot be settled")
             said="".join(j.choices(target)[0][1].split())
             box=[at.itemAt(n).widget() for n in range(at.count()) if at.itemAt(n).widget()]
-            buttons=[w for w in box if isinstance(w,QPushButton) and "".join(w.text().split()).removeprefix("Done:")==said]
+            buttons=[w for w in box if isinstance(w,QPushButton) and "".join(w.text().split()).removeprefix("Markasdone:")==said]
             self.assertEqual(len(buttons),1,said)
             buttons[0].click()
             self.app.processEvents()
@@ -123,3 +123,60 @@ class DesktopTests(unittest.TestCase):
         e.set_world(doc,trace,saved=False)
         e.canvas.fit()
         self.assertEqual(len(e.pages),len(e.canvas.items_by_key))
+
+    def test_contents_lists_everything_and_can_be_searched(self):
+        from PyQt6.QtCore import Qt
+        e=self.editor
+        def entries(item):
+            for i in range(item.childCount()):
+                yield item.child(i)
+                yield from entries(item.child(i))
+        root=e.tree.invisibleRootItem()
+        found={x.data(0,Qt.ItemDataRole.UserRole):x for x in entries(root)}
+        self.assertLessEqual({*e.pages,*e.book.events,*e.journal.sagas},set(found))
+        name=e.rows["wild.0"]["label"]
+        e.search.setText(name)
+        self.assertFalse(found["wild.0"].isHidden())
+        self.assertFalse(found["wild.0"].parent().isHidden())
+        self.assertTrue(found["event.0"].isHidden())
+        e.search.setText("")
+        self.assertFalse(found["event.0"].isHidden())
+        e.pick(found["wild.0"])
+        self.assertEqual((e.current,e.right.currentIndex()),("wild.0",0))
+
+    def test_back_returns_through_every_kind_of_page(self):
+        e=self.editor
+        first=e.current
+        saga=next(iter(e.journal.sagas))
+        for key in ("wild.0","event.0",saga):
+            e.open_item(key)
+        seen=[]
+        while e.trail:
+            e.go_back()
+            seen.append(e.here())
+        self.assertEqual(seen,["event.0","wild.0",first])
+        self.assertFalse(e.back.isEnabled())
+
+    def test_sections_stay_as_the_reader_left_them(self):
+        from desktop import QPushButton
+        e=self.editor
+        def heads():
+            return {w.text()[3:].split("  (")[0]:w for n in range(e.info.count()) if isinstance(w:=e.info.itemAt(n).widget(),QPushButton) and w.objectName()=="fold"}
+        a,b=list(e.sites)[:2]
+        e.open_item(a)
+        self.assertTrue(heads()["Daily life"].text().startswith("▾"))
+        self.assertTrue(heads()["What can happen here"].text().startswith("▸"))
+        heads()["Daily life"].click()
+        heads()["What can happen here"].click()
+        e.open_item(b)
+        self.assertTrue(heads()["Daily life"].text().startswith("▸"))
+        self.assertTrue(heads()["What can happen here"].text().startswith("▾"))
+
+    def test_a_random_world_in_one_click(self):
+        e=self.editor
+        old=e.trace["brief"]["seed"]
+        e.dirty=False
+        e.surprise()
+        self.assertNotEqual(e.trace["brief"]["seed"],old)
+        self.assertEqual(e.settings.read()["seed"],e.trace["brief"]["seed"])
+        self.assertEqual(e.trail,[])
