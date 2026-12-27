@@ -8,6 +8,7 @@ import districts
 import echoes
 import environments
 import events
+import patterns
 import stories
 import themes
 import ties
@@ -77,6 +78,7 @@ def build(doc,trace,picture=lambda name:""):
     web=ties.Web(doc,meta) if meta.get("web") else None
     tales=stories.overview(doc,meta,web) if web else []
     book=events.Book(rows,meta,web) if web else None
+    motifs=patterns.Reader(rows,meta)
     numbers={k:n for n,k in enumerate(book.events,1)} if book else {}
     name=lambda k:rows[k]["label"]
 
@@ -113,6 +115,11 @@ def build(doc,trace,picture=lambda name:""):
             out.label("What can happen here")
             out.list([f"{t} (Event {numbers[k]}, {title})" for k,title,t in series])
 
+    def features(key):
+        """What sets one place apart."""
+        for title,text,story,_ in motifs.at(key):
+            out.titled(title,text+(f" ({name(story)})" if story else ""))
+
     def small(p,level):
         key=p["id"]
         out.head(level,name(key),key)
@@ -130,12 +137,20 @@ def build(doc,trace,picture=lambda name:""):
         out.say(*(t for _,t in shown))
         if "owner" in p:
             out.say(*districts.context(p,rows),note=True)
+        features(key)
         for title,text in kept:
             out.titled(title,text)
         around(key)
         writing(p)
 
     if tales:
+        if motifs:
+            out.head(1,"What this world is about")
+        for n,t in enumerate(tales[0]["themes"]):
+            out.head(2,t["title"],t["id"])
+            out.say("Another theme" if n else "The main theme",note=True)
+            out.say(t["idea"]+" "+t["question"])
+            out.list([at(text,place) for place,text in t["signs"]])
         out.head(1,"The stories")
         for t in tales:
             out.head(2,t["title"],t["id"])
@@ -144,6 +159,12 @@ def build(doc,trace,picture=lambda name:""):
             for place,title,text in t["beats"]:
                 out.titled(title,at(text,place))
             out.titled("Witness",t["witness_text"])
+            if t["land"]:
+                out.titled(t["land"][0],t["land"][1]+" "+t["land"][2])
+            if t["turns"]:
+                out.label("Turns this story could take")
+            for stage,title,text,choice,place,_ in t["turns"]:
+                out.titled(f"{stage}: {title}",at(text+" "+choice,place))
             for p in t.get("plots",[]):
                 out.titled(p["title"],p["text"])
             writing(t)
@@ -168,6 +189,7 @@ def build(doc,trace,picture=lambda name:""):
         out.say(", ".join(x for x in (p["kind"],environments.BIOMES[p["biome"]][0] if "biome" in p else "",height(p) if "elevation" in p else "") if x),note=True)
         out.picture(picture("near:"+key))
         out.say(p["description"],p.get("opening"))
+        features(key)
         for t in tales:
             if key in t["places"]:
                 out.titled(t["title"],t["text"])

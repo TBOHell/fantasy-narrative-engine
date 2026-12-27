@@ -15,7 +15,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,stories,terrain,themes,ties,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,patterns,stories,terrain,themes,ties,world
 import desktop_book
 from desktop_map import Map
 from graph_view import NAMES,graph_text
@@ -100,6 +100,8 @@ class Settings(QWidget):
             ("ties","Relationships",ties.DENSITY),
             ("echoes","Links between small places",echoes.DENSITY),
             ("events","Events",events.DENSITY),
+            ("motifs","Themes and story turns",patterns.DENSITY),
+            ("theme","Main theme",patterns.CHOICES),
             ("diversity","Environment variety",environments.MODES),
             ("landscape","Home environment",{"open":"Choose from seed",**{k:v[0] for k,v in environments.BIOMES.items()}}),
             ("boundary","Region borders",environments.CAUSES)]:
@@ -183,7 +185,7 @@ class Settings(QWidget):
 
     def load(self,b):
         data=b.get("direction",{})
-        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal",echoes="each",events="five")
+        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal",echoes="each",events="five",motifs="normal",theme="open")
         d.update({**b,**data,**b.get("themes",{}),**{"pick_"+k:v for k,v in data.get("picks",{}).items()}})
         for k,w in self.fields.items():
             if isinstance(w,QComboBox):
@@ -415,7 +417,7 @@ class Editor(QMainWindow):
         self.tales=stories.overview(doc,self.meta,self.web) if self.web else []
         self.premise.setVisible(bool(self.tales))
         self.key.setVisible(bool(self.web))
-        self.premise.setText(self.tales[0]["title"]+" — "+self.tales[0]["premise"] if self.tales else "")
+        self.premise.setText(self.tales[0]["title"]+" — "+self.tales[0]["premise"]+"".join("  Theme: "+t["title"]+"." for t in self.tales[0]["themes"][:1]) if self.tales else "")
         # The stories come first: they explain why the rest of the map matters.
         self.pages={t["id"]:t for t in self.tales}
         for k,site in self.sites.items():
@@ -586,6 +588,8 @@ class Editor(QMainWindow):
             put(button("Write this story" if tale else "Write at this place",lambda:self.right.setCurrentIndex(1)))
         def visit(place):
             put(button(self.rows[place]["label"]+"  →",lambda:self.select(place)))
+        def swap(item):
+            put(button("⇄  Swap for another",lambda:self.run(lambda:self.reroll("swap."+item))))
         if tale:
             put(label(p["premise"] if p["main"] else p["text"]))
             put(label(p["text"] if p["main"] else p["bridge"]))
@@ -593,6 +597,24 @@ class Editor(QMainWindow):
                 put(label((("I","II","III","IV")[n]+" · " if p["main"] else "")+title.upper(),"caption"))
                 put(label(text))
                 visit(place)
+            if p["land"]:
+                put(label(p["land"][0].upper(),"caption"))
+                put(label(p["land"][1]+" "+p["land"][2]))
+                swap(p["land"][3])
+            if p["turns"]:
+                put(label("TURNS THIS STORY COULD TAKE","caption"))
+            for stage,title,text,choice,place,item in p["turns"]:
+                put(label(stage+"  ·  "+title,"caption"))
+                put(label(text+" "+choice))
+                visit(place)
+                swap(item)
+            for n,theme in enumerate(p.get("themes",[])):
+                put(label(("ANOTHER THEME  ·  " if n else "THE MAIN THEME  ·  ")+theme["title"].upper(),"caption"))
+                put(label(theme["idea"]+" "+theme["question"]))
+                for place,text in theme["signs"]:
+                    put(label(text))
+                    visit(place)
+                swap(theme["id"])
             put(label("WITNESS","caption"))
             put(label(p["witness_text"]))
             visit(self.web.home[p["witness"]])
@@ -656,6 +678,12 @@ class Editor(QMainWindow):
                 put(label(self.groups[g["owner"]]+" · "+g["title"],"caption"))
                 put(label(g["context"] or g["reason"]))
                 exits=[p["source"],p["target"]]
+        for title,text,story,item in patterns.Reader(self.rows,self.meta).at(key) if not tale else ():
+            put(label(title,"caption"))
+            put(label(text))
+            if story:
+                visit(story)
+            swap(item)
         if self.web and not tale:
             if p.get("tale"):
                 visit("story."+p["tale"])
@@ -725,6 +753,7 @@ class Editor(QMainWindow):
                 text.extend(p.get("characters",[]))
                 for part in discoveries.parts(p,self.rows) if "tale" not in p or "beats" not in p else ():
                     text.extend(f"**{title.capitalize()}.** {line}" for title,line in part)
+                text.extend(f"**{title}.** {line}" for title,line,*_ in patterns.Reader(self.rows,self.meta).at(key))
                 if "page" in p:
                     text.extend(payload(self.rows[p["page"]]).values())
             for key in self.book.events if self.book else ():

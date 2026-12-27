@@ -104,3 +104,23 @@ Residents are tied to one another by family, debt, rivalry, trust, suspicion and
 Many local sites hold a small story of their own, marked with a gold disc on the map and ❧ in lists. Small stories never touch the main story, a faction or an objective. Each one has a hook, a resident who asks for something, a truth that stays hidden until you choose Look closer, two endings that both cost something, and the sort of character it would test. Every site also has its own writing page.
 
 There are 88 in `sidestories.py`. 64 fit anywhere and each environment has two of its own. A world tells each story at most once. Grounded worlds leave out the magical ones, and worlds without gods leave out the one about a god. Sites per major place sets how many appear: at least one, two or four at each place. To add a story, add a row to `TALES`; caves also need a line in `ROOMS`.
+
+## Discoveries, connections and events
+
+Each independent discovery has a story of its own in `wilds.py`: what is asked for, what is really going on, two ways it can end, and what grows out of it. Smaller spots around it carry their own short stories.
+
+Smaller places can point to somewhere else through a mention, an object or a person you may meet (`echoes.py`). The control Links between small places sets how many.
+
+Every place on the map has at least five events, and major places have more. The Events control raises the minimum to seven or ten; there is no upper limit. An event can happen in many kinds of place, uses the people and places already there, and may lead to another. To add one, add a row to `EVENTS` in `happenings.py`.
+
+## Themes and story turns
+
+`motifs.py` holds 200 patterns that recur across fantasy: 50 themes, 60 story turns in five stages, 30 kinds of land and 60 place features. They are written as ideas and story beats, with no characters, places or names taken from any existing work.
+
+Themes and story turns sets how many appear, and Main theme lets you choose the theme or leave it to the seed. Any theme can lead any world and any turn can land in any story. Some lands and place features need suitable ground, and grounded worlds leave out the magical ones.
+
+Swap for another changes one theme, turn, land or place feature and leaves the rest of the world alone. Swaps are saved with the world and survive a terrain change. Worlds made before this feature stay as they were.
+
+## Compile all
+
+Compile all gathers every story, place, event, tie, map and detail into one document. On the desktop it is in the menu, or press Ctrl+Shift+E. In the browser it is a link beside Export JSON, and downloads a single web page.

@@ -8,7 +8,7 @@ import terrain as topo
 import discoveries
 import environments as env
 import gazetteer
-import stories, ties, echoes, events
+import stories, ties, echoes, events, patterns
 
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
@@ -246,9 +246,15 @@ def linked(web,key):
     return text
 
 
-def happenings(meta,rows,web,book,key):
-    """Links to other small places, then the series of events that can happen here."""
-    text=""
+def swap(key,live):
+    """Exchange one theme, turn, land or feature for another."""
+    return f'<button class="small" name="action" formaction="/#atlas" value="swap.{key}">⇄ Swap</button>' if live else ""
+
+
+def happenings(meta,rows,web,book,key,live):
+    """What sets a place apart, links to other small places, then the events that can happen here."""
+    text="".join(f'<div class="nearby"><b>{escape(title)}</b><p>{escape(line)} {go(story,"The story") if story else ""} {swap(item,live)}</p></div>'
+                 for title,line,story,item in patterns.Reader(rows,meta).at(key))
     found=echoes.found(meta,rows,web,key)
     if found:
         text+='<div class="nearby"><b>Connections</b>'+"".join(
@@ -277,12 +283,19 @@ def courses(book,spots):
     return lines,panels
 
 
-def headline_story(tales):
+def themed(themes,live):
+    """The themes of a world, each with its question and where it shows."""
+    return "".join(f'<p><b>{escape(t["title"])}</b><br>{escape(t["idea"])} <i>{escape(t["question"])}</i></p>'
+                   +"".join(f"<p>{escape(line)} {go(k,'Show')}</p>" for k,line in t["signs"])+swap(t["id"],live) for t in themes)
+
+
+def headline_story(tales,live):
     main=tales[0]
     steps="".join(f'<li>{escape(text)} {go(place,"Show")}</li>' for place,_,text in main["beats"])
     others=" ".join(go(t["id"],t["title"]) for t in tales[1:])
     return f'''<div class="premise"><small>The main story</small><h2>{escape(main["title"])}</h2><p>{escape(main["premise"])}</p>
     {go(main["id"],"Read the story")}<details><summary>Four steps</summary><ol type="I">{steps}</ol></details>
+    {"<details><summary>Main theme: "+escape(main["themes"][0]["title"])+"</summary>"+themed(main["themes"],live)+"</details>" if main["themes"] else ""}
     {"<div class=nearby>Regional stories<br>"+others+"</div>" if others else ""}</div>'''
 
 
@@ -306,6 +319,12 @@ def tell(doc,meta,tales,web,live):
         text+=f'<p>{escape(t["text"])}</p>'+(f'<p>{escape(t["bridge"])}</p>' if t.get("bridge") else "")
         text+="".join(f'<p><b>{escape(name)}</b><br>{escape(line)} {go(place,web.name(place))}</p>' for place,name,line in t["beats"])
         text+=f'<p>{escape(t["witness_text"])} {go(web.home[t["witness"]],web.name(web.home[t["witness"]]))}</p>'
+        if t["land"]:
+            text+=f'<div class="scene"><small>{escape(t["land"][0])}</small><p>{escape(t["land"][1])} {escape(t["land"][2])}</p>{swap(t["land"][3],live)}</div>'
+        if t["turns"]:
+            text+="<h3>Turns this story could take</h3>"
+        for stage,name,line,choice,place,item in t["turns"]:
+            text+=f'<p><small>{stage}</small><br><b>{escape(name)}</b><br>{escape(line)} <i>{escape(choice)}</i> {go(place,web.name(place))} {swap(item,live)}</p>'
         for p in t.get("plots",[]):
             text+=f'<div class="scene"><small>{escape(p["title"])}</small><p>{escape(p["text"])}</p>{" ".join(go(k,web.name(k)) for k in p["places"])}</div>'
         text+=discoveries.notes(rows,t["page"],live)
@@ -326,13 +345,13 @@ def panel(doc,trace,focus=None,live=True):
     place_options=''.join(f'<option value="{k}" {"selected" if k==focus else ""}>{i}. {escape(v["name"])}</option>'
                           for i,(k,v) in enumerate(sites.items(),1))
     markers,panels=discoveries.panel(doc,atlas,sites,groups,live,
-        lambda key:linked(web,key)+happenings(atlas,web.rows,web,book,key) if web else "")
+        lambda key:linked(web,key)+happenings(atlas,web.rows,web,book,key,live) if web else "")
     lead=""
     if tales:
         art,texts=tell(doc,atlas,tales,web,live)
         markers=art[0]+markers+art[1]
         panels+=texts
-        lead=headline_story(tales)
+        lead=headline_story(tales,live)
     if book:
         lines,texts=courses(book,{p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts","nooks") for p in atlas.get(k,[])})
         markers+=lines
@@ -392,7 +411,7 @@ def panel(doc,trace,focus=None,live=True):
             for t in tales:
                 if key in t["places"]:
                     html.append(f'<div class="nearby">{escape(t["text"])} {go(t["id"],t["title"])}</div>')
-            html.append(linked(web,key)+happenings(atlas,web.rows,web,book,key))
+            html.append(linked(web,key)+happenings(atlas,web.rows,web,book,key,live))
         nearby=[p for p in atlas.get("districts",[]) if p["parent"]==key]
         if nearby:
             html.append('<div class="nearby">Sites to explore<br>'+"".join(
@@ -412,6 +431,43 @@ def panel(doc,trace,focus=None,live=True):
         html.append('<div class="nearby">Connected places<br>'+''.join(
             f'<button type="button" class="small" data-go="{k}">{escape(sites[k]["name"])} ↗</button>{escape(site.get("crossings",{}).get(k,""))}<br>' for k in site["exits"])+'</div></div>')
     return "".join(html)+'</div>'
+
+
+def pictures(doc,trace):
+    """Maps for the compiled document. The whole map is drawn once; close-ups look at the same drawing."""
+    meta=(trace.get("graph") or {}).get("atlas") or {}
+    if not meta:
+        return lambda name:""
+    sites,groups=resolve(doc,meta)
+    web=ties.Web(doc,meta) if meta.get("web") else None
+    markers=discoveries.panel(doc,meta,sites,groups,False)[0]
+    if web:
+        tales=stories.overview(doc,meta,web)
+        path,titles=tell(doc,meta,tales,web,False)[0]
+        markers=path+markers+titles
+    whole=draw_map(sites,meta["terrain"],trace["brief"]["seed"],meta.get("layout","plain"),meta,markers)
+    start=whole.index(">")+1
+    whole=whole[:start]+'<g id="worldmap">'+whole[start:].replace("</svg>","</g></svg>")
+    # Nothing on paper can be pressed.
+    whole=whole.replace(' role="button" tabindex="0"',"")
+    def frame(svg):
+        return f'<div class="atlas{" biome" if web else ""}">{svg}</div>'
+    def show(name):
+        if name=="world":
+            return frame(whole)
+        if name=="ties":
+            at={k:(p["x"],p["y"]) for k,p in sites.items()}
+            lines=""
+            for n,(a,kind,b,_) in enumerate(web.edges):
+                (x,y),(s,t)=at[web.home[a]],at[web.home[b]]
+                bend=.1+n%4*.05
+                lines+=f'<path d="M{x} {y}Q{(x+s)/2-(t-y)*bend:.0f} {(y+t)/2+(s-x)*bend:.0f} {s} {t}" fill="none" stroke="{ties.COLORS[kind]}" stroke-width="3"/>'
+            return frame(f'<svg viewBox="0 0 860 554" aria-label="Ties between people"><use href="#worldmap" opacity=".55"/>{lines}</svg>')
+        p=sites[name[5:]]
+        w,h=250,161
+        x,y=min(max(p["x"]-w/2,0),860-w),min(max(p["y"]-h/2,0),554-h)
+        return frame(f'<svg viewBox="{x:g} {y:g} {w} {h}" aria-label="{escape(p["name"])}"><use href="#worldmap"/></svg>')
+    return show
 
 
 def standalone(doc,trace,style):

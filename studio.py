@@ -2,6 +2,8 @@
 import argparse
 import randomize
 import cartography
+import compendium
+import patterns
 import gazetteer
 import atlas
 import themes
@@ -84,6 +86,8 @@ class Studio:
             check(key in data.get("goals",[]),"unknown objective")
             atlas.set_status(doc,trace,key,key not in data.get("complete",[]))
             return doc,trace
+        if action.startswith("swap."):
+            return patterns.swap(doc,trace,action.removeprefix("swap."))
         if action == "save":
             project_id = doc["project"]
             if doc["revision"] == "preview":
@@ -149,7 +153,7 @@ class Studio:
         {escape(brief["mode"].title())} · Seed {escape(brief["seed"])} {"· No gods" if brief["godless"] else ""}
         <form method=post action="/">{hidden}<input type=hidden name=draft value="{key}">
         <nav><button name=action value=save {"disabled" if saved else ""}>Save revision</button>
-        {atlas_download}<a href="/export/{key}" download="world.json">Export JSON</a></nav>{cartography.panel(doc,trace,focus)}{themes.panel(doc,brief)}{direction.panel(doc,brief)}{graph_html(doc)}{articles}{trade}{history_html(related)}</form>
+        {atlas_download}<a href="/compile/{key}" download="world-book.html" title="Every story, place, event, map and detail in one document">Compile all</a><a href="/export/{key}" download="world.json">Export JSON</a></nav>{cartography.panel(doc,trace,focus)}{themes.panel(doc,brief)}{direction.panel(doc,brief)}{graph_html(doc)}{articles}{trade}{history_html(related)}</form>
         <details><summary>Generation trace</summary><pre>{detail}</pre></details></section></div></main><script src="/controls.js"></script></html>"""
 
 
@@ -183,6 +187,9 @@ class Handler(BaseHTTPRequestHandler):
             if not (trace.get("graph") or {}).get("atlas"):
                 return self.send_error(404)
             self.send_data(cartography.standalone(doc,trace,STYLE))
+        elif self.path.startswith("/compile/") and self.path[9:] in app.drafts:
+            doc,trace=app.drafts[self.path[9:]]
+            self.send_data(compendium.page(doc,trace,cartography.pictures(doc,trace),cartography.STYLE))
         elif self.path.startswith("/export/") and self.path[8:] in app.drafts:
             doc,trace = app.drafts[self.path[8:]]
             self.send_data(json.dumps(dict(snapshot=doc,trace=trace),indent=2),mime="application/json")

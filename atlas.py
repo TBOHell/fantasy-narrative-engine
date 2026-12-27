@@ -1,9 +1,10 @@
 """Regional atlas. Map pins reference stable graph identities, never cloned labels."""
 from collections import defaultdict
 from random import Random
+import re
 import terrain as topo
 import waypoints, discoveries
-import districts, wilds, echoes, events
+import districts, wilds, echoes, events, patterns
 import habitats, stories, ties
 import geography
 import environments as env
@@ -156,7 +157,7 @@ def generate(doc,brief,rows,fact,anchor):
         hook=rows["thread."+thread]
         goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
              payload(hook)["hook"],"thread."+thread)
-    stops,wild,local,exits,tales,web,nooks,threads,happenings=[],[],[],[],[],None,[],[],[]
+    stops,wild,local,exits,tales,web,nooks,threads,happenings,motifs=[],[],[],[],[],None,[],[],[],[]
     if relief:
         stops=waypoints.generate(doc,brief,pins,roads,relief)
         if fitted:
@@ -177,8 +178,10 @@ def generate(doc,brief,rows,fact,anchor):
                 threads=echoes.generate(doc,brief,pins,wild,local,nooks,homes)
             if brief.get("events"):
                 happenings=events.generate(doc,brief,pins,stops,wild,local,nooks,ties.Web(doc,dict(sites=pins,web=web)),layout)
+            if brief.get("motifs"):
+                motifs=patterns.generate(doc,brief,pins,tales,ties.Web(doc,dict(sites=pins,web=web)))
         discoveries.pages(doc,stops+wild+local+nooks+tales)
-    return dict(version=6,nooks=nooks,echoes=threads,events=happenings,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+    return dict(version=6,nooks=nooks,echoes=threads,events=happenings,motifs=motifs,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
                 opposed=[passage] if tension in ("rivals","war","uneasy") else [])
 
 
@@ -255,7 +258,7 @@ def resolve(doc,atlas):
                     relation="Competes with" if opposed else title,owner=groups[goals[b]["owner"]],
                     done=goals[b]["status"]=="done"))
     descriptions = {
-        "Home": f'The home of {rows["folk"]["label"]}.',
+        "Home": f'The home of {re.sub("^The ","the ",rows["folk"]["label"])}.',
         "Market": f'{rows["neighbor"]["label"]} bring {rows["goods"]["label"]} to this market.',
         "Mill": "This mill takes a share of the silver barley harvest in exchange for flour.",
         "Storehouse": "A loft above the trade road holds the settlement’s emergency supplies.",

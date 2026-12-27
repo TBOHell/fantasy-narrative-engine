@@ -3,6 +3,7 @@ from math import hypot
 from random import Random
 import environments
 import habitats
+import patterns
 import terrain
 from composer import record,link
 from semantics import payload
@@ -87,12 +88,13 @@ def overview(doc,meta,web):
     name=web.name
     main=meta["stories"][0]
     end=main["lair"] or main["places"][-1]
+    motifs=patterns.Reader(rows,meta)
     result=[]
     for t in meta["stories"]:
         body=payload(rows[t["id"]])
         lair=t["lair"] or t["places"][0]
         trouble=("The story people tell: " if body["rumor"] else "")+body["story"]
-        item=dict(t,title=rows[t["id"]]["label"],short=body["short"],text=trouble,beats=[])
+        item=dict(t,title=rows[t["id"]]["label"],short=body["short"],text=trouble,beats=[],land=motifs.land(t["tale"]),turns=motifs.turns(t["id"]))
         others=[p for p in t["places"] if p!=lair]
         if t["main"]:
             short=body["short"][0].lower()+body["short"][1:]
@@ -114,6 +116,7 @@ def overview(doc,meta,web):
         result.append(item)
     item=result[0]
     item["lines"]=[f"{n}. {title}: {text}" for n,(_,title,text) in zip(("I","II","III","IV"),item["beats"])]
+    item["themes"]=motifs.themes()
     near=[p for p,_,_ in result[0]["beats"]]+result[0]["places"]
     result[0]["plots"]=web.plots(near)[:5]
     return result
@@ -128,6 +131,15 @@ def outline(tales):
     if main["plots"]:
         lines.append("WHAT COULD HAPPEN BETWEEN PEOPLE")
         lines.extend(p["title"]+": "+p["text"] for p in main["plots"])
+    lines.extend(more(main))
     for t in tales[1:]:
-        lines.extend(["REGIONAL STORY · "+t["title"],t["text"]+" "+t["bridge"],t["witness_text"]])
+        lines.extend(["REGIONAL STORY · "+t["title"],t["text"]+" "+t["bridge"],t["witness_text"],*more(t)])
+    for n,t in enumerate(main["themes"]):
+        lines.extend([("ANOTHER THEME · " if n else "THE MAIN THEME · ")+t["title"],t["idea"]+" "+t["question"],*(text for _,text in t["signs"])])
     return lines
+
+
+def more(tale):
+    """The land a tale crosses and the turns it could take, as lines of text."""
+    lines=[f'{tale["land"][0]}: {tale["land"][1]} {tale["land"][2]}'] if tale["land"] else []
+    return lines+[f"{stage}. {title}: {text} {choice}" for stage,title,text,choice,*_ in tale["turns"]]
