@@ -84,8 +84,12 @@ def generate(doc,brief,pins,wild,local,tales,rows,fact):
     clues,texts=[],[]
     aims=[(w["id"],None) for w in wild]
     parents={p["id"]:p["parent"] for p in local}
-    aims+=[(p["id"],p["parent"]) for p in rng.sample(local,min(len(local),round(len(pins)*RATE[density])))]
+    asides={p["id"] for p in local if p.get("aside")}
+    plain=[p for p in local if p["id"] not in asides]
+    aims+=[(p["id"],p["parent"]) for p in rng.sample(plain,min(len(plain),round(len(pins)*RATE[density])))]
     sources=rng.sample(sorted(parents),len(parents))
+    # Small stories hold a clue only when the other sites run out.
+    sources.sort(key=lambda k:k in asides)
     for n,(there,parent) in enumerate(aims):
         here=next((k for k in sources if k!=there and parents[k]!=parent),None)
         if not here:

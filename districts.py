@@ -5,6 +5,7 @@ from functools import lru_cache
 from composer import record,link
 from semantics import check,payload
 import habitats
+import sidestories
 import terrain
 
 DENSITY={"light":"Light · 3 per place","dense":"Dense · 5 per place","packed":"Packed · 8 per place"}
@@ -115,6 +116,8 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
             land=habitats.LAND[p["biome"]]
             fresh[p["biome"]]=([s for s in land["sites"] if magic or s[1] not in habitats.UNCANNY],[land["cave"]])
             Random("sites:"+brief["seed"]+p["biome"]).shuffle(fresh[p["biome"]][0])
+    pile=sidestories.Pile(brief["seed"],magic,brief["godless"]) if fitted and brief.get("sidestories") else None
+    seen=set()
     for i,p in enumerate(pins):
         rng=Random("district-v1:"+brief["seed"]+":"+p["id"])
         positions=locations[i]
@@ -130,15 +133,36 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
                  ("shrine","Shrine of the "+roots[2]+" "+shrine,shrine_story,shrine_task,"")]
         for j,(k,label,story,task) in enumerate(rng.sample(EXTRA,n-3),3):
             options.append((k,roots[j]+" "+label,story,task,""))
+        tales={}
         if fitted:
             own,caves=fresh[p["biome"]]
+            cave_used=not caves
             if caves:
                 cave,cave_story,rooms,cave_task=caves.pop()
                 options[1]=("cave",roots[1]+" "+cave,cave_story,cave_task,rooms)
             # Leave some for the region's other settlements.
-            for slot in range(n-1,1,-1)[:max(1,(n-1)//2)]:
+            regional=range(n-1,1,-1)[:max(1,(n-1)//2)]
+            if pile:
+                regional=regional[:{3:0,5:1,8:2}[n]]
+            open_slots=set(range(2,n))
+            for slot in regional:
                 if own:
                     options[slot]=(*own.pop(),"")
+                    open_slots.remove(slot)
+            if pile:
+                # A small story takes every slot that would otherwise repeat a common site.
+                if p["kind"] in seen:
+                    open_slots.add(0)
+                if cave_used:
+                    open_slots.add(1)
+                seen.add(p["kind"])
+                shown={options[slot][0] for slot in range(n) if slot not in open_slots}
+                for slot in sorted(open_slots):
+                    tale=pile.draw(p["biome"],("cave",) if slot==1 else None,shown) or pile.draw(p["biome"],avoid=shown)
+                    if tale:
+                        options[slot]=(tale["kind"],tale["name"],tale["story"],"","")
+                        tales[slot]=tale
+                        shown.add(tale["kind"])
             positions=match(options,positions,z)
         goals=[k for k,dest in targets.items() if dest==p["id"]]
         for j,(kind,name,story,task,rooms) in enumerate(options):
@@ -147,14 +171,17 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
             goal=goals[j%len(goals)]
             owner=owners[goal]
             contact=p["cast"][j%len(p["cast"])]
-            record(doc,key,"type.location",name,"home",dict(story=story,task=task,rooms=rooms),
+            content=sidestories.body(tales[j]) if j in tales else dict(story=story,task=task,rooms=rooms)
+            record(doc,key,"type.location",name,"home",content,
                    {"origin":"connections-v1"})
             fact("district."+key,"located_in",subject=key,place=p["id"])
             link(doc,key,"participant",owner)
-            link(doc,key,"support",goal)
+            # Small stories stand on their own, outside every faction's objectives.
+            if j not in tales:
+                link(doc,key,"support",goal)
             link(doc,key,"targets",contact)
             out.append(dict(id=key,parent=p["id"],owner=owner,contact=contact,goal=goal,
-                            kind=kind,x=x,y=y,elevation=z[cell]))
+                            kind=kind,x=x,y=y,elevation=z[cell],**({"aside":True} if j in tales else {})))
     return out
 
 
@@ -187,7 +214,23 @@ SHAPES={
 
 def context(p,rows):
     body=payload(rows[p["id"]])
+    if p.get("aside"):
+        return [body["rooms"]] if body["rooms"] else []
     owner=rows[p["owner"]]["label"]
     contact=rows[p["contact"]]["label"]
     goal=rows[p["goal"]]["label"]
     return [s for s in (body.get("rooms"),f"Local contact · {contact}",f"{owner} · {goal}",body["task"]) if s]
+
+
+def aside(p,rows):
+    """A small story after its hook: who asks, then the parts that are kept back until asked for."""
+    if not p.get("aside"):
+        return [],[]
+    parts=sidestories.lines(payload(rows[p["id"]]),rows[p["contact"]]["label"])
+    return parts[:1],parts[1:]
+
+
+def small_stories(rows,meta):
+    """Every small story in the world as one line each."""
+    return [f'{rows[p["id"]]["label"]} ({rows[p["parent"]]["label"]}): {payload(rows[p["id"]])["story"]}'
+            for p in meta.get("districts",[]) if p.get("aside")]

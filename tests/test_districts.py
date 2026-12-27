@@ -30,7 +30,7 @@ class DistrictTests(unittest.TestCase):
                     self.assertGreater(p["elevation"],0)
                     self.assertIn(p["owner"],groups)
                     self.assertIn(p["kind"],districts.SHAPES)
-                    self.assertTrue(districts.context(p,rows))
+                    self.assertTrue(districts.context(p,rows) or districts.aside(p,rows)[0])
 
     def test_roads_leave_only_continents(self):
         for form,sides in (("mainland",4),("coast",3),("chain",0)):

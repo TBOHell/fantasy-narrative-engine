@@ -307,7 +307,7 @@ def panel(doc,trace,focus=None,live=True):
             place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>{icon} {escape(rows[key]["label"])}</option>'
         for item in atlas.get("districts",[]):
             key=item["id"]
-            place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>▪ {escape(sites[item["parent"]]["name"])} · {escape(rows[key]["label"])}</option>'
+            place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>{"❧" if item.get("aside") else "▪"} {escape(sites[item["parent"]]["name"])} · {escape(rows[key]["label"])}</option>'
         for t in tales:
             place_options+=f'<option value="{t["id"]}">{"★" if t["main"] else "☆"} {escape(t["title"])}</option>'
         local=f'<label><input class="showsub" type=checkbox checked>▪ {len(atlas["districts"])} local sites</label>' if atlas.get("districts") else ""
@@ -351,7 +351,7 @@ def panel(doc,trace,focus=None,live=True):
         nearby=[p for p in atlas.get("districts",[]) if p["parent"]==key]
         if nearby:
             html.append('<div class="nearby">Sites to explore<br>'+"".join(
-                f'<button type="button" class="small" data-go="{p["id"]}">{escape(rows[p["id"]]["label"])} ↗</button> ' for p in nearby)+"</div>")
+                f'<button type="button" class="small" data-go="{p["id"]}">{"❧ " if p.get("aside") else ""}{escape(rows[p["id"]]["label"])} ↗</button> ' for p in nearby)+"</div>")
         for g in site["goals"]:
             complete=g["status"]=="done"
             button=""

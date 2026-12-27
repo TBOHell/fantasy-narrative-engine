@@ -98,3 +98,9 @@ Every world has one main story and a regional story for each environment. The ba
 Environments and creatures are fitted to the land. Marshes settle in low wet ground, dunes in dry country, tundra to the north and peaks on the heights, and each region's lair and curiosities are placed inside it. Grounded worlds replace every magical creature with an ordinary cause, and tell the story as a rumor.
 
 Residents are tied to one another by family, debt, rivalry, trust, suspicion and teaching, and many side with a faction. Clues at local sites lead to discoveries and to other settlements. Relationships sets how dense this web is. Selecting a place draws its ties on the map, and All ties shows the whole web. Situations such as a divided family, a go-between or a chain of debts are worked out from the stored links rather than written in advance. New terrain keeps all stories, names and ties. Worlds saved before this version are unchanged.
+
+## Small stories
+
+Many local sites hold a small story of their own, marked with a gold disc on the map and ❧ in lists. Small stories never touch the main story, a faction or an objective. Each one has a hook, a resident who asks for something, a truth that stays hidden until you choose Look closer, two endings that both cost something, and the sort of character it would test. Every site also has its own writing page.
+
+There are 88 in `sidestories.py`. 64 fit anywhere and each environment has two of its own. A world tells each story at most once. Grounded worlds leave out the magical ones, and worlds without gods leave out the one about a god. Sites per major place sets how many appear: at least one, two or four at each place. To add a story, add a row to `TALES`; caves also need a line in `ROOMS`.

@@ -280,6 +280,8 @@ class Map(QGraphicsView):
                     tint,d=SHAPES[p["kind"]]
                     # An invisible disc keeps small symbols easy to click.
                     items.append(scene.addEllipse(-8,-8,16,16,QPen(Qt.PenStyle.NoPen),QColor(0,0,0,1)))
+                    if p.get("aside"):
+                        items.append(scene.addEllipse(-8.5,-8.5,17,17,QPen(QColor("#fff5db"),1),QColor("#f3c34f")))
                     items.append(scene.addPath(symbol(d),QPen(QColor("#fff5db"),2.4)))
                     items.append(scene.addPath(symbol(d),QPen(Qt.PenStyle.NoPen),QColor(tint)))
                     title=QPainterPath()

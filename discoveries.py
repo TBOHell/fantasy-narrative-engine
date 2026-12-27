@@ -185,8 +185,10 @@ def panel(doc,meta,sites,groups,live,extra=lambda key:""):
         name=escape(item["label"])
         markers.append(f'<g class="extra {category}" role="button" tabindex="0" aria-label="{name}" data-extra="{key}" transform="translate({p["x"]} {p["y"]})"><title>{name}</title><circle r="14" fill="transparent"/><g fill="{color}" stroke="#fff6dc" stroke-width="1.6">{shape}</g></g>')
         tag="Independent discovery" if not road else ("Sea crossing" if p["elevation"]<=0 else "Wayside stop")
+        if p.get("aside"):
+            shape='<circle r="9.5" fill="#f3c34f" stroke="none"/>'+shape
         if parent:
-            tag=p["kind"].title()+" · "+escape(parent["name"])
+            tag=("Small story · " if p.get("aside") else "")+p["kind"].title()+" · "+escape(parent["name"])
         address=f'{p["elevation"]:,} m' if p["elevation"]>0 else "At sea"
         text=f'<div hidden class="info minor" data-detail="{key}"><small>{tag} · {address}</small><h2>{name}</h2>'
         if road:
@@ -201,7 +203,12 @@ def panel(doc,meta,sites,groups,live,extra=lambda key:""):
             for site in (a,b):
                 text+=f'<button type="button" class="small" data-go="{site["id"]}">{escape(site["name"])} ↗</button> '
         if parent:
+            shown,kept=districts.aside(p,rows)
+            text+="".join(f"<p>{escape(line)}</p>" for _,line in shown)
             text+="".join(f"<p>{escape(line)}</p>" for line in districts.context(p,rows))
+            if kept:
+                text+="<details><summary>Look closer</summary>"+"".join(
+                    f'<p>{f"<small>{escape(title.capitalize())}</small><br>" if n else ""}{escape(line)}</p>' for n,(title,line) in enumerate(kept))+"</details>"
             text+=f'<button type="button" class="small" data-go="{parent["id"]}">{escape(parent["name"])} ↗</button> '
         text+=extra(key)
         text+=notes(rows,p["page"],live)

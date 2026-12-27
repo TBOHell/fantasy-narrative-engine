@@ -245,7 +245,7 @@ class Editor(QMainWindow):
         box.addWidget(self.canvas,1)
         self.altitude=label("Elevation")
         row=QHBoxLayout()
-        for k,name in [("stories","★ Stories"),("ties","All ties"),("contours","Contours"),("biomes","Environments"),("roads","Routes"),("sites","Places"),("stops","◆ Stops"),("wild","✦ Wild"),("districts","▪ Local sites")]:
+        for k,name in [("stories","★ Stories"),("ties","All ties"),("contours","Contours"),("biomes","Environments"),("roads","Routes"),("sites","Places"),("stops","◆ Stops"),("wild","✦ Wild"),("districts","▪ Local sites (gold = small story)")]:
             c=QCheckBox(name)
             c.setChecked(k!="ties")
             c.toggled.connect(lambda state,key=k:self.layer(key,state))
@@ -414,7 +414,7 @@ class Editor(QMainWindow):
         self.combo.clear()
         numbers={k:f"{i}." for i,k in enumerate(self.sites,1)}
         for k,p in self.pages.items():
-            marker=numbers.get(k) or ("★" if p.get("main") else "☆" if "tale" in p and "beats" in p else "      ▪" if "parent" in p else "✦" if k.startswith("wild.") else "◆")
+            marker=numbers.get(k) or ("★" if p.get("main") else "☆" if "tale" in p and "beats" in p else "      ❧" if p.get("aside") else "      ▪" if "parent" in p else "✦" if k.startswith("wild.") else "◆")
             self.combo.addItem(marker+" "+self.rows[k]["label"],k)
         self.combo.blockSignals(False)
         self.redraw()
@@ -433,6 +433,9 @@ class Editor(QMainWindow):
             lines.extend(self.web.sentence(e) for e in self.web.edges)
             lines.append("CLUES")
             lines.extend(c[2] for c in self.web.clues)
+        small=districts.small_stories(self.rows,self.meta)
+        if small:
+            lines.extend(["SMALL STORIES",*small])
         lines.extend(themes.render(doc).values())
         lines.extend(name+"  ·  "+text for name,text in direction.display(doc,b))
         lines.extend(world.project(doc).values())
@@ -495,7 +498,7 @@ class Editor(QMainWindow):
         if tale:
             kind="The main story" if p["main"] else "Regional story · "+environments.BIOMES[p["tale"]][0]
         if "parent" in p:
-            kind=kind.title()+" · "+self.rows[p["parent"]]["label"]
+            kind=("Small story · " if p.get("aside") else "")+kind.title()+" · "+self.rows[p["parent"]]["label"]
         if "biome" in p:
             kind+=" · "+environments.BIOMES[p["biome"]][0]
         if "elevation" in p:
@@ -542,9 +545,9 @@ class Editor(QMainWindow):
                 for person in p["characters"]:
                     put(label(person))
             if self.local[key]:
-                put(label("SITES TO EXPLORE","caption"))
-                for site in self.local[key]:
-                    put(button(self.rows[site["id"]]["label"]+"  →",lambda k=site["id"]:self.select(k)))
+                put(label("SITES TO EXPLORE   ❧ = small story","caption"))
+                for site in sorted(self.local[key],key=lambda s:not s.get("aside")):
+                    put(button(("❧ " if site.get("aside") else "")+self.rows[site["id"]]["label"]+"  →",lambda k=site["id"]:self.select(k)))
             for g in p["goals"]:
                 put(label(self.groups[g["owner"]]+"  ·  "+g["title"],"caption"))
                 put(label(g["reason"]+" "+g["context"]))
@@ -563,8 +566,20 @@ class Editor(QMainWindow):
                 put(hint)
             exits=[]
             if "parent" in p:
-                for line in districts.context(p,self.rows):
+                shown,kept=districts.aside(p,self.rows)
+                for line in [text for _,text in shown]+districts.context(p,self.rows):
                     put(label(line))
+                if kept:
+                    secret=QWidget()
+                    column=QVBoxLayout(secret)
+                    column.setContentsMargins(0,0,0,0)
+                    column.addWidget(label(kept[0][1]))
+                    for title,text in kept[1:]:
+                        column.addWidget(label(title,"caption"))
+                        column.addWidget(label(text))
+                    secret.hide()
+                    put(button("Look closer",lambda:secret.setVisible(secret.isHidden())))
+                    put(secret)
                 exits=[p["parent"]]
             elif "task" in content:
                 dest=self.sites[p["target"]]
@@ -628,6 +643,8 @@ class Editor(QMainWindow):
             for key,p in self.pages.items():
                 text.extend(["## "+self.rows[key]["label"],p.get("opening",payload(self.rows[key]).get("story",""))])
                 text.extend(p.get("characters",[]))
+                for part in districts.aside(p,self.rows) if "parent" in p else ():
+                    text.extend(f"**{title.capitalize()}.** {line}" for title,line in part)
                 if "page" in p:
                     text.extend(payload(self.rows[p["page"]]).values())
             Path(path).write_text("\n\n".join(text),encoding="utf8")
