@@ -52,7 +52,7 @@ TALES={
  ("camp","The Queue","Nine people wait in the shade with numbers scratched on shells. The last has been here since winter.","Most of them have stopped wanting an answer. They have a card game now, and a cook.","Take a number, or deal yourself in."),
  ("cave","Behind the Eye","A ladder leads up inside the skull to a dry round room with a chair.","Whoever sits here hears every question ever whispered. A clerk once tried to answer them all by letter. The last letter is unfinished, and is an apology.","Finish it, and choose one question to answer.")),
 "The Buried Orchard":tell(
- "Old Teshet picks the dates lying on her stomach. She wants help digging, and will not say what for.",
+ "Old Teshet lies on her stomach to pick the dates. She wants help digging, and will not say what for.",
  "Her family’s house is under the orchard. She was the child who left the gate open on the night the dune came, and she has believed for seventy years that this mattered.",
  "Dig down to the gate. It is shut. It was always shut.",
  "Pick dates with her until dark, and let the sand keep the house.",
@@ -314,7 +314,7 @@ TALES={
  ("den","The Figurehead","The carved woman from the bow stands out on the snow alone, wrapped in reindeer hide.","The herders thought that it was unkind to leave her facing the wind. Children bring her the first milk.","Turn her to face the ship, or the camp.")),
 # Ash
 "The Cinder Child":tell(
- "The schoolteacher Ansa has walked up with a slate. She thinks that the portrait is a map for an attack and that somebody ought to ask.",
+ "The schoolteacher Ansa has walked up with a slate. She thinks that the drawing is a map for an attack and that somebody ought to ask.",
  "It is drawing the town because it saw children playing there. It falls to earth wherever it is happiest. It has not understood what that does to a town.",
  "Teach it a wrong name for the place, so that it falls somewhere else, and is alone there.",
  "Teach it to visit slowly, on foot, with a bucket on either side.",
@@ -346,13 +346,13 @@ TALES={
  ("camp","The Hatter’s Tent","Inside are two cots, one pot and eleven tiny hats in different sizes.","They made the hats to pass the time, and then could not decide how large its head would be.","Offer an opinion on the hats. It is what they need."),
  ("shrine","The Oldest Shell","At the bottom of the heap is a shell gone to stone. Something is scratched on the inside.","The marks are a count of birds, each one crossed out. The latest shell has no marks at all, as though it had given up counting, or had forgiven itself.","Scratch in one more, or leave the wall clean.")),
 "The Sunken Bath":tell(
- "Madame Ourane has come every evening for thirty years. Tonight somebody else’s towel is on the hook.",
+ "Madame Ourane has come every other evening for thirty years. Tonight somebody else’s towel is on the hook.",
  "The rose oil is hers. She leaves it for a woman she met here once, who said that she would come back. The towel belongs to that woman’s son.",
  "Tell her what the son has come to say. She will want to be dressed for it.",
  "Let the son and Ourane share the water in silence until one of them asks.",
  "Someone who has waited so long that waiting became the point.",
  ("garden","The Steam Garden","Roses grow in the warm cracks all winter. The bushes are pruned in two different styles.","Ourane cuts one half. The other woman cut the rest, on different days, for years. Each thought that the other must know.","Show Ourane the difference before you clip anything."),
- ("ruin","The Changing Room","Names are scratched beside the pegs, with dates. Two of the names are always one day apart.","They kept missing each other. The caretaker saw it, and thought that it was not his place to say.","Find the caretaker. He has a letter, too.")),
+ ("ruin","The Changing Room","Names are scratched beside the pegs, with dates. Two of the names always have dates one day apart.","They kept missing each other. The caretaker saw it, and thought that it was not his place to say.","Find the caretaker. He has a letter, too.")),
 "The Ash Orchard":tell(
  "A botanist, Ferran, wants the flowering branch for a cutting and has been stopped four times by people too polite to say why.",
  "The branch flowers on the date of the eruption. Those who were saved had come up to see the blossom. Everyone who stayed in the village to work was lost.",
