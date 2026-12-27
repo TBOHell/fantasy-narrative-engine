@@ -8,7 +8,7 @@ import terrain as topo
 import discoveries
 import environments as env
 import gazetteer
-import stories, ties
+import stories, ties, echoes, events
 
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
@@ -27,6 +27,8 @@ STYLE = """
 .atlas .tale.chief text{font-size:18px;fill:#ffd970;stroke:#4a1606}.atlas .tale:hover text,.atlas .tale:focus text,.atlas .tale.active text{fill:#fff}
 .atlas.notales .tales{display:none}
 .atlas .minor p{margin:10px 0}
+.atlas .course{display:none;fill:none;stroke:#e2572b;stroke-width:3;stroke-dasharray:7 4}.atlas .course.on{display:block}
+.atlas .course circle{fill:#e2572b;stroke:#fff4d8;stroke-width:1.4;stroke-dasharray:none}.atlas .course text{fill:#fff;stroke:none;font:bold 10px system-ui}
 
 .atlas{margin:18px 0 26px;border:1px solid #c3b898;border-radius:9px;overflow:hidden;background:#f5efdf}
 .atlas .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;background:#193e38;color:#fff8df}
@@ -79,6 +81,7 @@ document.querySelectorAll('.atlas').forEach(root=>{
     places.value=key;
     extras.forEach(el=>el.classList.toggle('active',el.dataset.extra===key));
     details.forEach(el=>el.hidden=el.dataset.detail!==key);
+    root.querySelectorAll('.course').forEach(el=>el.classList.toggle('on',el.dataset.course===key));
     pins.forEach(p=>{
       p.classList.toggle('current',p.dataset.site===key);
       p.setAttribute('aria-pressed',String(p.dataset.site===key));
@@ -243,6 +246,37 @@ def linked(web,key):
     return text
 
 
+def happenings(meta,rows,web,book,key):
+    """Links to other small places, then the series of events that can happen here."""
+    text=""
+    found=echoes.found(meta,rows,web,key)
+    if found:
+        text+='<div class="nearby"><b>Connections</b>'+"".join(
+            f"<p><small>{echoes.TITLES[kind]}</small><br>{escape(line)} {go(p,web.name(p))}</p>" for kind,line,p in found)+"</div>"
+    series=book.at(key)
+    if series:
+        text+=f'<details class="nearby" open><summary><b>What can happen here</b> · {len(series)} events</summary><ol>'+"".join(
+            f"<li>{escape(line)} {go(k,title)}</li>" for k,title,line in series)+"</ol></details>"
+    return text
+
+
+def courses(book,spots):
+    """A map line and a panel for each event."""
+    lines=panels=""
+    for key,e in book.events.items():
+        t=book.tell(key)
+        at=[spots[k] for k in e["places"]]
+        path=" ".join(f"{x},{y}" for x,y in at)
+        lines+=f'<g class="course" data-course="{key}"><path d="M{path}"/>'+"".join(
+            f'<g transform="translate({x+13} {y-13})"><circle r="8"/><text y="4" text-anchor="middle">{n}</text></g>' for n,(x,y) in enumerate(at,1))+"</g>"
+        panels+=(f'<div hidden class="info minor" data-detail="{key}"><small>An event in three places</small><h2>{escape(t["title"])}</h2><ol>'
+            +"".join(f"<li>{escape(line)} {go(k,book.rows[k]['label'])}</li>" for k,line in t["steps"])+"</ol>"
+            +"".join(f'<p>{escape(line)} {go(k,book.rows[k]["label"]) if k else ""}</p>' for line,k in t["people"])
+            +discoveries.folded(t["kept"])
+            +"".join(f"<p>{escape(line)} {go(k,'Open')}</p>" for k,line in t["follows"])+"</div>")
+    return lines,panels
+
+
 def headline_story(tales):
     main=tales[0]
     steps="".join(f'<li>{escape(text)} {go(place,"Show")}</li>' for place,_,text in main["beats"])
@@ -254,7 +288,7 @@ def headline_story(tales):
 
 def tell(doc,meta,tales,web,live):
     """Story path and titles for the map, and a panel for each story."""
-    spots={p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts") for p in meta.get(k,[])}
+    spots={p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts","nooks") for p in meta.get(k,[])}
     beats=[spots[p] for p,_,_ in tales[0]["beats"]]
     path=""
     for (a,b),(x,y) in zip(beats,beats[1:]):
@@ -287,16 +321,22 @@ def panel(doc,trace,focus=None,live=True):
     layout=atlas.get("layout","plain")
     web=ties.Web(doc,atlas) if atlas.get("web") else None
     tales=stories.overview(doc,atlas,web) if web else []
+    book=events.Book(web.rows,atlas,web) if web else None
     choices=''.join(f'<option value="{k}">{escape(v)}</option>' for k,v in groups.items())
     place_options=''.join(f'<option value="{k}" {"selected" if k==focus else ""}>{i}. {escape(v["name"])}</option>'
                           for i,(k,v) in enumerate(sites.items(),1))
-    markers,panels=discoveries.panel(doc,atlas,sites,groups,live,lambda key:linked(web,key) if web else "")
+    markers,panels=discoveries.panel(doc,atlas,sites,groups,live,
+        lambda key:linked(web,key)+happenings(atlas,web.rows,web,book,key) if web else "")
     lead=""
     if tales:
         art,texts=tell(doc,atlas,tales,web,live)
         markers=art[0]+markers+art[1]
         panels+=texts
         lead=headline_story(tales)
+    if book:
+        lines,texts=courses(book,{p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts","nooks") for p in atlas.get(k,[])})
+        markers+=lines
+        panels+=texts
     layers=""
     relief=atlas.get("topography")
     if relief:
@@ -308,8 +348,13 @@ def panel(doc,trace,focus=None,live=True):
         for item in atlas.get("districts",[]):
             key=item["id"]
             place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>{"❧" if item.get("aside") else "▪"} {escape(sites[item["parent"]]["name"])} · {escape(rows[key]["label"])}</option>'
+        for item in atlas.get("nooks",[]):
+            key=item["id"]
+            place_options+=f'<option value="{key}" {"selected" if key==focus else ""}>▫ {escape(rows[item["parent"]]["label"])} · {escape(rows[key]["label"])}</option>'
         for t in tales:
             place_options+=f'<option value="{t["id"]}">{"★" if t["main"] else "☆"} {escape(t["title"])}</option>'
+        for key in book.events if book else ():
+            place_options+=f'<option value="{key}">⚑ {escape(book.title(key))}</option>'
         local=f'<label><input class="showsub" type=checkbox checked>▪ {len(atlas["districts"])} local sites</label>' if atlas.get("districts") else ""
         roll='<button class="small" name="action" value="terrain" formaction="/#atlas">⚄ Randomize terrain</button>' if live else ""
         layers=f"""<div class="layers">{roll}<output>Peak {relief["peak"]:,} m</output></div>
@@ -347,7 +392,7 @@ def panel(doc,trace,focus=None,live=True):
             for t in tales:
                 if key in t["places"]:
                     html.append(f'<div class="nearby">{escape(t["text"])} {go(t["id"],t["title"])}</div>')
-            html.append(linked(web,key))
+            html.append(linked(web,key)+happenings(atlas,web.rows,web,book,key))
         nearby=[p for p in atlas.get("districts",[]) if p["parent"]==key]
         if nearby:
             html.append('<div class="nearby">Sites to explore<br>'+"".join(

@@ -15,7 +15,8 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,environments,gazetteer,geography,stories,terrain,themes,ties,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,stories,terrain,themes,ties,world
+import desktop_book
 from desktop_map import Map
 from graph_view import NAMES,graph_text
 from semantics import payload
@@ -97,6 +98,8 @@ class Settings(QWidget):
             ("density","Sites per major place",districts.DENSITY),
             ("discoveries","Independent discoveries",discoveries.DENSITY),
             ("ties","Relationships",ties.DENSITY),
+            ("echoes","Links between small places",echoes.DENSITY),
+            ("events","Events",events.DENSITY),
             ("diversity","Environment variety",environments.MODES),
             ("landscape","Home environment",{"open":"Choose from seed",**{k:v[0] for k,v in environments.BIOMES.items()}}),
             ("boundary","Region borders",environments.CAUSES)]:
@@ -180,7 +183,7 @@ class Settings(QWidget):
 
     def load(self,b):
         data=b.get("direction",{})
-        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal")
+        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal",echoes="each",events="five")
         d.update({**b,**data,**b.get("themes",{}),**{"pick_"+k:v for k,v in data.get("picks",{}).items()}})
         for k,w in self.fields.items():
             if isinstance(w,QComboBox):
@@ -214,6 +217,7 @@ class Editor(QMainWindow):
             ("Open","Ctrl+O",self.open_world),("Save revision","Ctrl+S",self.save),
             ("New terrain","Ctrl+R",lambda:self.reroll("terrain")),
             ("Reroll detail","",self.pick_reroll),("Export","Ctrl+E",self.export),
+            ("Compile all","Ctrl+Shift+E",self.compile_all),
             ("Inspector","Ctrl+2",lambda:self.right.setVisible(self.right.isHidden())),
             ("Full screen","F11",lambda:self.showNormal() if self.isFullScreen() else self.showFullScreen())]:
             a=top.addAction(title)
@@ -255,7 +259,7 @@ class Editor(QMainWindow):
         self.legend=label("")
         box.addWidget(self.legend)
         self.key=QLabel("  ".join(f'<span style="color:{ties.COLORS[k]}">━</span> {name}' for k,name in
-            [("kin","family"),("owes","debt"),("rival","rivals"),("trusts","trust"),("suspects","suspicion"),("teaches","teaching")])+"  ┄ clue")
+            [("kin","family"),("owes","debt"),("rival","rivals"),("trusts","trust"),("suspects","suspicion"),("teaches","teaching")])+"  ┄ clue, or a link between small places")
         box.addWidget(self.key)
         box.addWidget(self.altitude)
         self.right=QTabWidget()
@@ -292,6 +296,21 @@ class Editor(QMainWindow):
         self.overview=QPlainTextEdit()
         self.overview.setReadOnly(True)
         self.right.addTab(self.overview,"World")
+        panel,p=column()
+        row=QHBoxLayout()
+        self.event_combo=QComboBox()
+        self.event_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.event_combo.currentIndexChanged.connect(lambda i:self.show_event(self.event_combo.itemData(i)) if i>=0 else None)
+        row.addWidget(self.event_combo,1)
+        row.addWidget(button("⚄ Any",lambda:self.show_event(SystemRandom().choice(list(self.book.events)))))
+        p.addLayout(row)
+        self.event_page=QWidget()
+        self.event_info=QVBoxLayout(self.event_page)
+        self.event_info.setContentsMargins(1,4,4,8)
+        self.event_info.setSpacing(11)
+        self.event_scroll=scroll(self.event_page)
+        p.addWidget(self.event_scroll)
+        self.right.addTab(panel,"Events")
         self.statusBar().showMessage("Preparing the atlas…")
         self.settings.load(world.create_brief("reed","woven","The Hollow Sea","The coast dwellers",controls={"formation":"mainland","density":"dense","scale":"region","population":"three"}))
         self.generate()
@@ -387,11 +406,12 @@ class Editor(QMainWindow):
         self.dirty=not saved
         self.setWindowModified(not saved)
         self.sites,self.groups=atlas.resolve(doc,self.meta) if self.meta else ({},{})
-        self.local={k:[] for k in self.sites}
-        for p in self.meta.get("districts",[]):
+        self.local={k:[] for k in [*self.sites,*(p["id"] for p in self.meta.get("wild",[]))]}
+        for p in self.meta.get("districts",[])+self.meta.get("nooks",[]):
             self.local[p["parent"]].append(p)
         # Each major place is followed by its own sites, in lists and exports.
         self.web=ties.Web(doc,self.meta) if self.meta.get("web") else None
+        self.book=events.Book(self.rows,self.meta,self.web) if self.meta.get("events") else None
         self.tales=stories.overview(doc,self.meta,self.web) if self.web else []
         self.premise.setVisible(bool(self.tales))
         self.key.setVisible(bool(self.web))
@@ -401,7 +421,9 @@ class Editor(QMainWindow):
         for k,site in self.sites.items():
             self.pages[k]=site
             self.pages.update({p["id"]:p for p in self.local[k]})
-        self.pages.update({p["id"]:p for layer in ("stops","wild") for p in self.meta.get(layer,[])})
+        for p in self.meta.get("stops",[])+self.meta.get("wild",[]):
+            self.pages[p["id"]]=p
+            self.pages.update({n["id"]:n for n in self.local.get(p["id"],[])})
         actor=self.filter.currentData() if keep else None
         self.filter.blockSignals(True)
         self.filter.clear()
@@ -417,13 +439,23 @@ class Editor(QMainWindow):
             marker=numbers.get(k) or ("★" if p.get("main") else "☆" if "tale" in p and "beats" in p else "      ❧" if p.get("aside") else "      ▪" if "parent" in p else "✦" if k.startswith("wild.") else "◆")
             self.combo.addItem(marker+" "+self.rows[k]["label"],k)
         self.combo.blockSignals(False)
+        self.event_combo.blockSignals(True)
+        self.event_combo.clear()
+        for k in self.book.events if self.book else ():
+            self.event_combo.addItem("⚑ "+self.book.title(k),k)
+        self.event_combo.setCurrentIndex(-1)
+        self.event_combo.blockSignals(False)
+        self.right.setTabEnabled(3,bool(self.book))
+        self.clear(self.event_info)
+        self.event_info.addWidget(label("Choose an event to see its three places on the map."))
+        self.event_info.addStretch()
         self.redraw()
         previous_tab=self.right.currentIndex()
         self.right.setTabEnabled(0,bool(self.pages))
         self.right.setTabEnabled(1,False)
         if self.pages:
             self.select(old if old in self.pages else next(iter(self.pages)))
-            if keep and self.right.isTabEnabled(previous_tab):
+            if keep and previous_tab!=3 and self.right.isTabEnabled(previous_tab):
                 self.right.setCurrentIndex(previous_tab)
         else:
             self.right.setCurrentIndex(2)
@@ -446,8 +478,9 @@ class Editor(QMainWindow):
         top=self.meta.get("topography")
         self.altitude.setText(f'Peak {top["peak"]:,} m' if top else "")
         people=f"    •    {len(self.web.home)} people, {len(self.web.edges)} ties, {len(self.web.clues)} clues" if self.web else ""
+        happen=f'    •    {len(self.book.events)} events' if self.book else ""
         label_state="Saved "+doc["revision"][:8] if saved else "Unsaved preview"
-        self.statusBar().showMessage(f'  {label_state}    •    {len(self.sites)} major places    •    {len(self.meta.get("districts",[]))} local sites    •    {len(self.meta.get("stops",[]))} stops    •    {len(self.meta.get("wild",[]))} discoveries{people}    •    Scroll to zoom, drag to pan')
+        self.statusBar().showMessage(f'  {label_state}    •    {len(self.sites)} major places    •    {len(self.meta.get("districts",[]))} local sites    •    {len(self.meta.get("stops",[]))} stops    •    {len(self.meta.get("wild",[]))} discoveries{people}{happen}    •    Scroll to zoom, drag to pan')
         if not keep:
             self.canvas.fit()
 
@@ -465,6 +498,55 @@ class Editor(QMainWindow):
             allowed|={p["id"] for p in self.meta.get("districts",[]) if p["owner"]==k}
         self.canvas.draw(self.meta,self.rows,allowed,self.web,self.tales)
 
+    def clear(self,box):
+        while box.count():
+            widget=box.takeAt(0).widget()
+            if widget:
+                widget.hide()
+                widget.deleteLater()
+
+    def folded(self,kept):
+        """What the author knows and the travelers do not, behind a button."""
+        secret=QWidget()
+        box=QVBoxLayout(secret)
+        box.setContentsMargins(0,0,0,0)
+        for n,(title,text) in enumerate(kept):
+            if n:
+                box.addWidget(label(title.upper(),"caption"))
+            box.addWidget(label(text))
+        secret.hide()
+        return [button("Look closer",lambda:secret.setVisible(secret.isHidden())),secret]
+
+    def show_event(self,key):
+        self.event_combo.blockSignals(True)
+        self.event_combo.setCurrentIndex(self.event_combo.findData(key))
+        self.event_combo.blockSignals(False)
+        self.clear(self.event_info)
+        put=self.event_info.addWidget
+        t=self.book.tell(key)
+        def visit(place):
+            put(button(self.rows[place]["label"]+"  →",lambda:self.select(place)))
+        put(label(t["title"],"heading"))
+        put(label("AN EVENT IN THREE PLACES","caption"))
+        for n,(place,text) in enumerate(t["steps"],1):
+            put(label(f"{n}.  {text}"))
+            visit(place)
+        for text,home in t["people"]:
+            put(label(text))
+            if home:
+                visit(home)
+        for widget in self.folded(t["kept"]):
+            put(widget)
+        if t["follows"]:
+            put(label("WHAT COULD FOLLOW","caption"))
+        for after,text in t["follows"]:
+            put(label(text))
+            put(button("⚑ "+self.book.title(after)+"  →",lambda k=after:self.show_event(k)))
+        self.event_info.addStretch()
+        self.event_scroll.verticalScrollBar().setValue(0)
+        self.right.setCurrentIndex(3)
+        self.canvas.follow(self.book.events[key]["places"])
+
     def select(self,key):
         if not key or key not in self.pages:
             return
@@ -477,11 +559,7 @@ class Editor(QMainWindow):
         if key in self.canvas.items_by_key:
             x,y=self.canvas.items_by_key[key]
             self.canvas.ensureVisible(QRectF(x-15,y-15,30,30))
-        while self.info.count():
-            widget=self.info.takeAt(0).widget()
-            if widget:
-                widget.hide()
-                widget.deleteLater()
+        self.clear(self.info)
         p=self.pages[key]
         tale=key.startswith("story.")
         name=self.rows[key]["label"]
@@ -559,27 +637,17 @@ class Editor(QMainWindow):
         else:
             content=payload(self.rows[key])
             put(label(content["story"]))
-            if content.get("detail"):
-                hint=label(content["detail"])
-                hint.hide()
-                put(button("Look closer",lambda:hint.setVisible(hint.isHidden())))
-                put(hint)
+            shown,kept=discoveries.parts(p,self.rows)
+            for line in [text for _,text in shown]+(districts.context(p,self.rows) if "owner" in p else []):
+                put(label(line))
+            for widget in self.folded(kept) if kept else ():
+                put(widget)
+            if self.local.get(key):
+                put(label("SMALLER PLACES NEARBY","caption"))
+                for site in self.local[key]:
+                    visit(site["id"])
             exits=[]
             if "parent" in p:
-                shown,kept=districts.aside(p,self.rows)
-                for line in [text for _,text in shown]+districts.context(p,self.rows):
-                    put(label(line))
-                if kept:
-                    secret=QWidget()
-                    column=QVBoxLayout(secret)
-                    column.setContentsMargins(0,0,0,0)
-                    column.addWidget(label(kept[0][1]))
-                    for title,text in kept[1:]:
-                        column.addWidget(label(title,"caption"))
-                        column.addWidget(label(text))
-                    secret.hide()
-                    put(button("Look closer",lambda:secret.setVisible(secret.isHidden())))
-                    put(secret)
                 exits=[p["parent"]]
             elif "task" in content:
                 dest=self.sites[p["target"]]
@@ -606,6 +674,18 @@ class Editor(QMainWindow):
             for text,other in leads:
                 put(label(text))
                 visit(other)
+        links=echoes.found(self.meta,self.rows,self.web,key) if self.web else []
+        if links:
+            put(label("CONNECTIONS","caption"))
+        for kind,text,other in links:
+            put(label(echoes.TITLES[kind]+". "+text))
+            visit(other)
+        series=self.book.at(key) if self.book else []
+        if series:
+            put(label(f"WHAT CAN HAPPEN HERE   {len(series)} events","caption"))
+        for n,(event,title,text) in enumerate(series,1):
+            put(label(f"{n}.  {text}"))
+            put(button("⚑ "+title+"  →",lambda k=event:self.show_event(k)))
         if exits:
             put(label("CONNECTED PLACES","caption"))
             for target in exits:
@@ -614,7 +694,7 @@ class Editor(QMainWindow):
                     put(label(p["crossings"][target]))
         self.info.addStretch()
         self.page_scroll.verticalScrollBar().setValue(0)
-        if self.right.currentIndex()==2:
+        if self.right.currentIndex() in (2,3):
             self.right.setCurrentIndex(0)
 
     def export(self):
@@ -643,12 +723,33 @@ class Editor(QMainWindow):
             for key,p in self.pages.items():
                 text.extend(["## "+self.rows[key]["label"],p.get("opening",payload(self.rows[key]).get("story",""))])
                 text.extend(p.get("characters",[]))
-                for part in districts.aside(p,self.rows) if "parent" in p else ():
+                for part in discoveries.parts(p,self.rows) if "tale" not in p or "beats" not in p else ():
                     text.extend(f"**{title.capitalize()}.** {line}" for title,line in part)
                 if "page" in p:
                     text.extend(payload(self.rows[p["page"]]).values())
+            for key in self.book.events if self.book else ():
+                t=self.book.tell(key)
+                text.extend(["## Event: "+t["title"],*(f"{n}. {line}" for n,(_,line) in enumerate(t["steps"],1))])
+                text.extend(f"**{title.capitalize()}.** {line}" for title,line in t["kept"])
             Path(path).write_text("\n\n".join(text),encoding="utf8")
         self.statusBar().showMessage("Exported "+path)
+
+    def compile_all(self):
+        """Everything in this world in one document."""
+        self.flush()
+        name="".join(c if c.isalnum() or c in " -" else "" for c in self.trace["brief"]["title"]).strip() or "Worldbook"
+        folder=QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation)
+        path,kind=QFileDialog.getSaveFileName(self,"Compile everything into one document",str(Path(folder)/(name+".pdf")),
+                                              "Document (*.pdf);;Web page (*.html)")
+        if not path:
+            return
+        suffix=".html" if path.lower().endswith((".html",".htm")) or "html" in kind and not path.lower().endswith(".pdf") else ".pdf"
+        if not path.lower().endswith((".pdf",".html",".htm")):
+            path+=suffix
+            if Path(path).exists() and QMessageBox.question(self,"Replace file?",path)!=QMessageBox.StandardButton.Yes:
+                return
+        pages=desktop_book.write(self.doc,self.trace,path)
+        self.statusBar().showMessage("Compiled everything into "+path+(f"  ·  {pages} pages" if pages else ""))
 
     def closeEvent(self,event):
         if self.confirm():

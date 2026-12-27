@@ -3,7 +3,7 @@ from collections import defaultdict
 from random import Random
 import terrain as topo
 import waypoints, discoveries
-import districts
+import districts, wilds, echoes, events
 import habitats, stories, ties
 import geography
 import environments as env
@@ -156,7 +156,7 @@ def generate(doc,brief,rows,fact,anchor):
         hook=rows["thread."+thread]
         goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
              payload(hook)["hook"],"thread."+thread)
-    stops,wild,local,exits,tales,web=[],[],[],[],[],None
+    stops,wild,local,exits,tales,web,nooks,threads,happenings=[],[],[],[],[],None,[],[],[]
     if relief:
         stops=waypoints.generate(doc,brief,pins,roads,relief)
         if fitted:
@@ -167,11 +167,18 @@ def generate(doc,brief,rows,fact,anchor):
         if brief.get("districts"):
             local=districts.generate(doc,brief,pins,stops,wild,relief,fact,fitted)
             exits=topo.outward_roads(relief,pins)
+        if fitted and brief.get("wilds"):
+            nooks=wilds.surround(doc,wild,pins+stops+local,relief)
         if fitted:
             tales=stories.generate(doc,brief,pins,stops+wild,order,relief)
             web=ties.generate(doc,brief,pins,wild,local,tales,rows,fact)
-        discoveries.pages(doc,stops+wild+local+tales)
-    return dict(version=6,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+            homes={k:p["id"] for p in pins for k in p["cast"]}
+            if brief.get("echoes"):
+                threads=echoes.generate(doc,brief,pins,wild,local,nooks,homes)
+            if brief.get("events"):
+                happenings=events.generate(doc,brief,pins,stops,wild,local,nooks,ties.Web(doc,dict(sites=pins,web=web)),layout)
+        discoveries.pages(doc,stops+wild+local+nooks+tales)
+    return dict(version=6,nooks=nooks,echoes=threads,events=happenings,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
                 opposed=[passage] if tension in ("rivals","war","uneasy") else [])
 
 

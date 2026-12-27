@@ -36,7 +36,7 @@ KINDS={
   "to read a ledger that has been altered","the old road signs","how to leave a place without being noticed",
   "a trade the family disapproves of","to copy a signature, for what sounds like a good reason","the names of everyone who is owed an apology",
   "which guides to refuse","the version of the story that is not told to visitors"])}
-COLORS={"kin":"#2f8f5b","owes":"#e0a526","rival":"#c8372d","trusts":"#2f7fc1","suspects":"#8b4bb8","teaches":"#17a2a2","clue":"#fff6d8"}
+COLORS={"kin":"#2f8f5b","owes":"#e0a526","rival":"#c8372d","trusts":"#2f7fc1","suspects":"#8b4bb8","teaches":"#17a2a2","clue":"#fff6d8","echo":"#ffab6b"}
 ORDER=["owes","kin","rival","trusts","suspects","kin","owes","trusts","rival","teaches"]
 CLUES=[
  "A sketch found at {here} shows {there} from an angle nobody can stand at.",

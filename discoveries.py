@@ -5,6 +5,7 @@ import terrain
 import districts
 import environments
 import habitats
+import wilds
 from composer import record,link
 from semantics import check,payload
 from html import escape
@@ -103,7 +104,7 @@ def settle(doc,brief,sites,stops,settings,tales):
         x,y=terrain.xy(cell)
         used.append((x,y))
         key=f"wild.{j}"
-        record(doc,key,"type.location",name,"home",dict(story=story,detail=detail or DETAILS.get(name,"")),{"origin":"connections-v1"})
+        record(doc,key,"type.location",name,"home",dict(story=story,detail=detail or DETAILS.get(name,""),**(wilds.body(name) if brief.get("wilds") else {})),{"origin":"connections-v1"})
         link(doc,key,"scope_anchor","realm")
         place=dict(id=key,x=x,y=y,elevation=z[cell],biome=biome)
         if j<len(tales):
@@ -165,11 +166,25 @@ def notes(rows,page,live):
     return f'<p style="white-space:pre-wrap">{escape(note)}</p>' if note else ""
 
 
+def parts(p,rows):
+    """What any smaller place shows at once, then what it keeps back, as (title, text)."""
+    if "owner" in p:
+        return districts.aside(p,rows)
+    shown,kept=wilds.parts(p,rows)
+    detail=payload(rows[p["id"]]).get("detail")
+    return shown,kept or ([("a closer look",detail)] if detail else [])
+
+
+def folded(kept):
+    return "<details><summary>Look closer</summary>"+"".join(
+        f'<p>{f"<small>{escape(title.capitalize())}</small><br>" if n else ""}{escape(line)}</p>' for n,(title,line) in enumerate(kept))+"</details>"
+
+
 def panel(doc,meta,sites,groups,live,extra=lambda key:""):
     rows={r["record_id"]:r for r in doc["record_snapshot"]}
     markers=[]
     panels=[]
-    for p in meta.get("stops",[])+meta.get("wild",[])+meta.get("districts",[]):
+    for p in meta.get("stops",[])+meta.get("wild",[])+meta.get("districts",[])+meta.get("nooks",[]):
         key=p["id"]
         item=rows[key]
         body=payload(item)
@@ -182,11 +197,16 @@ def panel(doc,meta,sites,groups,live,extra=lambda key:""):
             color,d=districts.SHAPES[p["kind"]]
             shape=f'<path d="{d}"/>'
             category="sub"
+            if p.get("aside"):
+                shape='<circle r="9.5" fill="#f3c34f" stroke="none"/>'+shape
+        if p.get("nook"):
+            color,d=districts.SHAPES[p["kind"]]
+            shape=f'<path d="{d}"/>'
         name=escape(item["label"])
         markers.append(f'<g class="extra {category}" role="button" tabindex="0" aria-label="{name}" data-extra="{key}" transform="translate({p["x"]} {p["y"]})"><title>{name}</title><circle r="14" fill="transparent"/><g fill="{color}" stroke="#fff6dc" stroke-width="1.6">{shape}</g></g>')
         tag="Independent discovery" if not road else ("Sea crossing" if p["elevation"]<=0 else "Wayside stop")
-        if p.get("aside"):
-            shape='<circle r="9.5" fill="#f3c34f" stroke="none"/>'+shape
+        if p.get("nook"):
+            tag=p["kind"].title()+" near "+escape(rows[p["parent"]]["label"])
         if parent:
             tag=("Small story · " if p.get("aside") else "")+p["kind"].title()+" · "+escape(parent["name"])
         address=f'{p["elevation"]:,} m' if p["elevation"]>0 else "At sea"
@@ -196,19 +216,20 @@ def panel(doc,meta,sites,groups,live,extra=lambda key:""):
             goal=b["goals"][0]
             text+=f'<small>{escape(a["name"])} → {escape(b["name"])}</small>'
         text+='<p>'+escape(body["story"])+'</p>'
-        if body.get("detail"):
-            text+='<details><summary>Look closer</summary><p>'+escape(body["detail"])+'</p></details>'
+        shown,kept=parts(p,rows)
+        text+="".join(f"<p>{escape(line)}</p>" for _,line in shown)
+        if parent:
+            text+="".join(f"<p>{escape(line)}</p>" for line in districts.context(p,rows))
+        if kept:
+            text+=folded(kept)
+        near=[s["id"] for s in meta.get("nooks",[]) if s["parent"]==key]+([p["parent"]] if p.get("nook") else [])
+        for k in near:
+            text+=f'<button type="button" class="small" data-go="{k}">{escape(rows[k]["label"])} ↗</button> '
         if road:
             text+=f'<p>{escape(body["task"])}</p><div class="scene"><small>{escape(groups[goal["owner"]])} · {escape(goal["title"])}</small><p>{escape(goal["context"] or goal["reason"])}</p></div>'
             for site in (a,b):
                 text+=f'<button type="button" class="small" data-go="{site["id"]}">{escape(site["name"])} ↗</button> '
         if parent:
-            shown,kept=districts.aside(p,rows)
-            text+="".join(f"<p>{escape(line)}</p>" for _,line in shown)
-            text+="".join(f"<p>{escape(line)}</p>" for line in districts.context(p,rows))
-            if kept:
-                text+="<details><summary>Look closer</summary>"+"".join(
-                    f'<p>{f"<small>{escape(title.capitalize())}</small><br>" if n else ""}{escape(line)}</p>' for n,(title,line) in enumerate(kept))+"</details>"
             text+=f'<button type="button" class="small" data-go="{parent["id"]}">{escape(parent["name"])} ↗</button> '
         text+=extra(key)
         text+=notes(rows,p["page"],live)

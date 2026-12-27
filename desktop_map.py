@@ -167,10 +167,10 @@ class Map(QGraphicsView):
             self.ring.setPos(*self.items_by_key[key])
         # Tie a major place to its own sites, whichever of them is selected.
         path=QPainterPath()
-        if self.layers["districts"]:
-            local=self.meta.get("districts",[])
+        local=[p for layer,k in (("districts","districts"),("wild","nooks")) if self.layers[layer] for p in self.meta.get(k,[])]
+        if local:
             parent=next((p["parent"] for p in local if p["id"]==key),key)
-            home=next((p for p in self.meta.get("sites",[]) if p["id"]==parent),None)
+            home=next((p for p in self.meta.get("sites",[])+self.meta.get("wild",[]) if p["id"]==parent),None)
             for p in local if home else []:
                 if p["parent"]==parent:
                     path.moveTo(home["x"],home["y"])
@@ -183,6 +183,7 @@ class Map(QGraphicsView):
         if self.web:
             everything=[(a,k,b) for a,k,b in self.web.pairs() if k!="clue"] if self.layers["ties"] else []
             chosen=[(key,k,b) for k,b in self.web.lines(key)]
+            chosen+=[(key,"echo",e["there"] if e["here"]==key else e["here"]) for e in self.meta.get("echoes",[]) if key in (e["here"],e["there"])]
             for strong,edges in ((False,everything),(True,chosen)):
                 count={}
                 for a,kind,b in edges:
@@ -190,12 +191,31 @@ class Map(QGraphicsView):
                         continue
                     n=count[frozenset((a,b))]=count.get(frozenset((a,b)),0)+1
                     pen=QPen(QColor(ties.COLORS[kind]),2.4 if strong else 1.3)
-                    if kind=="clue":
+                    if kind in ("clue","echo"):
                         pen=QPen(QColor(ties.COLORS[kind]),1.6,Qt.PenStyle.DotLine)
                     line=self.scene().addPath(bend(spots[a],spots[b],.1+.07*n),pen)
                     line.setOpacity(.95 if strong else .6)
                     line.setZValue(-1)
                     self.threads.append(line)
+
+    def follow(self,places):
+        """Show one event as a numbered line through its places."""
+        self.mark("")
+        spots=[self.spots[k] for k in places]
+        scene=self.scene()
+        for a,b in zip(spots,spots[1:]):
+            for color,width in (("#fff4d8",5),("#e2572b",2.6)):
+                self.threads.append(scene.addPath(bend(a,b,.12),QPen(QColor(color),width)))
+        for n,(x,y) in enumerate(spots,1):
+            badge=[scene.addEllipse(-8,-8,16,16,QPen(QColor("#fff4d8"),1.4),QColor("#e2572b")),
+                   *lettering(scene,str(n),QFont("Sans Serif",7,QFont.Weight.Bold),"#e2572b","#ffffff",3.5,.5)]
+            for item in badge:
+                item.moveBy(x+13,y-13)
+            self.threads.extend(badge)
+        for item in self.threads:
+            item.setZValue(5)
+        xs,ys=zip(*spots)
+        self.ensureVisible(min(xs)-20,min(ys)-20,max(xs)-min(xs)+40,max(ys)-min(ys)+40)
 
     def tell(self,scene):
         """Name each region's story and join the steps of the main one."""
@@ -224,7 +244,7 @@ class Map(QGraphicsView):
     def draw(self,meta,rows,allowed=None,web=None,tales=()):
         self.meta=meta or {}
         self.web,self.tales,self.threads=web,tales,[]
-        self.spots={p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts") for p in self.meta.get(k,[])}
+        self.spots={p["id"]:(p["x"],p["y"]) for k in ("sites","wild","stops","districts","nooks") for p in self.meta.get(k,[])}
         self.items_by_key={}
         scene=self.scene()
         scene.clear()
@@ -256,8 +276,8 @@ class Map(QGraphicsView):
                     path.lineTo(x,y)
                 scene.addPath(path,QPen(QColor("#f9e8c5"),3)).setZValue(-2)
                 scene.addPath(path,QPen(QColor("#874928"),1.6,Qt.PenStyle.DashLine)).setZValue(-2)
-        for layer,color in [("districts",""),("wild","#6f3c79"),("stops","#ae4d1e"),("sites","#173f39")]:
-            if not self.layers[layer]:
+        for layer,color in [("districts",""),("nooks",""),("wild","#6f3c79"),("stops","#ae4d1e"),("sites","#173f39")]:
+            if not self.layers["wild" if layer=="nooks" else layer]:
                 continue
             for i,p in enumerate(meta.get(layer,[]),1):
                 name=rows[p["id"]]["label"]
@@ -276,7 +296,7 @@ class Map(QGraphicsView):
                     title.translate(-title.boundingRect().width()/2,32 if y<420 else -21)
                     items.append(scene.addPath(title,QPen(QColor("#fdf2cf"),3)))
                     items.append(scene.addPath(title,QPen(Qt.PenStyle.NoPen),QColor("#203d32")))
-                elif layer=="districts":
+                elif layer in ("districts","nooks"):
                     tint,d=SHAPES[p["kind"]]
                     # An invisible disc keeps small symbols easy to click.
                     items.append(scene.addEllipse(-8,-8,16,16,QPen(Qt.PenStyle.NoPen),QColor(0,0,0,1)))
@@ -286,7 +306,8 @@ class Map(QGraphicsView):
                     items.append(scene.addPath(symbol(d),QPen(Qt.PenStyle.NoPen),QColor(tint)))
                     title=QPainterPath()
                     title.addText(0,0,QFont("Serif",5),name)
-                    title.translate(-title.boundingRect().width()/2,14)
+                    # The two places near a discovery sit side by side, so one name goes above.
+                    title.translate(-title.boundingRect().width()/2,-11 if p["id"].startswith("nook.") and p["id"].endswith(".0") else 14)
                     names=[scene.addPath(title,QPen(QColor("#fdf2cf"),1.8)),
                            scene.addPath(title,QPen(Qt.PenStyle.NoPen),QColor("#3b3226"))]
                     self.small_labels.extend(names)
