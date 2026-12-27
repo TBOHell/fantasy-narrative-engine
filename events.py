@@ -5,9 +5,11 @@ Which event happens where depends on the seed only, so new terrain never rewrite
 """
 from collections import defaultdict
 from random import Random
+import naming
 import re
 from composer import record,link
 from happenings import EVENTS
+from motifs import plausible
 from semantics import check,payload
 
 DENSITY={"five":"At least 5 at every place","seven":"At least 7 at every place","ten":"At least 10 at every place"}
@@ -43,8 +45,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
     density=brief["direction"].get("events","five")
     check(density in DENSITY,"unknown number of events")
     rng=Random("events:"+brief["seed"])
-    magic=brief["themes"]["fantasy"] not in ("grounded","low")
-    pool=[e for e in EVENTS if magic or not e["odd"]]
+    pool=[e for e in EVENTS if plausible(brief,e)]
     group={p["id"]:"town" for p in sites}
     group.update({p["id"]:"road" for p in stops})
     group.update({p["id"]:"wild" for p in wild})
@@ -185,6 +186,6 @@ class Book:
             text=fill("Next at "+slots+": ",{f"x{n}":name for n,name in enumerate(names)})+self.title(after)+"."
             shared=[self.rows[p]["label"] for p in self.events[key]["people"] if p in self.events[after]["people"]]
             if shared:
-                text+=" "+" and ".join(shared)+(" are" if len(shared)>1 else " is")+" part of that too."
+                text+=" "+naming.tidy(" and ".join(shared))+(" are" if len(shared)>1 else " is")+" part of that too."
             found.append((after,text))
         return found

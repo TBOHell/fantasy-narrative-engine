@@ -4,6 +4,7 @@ from html import escape
 from composer import record,link
 from repository import encode
 from semantics import payload,check
+import lore
 import naming
 
 COUNT={"one":"One contact per place","three":"Three locals per place","five":"Five locals per place"}
@@ -40,13 +41,20 @@ def populate(doc,brief,pins,anchor):
     density=brief.get("direction",{}).get("population","one")
     check(density in COUNT,"invalid population")
     origin={"origin":"connections-v1"}
+    motives=[]
     for i,pin in enumerate(pins):
         pin["cast"]=[]
         jobs=[SCENES[pin["kind"]][0]]+rng.sample(TRADES,4)
         if plain and "biome" in pin:
             local=[t for t in naming.LANDS[pin["biome"]][1] if t!=jobs[0]]
             jobs[1:]=rng.sample(local,3)+jobs[1:2]
-        wants=rng.sample(WANTS,5)
+        if brief.get("lore"):
+            # Every motive is used once before any comes back.
+            if len(motives)<5:
+                motives+=rng.sample(WANTS+lore.WANTS,len(WANTS+lore.WANTS))
+            wants=[motives.pop(0) for _ in range(5)]
+        else:
+            wants=rng.sample(WANTS,5)
         for j in range({"one":1,"three":3,"five":5}[density]):
             key=f"resident.{i}.{j}"
             record(doc,key,"type.being",plain(jobs[j]) if plain else names.pop(),"home",dict(trade=jobs[j],desire=wants[j]),origin)
@@ -67,7 +75,7 @@ def describe(rows,sites,layout,fitted=False):
         dest=sites[s["exits"][0]]
         first=chars[0]["label"]
         other=rows[dest["cast"][0]]["label"]
-        scene=SCENES[s["kind"]][1].format(a=first,b=other,place=dest["name"])
+        scene=s.get("scene",SCENES[s["kind"]][1]).format(a=first,b=other,place=dest["name"])
         if s["kind"]=="Crossing":
             opening="Both ends of the crossing are blocked before noon." if fitted and layout=="pass" else OPENINGS[layout]
             scene=opening+" "+scene

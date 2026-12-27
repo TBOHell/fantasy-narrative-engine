@@ -6,6 +6,7 @@ sys.path.insert(0,str(Path(__file__).parents[1]))
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 import environments
 import habitats
+import regions
 import stories
 import terrain
 import ties
@@ -60,10 +61,11 @@ class Stories(unittest.TestCase):
         doc,_,meta=build(fantasy="grounded")
         rows={r["record_id"]:r["label"] for r in doc["record_snapshot"]}
         magical={l["lair"][0] for l in habitats.LAND.values()}|{m[0] for l in habitats.LAND.values() for m in l["more"] if m[3]}
+        magical|={t["lair"][0] for t in regions.TALES if t["odd"]}
         magical|={m[0] for m in habitats.ANYWHERE if m[3]}|habitats.UNCANNY
         self.assertFalse(magical&{rows[p["id"]] for p in meta["wild"]+meta["districts"]})
         main=stories.overview(doc,meta,ties.Web(doc,meta))[0]
-        self.assertTrue(main["premise"].startswith("People say "))
+        self.assertIn(main["title"],{t["title"] for t in regions.TALES if not t["odd"]})
 
     def test_new_terrain_keeps_the_same_stories_names_and_ties(self):
         app=Studio(":memory:")
@@ -93,7 +95,7 @@ class Stories(unittest.TestCase):
 
     def test_browser_page_leads_with_the_story(self):
         html=standalone(self.doc,self.trace,"")
-        title=habitats.LAND[self.meta["stories"][0]["tale"]]["title"]
+        title=stories.overview(self.doc,self.meta,self.web)[0]["title"]
         self.assertLess(html.index(title),html.index("<svg"))
         self.assertIn("data-area=",html)
         self.assertEqual(html.count('class="trail"'),3)

@@ -52,13 +52,15 @@ DETAILS={
 }
 
 
-def cast(tales,count,fantasy,rng):
+def cast(tales,count,fantasy,rng,picks={}):
     """Choose stories for the regions: every lair first, then curiosities in turn."""
     piles={b:habitats.stories(b,fantasy not in ("grounded","low"),rng) for b in tales}
     if fantasy=="low":
         # One real wonder per region; everything around it stays ordinary.
         for b in tales:
             piles[b][0]=habitats.LAND[b]["lair"]
+    for b in picks:
+        piles[b][0]=picks[b]["lair"]
     chosen=[(b,*piles[b].pop(0)) for b in tales]
     while any(piles.values()):
         chosen+=[(b,*piles[b].pop(0)) for b in tales if piles[b]]
@@ -73,7 +75,7 @@ def cast(tales,count,fantasy,rng):
     return chosen[:count]
 
 
-def settle(doc,brief,sites,stops,settings,tales):
+def settle(doc,brief,sites,stops,settings,tales,picks={}):
     """Place each story on ground that suits it, inside its own environment."""
     density=brief["direction"].get("discoveries","normal")
     check(density in DENSITY,"unknown discovery density")
@@ -91,7 +93,7 @@ def settle(doc,brief,sites,stops,settings,tales):
         a,b=terrain.xy(i)
         return min((hypot(a-x,b-y) for x,y in points),default=200)
     out=[]
-    for j,(biome,name,story,detail,spot) in enumerate(cast(tales,count,brief["themes"]["fantasy"],rng)):
+    for j,(biome,name,story,detail,spot) in enumerate(cast(tales,count,brief["themes"]["fantasy"],rng,picks)):
         code=codes[biome]
         cells=[i for i in land if region[i]==code] or land
         cells=rng.sample(cells,min(260,len(cells)))

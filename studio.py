@@ -4,6 +4,7 @@ import randomize
 import cartography
 import compendium
 import patterns
+import stories
 import journal
 import gazetteer
 import atlas
@@ -87,6 +88,8 @@ class Studio:
             check(key in data.get("goals",[]),"unknown objective")
             atlas.set_status(doc,trace,key,key not in data.get("complete",[]))
             return doc,trace
+        if action.startswith("swap.story."):
+            return stories.swap(doc,trace,action.removeprefix("swap."))
         if action.startswith("swap."):
             return patterns.swap(doc,trace,action.removeprefix("swap."))
         if action.startswith("play:"):

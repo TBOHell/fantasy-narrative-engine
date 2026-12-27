@@ -8,7 +8,7 @@ from random import Random
 import re
 from composer import record,link
 from events import fill
-from motifs import THEMES,STAGES,TURNS,LANDS,PLACES
+from motifs import plausible,THEMES,STAGES,TURNS,LANDS,PLACES
 from repository import encode
 from semantics import check,payload
 from ties import Web
@@ -33,8 +33,7 @@ def words(entry):
 
 def permitted(brief,entries):
     """Magic and gods only appear in worlds that have them."""
-    magic=brief["themes"]["fantasy"] not in ("grounded","low")
-    return [e for e in entries if (magic or not e.get("odd")) and not (brief["godless"] and GODS.search(words(e)))]
+    return [e for e in entries if plausible(brief,e) and not (brief["godless"] and GODS.search(words(e)))]
 
 
 def suits(entry,biome):

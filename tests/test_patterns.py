@@ -25,7 +25,7 @@ def told(doc,meta,rows):
 class Patterns(unittest.TestCase):
     def test_two_hundred(self):
         names=[patterns.title(e) for e in ALL]
-        self.assertEqual((len(names),len(set(names))),(200,200))
+        self.assertEqual((len(names),len(set(names))),(216,216))
         self.assertEqual(len(patterns.CHOICES),51)
         for e in ALL:
             self.assertLessEqual(set(re.findall(r"\{(\w*)\}",patterns.words(e))),{"place","who","other","lair"})
@@ -61,7 +61,7 @@ class Patterns(unittest.TestCase):
             for m in [dict(group="land",biome=s["id"]),dict(group="place",places=[s["id"]]),dict(group="theme"),
                       *(dict(group="turn",stage=k) for k in motifs.STAGES)]:
                 found|={patterns.title(e) for e in patterns.alternatives(brief,m,sites)}
-        self.assertEqual(len(found),200)
+        self.assertEqual(len(found),216)
 
     def test_pinned_theme(self):
         doc,_,meta,rows=build("pin",True,"grounded",theme="the-weight-of-a-promise",motifs="few")

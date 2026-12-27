@@ -9,6 +9,7 @@ import echoes
 import environments
 import events
 import journal
+import lore
 import patterns
 import stories
 import themes
@@ -158,6 +159,8 @@ def build(doc,trace,picture=lambda name:""):
             out.head(2,t["title"],t["id"])
             out.say("The main story" if t["main"] else "Regional story, "+environments.BIOMES[t["tale"]][0],note=True)
             out.say(t.get("premise") if t["main"] else "",t["text"],t.get("bridge"))
+            for title,text in t["life"]:
+                out.titled(title,text)
             for place,title,text in t["beats"]:
                 out.titled(title,at(text,place))
             out.titled("Witness",t["witness_text"])
@@ -218,6 +221,11 @@ def build(doc,trace,picture=lambda name:""):
         out.say(", ".join(x for x in (p["kind"],environments.BIOMES[p["biome"]][0] if "biome" in p else "",height(p) if "elevation" in p else "") if x),note=True)
         out.picture(picture("near:"+key))
         out.say(p["description"],p.get("opening"))
+        life=lore.at(meta,rows,key)
+        if life:
+            out.label("Daily life")
+        for title,text,_ in life:
+            out.titled(title,text)
         features(key)
         for t in tales:
             if key in t["places"]:

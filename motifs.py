@@ -269,6 +269,22 @@ LANDS=[dict(zip(LAND,row)) for row in [
 ("steppe",1,"The Grass Repeats What It Hears","The wind carries old conversations. Riders lower their voices, and lovers go out there to be overheard.","The grass has started to repeat an order that nobody has given yet."),
 ("crystal",0,"The Ravines That Answer Back","Every sound comes back sharper. A dropped cup here is a crime, and the music is the best in the world.","An echo has come back with one word changed."),
 ("crystal",1,"The Light That Was Stored","The stone drinks daylight and gives it back slowly. On the darkest night you can see by an afternoon from a hundred years ago.","In one of those afternoons, somebody is waving."),
+("farmland",0,"The Fields With Long Memories","Every field has a name, and every name is a quarrel that somebody won. People still walk around the ones their grandparents lost.","A field has been plowed overnight, and it is one that both sides had left alone."),
+("farmland",1,"The Harvest That Is Owed","The crops come up without fail, and one row is always left standing at the edge. Nobody planted that row.","This year somebody cut it."),
+("moor",0,"The Land Held in Common","No one owns the high ground, and everyone has a right to something on it: turf, bracken, one goose. The list is read aloud each spring.","A fence has gone up, very straight, with a lawyer’s seal on every post."),
+("moor",1,"The Fog Has Regular Habits","It comes down at the same hour, follows the same walls and waits at the same gates. People leave those gates open.","Last night it knocked."),
+("coast",0,"The Coast That Is Leaving","The cliff loses a few steps every winter. The village has moved back three times, and the church only twice.","The first of the old street’s doors has opened onto nothing."),
+("coast",1,"The Sea Returns What It Is Given","Whatever is thrown from the cliff comes back within the year, cleaned and mended. People are careful what they throw.","Something has come back that nobody here threw."),
+("jungle",0,"The Forest That Takes Things Back","A path left alone for a month is gone, and a house takes three years. Everyone here owns a good knife and few keepsakes.","A clearing has stayed clear for a year, and nobody is cutting it."),
+("jungle",1,"The Trees That Trade","Leave something useful at the roots and find fruit there in the morning. The rate has been fair for as long as anyone knows.","The trees have begun to ask for particular things."),
+("badlands",0,"The Country Everyone Is Passing Through","Nobody’s grandparents were born here. People ask where you are going and have the manners not to ask what you left.","Someone has come to ask what you left, with a list of names."),
+("badlands",1,"The Bones Hold Up the Hills","The red rock lies over something with ribs. Miners hit one from time to time, apologize and dig elsewhere.","One of the ribs has healed around a pickaxe."),
+("lakes",0,"The Drowned Valley","There were farms down there before the dam. In a dry summer the chimneys show, and the families row out to sit on them.","Smoke has been seen from one of the chimneys."),
+("lakes",1,"The Water That Shows the Other Shore","On a still evening the reflection has one house more than the bank has. Its lamp is lit at suppertime.","There was nobody at the window until this week."),
+("springs",0,"The Truce of the Warm Water","No weapons, no titles and no business in the pools. Half the peace treaties in this country were agreed by people without any clothes on.","Someone has been found at the pools with a knife sewn into a towel."),
+("springs",1,"The Water With Moods","The pools run hot when they are pleased. The attendants sing to them, and are strict about who sings.","All of them went cold in the middle of a song."),
+("barrows",0,"The Neighbors Under the Hill","The old dead are spoken of as neighbors, a little deaf and set in their ways. Farmers tell them about the weather.","Diggers from a university have arrived with a permit, and nobody told the neighbors."),
+("barrows",1,"The Kings Who Were Promised a Waking","Each mound holds someone who was told they would be called when needed. They have been very patient about it.","A horn has been found with a fresh mouthpiece."),
 ("any",0,"The Long Border","Nobody agrees on where one country stops and the next begins, and the people in between have done well out of both.","Surveyors have arrived from both sides on the same day."),
 ("any",0,"The Road Older Than the Kingdom","A straight paved road crosses this land and belongs to nobody. It was built for something wider than a cart.","A mile of it has been swept clean overnight."),
 ("any",0,"The Quiet Country","There was a war here, and it is all grown over. Plows still turn up buckles, and no one whistles in the lower fields.","Somebody has mown those fields, very neatly, in the night."),
@@ -342,6 +358,19 @@ PLACES=[dict(zip(LAND,row)) for row in [
 ("steppe salt",0,"The Field of Standing Stones","There are ninety-nine stones around {place}, or a hundred. Counting them is a local sport, and it has ended friendships.","Today everybody counted the same number, and it was a hundred and one."),
 ("crystal",1,"The Library of Light","At {place} the archive is kept in crystal. Hold a piece up to the sun, and somebody long dead explains how to mend a roof.","One piece shows {who}, as they look today."),
 ]]
+
+# Written as if no magic were needed, but too strange for a world without any.
+STRANGE={"The Workshop of Living Things","The City Under Glass","The Village in the Stalks","The House on Long Legs",
+         "You Have Been Here Before","The Map Is a Portrait","The Test That Was Watched","The Fear Has Your Voice",
+         "The Maze of Good Directions","The Prophet of Small Things","Market of Second Chances","A Debt Comes Due",
+         "The Buried Bottle","Frost Out of Season"}
+
+
+def plausible(brief,entry):
+    """Could this happen in the world’s kind of fantasy? Worlds saved earlier keep what they had."""
+    if brief["themes"]["fantasy"] not in ("grounded","low"): return True
+    return not entry.get("odd") and not (brief.get("lore") and entry.get("title") in STRANGE)
+
 
 if __name__=="__main__":
     print({"themes":len(THEMES),"turns":{k:len(v) for k,v in TURNS.items()},"lands":len(LANDS),"places":len(PLACES)})

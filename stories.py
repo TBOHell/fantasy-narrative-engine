@@ -3,11 +3,17 @@ from math import hypot
 from random import Random
 import environments
 import habitats
+import outlands
 import patterns
+import regions
 import terrain
+import wilds
 from naming import tidy
 from composer import record,link
-from semantics import payload
+from repository import encode
+from semantics import check,payload
+
+wilds.TALES.update(regions.TELLS)
 
 # How a regional tale touches the main one.
 BRIDGES=[
@@ -18,6 +24,22 @@ BRIDGES=[
  "It has emptied the only safe road around {crossing}.",
  "Someone from here has been to {lair} and come back. They are not saying so.",
  "What was carried off from here was last seen on its way to {lair}."]
+MORE_BRIDGES=[
+ "Two families from here have moved in with cousins at {home}, and the cousins are being very patient.",
+ "The price of nearly everything at {market} has gone up because of it.",
+ "A cart from here reached {crossing} with no driver and a full load.",
+ "Everyone here has heard about {lair}, and is glad to have something else to worry about.",
+ "The one person who knows the way into {lair} is stuck here until this is settled.",
+ "Letters between here and {home} have been arriving opened.",
+ "A map of {lair} hangs in a kitchen here. The family thinks it is a drawing of a cow.",
+ "Hired hands who should have gone to {lair} came here instead, because the pay was better.",
+ "The quarrel here was a small one until somebody from {market} began to lend money to both sides.",
+ "People here once had the same trouble as {home}, and still have the tools that ended it.",
+ "Whoever gets to {crossing} first will carry the news, and there are two versions of it.",
+ "Nobody here has time to help with {lair}. They might, if somebody helped them first."]
+
+# How often a region’s trouble is a magical one, by the kind of fantasy.
+ODDS={"grounded":0,"low":0,"everyday":.2,"classic":.5,"high":.85}
 
 
 def plan(brief,pins):
@@ -29,20 +51,68 @@ def plan(brief,pins):
     return [main]+[b for b in biomes if b!=main]
 
 
-def generate(doc,brief,pins,wild,tales,settings):
+def chosen(brief,tales):
+    """Which of its many stories each region tells, by the seed. Older worlds have only the one."""
+    if not brief.get("regions"):
+        return {}
+    fantasy=brief["themes"]["fantasy"]
+    result={}
+    for biome in tales:
+        rng=Random("regional:"+brief["seed"]+":"+biome)
+        odd=rng.random()<ODDS[fantasy]
+        result[biome]=rng.choice([t for t in regions.TALES if t["biome"]==biome and bool(t["odd"])==odd])
+    if fantasy=="low" and len(tales)>1:
+        # One real wonder at most, and never at the heart of the main story.
+        rng=Random("wonder:"+brief["seed"])
+        biome=rng.choice(tales[1:])
+        if rng.random()<.6:
+            result[biome]=rng.choice([t for t in regions.TALES if t["biome"]==biome and t["odd"]])
+    for biome,title in brief.get("told",{}).items():
+        result.update({biome:t for t in regions.TALES if biome in result and t["biome"]==biome and t["title"]==title})
+    return result
+
+
+def swap(doc,trace,key):
+    """Tell another story in one region. Its people, its bridge to the main story and the author’s notes stay."""
+    brief=trace["brief"]
+    meta=(trace.get("graph") or {}).get("atlas") or {}
+    t=next((t for t in meta.get("stories",[]) if t["id"]==key),None)
+    check(t and brief.get("regions"),"nothing to swap here")
+    rows={r["record_id"]:r for r in doc["record_snapshot"]}
+    magic=ODDS[brief["themes"]["fantasy"]]>0
+    pool=[e for e in regions.TALES if e["biome"]==t["tale"] and (magic or not e["odd"])]
+    Random(brief["seed"]+key).shuffle(pool)
+    at=[e["title"] for e in pool].index(rows[key]["label"])
+    entry=pool[(at+1)%len(pool)]
+    def put(k,label,**body):
+        rows[k]["label"]=label
+        rows[k]["body_json"]=encode({**payload(rows[k]),**body})
+    put(key,entry["title"],short=entry["short"],story=entry["trouble"],**{k:entry[k] for k in CONTEXT})
+    if t["lair"]:
+        name,story,detail,_=entry["lair"]
+        put(t["lair"],name,story=story,detail=detail,**wilds.body(name))
+        for p,nook in zip([p for p in meta["nooks"] if p["parent"]==t["lair"]],wilds.TALES[name]["nooks"]):
+            put(p["id"],nook["name"],**{k:nook[k] for k in ("story","truth","choice")})
+            p["kind"]=nook["kind"]
+    brief["told"]={**brief.get("told",{}),t["tale"]:entry["title"]}
+    return doc,trace
+
+
+def generate(doc,brief,pins,wild,tales,settings,picks={}):
     rng=Random("tales:"+brief["seed"])
     grounded=brief["themes"]["fantasy"]=="grounded"
-    bridges=rng.sample(BRIDGES,len(BRIDGES))
+    pool=BRIDGES+MORE_BRIDGES if picks else BRIDGES
+    bridges=rng.sample(pool,len(pool))
     out=[]
     for n,biome in enumerate(tales):
-        land=habitats.LAND[biome]
+        land=picks.get(biome) or habitats.LAND[biome]
         places=[p for p in pins if p["biome"]==biome]
         lair=next((w["id"] for w in wild if w.get("tale")==biome),None)
         witness=rng.choice([k for p in places for k in p["cast"]])
         key="story."+biome
         record(doc,key,"type.thread",land["title"],"home",
-               dict(short=land["short"],story=land["trouble"],rumor=grounded,
-                    bridge=bridges[(n-1)%len(bridges)] if n else ""),{"origin":"connections-v1"})
+               dict(short=land["short"],story=land["trouble"],rumor=grounded and not picks,
+                    bridge=bridges[(n-1)%len(bridges)] if n else "",**{k:land[k] for k in CONTEXT if picks}),{"origin":"connections-v1"})
         link(doc,key,"participant",witness)
         if lair:
             link(doc,key,"targets",lair)
@@ -79,6 +149,8 @@ def captions(tales,pins,others,settings):
         points.append((best[1],best[2],.55))
 
 
+# What a story shows besides the trouble itself.
+CONTEXT=("before","daily","talk")
 STEPS=("The first sign","The price","The way through","The source")
 
 
@@ -98,7 +170,7 @@ def overview(doc,meta,web):
         body=payload(rows[t["id"]])
         lair=t["lair"] or t["places"][0]
         trouble=("The story people tell: " if body["rumor"] else "")+body["story"]
-        item=dict(t,title=rows[t["id"]]["label"],short=body["short"],text=trouble,beats=[],land=motifs.land(t["tale"]),turns=motifs.turns(t["id"]))
+        item=dict(t,title=rows[t["id"]]["label"],short=body["short"],text=trouble,beats=[],land=motifs.land(t["tale"]),turns=motifs.turns(t["id"]),life=life(body),swap="before" in body)
         others=[p for p in t["places"] if p!=lair]
         if t["main"]:
             short=body["short"][0].lower()+body["short"][1:]
@@ -130,6 +202,13 @@ def overview(doc,meta,web):
     return result
 
 
+def life(body):
+    """What led to a story and how people live with it, as (title, text). Older worlds have none."""
+    if "before" not in body:
+        return []
+    return [("What came before",body["before"]),("How people live with it",body["daily"]),("What people say"," ".join(body["talk"]))]
+
+
 def outline(tales):
     """The whole narrative as plain paragraphs, for exports and the world page."""
     if not tales:
@@ -149,5 +228,6 @@ def outline(tales):
 
 def more(tale):
     """The land a tale crosses and the turns it could take, as lines of text."""
-    lines=[f'{tale["land"][0]}: {tale["land"][1]} {tale["land"][2]}'] if tale["land"] else []
+    lines=[f"{title}: {text}" for title,text in tale["life"]]
+    lines+=[f'{tale["land"][0]}: {tale["land"][1]} {tale["land"][2]}'] if tale["land"] else []
     return lines+[f"{stage}. {title}: {text} {choice}" for stage,title,text,choice,*_ in tale["turns"]]

@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,patterns,stories,terrain,themes,ties,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,lore,patterns,stories,terrain,themes,ties,world
 import desktop_book
 from desktop_map import Map
 from graph_view import NAMES,graph_text
@@ -741,6 +741,11 @@ class Editor(QMainWindow):
         if tale:
             put(label(p["premise"] if p["main"] else p["text"]))
             put(label(p["text"] if p["main"] else p["bridge"]))
+            if p["swap"]:
+                swap(key)
+            for title,text in p["life"]:
+                put(label(title.upper(),"caption"))
+                put(label(text))
             for n,(place,title,text) in enumerate(p["beats"]):
                 put(label((("I","II","III","IV")[n]+" · " if p["main"] else "")+title.upper(),"caption"))
                 put(label(text))
@@ -794,6 +799,11 @@ class Editor(QMainWindow):
                 put(label("LOCAL PEOPLE","caption"))
                 for person in p["characters"]:
                     put(label(person))
+            for title,text,to in lore.at(self.meta,self.rows,key):
+                put(label(title.upper(),"caption"))
+                put(label(text))
+                if to:
+                    visit(to)
             if self.local[key]:
                 put(label("SITES TO EXPLORE   ❧ = small story","caption"))
                 for site in sorted(self.local[key],key=lambda s:not s.get("aside")):

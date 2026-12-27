@@ -31,8 +31,25 @@ BIOMES={
  "steppe":("Wind steppe","#d8cf82","weave windbreaks from the tall grass","follow the grass knots west of the trail",
            "Find a sheltered place to rest the pack animals",["The grass bends in a single long wave","A strip of red wool snaps in the wind","A dust plume rises behind a distant herd"]),
  "crystal":("Crystal ravines","#94b6d9","tune hollow stones to carry messages","muffle the cart bells in the echoing cuts",
-            "Trace the warning chime to its source",["A clear note answers every footstep","A shard splits the sunlight into seven bands","The walls of the cut hum in the breeze"])
+            "Trace the warning chime to its source",["A clear note answers every footstep","A shard splits the sunlight into seven bands","The walls of the cut hum in the breeze"]),
+ "farmland":("Farmland","#c3cf6f","settle most arguments over a gate","keep to the edge of the standing crop",
+             "Mend the gap in the long hedge before the cows find it",["A cart sheds straw all the way down the lane","Rooks drop into the furrows behind a plow","Somebody shuts a gate and goes back to check it"]),
+ "moor":("High moor","#ab93a8","dry their peat in stacks shaped like small houses","turn back if the next cairn is out of sight",
+         "Set up the fallen cairns on the high path",["Fog slides over the wall and stops in the yard","A curlew calls, and a dog answers it","Peat smoke lies flat along the roofs"]),
+ "coast":("Sea cliffs","#9fbfcb","tar their roofs along with their boats","keep away from the edge after rain",
+          "Find where the cliff path went last winter",["Gulls lift from the roofs all at once","A net is spread across the whole street for mending","Spray comes over the wall and salts the windows"]),
+ "jungle":("Rainforest","#5fa67a","build their floors at the height of the last flood","cut the path again each time they use it",
+           "Clear the vines from the old stair before the rains",["Rain falls for ten minutes, and the whole forest steams","Something heavy moves from tree to tree overhead","A row of shoes hangs upside down to keep the ants out"]),
+ "badlands":("Red badlands","#d18f63","cut their rooms into the shady side of the rock","camp above the line of the last flood",
+             "Find the way around the canyon that fell in",["Dust comes down the street ahead of the coach","A shutter bangs, and everybody looks up","The rocks tick as they cool"]),
+ "lakes":("Lake country","#83acd0","keep a boat where other people keep a cart","ask at the jetty how the wind lies",
+          "Raise the marker posts that the ice pulled down",["Mist stands on the water as high as a door","Oars knock against a jetty in the dark","A fish jumps, and three people turn to look at the place"]),
+ "springs":("Hot springs","#e2b5b4","do their washing, cooking and gossiping at the pools","tap the crust before standing on it",
+            "Trace the pool that has suddenly gone cold",["Steam hides the far side of the street","Wet footprints cross the flagstones and dry as you look","Somebody lowers a basket of eggs into the spring"]),
+ "barrows":("Barrow downs","#b6b893","nod to the mounds as they pass","walk around the mounds and not over them",
+            "Put back the stones the plow turned up",["Skylarks go up from the grass over the old graves","A plow stops, and the driver bends down to look","Chalk dust whitens the boots of everyone on the road"])
 }
+FIRST=list(BIOMES)[:12]   # what worlds made before there were twenty could choose from
 
 BORDERS={
  "engines":"Buried weather engines still hold each district at its last setting. The crews that knew how to change them are gone.",
@@ -48,7 +65,7 @@ def plan(brief,pins,fact):
     cause=data.get("boundary","auto")
     check(mode in MODES and cause in CAUSES,"unknown environment mode")
     rng=Random("environments-v1:"+brief["seed"])
-    pool=list(dict.fromkeys(data.get("biomes",[]))) or list(BIOMES)
+    pool=list(dict.fromkeys(data.get("biomes",[]))) or (list(BIOMES) if brief.get("regions") else FIRST[:])
     check(all(k in BIOMES for k in pool),"unknown environment")
     rng.shuffle(pool)
     main=data.get("landscape","open")
@@ -148,7 +165,15 @@ ICONS={
  "marsh":'<path d="M-6 -9L0 0V-16M0 0L7 -12M-9 2H9" stroke="#58704a" fill="none" stroke-width="2"/>',
  "salt":'<path d="M-11 0L-4 -4 4 -1 11 -5M-4 -4L-6 -10" stroke="#bc9b77" fill="none"/>',
  "steppe":'<path d="M-9 0Q-4 -7 3 -8M-2 0Q3 -6 9 -6" stroke="#96893e" fill="none" stroke-width="2"/>',
- "crystal":'<path d="M0 1L-5 -10 0 -20 4 -12Z M1 1L9 -11 10 -5Z" fill="#d5f4ed" stroke="#496b8d"/>'}
+ "crystal":'<path d="M0 1L-5 -10 0 -20 4 -12Z M1 1L9 -11 10 -5Z" fill="#d5f4ed" stroke="#496b8d"/>',
+ "farmland":'<path d="M-12 2L-4 -8M-6 2L2 -8M0 2L8 -8M6 2L14 -8" stroke="#8c7d2c" stroke-width="2" fill="none"/>',
+ "moor":'<path d="M-11 0Q-7 -9 -3 0M-1 0Q3 -11 7 0" fill="#8d6f8c" stroke="#5f4a62"/>',
+ "coast":'<path d="M-12 -9L2 -9 5 2M-8 -9L-6 2M-2 -9L0 2" stroke="#5f7f8c" stroke-width="2" fill="none"/>',
+ "jungle":'<path d="M0 1V-10M0 -10Q-10 -14 -11 -5M0 -10Q10 -14 11 -5M0 -10Q-5 -19 -10 -14M0 -10Q5 -19 10 -14" stroke="#23613f" stroke-width="2" fill="none"/>',
+ "badlands":'<path d="M-12 1L-9 -10H-1L2 1M4 1L6 -6H11L13 1" fill="#b5653c" stroke="#7b3d22"/>',
+ "lakes":'<ellipse cx="0" cy="-3" rx="11" ry="5" fill="#dcecf7" stroke="#40719c"/>',
+ "springs":'<path d="M-7 0Q-11 -5 -7 -9T-7 -17M0 0Q-4 -5 0 -9T0 -17M7 0Q3 -5 7 -9T7 -17" stroke="#a7656a" stroke-width="2" fill="none"/>',
+ "barrows":'<path d="M-12 1Q0 -15 12 1ZM-3 1V-4H3V1" fill="#8f9468" stroke="#5a5e3a"/>'}
 
 
 def paint(sites,rng):

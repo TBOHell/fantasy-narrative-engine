@@ -8,7 +8,7 @@ import terrain as topo
 import discoveries
 import environments as env
 import gazetteer
-import stories, ties, echoes, events, patterns
+import lore, stories, ties, echoes, events, patterns
 
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
@@ -317,6 +317,7 @@ def tell(doc,meta,tales,web,live):
                  f'transform="translate({t["x"]} {t["y"]})"><title>{escape(t["short"])}</title><text text-anchor="middle">{"★ " if t["main"] else ""}{title}</text></g>')
         text=f'<div hidden class="info minor" data-detail="{t["id"]}"><small>{"The main story" if t["main"] else "Regional story"}</small><h2>{title}</h2>'
         text+=f'<p>{escape(t["text"])}</p>'+(f'<p>{escape(t["bridge"])}</p>' if t.get("bridge") else "")
+        text+="".join(f'<p><b>{escape(name)}</b><br>{escape(line)}</p>' for name,line in t["life"])+(swap(t["id"],live) if t["swap"] else "")
         text+="".join(f'<p><b>{escape(name)}</b><br>{escape(line)} {go(place,web.name(place))}</p>' for place,name,line in t["beats"])
         text+=f'<p>{escape(t["witness_text"])} {go(web.home[t["witness"]],web.name(web.home[t["witness"]]))}</p>'
         if t["land"]:
@@ -407,6 +408,10 @@ def panel(doc,trace,focus=None,live=True):
             region+=f' · {site["elevation"]:,} m'
         html.append(f'<div class="info" data-site="{key}" hidden><small>{site["kind"]}{region}</small><h2>{escape(site["name"])}</h2><div class="why">{escape(site["description"])}</div>')
         html.append(gazetteer.panel(site,live))
+        life=lore.at(atlas,rows,key)
+        if life:
+            html.append('<details class="life" open><summary>Daily life</summary>'+"".join(
+                f'<p><small>{title}</small><br>{escape(text)} {go(to,rows[to]["label"]) if to else ""}</p>' for title,text,to in life)+"</details>")
         if web:
             for t in tales:
                 if key in t["places"]:

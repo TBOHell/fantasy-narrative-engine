@@ -5,7 +5,7 @@ import re
 import terrain as topo
 import waypoints, discoveries
 import districts, wilds, echoes, events, patterns, journal
-import habitats, stories, ties
+import habitats, lore, stories, ties
 import geography
 import environments as env
 import gazetteer
@@ -160,12 +160,14 @@ def generate(doc,brief,rows,fact,anchor):
         hook=rows["thread."+thread]
         goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
              payload(hook)["hook"],"thread."+thread)
+    life=[]
     stops,wild,local,exits,tales,web,nooks,threads,happenings,motifs,sagas=[],[],[],[],[],None,[],[],[],[],[]
     if relief:
         stops=waypoints.generate(doc,brief,pins,roads,relief)
         if fitted:
             order=stories.plan(brief,pins)
-            wild=discoveries.settle(doc,brief,pins,stops,relief,order)
+            picks=stories.chosen(brief,order)
+            wild=discoveries.settle(doc,brief,pins,stops,relief,order,picks)
         else:
             wild=discoveries.scatter(doc,brief,pins,stops,relief)
         if brief.get("districts"):
@@ -174,7 +176,9 @@ def generate(doc,brief,rows,fact,anchor):
         if fitted and brief.get("wilds"):
             nooks=wilds.surround(doc,wild,pins+stops+local,relief)
         if fitted:
-            tales=stories.generate(doc,brief,pins,stops+wild,order,relief)
+            tales=stories.generate(doc,brief,pins,stops+wild,order,relief,picks)
+            if brief.get("lore"):
+                life=lore.generate(doc,brief,pins,[(ids[a],ids[b]) for a,b in (map(int,k.split(".")[-2:]) for k in roads)],tales)
             web=ties.generate(doc,brief,pins,wild,local,tales,rows,fact)
             homes={k:p["id"] for p in pins for k in p["cast"]}
             if brief.get("echoes"):
@@ -186,7 +190,7 @@ def generate(doc,brief,rows,fact,anchor):
             if brief.get("sagas") and happenings:
                 sagas=journal.generate(doc,brief,pins,stops,wild,local,nooks,ties.Web(doc,dict(sites=pins,web=web)),happenings,tales,layout)
         discoveries.pages(doc,stops+wild+local+nooks+tales)
-    return dict(version=6,nooks=nooks,echoes=threads,events=happenings,motifs=motifs,sagas=sagas,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+    return dict(version=6,**({"lore":life} if life else {}),nooks=nooks,echoes=threads,events=happenings,motifs=motifs,sagas=sagas,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
                 opposed=[passage] if tension in ("rivals","war","uneasy") else [])
 
 
