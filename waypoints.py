@@ -1,6 +1,7 @@
 """Small narrative stops attached to both a route and a specific world objective."""
 from random import Random
 from html import escape
+import naming
 import terrain
 from composer import record,link
 
@@ -24,7 +25,7 @@ PREFIX=["Sparrow","Bent","Amber","Nine","Grey","Moss","Last","Fox","Reed","Hollo
 def generate(doc,brief,pins,roads,settings):
     by_id={s["id"]:s for s in pins}
     rng=Random("stops:"+brief["seed"])
-    names=PREFIX.copy()
+    names=(naming.STOP_WORDS if brief.get("plain") else PREFIX).copy()
     rng.shuffle(names)
     out=[]
     _,heights=terrain.grid(settings["seed"],settings["form"],settings["sea"])
@@ -46,6 +47,8 @@ def generate(doc,brief,pins,roads,settings):
         category,story,task=SCENES[v["kind"]]
         key="waypoint."+str(i)
         name=names[i%len(names)]+" "+category
+        if brief.get("plain"):
+            name=f"The {names[i%len(names)]} {naming.STOPS[category]}"
         record(doc,key,"type.location",name,"home",dict(story=story,task=task),{"origin":"connections-v1"})
         link(doc,key,"targets",road)
         link(doc,key,"support",v["id"])

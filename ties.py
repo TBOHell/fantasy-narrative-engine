@@ -6,6 +6,7 @@ links when it is shown, so it always agrees with the graph.
 from collections import defaultdict
 from random import Random
 from composer import record,link
+from naming import tidy
 from semantics import check,payload,roles
 
 DENSITY={"few":"Loose · about 1 per person","normal":"Close · about 2 per person","many":"Tangled · about 3 per person"}
@@ -125,7 +126,7 @@ class Web:
               if e["from_record_id"].startswith("clue.")}
         for key in web.get("clues",[]):
             here,there=ends[key,"support"],ends[key,"targets"]
-            self.clues.append((here,there,payload(self.rows[key])["text"].format(here=self.name(here),there=self.name(there))))
+            self.clues.append((here,there,tidy(payload(self.rows[key])["text"].format(here=self.name(here),there=self.name(there)))))
 
     def name(self,key):
         return self.rows[key]["label"]
@@ -135,14 +136,14 @@ class Web:
         return name[0].lower()+name[1:] if name.startswith("The ") else name
 
     def of(self,person):
-        return f'{self.name(person)} of {self.name(self.home[person])}'
+        return tidy(f'{self.name(person)} of {self.name(self.home[person])}')
 
     def sentence(self,edge,place=None):
         a,kind,b,why=edge
         def who(k):
             return self.name(k) if self.home[k]==place else self.of(k)
         text=KINDS[kind][0].format(a=who(a),b=who(b))
-        return text+(": " if kind in ("kin","rival","owes") else " ")+why+"."
+        return tidy(text+(": " if kind in ("kin","rival","owes") else " ")+why+".")
 
     def around(self,place):
         """Ties of the people who live here, as (sentence, other place)."""
@@ -171,7 +172,7 @@ class Web:
         """Situations that follow from two or more links meeting. Closest to `near` first."""
         found=[]
         def add(title,text,people):
-            found.append((title,text,list(dict.fromkeys(self.home[k] for k in people)),frozenset(people)))
+            found.append((title,tidy(text),list(dict.fromkeys(self.home[k] for k in people)),frozenset(people)))
         by=defaultdict(list)
         for a,kind,b,why in self.edges:
             by[kind].append((a,b,why))

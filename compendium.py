@@ -15,6 +15,7 @@ import themes
 import ties
 import world
 from graph_view import graph_text
+from naming import tidy
 from semantics import payload
 
 STYLE="""
@@ -125,9 +126,9 @@ def build(doc,trace,picture=lambda name:""):
         key=p["id"]
         out.head(level,name(key),key)
         if "path" in p:
-            line=f'{"Sea crossing" if p["elevation"]<=0 else "Wayside stop"} between {name(p["source"])} and {name(p["target"])}'
+            line=f'{"Sea crossing" if p["elevation"]<=0 else "Wayside stop"} between {tidy("at "+name(p["source"]))[3:]} and {tidy("at "+name(p["target"]))[3:]}'
         elif "parent" in p:
-            line=("Small story, " if p.get("aside") else "")+p["kind"]+" near "+name(p["parent"])
+            line=("Small story, " if p.get("aside") else "")+p["kind"]+tidy(" near "+name(p["parent"]))
             line=line[0].upper()+line[1:]
         else:
             line="Independent discovery"

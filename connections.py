@@ -1,6 +1,7 @@
 """Additional local facts with explicit, inspectable dependencies."""
 import chronicle
 import atlas
+import naming
 import themes
 import direction
 from collections import defaultdict
@@ -110,6 +111,8 @@ def enrich(doc, brief, customs):
 
     index = (select("neighbor",NEIGHBORS) + brief.get("market",0)) % len(NEIGHBORS)
     people,place,item,work = NEIGHBORS[index]
+    if brief.get("plain"):
+        place = naming.MARKETS[people]
     for key,kind,label in [("neighbor","community",people),("landing","location",place),
                            ("goods","resource",item)]:
         rows[key] = record(doc,key,"type."+kind,label,"home",origin={"origin":"connections-v1","slot":"market"})
@@ -160,9 +163,9 @@ def connections(doc):
             continue
         v = bindings[key]
         if key.startswith("local.response.") or key in TRADE[2:]:
-            result[key] = f'{label(v["community"])} {v["practice"]}.'
+            result[key] = naming.tidy(f'{label(v["community"])} {v["practice"]}.')
         elif key == "local.route":
-            result[key] = f'The way from {label(v["origin"])} to {label(v["destination"])} opens {v["condition"]}.'
+            result[key] = naming.tidy(f'The way from {label(v["origin"])} to {label(v["destination"])} opens {v["condition"]}.')
         elif key == "local.exchange":
             result[key] = f'{label(v["actor"])} trade with {label(v["partner"]).lower()} for {label(v["resource"])}.'
     result.update(chronicle.render(doc))

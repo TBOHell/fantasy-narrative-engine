@@ -24,7 +24,7 @@ class GazetteerTests(unittest.TestCase):
                 self.assertEqual(seen,set(sites))
                 for site in sites.values():
                     self.assertEqual(len(site["characters"]),5)
-                    self.assertTrue(any(sites[other]["name"] in site["opening"] for other in site["exits"]))
+                    self.assertTrue(any(sites[other]["name"].removeprefix("The ") in site["opening"] for other in site["exits"]))
                 if layout in ("pass","neck"):
                     center=atlas["sites"][4]["id"]
                     seen={atlas["sites"][0]["id"]}

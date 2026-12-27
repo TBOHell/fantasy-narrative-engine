@@ -1,5 +1,6 @@
 """Three communities, a dated public record and separately attributed explanations."""
 import json
+import naming
 import themes
 from composer import link, record
 from repository import encode, resource
@@ -30,7 +31,7 @@ def generate(doc,brief,rows,fact,anchor,select):
                          purpose="trace the descendants of the missing passengers")
     choice = (select("charter",story["reforms"])+brief.get("charter",0)) % len(story["reforms"])
     rule,duty,sowing,delivery = story["reforms"][choice]
-    mill = MILLS[select("mill",MILLS)]
+    mill = (naming.MILLS if brief.get("plain") else MILLS)[select("mill",MILLS)]
     present = 40
     start = 12 + select("first-year",range(10))
 
@@ -46,7 +47,7 @@ def generate(doc,brief,rows,fact,anchor,select):
 
     add("fair.years","time_domain","Fair calendar",body={"mode":"linear","present":present})
     add("mill","location",mill)
-    add("millers","community","The millers of "+mill)
+    add("millers","community","The millers of "+(mill.replace("The ","the ",1) if brief.get("plain") else mill))
     anchor("mill")
     anchor("millers","mill")
     fact("millers","exchanges_with",["local.fair"],actor="folk",partner="millers",
@@ -89,7 +90,7 @@ def render(doc):
     millers = label(trade["partner"]).removeprefix("The ")
     lines = {
         "local.millers":f'{label(trade["actor"])} send {label(trade["resource"])} to the {millers} {trade["condition"]}.',
-        "local.incident":date("local.incident")+f'{event["label"]} at {label("landing")}. {payload(event)["summary"]}',
+        "local.incident":date("local.incident")+f'{event["label"]}{naming.tidy(" at "+label("landing"))}. {payload(event)["summary"]}',
         "local.founding":date("local.founding")+f'The three communities founded the {org["label"]} to {payload(org)["purpose"]}.',
         "local.reform":date("local.reform")+payload(rows["local.reform"])["rule"],
         "local.duty":f'Year {payload(rows["fair.years"])["present"]} · {label(args["local.duty"]["community"])} {args["local.duty"]["practice"]}.'

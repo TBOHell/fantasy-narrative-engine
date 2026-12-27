@@ -4,6 +4,7 @@ from html import escape
 from composer import record,link
 from repository import encode
 from semantics import payload,check
+import naming
 
 COUNT={"one":"One contact per place","three":"Three locals per place","five":"Five locals per place"}
 FIRST="Ari Brin Cali Daro Esme Fenn Grey Hal Ilya Jo Kiri Linn Moss Nell Olen Pip Quin Ren Sela Tavi Una Vale Wren Yara Zev".split()
@@ -35,16 +36,20 @@ def populate(doc,brief,pins,anchor):
     rng=Random("residents:"+brief["seed"])
     names=[a+" "+b for a in FIRST for b in LAST if a!=b]
     rng.shuffle(names)
+    plain=naming.people(rng) if brief.get("plain") else None
     density=brief.get("direction",{}).get("population","one")
     check(density in COUNT,"invalid population")
     origin={"origin":"connections-v1"}
     for i,pin in enumerate(pins):
         pin["cast"]=[]
         jobs=[SCENES[pin["kind"]][0]]+rng.sample(TRADES,4)
+        if plain and "biome" in pin:
+            local=[t for t in naming.LANDS[pin["biome"]][1] if t!=jobs[0]]
+            jobs[1:]=rng.sample(local,3)+jobs[1:2]
         wants=rng.sample(WANTS,5)
         for j in range({"one":1,"three":3,"five":5}[density]):
             key=f"resident.{i}.{j}"
-            record(doc,key,"type.being",names.pop(),"home",dict(trade=jobs[j],desire=wants[j]),origin)
+            record(doc,key,"type.being",plain(jobs[j]) if plain else names.pop(),"home",dict(trade=jobs[j],desire=wants[j]),origin)
             anchor(key,pin["id"])
             pin["cast"].append(key)
         page=f"page.{i}"
@@ -58,7 +63,7 @@ def describe(rows,sites,layout,fitted=False):
         if "cast" not in s:
             continue
         chars=[rows[k] for k in s["cast"]]
-        s["characters"]=[f'{r["label"]}, {payload(r)["trade"]}, {payload(r)["desire"]}.' for r in chars]
+        s["characters"]=[r["label"]+("" if payload(r)["trade"] in r["label"] else ", "+payload(r)["trade"]+",")+" "+payload(r)["desire"]+"." for r in chars]
         dest=sites[s["exits"][0]]
         first=chars[0]["label"]
         other=rows[dest["cast"][0]]["label"]
@@ -66,7 +71,7 @@ def describe(rows,sites,layout,fitted=False):
         if s["kind"]=="Crossing":
             opening="Both ends of the crossing are blocked before noon." if fitted and layout=="pass" else OPENINGS[layout]
             scene=opening+" "+scene
-        s["opening"]=scene
+        s["opening"]=naming.tidy(scene)
         s["author"]=payload(rows[s["page"]])
 
 

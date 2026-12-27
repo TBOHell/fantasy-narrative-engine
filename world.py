@@ -45,7 +45,7 @@ def create_brief(seed, mode, title, people, godless=False, controls=None, **pref
             slots.append("weather")
     if preferences.get("fantasy")=="grounded":
         settings["price"]="open"
-    return dict(sagas=True,motifs=True,wilds=True,echoes=True,events=True,sidestories=True,habitats=True,districts=True,topography=True,environments=True,atlas=True,direction=settings,seed=seed,mode=mode,title=title,people=people,godless=bool(godless),
+    return dict(plain=True,sagas=True,motifs=True,wilds=True,echoes=True,events=True,sidestories=True,habitats=True,districts=True,topography=True,environments=True,atlas=True,direction=settings,seed=seed,mode=mode,title=title,people=people,godless=bool(godless),
                 themes=themes.normalize(preferences),connections=1,chronicle=mode=="woven",turns={k:0 for k in slots},locked=[k for k in slots if k in settings.get("picks",{})])
 
 
@@ -92,7 +92,7 @@ def build(base, brief):
         task("maker","divinity.attributed_creator",structure="gen.ruin.ruin",candidate="candidate",
              attribution="The ferry keepers")
     if "gift" in values:
-        task("gift","power.indifferent_colossus",name="Orr of the Long Sleep",capacity=values["gift"])
+        task("gift","power.indifferent_colossus",name="The Long Sleeper" if brief.get("plain") else "Orr of the Long Sleep",capacity=values["gift"])
         task("craft","magic.restricted_technique",actor="folk",technique="art",condition=values["craft"])
     task("view","narrative.quiet_observation",subject="realm")
     result = compose(doc,"home",tasks,brief["seed"],grants)

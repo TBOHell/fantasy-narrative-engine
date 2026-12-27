@@ -9,6 +9,7 @@ import habitats, stories, ties
 import geography
 import environments as env
 import gazetteer
+import naming
 from composer import record,link
 from semantics import roles, payload, check
 
@@ -42,6 +43,8 @@ def generate(doc,brief,rows,fact,anchor):
         return key
 
     scout = entity("atlas.guide","being",rng.choice(["Ira Reed","Senn Vale","Orla Finch","Kes of the Narrows"]))
+    if brief.get("plain"):
+        rows[scout]["label"]=Random("guide:"+brief["seed"]).choice(naming.GUIDES)
     pins = []
     terrain = data.get("landscape","open")
     layout=data.get("layout","auto")
@@ -194,6 +197,13 @@ def christen(rows,pins,layout,brief):
     for i,p in enumerate(pins):
         land=habitats.LAND[p["biome"]]
         row=rows[p["id"]]
+        if brief.get("plain"):
+            if i==6 and "local.fall" in rows:
+                row["label"]=naming.FALLS[payload(rows["local.fall"])["cause"]]
+            elif p["id"].startswith("atlas.site."):
+                row["label"]=naming.settlement(p["kind"],p["biome"],layout,taken,rng)
+            taken.add(row["label"])
+            continue
         if not p["id"].startswith("atlas.site.") or i==6 and "local.fall" in rows:
             continue
         if i==4 and layout in ("pass","plain"):
@@ -247,7 +257,7 @@ def resolve(doc,atlas):
             elif "value" in v:
                 context=v["value"]
         sites[site]["goals"].append(dict(id=key,owner=owner,title=goal["label"],reason=reason,
-                                        context=context,status=payload(goal)["status"]))
+                                        context=naming.tidy(context),status=payload(goal)["status"]))
     goals={g["id"]:g for s in sites.values() for g in s["goals"]}
     for key,g in goals.items():
         g["related"]=[]
@@ -275,7 +285,7 @@ def resolve(doc,atlas):
         "Sanctuary": "A waystation for travelers beyond the settled roads."
     }
     for site in sites.values():
-        site["description"]=descriptions[site["kind"]]
+        site["description"]=naming.tidy(descriptions[site["kind"]])
     gazetteer.describe(rows,sites,atlas.get("layout","plain"),bool(atlas.get("stories")))
     env.describe(sites,rows)
     return sites,groups

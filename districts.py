@@ -5,6 +5,7 @@ from functools import lru_cache
 from composer import record,link
 from semantics import check,payload
 import habitats
+import naming
 import sidestories
 import terrain
 
@@ -117,11 +118,16 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
             fresh[p["biome"]]=([s for s in land["sites"] if magic or s[1] not in habitats.UNCANNY],[land["cave"]])
             Random("sites:"+brief["seed"]+p["biome"]).shuffle(fresh[p["biome"]][0])
     pile=sidestories.Pile(brief["seed"],magic,brief["godless"]) if fitted and brief.get("sidestories") else None
-    seen=set()
+    seen,spent=set(),set()
     for i,p in enumerate(pins):
         rng=Random("district-v1:"+brief["seed"]+":"+p["id"])
         positions=locations[i]
         roots=rng.sample(ROOTS,n)
+        if brief.get("plain"):
+            words=list(dict.fromkeys([*naming.SIDES,*(naming.LANDS[p["biome"]][0] if "biome" in p else [])]))
+            rng.shuffle(words)
+            roots=["The "+w for w in sorted(words,key=lambda w:w in spent)[:n]]
+            spent.update(r[4:] for r in roots[1:3])
         kind,name,story,task=SIGNATURE[p["kind"]]
         cave,cave_story,rooms,cave_task=rng.choice(CAVES)
         shrine,shrine_story,shrine_task=rng.choice(SHRINES)
@@ -130,7 +136,7 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
             shrine_task="Match a newly left token to its twin in the shrine register."
         options=[(kind,name,story,task,""),
                  ("cave",roots[1]+" "+cave,cave_story,cave_task,rooms),
-                 ("shrine","Shrine of the "+roots[2]+" "+shrine,shrine_story,shrine_task,"")]
+                 ("shrine",roots[2]+(" "+shrine if magic else "")+" Shrine" if brief.get("plain") else "Shrine of the "+roots[2]+" "+shrine,shrine_story,shrine_task,"")]
         for j,(k,label,story,task) in enumerate(rng.sample(EXTRA,n-3),3):
             options.append((k,roots[j]+" "+label,story,task,""))
         tales={}
@@ -148,6 +154,8 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
             for slot in regional:
                 if own:
                     options[slot]=(*own.pop(),"")
+                    if brief.get("plain") and not options[slot][1].startswith(("The ","A ")):
+                        options[slot]=(options[slot][0],"The "+options[slot][1],*options[slot][2:])
                     open_slots.remove(slot)
             if pile:
                 # A small story takes every slot that would otherwise repeat a common site.
@@ -226,7 +234,7 @@ def aside(p,rows):
     """A small story after its hook: who asks, then the parts that are kept back until asked for."""
     if not p.get("aside"):
         return [],[]
-    parts=sidestories.lines(payload(rows[p["id"]]),rows[p["contact"]]["label"])
+    parts=[(a,naming.tidy(b)) for a,b in sidestories.lines(payload(rows[p["id"]]),rows[p["contact"]]["label"])]
     return parts[:1],parts[1:]
 
 

@@ -454,7 +454,7 @@ class Journal:
             deed.update(kind="place",people=[contact] if contact in self.web.home else [],places=[key])
         else:
             place,title,text=self.tales[0]["beats"][int(choice)-1]
-            who=[p for p in self.web.home if self.name(p) in text]
+            who=[p for p in self.web.home if self.name(p).removeprefix("The ") in text]
             deed.update(id=key+":"+choice,kind="main",title=title,text=text,people=who[:1],places=[place])
         if deed:
             self.deeds[deed["id"]]=deed

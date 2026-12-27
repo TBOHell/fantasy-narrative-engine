@@ -5,6 +5,7 @@ import environments
 import habitats
 import patterns
 import terrain
+from naming import tidy
 from composer import record,link
 from semantics import payload
 
@@ -116,6 +117,10 @@ def overview(doc,meta,web):
                 item["beats"].append((others[0],"Where it is felt",", ".join(name(p) for p in others)+"."))
             item["beats"].append((lair,"Where it comes from",name(lair)+"."))
         item["witness_text"]=f'{web.of(t["witness"])} has seen it up close.'
+        for field in ("premise","bridge"):
+            if field in item:
+                item[field]=tidy(item[field])
+        item["beats"]=[(place,step,tidy(text)) for place,step,text in item["beats"]]
         result.append(item)
     item=result[0]
     item["lines"]=[f"{n}. {title}: {text}" for n,(_,title,text) in zip(("I","II","III","IV"),item["beats"])]
