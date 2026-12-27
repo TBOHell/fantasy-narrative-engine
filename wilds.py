@@ -516,7 +516,7 @@ TALES={
  "Take the mare to the grave, with the thousand horses behind her.",
  "Someone who has broken a promise and stayed away out of shame.",
  ("shrine","The Rider’s Mound","A low mound has a bridle laid on it. The bridle has never rusted.","He asked to be buried facing the grass. The family thought that he was sorry for a horse, and were kind about it.","Have the grandmother tell the story properly this time."),
- ("camp","The Empty Corrals","Camp after camp has open gates and no horses. A row of saddles hangs on a rail.","Most of the stolen horses pushed the gates open themselves. The owners have started to admit it to one another.","Ask which of them ever came back, and why.")),
+ ("camp","The Empty Corrals","Camp after camp has open gates and no horses. A row of saddles hangs on a rail.","Most of the stolen horses pushed the gates open themselves. The owners have started to admit it to one another.","Ask which of the horses ever came back, and why.")),
 "The Ghost Drovers":tell(
  "A brander named Sorley has a hot iron and a conscience. The crest that he has been told to use is his old regiment’s.",
  "There is no army yet. A general who was dismissed is collecting horses so that somebody will have to give him one. Sorley once followed him gladly.",
@@ -527,11 +527,11 @@ TALES={
  ("camp","The Branding Fire","Irons lean in the coals. One has been bent into a shape that is not a letter in any language.","Sorley has been marking the horses with it. It means nothing, and it cannot be altered into a crest.","Hold the next horse.")),
 "The Hollow Stag":tell(
  "The hunter Maren had it in her sights and saw her own summer camp through its ribs, with the fire still lit.",
- "The meadow inside is the last place where it was safe. It carries it about. The light is a campfire that somebody left burning, and it is keeping it in for them.",
+ "The meadow inside is the last place where it was safe. It carries it about. The light is a campfire that somebody left burning, and the stag is keeping it lit for them.",
  "Reach in and put out the fire. It is dangerous, and it has been waiting to be told that it can stop.",
  "Climb through and finish the evening. Maren remembers how it ended.",
  "Someone who keeps going back to one night.",
- ("camp","The Same Camp, Now","A ring of old fire stones lies in the grass, with a tin cup trodden flat.","They left in the middle of supper after a quarrel. One brother did not come home. Through the stag’s ribs he is still laughing.","Put the stones back in a ring, and light it."),
+ ("camp","The Same Camp, Now","A ring of old fire stones lies in the grass, with a tin cup trodden flat.","They left in the middle of supper after a quarrel. One brother did not come home. Through the stag’s ribs he is still laughing.","Light a fire in the ring, and put the cup beside it."),
  ("den","The Bed of Grass","The grass is flattened in the shape of a large animal. Within the shape it is summer.","It is the only time the stag puts the lantern down. Mice have found out, and have moved in for the winter.","Lie down at the edge, for an hour at most.")),
 "The Lying Milestone":tell(
  "A courier called Bas has read it every day for a year. It has gone down by one each time, and tomorrow it will say nothing.",
@@ -540,7 +540,7 @@ TALES={
  "Read your own number first.",
  "Someone who is always busy on the way to somewhere else.",
  ("ruin","The Honest Milestone","An ordinary stone lies in the ditch. It says seven miles, and it is seven miles.","The road menders threw it away because everybody preferred the other. People stop to argue with a liar.","Set it up again, facing the first."),
- ("camp","The Turning Place","Wheel marks loop off the road beside the stone and go back the way they came. There are a great many of them.","Not all of them were giving up. A woman who sells tea here says that most of them were crying, and that some were laughing.","Have some tea before you choose.")),
+ ("camp","The Turning Place","Wheel marks loop off the road beside the stone and go back the way they came. There are a great many of them.","Not everyone who turned back was giving up. A woman who sells tea here says that most of them were crying, and that some were laughing.","Have some tea before you choose.")),
 "The Empty Saddle":tell(
  "Nadia is a cavalry singer with no cavalry. The pony knows her voice, and she has been hiding from it behind a wagon.",
  "Its rider was her friend. He was thrown on the day she sang the charge too early. The pony has been letting people approach in the hope of hearing the song sung right.",
@@ -588,8 +588,8 @@ TALES={
  "Walk around it. You will know what it saw in about one moment.",
  "Stand quite still together until it raises its sword again.",
  "Someone who would do better to hesitate.",
- ("ruin","The Fallen Path","The way down from the shard has gone over the edge, quite recently. The dust is still settling.","It would have been there when she reached it. The reflection had no other way to say so.","Go back and bow to it."),
- ("camp","The Mirror Seller’s Rest","A pedlar’s pack lies open, full of small mirrors, all of them turned face down.","He chipped a few from the back of the shard. In each one you look away a moment before you do. He cannot bring himself to sell them to people in love.","Buy the lot, and bury them.")),
+ ("ruin","The Fallen Path","The way down from the shard has gone over the edge, quite recently. The dust is still settling.","She would have been on it when it fell. The reflection had no other way to say so.","Go back and bow to it."),
+ ("camp","The Mirror Seller’s Rest","A peddler’s pack lies open, full of small mirrors, all of them turned face down.","He chipped a few from the back of the shard. In each one your reflection looks away a moment before you do. He cannot bring himself to sell them to people in love.","Buy the lot, and bury them.")),
 "The Absent Choir":tell(
  "The quarryman Hob whispers to the cliff on Sundays. The seats are empty, and he says that they were not always.",
  "The choir left when the quarry owner forbade singing at work. They thought that Hob had told on them. He had. He was sixteen and was offered his father’s job back.",
@@ -605,7 +605,7 @@ TALES={
  "Whisper it to the oldest miner, and watch twelve men lose their appetites at once.",
  "Someone who looks after everybody and lets it be thought easy.",
  ("den","The Hen Ledge","A single hen sits on a ledge that no hen could have reached. She has a very superior view.","She was carried up by the youngest miner, who had counted the eggs last year and could not think how to bring it up.","Look under the hen."),
- ("mine","The Closed Shaft","A shaft has been filled to the top with stone, by hand. Twelve pairs of gloves are laid on it, worn through.","They dug for five days after they had been told to stop. The gloves are left here because none of them could close their hands to put them away.","Leave them as they are, and tell Zenobia that they are here.")),
+ ("mine","The Closed Shaft","A shaft has been filled to the top with stone, by hand. Twelve pairs of gloves are laid on it, worn through.","They dug for five days after they had been told to stop. The gloves are left here because none of them could close their hands to put them away.","Leave the gloves as they are, and tell Zenobia about them.")),
 # Anywhere
 "The Upside Well":tell(
  "The well keeper, Maud, has lowered her bucket upward on a kite string. Something has tied a knot in it.",
@@ -630,10 +630,10 @@ TALES={
  "Leave him under the wing for the afternoon. He has not been fussed over since he was small.",
  "Someone who is gruff because nobody has been gentle.",
  ("den","The Worm Garden","A bed of rich black earth has been dug over in neat rows by something with claws.","The smallest drake gardens. It is not much good at flying and has been told that this is just as important. It has begun to believe it.","Ask to be shown around."),
- ("shrine","The Named Skulls","A row of skulls on a dry ledge are facing the sunrise. Each has a pebble in front of it.","These are the ones who remembered their names. The drakes cannot read, so the pebbles are all the same, and they are sorry about it.","Write the names. A parent will sneeze them for you.")),
+ ("shrine","The Named Skulls","A row of skulls on a dry ledge is facing the sunrise. Each has a pebble in front of it.","These are the ones who remembered their names. The drakes cannot read, so the pebbles are all the same, and they are sorry about it.","Write the names. A parent will sneeze them for you.")),
 "The Molt":tell(
  "The small creature inside is called Tock. It answers the door in a deep voice that it has clearly practiced.",
- "The monster is alive and comes past at each new moon. It knows about the lodger. It sheds on purpose now, near by, and in larger sizes.",
+ "The monster is alive and comes past at each new moon. It knows about the lodger. It sheds on purpose now, nearby, and in larger sizes.",
  "Tell Tock that it can use its own voice.",
  "Ask the monster in. It will not fit, and it has been hoping.",
  "Someone who hides inside a bigger person’s reputation.",
