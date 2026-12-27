@@ -4,6 +4,7 @@ import randomize
 import cartography
 import compendium
 import patterns
+import journal
 import gazetteer
 import atlas
 import themes
@@ -88,6 +89,9 @@ class Studio:
             return doc,trace
         if action.startswith("swap."):
             return patterns.swap(doc,trace,action.removeprefix("swap."))
+        if action.startswith("play:"):
+            _,key,choice=action.split(":")
+            return journal.play(doc,trace,key,choice)
         if action == "save":
             project_id = doc["project"]
             if doc["revision"] == "preview":

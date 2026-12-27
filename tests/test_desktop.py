@@ -27,6 +27,44 @@ class DesktopTests(unittest.TestCase):
         self.editor.dirty=False
         self.editor.close()
 
+    def test_one_long_story_from_start_to_end(self):
+        """Play it with the buttons on the screen, save, and open it again."""
+        from desktop import QPushButton
+        e=self.editor
+        key=next(k for k in e.journal.sagas if e.journal.status(k)=="open")
+        e.show_saga(key)
+        for _ in range(200):
+            if e.journal.status(key)=="done":
+                break
+            j=e.journal
+            target,at=key,e.saga_info
+            if j.blocked(key):
+                item=j.blocked(key)[-1][1]
+                e.open_item(item)
+                target,at=item,(e.event_info if item in e.book.events else e.info)
+            if not j.choices(target):
+                self.fail(f"{target} cannot be settled")
+            said="".join(j.choices(target)[0][1].split())
+            box=[at.itemAt(n).widget() for n in range(at.count()) if at.itemAt(n).widget()]
+            buttons=[w for w in box if isinstance(w,QPushButton) and "".join(w.text().split()).removeprefix("Done:")==said]
+            self.assertEqual(len(buttons),1,said)
+            buttons[0].click()
+            self.app.processEvents()
+            if target!=key:
+                e.show_saga(key)
+        self.assertEqual(e.journal.status(key),"done")
+        self.assertEqual(e.right.currentIndex(),4)
+        end=e.journal.deeds[key]["text"]
+        self.assertTrue(e.journal.grew(key))
+        self.assertIn(end,e.overview.toPlainText())
+        e.save()
+        self.assertEqual(e.right.currentIndex(),4)
+        project=e.doc["project"]
+        e.set_world(*e.engine.action(dict(token=e.engine.token,action="open",project=project)),saved=True)
+        self.assertEqual(e.journal.deeds[key]["text"],end)
+        e.settle(key,"back")
+        self.assertNotIn(key,e.journal.deeds)
+
     def test_writing_terrain_progress(self):
         e=self.editor
         self.assertEqual(len(e.meta["wild"]),7)

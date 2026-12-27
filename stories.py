@@ -78,6 +78,9 @@ def captions(tales,pins,others,settings):
         points.append((best[1],best[2],.55))
 
 
+STEPS=("The first sign","The price","The way through","The source")
+
+
 def overview(doc,meta,web):
     """Render every tale from live records: names stay right after a reroll."""
     rows=web.rows
@@ -103,10 +106,10 @@ def overview(doc,meta,web):
             low=next(p for p in meta["sites"] if p["id"]==market)["cast"][0]
             first=next(p for p in meta["sites"] if p["id"]==home)["cast"][0]
             item["beats"]=[
-                (home,"The first sign",f'{name(first)} brings the news to {name(home)}: {body["short"][0].lower()+body["short"][1:]}. {folk[0].upper()+folk[1:]} have supplies for one season.'),
-                (market,"The price",f'At {name(market)} {neighbor} stop selling {goods} on credit. {name(low)} knows more than the price list says.'),
-                (crossing,"The way through",f'{name("atlas.guide")} will take a party by way of {name(crossing)}, on one condition: nobody goes back alone.'),
-                (end,"The source",f'{name(end)}. '+(payload(rows[end]).get("detail") or "Whatever is there has been expecting someone."))]
+                (home,STEPS[0],f'{name(first)} brings the news to {name(home)}: {body["short"][0].lower()+body["short"][1:]}. {folk[0].upper()+folk[1:]} have supplies for one season.'),
+                (market,STEPS[1],f'At {name(market)} {neighbor} stop selling {goods} on credit. {name(low)} knows more than the price list says.'),
+                (crossing,STEPS[2],f'{name("atlas.guide")} will take a party by way of {name(crossing)}, on one condition: nobody goes back alone.'),
+                (end,STEPS[3],f'{name(end)}. '+(payload(rows[end]).get("detail") or "Whatever is there has been expecting someone."))]
         else:
             item["bridge"]=body["bridge"].format(home=name(home),market=name(market),crossing=name(crossing),lair=name(end))
             if others:

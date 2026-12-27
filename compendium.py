@@ -8,6 +8,7 @@ import districts
 import echoes
 import environments
 import events
+import journal
 import patterns
 import stories
 import themes
@@ -168,6 +169,33 @@ def build(doc,trace,picture=lambda name:""):
             for p in t.get("plots",[]):
                 out.titled(p["title"],p["text"])
             writing(t)
+    if meta.get("sagas"):
+        saga=journal.Journal(doc,meta,web,book,tales)
+        if saga.deeds:
+            out.head(1,"What has happened")
+            out.list(saga.told(),ordered=True)
+            if saga.news:
+                out.label("Meanwhile")
+                out.list([n["text"] for n in saga.news])
+        waiting=[k for k in saga.grown if saga.status(k)=="open"]
+        if waiting:
+            out.head(2,"What has grown out of it")
+        for k in waiting:
+            out.titled(saga.title(k),saga.tell(k)["text"])
+        out.head(1,"Long stories")
+        out.say("Each has several steps and several endings. Some are closed at first, and some follow another.",note=True)
+        for k in saga.sagas:
+            t=saga.everything(k)
+            out.head(2,t["title"],k)
+            out.say(t["cause"],note=True)
+            out.say(t["hook"])
+            for n,place,text,choices,lock in t["steps"]:
+                out.titled(f"{n}. {name(place)}",text)
+                out.say("Closed at first. "+lock if lock else "",note=True)
+                out.list(choices)
+            out.label("Endings")
+            for title,text in t["ends"]:
+                out.titled(title,text)
     if meta:
         out.head(1,"The maps")
         out.head(2,"The whole world")

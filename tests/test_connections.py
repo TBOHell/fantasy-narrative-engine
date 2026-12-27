@@ -119,4 +119,4 @@ class ConnectionsTests(unittest.TestCase):
                 for a,b in edges:
                     if a in seen or b in seen:
                         seen.update([a,b])
-            self.assertEqual(seen,{r["record_id"] for r in doc["record_snapshot"] if r["kind"]!="scope"})
+            self.assertEqual(seen,{r["record_id"] for r in doc["record_snapshot"] if r["kind"]!="scope"}-{"progress"})

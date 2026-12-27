@@ -1,6 +1,6 @@
 """Independent author controls for premise, society and narrative threads."""
 from html import escape
-import terrain, discoveries, districts, ties, echoes, events, patterns
+import terrain, discoveries, districts, ties, echoes, events, patterns, journal
 from atlas import SCALES
 import environments as env
 from geography import LAYOUTS
@@ -75,7 +75,7 @@ AXES["landscape"]=("Home environment",{key:(b[0],b[2]) for key,b in env.BIOMES.i
 
 def preferences(form, options):
     result = {k:form[k] for k in AXES if k!="era" and k in form}
-    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal"),("ties","normal"),("echoes","each"),("events","five"),("motifs","normal"),("theme","open")):
+    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal"),("ties","normal"),("echoes","each"),("events","five"),("motifs","normal"),("sagas","normal"),("pace","still"),("theme","open")):
         result[field]=form.get(field,default)
     result["diversity"]=form.get("diversity","regional")
     result["boundary"]=form.get("boundary","auto")
@@ -123,6 +123,8 @@ def fields(brief,options,names):
     topo+=select("ties","Relationships",ties.DENSITY,d.get("ties","normal"))
     topo+=select("echoes","Links between small places",echoes.DENSITY,d.get("echoes","each"))
     topo+=select("events","Events",events.DENSITY,d.get("events","five"))
+    topo+=select("sagas","Long stories",journal.DENSITY,d.get("sagas","normal"))
+    topo+=select("pace","How long stories affect each other",journal.PACE,d.get("pace","still"))
     topo+=select("motifs","Themes and story turns",patterns.DENSITY,d.get("motifs","normal"))
     topo+=select("theme","Main theme",patterns.CHOICES,d.get("theme","open"))
     html=select("layout","Map layout",LAYOUTS,d.get("layout","auto"))+select("scale","Map size",SCALES,d.get("scale","region"))+topo+env_fields+select("population","Population",COUNT,d.get("population","one"))+'<details open><summary>Story themes · mix freely</summary><div class="threads">'

@@ -3,6 +3,7 @@ import argparse
 import json
 import secrets
 import sys
+import textwrap
 from pathlib import Path
 from random import SystemRandom
 
@@ -15,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,patterns,stories,terrain,themes,ties,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,patterns,stories,terrain,themes,ties,world
 import desktop_book
 from desktop_map import Map
 from graph_view import NAMES,graph_text
@@ -100,6 +101,8 @@ class Settings(QWidget):
             ("ties","Relationships",ties.DENSITY),
             ("echoes","Links between small places",echoes.DENSITY),
             ("events","Events",events.DENSITY),
+            ("sagas","Long stories",journal.DENSITY),
+            ("pace","How long stories affect each other",journal.PACE),
             ("motifs","Themes and story turns",patterns.DENSITY),
             ("theme","Main theme",patterns.CHOICES),
             ("diversity","Environment variety",environments.MODES),
@@ -185,7 +188,7 @@ class Settings(QWidget):
 
     def load(self,b):
         data=b.get("direction",{})
-        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal",echoes="each",events="five",motifs="normal",theme="open")
+        d=dict(formation="random",density="dense",layout="auto",scale="region",diversity="regional",discoveries="normal",ties="normal",echoes="each",events="five",sagas="normal",pace="still",motifs="normal",theme="open")
         d.update({**b,**data,**b.get("themes",{}),**{"pick_"+k:v for k,v in data.get("picks",{}).items()}})
         for k,w in self.fields.items():
             if isinstance(w,QComboBox):
@@ -313,6 +316,18 @@ class Editor(QMainWindow):
         self.event_scroll=scroll(self.event_page)
         p.addWidget(self.event_scroll)
         self.right.addTab(panel,"Events")
+        panel,p=column()
+        self.saga_combo=QComboBox()
+        self.saga_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.saga_combo.currentIndexChanged.connect(lambda i:self.show_saga(self.saga_combo.itemData(i)) if i>=0 else None)
+        p.addWidget(self.saga_combo)
+        self.saga_page=QWidget()
+        self.saga_info=QVBoxLayout(self.saga_page)
+        self.saga_info.setContentsMargins(1,4,4,8)
+        self.saga_info.setSpacing(11)
+        self.saga_scroll=scroll(self.saga_page)
+        p.addWidget(self.saga_scroll)
+        self.right.addTab(panel,"Stories")
         self.statusBar().showMessage("Preparing the atlas…")
         self.settings.load(world.create_brief("reed","woven","The Hollow Sea","The coast dwellers",controls={"formation":"mainland","density":"dense","scale":"region","population":"three"}))
         self.generate()
@@ -415,6 +430,7 @@ class Editor(QMainWindow):
         self.web=ties.Web(doc,self.meta) if self.meta.get("web") else None
         self.book=events.Book(self.rows,self.meta,self.web) if self.meta.get("events") else None
         self.tales=stories.overview(doc,self.meta,self.web) if self.web else []
+        self.journal=journal.Journal(doc,self.meta,self.web,self.book,self.tales) if self.meta.get("sagas") else None
         self.premise.setVisible(bool(self.tales))
         self.key.setVisible(bool(self.web))
         self.premise.setText(self.tales[0]["title"]+" — "+self.tales[0]["premise"]+"".join("  Theme: "+t["title"]+"." for t in self.tales[0]["themes"][:1]) if self.tales else "")
@@ -451,6 +467,9 @@ class Editor(QMainWindow):
         self.clear(self.event_info)
         self.event_info.addWidget(label("Choose an event to see its three places on the map."))
         self.event_info.addStretch()
+        self.right.setTabEnabled(4,bool(self.journal))
+        if self.journal:
+            self.list_sagas()
         self.redraw()
         previous_tab=self.right.currentIndex()
         self.right.setTabEnabled(0,bool(self.pages))
@@ -467,6 +486,8 @@ class Editor(QMainWindow):
             lines.extend(self.web.sentence(e) for e in self.web.edges)
             lines.append("CLUES")
             lines.extend(c[2] for c in self.web.clues)
+        if self.journal and self.journal.deeds:
+            lines.extend(["WHAT HAS HAPPENED",*self.journal.told()])
         small=districts.small_stories(self.rows,self.meta)
         if small:
             lines.extend(["SMALL STORIES",*small])
@@ -539,6 +560,7 @@ class Editor(QMainWindow):
                 visit(home)
         for widget in self.folded(t["kept"]):
             put(widget)
+        self.outcome(put,key)
         if t["follows"]:
             put(label("WHAT COULD FOLLOW","caption"))
         for after,text in t["follows"]:
@@ -548,6 +570,132 @@ class Editor(QMainWindow):
         self.event_scroll.verticalScrollBar().setValue(0)
         self.right.setCurrentIndex(3)
         self.canvas.follow(self.book.events[key]["places"])
+
+    def list_sagas(self):
+        """The front page of the Stories tab, and the list above it."""
+        j=self.journal
+        marks=dict(open="○",begun="◐",closed="🔒",unseen="…",done="●")
+        self.saga_combo.blockSignals(True)
+        self.saga_combo.clear()
+        self.saga_combo.addItem("All long stories","")
+        self.clear(self.saga_info)
+        put=self.saga_info.addWidget
+        put(label("Stories in several steps","heading"))
+        put(label("Your choices are remembered. They open other stories, and new stories grow out of them."))
+        self.meanwhile(put,j.meanwhile())
+        for title,keys in j.listing():
+            put(label(title.upper(),"caption"))
+            for k in keys:
+                name=marks[j.status(k)]+"  "+j.title(k)
+                self.saga_combo.addItem(name,k)
+                put(self.option(name+"  →",lambda k=k:self.show_saga(k)))
+        self.saga_combo.setCurrentIndex(0)
+        self.saga_combo.blockSignals(False)
+        self.saga_info.addStretch()
+
+    def meanwhile(self,put,news):
+        """What the world did by itself."""
+        if news:
+            put(label("MEANWHILE","caption"))
+        for n in news:
+            put(label(n["text"]))
+            put(self.option(self.journal.title(n["id"])+"  →",lambda k=n["id"]:self.open_item(k)))
+
+    def option(self,text,fn):
+        """A button that can hold a whole sentence."""
+        b=button("\n".join(textwrap.wrap(text,42)),fn)
+        b.setStyleSheet("text-align:left")
+        return b
+
+    def open_item(self,key):
+        """Go to whatever this is: a long story, an event or a place."""
+        if key in self.journal.sagas or key in self.journal.grown:
+            self.show_saga(key)
+        elif self.book and key in self.book.events:
+            self.show_event(key)
+        else:
+            self.right.setCurrentIndex(0)
+            self.select(key)
+
+    def settle(self,key,choice):
+        self.reroll(f"play:{key}:{choice}")
+        gone=key.startswith("grown.") and key not in self.journal.grown
+        self.open_item(next(iter(self.pages)) if gone else key)
+
+    def outcome(self,put,key):
+        """What can be chosen here, what came of it, and where that leads."""
+        j=self.journal
+        if not j:
+            return
+        choices=j.choices(key)
+        deeds=[d for k,d in j.deeds.items() if k.split(":")[0]==key]
+        long=key in j.sagas or key in j.grown
+        main=key.startswith("story.")
+        if choices:
+            put(label("WHERE THE STORY STANDS" if main else "WHAT DO YOU DO?" if long else "HOW DOES IT GO?","caption"))
+        for choice,text in choices:
+            put(self.option("Done: "+text if main else text,lambda c=choice:self.run(lambda:self.settle(key,c))))
+        if not long:
+            for d in deeds:
+                put(label("WHAT HAPPENED"+("  ·  "+d["title"].upper() if main else ""),"caption"))
+                put(label(d["text"]+(" "+d["after"] if d["after"] else "")))
+        if deeds or key in j.sagas and j.past[key]:
+            lost=j.loses(key)
+            follow=f" (and {lost} later choice{'s' if lost>1 else ''} that depend{'' if lost>1 else 's'} on it)" if lost else ""
+            put(self.option("↶  Take back the last choice"+follow,lambda:self.run(lambda:self.settle(key,"back"))))
+        if deeds:
+            self.meanwhile(put,j.meanwhile(key))
+        for title,keys in (("WHAT GREW OUT OF THIS",j.grew(key)),("THIS HAS A PART IN",j.opens(key))):
+            if keys:
+                put(label(title,"caption"))
+            for k in keys:
+                put(self.option(j.title(k)+"  →",lambda k=k:self.show_saga(k)))
+
+    def show_saga(self,key):
+        if not key:
+            self.list_sagas()
+            self.right.setCurrentIndex(4)
+            return
+        self.saga_combo.blockSignals(True)
+        self.saga_combo.setCurrentIndex(self.saga_combo.findData(key))
+        self.saga_combo.blockSignals(False)
+        self.clear(self.saga_info)
+        put=self.saga_info.addWidget
+        t=self.journal.tell(key)
+        def visit(place):
+            put(self.option(self.rows[place]["label"]+"  →",lambda:self.open_item(place)))
+        put(button("←  All long stories",lambda:self.show_saga("")))
+        put(label(t["title"],"heading"))
+        if t["hook"]:
+            put(label(t["hook"]))
+        if t["why"]:
+            put(label("THIS GREW OUT OF","caption"))
+        for title,item in t["why"]:
+            put(self.option(title+"  →",lambda k=item:self.open_item(k)))
+        for n,(place,text,said) in enumerate(t["past"],1):
+            put(label(f'{n}  ·  {self.rows[place]["label"].upper()}',"caption"))
+            put(label(text))
+            put(label("▸ "+said))
+        if t["text"] and (t["status"]!="done" or not t["past"]):
+            put(label(self.rows[t["place"]]["label"].upper(),"caption"))
+            put(label(t["text"]))
+            visit(t["place"])
+        if t["end"]:
+            put(label("THE END" if t["past"] or not key.startswith("saga.") else "IT NEVER HAPPENED","caption"))
+            put(label(t["end"]))
+        for heading,ways in (("CLOSED FOR NOW",t["blocked"]),("THERE IS ANOTHER WAY THIS COULD GO",t["hint"])):
+            for n,(text,item) in enumerate(ways):
+                put(label("OR" if n else heading,"caption"))
+                put(label(text))
+                if item:
+                    put(self.option((self.journal.title(item) if item in self.rows else item)+"  →",lambda k=item:self.open_item(k)))
+        self.outcome(put,key)
+        self.saga_info.addStretch()
+        self.saga_scroll.verticalScrollBar().setValue(0)
+        self.right.setCurrentIndex(4)
+        places=[*(p for p,_,_ in t["past"]),*([t["place"]] if t["place"] and not t["past"] or t["status"]=="begun" and t["place"] else [])]
+        if places:
+            self.canvas.follow([p for n,p in enumerate(places) if not n or places[n-1]!=p])
 
     def select(self,key):
         if not key or key not in self.pages:
@@ -615,6 +763,8 @@ class Editor(QMainWindow):
                     put(label(text))
                     visit(place)
                 swap(theme["id"])
+            if p["main"]:
+                self.outcome(put,key)
             put(label("WITNESS","caption"))
             put(label(p["witness_text"]))
             visit(self.web.home[p["witness"]])
@@ -664,6 +814,7 @@ class Editor(QMainWindow):
                 put(label(line))
             for widget in self.folded(kept) if kept else ():
                 put(widget)
+            self.outcome(put,key)
             if self.local.get(key):
                 put(label("SMALLER PLACES NEARBY","caption"))
                 for site in self.local[key]:
@@ -708,6 +859,18 @@ class Editor(QMainWindow):
         for kind,text,other in links:
             put(label(echoes.TITLES[kind]+". "+text))
             visit(other)
+        if self.journal and not tale:
+            for title,keys in (("A LONG STORY IS WAITING HERE",self.journal.waiting(key)),):
+                if keys:
+                    put(label(title,"caption"))
+                for k in keys:
+                    put(self.option(self.journal.title(k)+"  →",lambda k=k:self.show_saga(k)))
+            past=[x for x in self.journal.here(key) if x[0]!=key]
+            if past:
+                put(label("WHAT HAS HAPPENED HERE","caption"))
+            for item,title,text in past:
+                put(label(title+". "+text))
+                put(self.option(title+"  →",lambda k=item:self.open_item(k)))
         series=self.book.at(key) if self.book else []
         if series:
             put(label(f"WHAT CAN HAPPEN HERE   {len(series)} events","caption"))
@@ -722,7 +885,7 @@ class Editor(QMainWindow):
                     put(label(p["crossings"][target]))
         self.info.addStretch()
         self.page_scroll.verticalScrollBar().setValue(0)
-        if self.right.currentIndex() in (2,3):
+        if self.right.currentIndex() in (2,3) or self.right.currentIndex()==4 and not self.right.isTabEnabled(4):
             self.right.setCurrentIndex(0)
 
     def export(self):

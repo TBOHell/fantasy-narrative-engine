@@ -124,3 +124,18 @@ Swap for another changes one theme, turn, land or place feature and leaves the r
 ## Compile all
 
 Compile all gathers every story, place, event, tie, map and detail into one document. On the desktop it is in the menu, or press Ctrl+Shift+E. In the browser it is a link beside Export JSON, and downloads a single web page.
+
+## Long stories that change each other
+
+The Stories tab of the desktop program holds stories in several steps. Each step gives two choices, and each story has three endings, one of them hidden.
+
+- **Conditions.** A story, a step or a hidden ending can be closed until something else has happened: an event settled, a small story finished, another long story ended in a certain way, the main story reached a certain step. A closed story says what it needs and has a button that goes there.
+- **One story affects another.** An ending can open a story that was closed. Every story stays in the world until you play it, and nothing moves by itself.
+- **One becomes another.** Some long stories follow an earlier one, however it ends. Shorter ones grow out of what two finished stories have in common: a person, a place, a tie, a side.
+- **Taking back.** Any choice can be taken back, together with whatever depended on it.
+
+Only the list of choices is saved, in the record `progress`, together with what each one set off. `journal.py` works out the rest. To add stories, add a row to `SAGAS` in `sagas.py`, or a text to `RULES` or `NEWS` in `aftermaths.py`.
+
+`journal.py` also has a world that moves without the player, where stories fade, are stopped or go on alone. It is tested but not offered in the controls yet.
+
+The browser version can generate these stories and compile them into a document, but cannot play them yet.
