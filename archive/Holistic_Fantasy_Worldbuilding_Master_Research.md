@@ -1,0 +1,3274 @@
+# Holistic Fantasy Worldbuilding: consolidated research and theoretical framework
+
+## Master research edition — Phases 1–7
+
+This volume combines the seven original research papers with an integrated synthesis. The original papers are preserved in full as the evidence and detailed argument behind the synthesis; their local source numbering is retained within each part. The synthesis is an original interpretation of those papers, not an additional empirical study. No new simulations or external source verification were performed for this edition.
+
+## Executive synthesis
+
+The central design problem is not generating a convincing description of a fantasy kingdom. It is generating a world in which a kingdom, its inhabitants, its institutions and its material remains are mutually intelligible. The fundamental unit of explanation is a historically situated relationship: an actor or process changes something under particular conditions, and that change creates consequences for other actors and processes. A world must support continuity as well as disruption, ordinary life as well as adventure, and ambiguity as well as canonical truth.
+
+### 1. The genealogy of fantasy is a repertoire, not a ladder
+
+Ancient epic, medieval romance, oral folklore, pre-Tolkien literary fantasy, pulp sword and sorcery, Tolkien's secondary world, tabletop roleplaying and computer games offer distinct ways of presenting an imagined world. The Odyssey emphasizes hospitality, travel, divine agency and obligations; Arthurian romance emphasizes vows, courtly legitimacy and moral tests. Dunsany and MacDonald demonstrate that invented cosmologies and otherworldly experience need not depend on exhaustive geopolitical simulation. Tolkien's languages, migrations, genealogies and successive ages provide a model of historical interdependence, not a mandatory medieval aesthetic. D&D makes settings playable through shared procedures, while RuneQuest and Glorantha demonstrate how ritual and mythology can organize everyday life. These traditions overlap rather than supersede one another. The generator should preserve their distinct narrative grammars without importing their specific fictional content. See Parts I and IV.
+
+### 2. Fantasy profiles must be multidimensional
+
+High and low fantasy are useful labels but inadequate causal variables. Distinguish magical availability, reliability, accessibility, cost, teachability, divine existence, divine intervention, ecological constraints, technological portfolios, species diversity, historical disruption, narrative scale and tone. A world can be low-magic but cosmologically extraordinary, technologically advanced but religiously uncertain, or pastoral and peaceful despite ubiquitous supernatural powers. A profile is a coherent bundle of assumptions, not a single slider. Separate physical laws from the frequency of their use and the distribution of access. A rare power held by a ruling institution may transform society more profoundly than a common domestic spell. See Parts I, II and VI.
+
+### 3. Geography is an enabling and constraining system
+
+Relief, prevailing winds, drainage, soils, seasonal temperatures and resource distribution influence water, food, transport, shelter and settlement. None is a deterministic predictor of culture. Mountain passes may become trade corridors, sacred sites or political boundaries; the outcome depends on technology, institutions, security, demand and historical choices. Weather magic can change the effective geography without erasing the need to account for its costs and limits. A river is simultaneously a habitat, water source, transport route, hazard, boundary, cultural symbol and possible object of religious interpretation. Represent those roles independently. See Parts I, VI and VII.
+
+### 4. Food, care and ordinary work are foundational
+
+Food supply is not synonymous with crop yield. Production, seasonal labor, storage, processing, transport, distribution, access, nutritional requirements and waste all intervene between a harvest and a meal. Redwall illustrates the cultural meaning of food; Delicious in Dungeon makes fantastical ecology a practical concern; Dinotopia makes different diets and body plans a shared civilizational problem. A household may produce, purchase, exchange or receive food, and its members may have unequal access. Care, teaching and maintenance reproduce the population and capabilities that support every other institution. A generator that models warriors and kings but not these functions cannot explain the persistence of its civilizations. See Parts II, III and VII.
+
+### 5. Peoples, species, cultures and power must remain distinct
+
+Separate ancestry and biological traits from language, citizenship, learned skills, magical training, religious identity, occupation and legal status. Different bodies, diets, lifespans and senses create practical constraints and opportunities; they do not prescribe moral character or a single culture. A flying population may have transport advantages, but weather, payload, infrastructure and access to training matter. A long-lived population may retain eyewitness memory but still disagree about events. Unequal capabilities can produce exchange, accommodation, exclusion or exploitation. Model the institutions that mediate those outcomes. Personhood and the label of monster must be separately represented: a society's classification is not necessarily an objective property of a creature. See Parts I–III and VII.
+
+### 6. Magic and science are capability systems
+
+Magic can be repeatable or capricious, teachable or innate, dependent on materials or divine permission. These distinctions determine whether experimentation, professional standards, infrastructure and economies develop. A reproducible spell can become a technology; a machine can become an object of religious interpretation. The Dying Earth, Pern, Mistborn and Arcane illustrate different treatments of this boundary. An invention's effects depend on ownership, access, substitutes and maintenance. A magical food source may reduce agricultural labor or strengthen a monopoly. Never infer universal prosperity from an increase in productive capability. See Parts I–IV and VI.
+
+### 7. Gods and beliefs are separate layers
+
+Divine existence, observable intervention, the reliability of testimony, religious institutions and individual beliefs must be separately configurable. Gods may be absent, unknowable, active, bounded, dead or emerging. Even a godless world can possess influential religious institutions; a world with demonstrable gods can contain disagreement about their motives and authority. Divine action may alter rivers, seasons, mortality or political legitimacy, but the engine must specify its scope and consequences. Hades, Glorantha, Dark Souls and Tolkien provide contrasting models of divine agency and historical meaning. See Parts I, II, IV and VI.
+
+### 8. Technological ages are sustained portfolios, not universal ranks
+
+Track discovery, adoption, operation, repair, teaching, inputs and institutional support separately for each capability. A civilization can possess advanced medicine and primitive transport, or preserve ancient machinery without understanding how to manufacture replacements. Guédelon demonstrates the interdependence of construction trades; historical material networks show that a named technological age can depend on distant supplies. A blueprint is not a recovered industry. The generator must distinguish the survival of artifacts from the survival of the skills and networks that created them. See Parts III and V.
+
+### 9. Civilizations do not follow a mandatory rise-and-fall cycle
+
+Governments, communities, languages, religious institutions, infrastructure, economies and ecosystems change at different rates. A political collapse can coexist with cultural continuity; technological loss can coexist with new innovation. Historical cases including the Late Bronze Age, Norse Greenland, Rome and Maya political transformations caution against universal single-cause explanations. Stability may be a successful adaptation rather than stagnation. Crisis should be represented as a disturbance with exposure, vulnerability, response and recovery, not an inevitable stage. Apocalypse is local or global, acute or prolonged, and different populations may experience its phases simultaneously. See Part V.
+
+### 10. Structures have biographies
+
+Every significant structure should have an origin, function, builders, enabling resources, maintenance arrangements, modifications, periods of use and interpretations. Ruins are one possible outcome, not the default reward for historical depth. An ancient bridge can still carry traffic; an archive can become a shrine; a magical relay can become unusable while its masonry survives. Skyrim and Souls demonstrate the narrative power of material evidence, while Dinotopia emphasizes functioning architecture. A generated site should reveal both its practical past and its present social meaning. See Parts I, III, V and VII.
+
+### 11. Seven scales must reconcile
+
+Individuals, households, professions, settlements, regions, civilizations and worlds are overlapping perspectives. A household is not necessarily a nuclear family or a building; a profession is a network of capabilities; a city need not be compact. A merchant can belong to multiple communities across political boundaries. The engine must reconcile local consumption with regional supply, personal biography with chronology, and building function with institutional capacity. Generate detail on demand where possible, but preserve commitments already made. See Part VII.
+
+### 12. A knowledge graph is not itself a causal engine
+
+Maintain separate research, world-state and interpretation/presentation representations. A research edge records a source-supported observation or a design hypothesis; a world edge records an instantiated relationship; a claim records what someone believes or reports. A causal rule needs preconditions, inputs, outputs, mechanism, scope, delay, exceptions and provenance. Multi-input processes require explicit process representations rather than isolated pairwise associations. Stocks and flows must reconcile; feedback loops may amplify or stabilize change. The 24-domain atlas in Part VI is a starting register, not a complete calibrated model.
+
+### 13. Media comparisons are design tests
+
+Dinotopia tests whether a peaceful multispecies society can function materially. Redwall tests communal life and food. Tolkien tests deep history and cultural inheritance. Warhammer tests successive ages and catastrophic transformation. Skyrim tests inhabited landscapes and discoverable history. Diablo tests supernatural cosmology and regional atmosphere. Souls tests fragmented evidence and metaphysical decay. Discworld tests professions, provisioning and institutional change. Dwarf Fortress tests persistent procedural history; Caves of Qud tests generated lore; Wildermyth tests character-driven event selection. Arcane tests technological access and inequality; Frieren tests unequal experiences of historical time; Always Coming Home tests fictional anthropology. These are interpretive benchmarks, not claims that the works use identical internal generation methods.
+
+### 14. What the experiments actually establish
+
+Part I reports three 2,000-year prototype runs with shared initial population and geography, but multiple changed parameters and deliberately configured crises. Their final populations are 218,500, 302,700 and 211,800 respectively. These are outputs of an abstract model, not demographic predictions. Parts V and VII contain qualitative thought experiments, not additional executed simulations. The initial results demonstrate differentiated histories and persistent structures; they do not validate the proposed cultural, ecological or institutional mechanisms. The next computational tests should isolate variables, compare seeds, inspect sensitivity and verify cross-scale accounting.
+
+### 15. Integrated research and validation agenda
+
+Before committing to implementation, build a source-to-claim register that distinguishes creator testimony, textual interpretation, historical scholarship, theoretical extrapolation and experiment output. For each causal rule, document at least one countercondition and a failure case. Test peaceful continuity, uneven development, alternative cosmologies, multispecies accessibility, food and water accounting, technological loss, conflicting historical claims, and consistency when zooming from a region to a household. Evaluate not only whether a world produces an adventure but whether it can explain an ordinary day. Culture, language, identity and aesthetic transmission remain a particularly important next theoretical study; the seven papers establish foundations but do not exhaust these topics.
+
+## Reading map
+
+- Part I: foundational comparative research, genre axes, initial graph and prototype experiments.
+- Part II: contemporary media and cross-cutting worldbuilding theory.
+- Part III: professions, material production, care and maintenance.
+- Part IV: fantasy media from 1950 through 2009.
+- Part V: formation, flourishing, crisis, continuity and recovery.
+- Part VI: causal domains, relationships and feedback loops.
+- Part VII: individuals through worlds, scale consistency and detailed representation.
+
+The following parts reproduce the complete research papers. Source registers remain attached to their respective papers to avoid breaking numbered citations. Repeated material is intentionally retained as research provenance; the executive synthesis above reconciles the major findings. Original proposals remain proposals, not approved implementation requirements.
+
+
+---
+
+# Part 1 — Original research paper
+
+# Holistic Fantasy World Generation
+## Comparative research, architectural blueprint, and three 2,000-year experiments
+
+**Research foundation v0.1 | 26 December 2026**
+
+**Central proposition: Generate worlds capable of producing stories, rather than stories with worlds pasted behind them.**
+
+This paper proposes an original, extensible fantasy world engine. It studies ancient and medieval myths, novels, film, tabletop settings, authored roleplaying worlds and procedural systems. Its companion research graph contains **374 nodes, 1,187 directed relationships, 43 reference works, 63 source records, 16 fantasy profiles, 20 themes, 25 motifs, and 10 technology-period concepts**. A separate runnable prototype implements three contrasting 2,000-year world histories.
+
+The paper separates documented creator methods, comparative interpretation, and proposed mechanics. Public descriptions are not access to unpublished world bibles. An authored game is not necessarily procedural, and all profile classifications are our analytical labels rather than absolute genre definitions. The initial scope is Western fantasy and works influenced by it, not a claim to represent all cultures' mythologies.
+
+## 1. The principle of deep worldbuilding
+
+The engine should know how a city eats, what its inhabitants need, how it was constructed, who maintains it, what technologies are accessible, what competing groups want, why local traditions exist, what its citizens believe and what actually happened. Conflict is a powerful story driver precisely because people and institutions already have things worth protecting, changing or contesting.
+
+The guiding principles:
+
+1. **World first, stories second.** Characters and stories are views into a persistent changing world. They can also cause changes.
+2. **Materiality matters.** Geography, climate, water, food, transport, labor, infrastructure, technology and ecology establish tangible constraints, even in magical worlds. Fantastic exceptions must have consequences.
+3. **Historical continuity.** Few things exist without earlier causes. Thousands of years needn't all be simulated at individual resolution, but meaningful transitions must leave legible traces.
+4. **Plurality.** Peoples, cultures, institutions and ideas are diverse and changeable. Conflict, collaboration, care, invention, adaptation and ordinary continuity can all produce profound worlds.
+5. **Truth differs from belief.** A miracle, a god, a legend and a historical source are not the same sort of fact.
+6. **Fantasy is multidimensional.** Level of magic, tone, cosmic scope, divine truth, technology, personhood, era, and story scale are independently configurable.
+7. **Reusability and originality.** Study generic techniques and archetypes from existing works, not copies of their specific maps, histories, characters, dialogue, plots or assets.
+
+## 2. The historical genealogy of Western fantasy
+
+These traditions overlap and influence each other. This is a comparative genealogy, not a rigid timeline.
+
+| Tradition | How the world is presented | What to extract |
+|---|---|---|
+| Ancient myth and epic | Sacred stories, nature, divine agents, heroic travel, identity, family and social order | Cosmology, domain relationships, hospitality, fate, oaths, journeys, sacred places and competing myths |
+| Norse and Germanic heroic traditions | Genealogies, remembered deeds, gods and the world's transformations | Intergenerational obligations, lineage, cosmic ages, landscape symbolism, historical memory |
+| Medieval chivalric romance | Knights, royal courts, wondrous encounters, moral testing, divine or spiritual significance | Patronage, vows, succession, quests, reputation, meaningful moral choices |
+| Folktales and fairy tales | Oral variations, ordinary or enchanted places, symbolic limits and supernatural bargains | Local story grammar, liminal sites, conditional taboos, trickery, choices and retellings |
+| Gothic and weird traditions | Haunted spaces, inheritance, uncertain causes, dark pasts and transgression | Ambiguous evidence, history as atmosphere, old structures, symbolic or natural threats |
+| Pre-Tolkien literary fantasy | Invented fairylands and pantheons, as in MacDonald and Dunsany; otherworldly rather than necessarily geopolitical | Dream logic, invented cosmologies, poetic names, different scales of environmental coherence |
+| Sword and sorcery pulp | Early 20th-century personal adventure set against dangerous magic and imagined history | Local stories within long timelines, rare powers, ancient ruins, frontier and travel |
+| Tolkien and literary secondary worlds | Geography, invented languages, historical ages and literature woven together | Historical depth, migration/linguistic evolution, material traces, layer-by-layer world bibles |
+| Postwar literary variety before and alongside D&D | Different writers emphasize ambiguity, political economy, wonder, morality, ecology or satire | Distinct rules and themes, no single required fantasy structure |
+| Tabletop RPG and wargame | Rules externalize capabilities, consequences, encounters and player choice | Modular procedures, character state, eligibility, repeatable mechanisms; rules of play need not be physical laws |
+| Digital roleplaying | Fixed lore, environmental storytelling, player agency, or actual procedural history | Simulation, world state, asset systems, environmental evidence, reactive relationships, generated stories |
+| Cross-cultural reinterpretation | Creators reimagine familiar Western motifs from other cultural and artistic viewpoints | Alternative framing, aesthetics, moral assumptions, interaction and storytelling styles |
+| Illustrated naturalistic/speculative fantasy | Visual credibility, biology, settlements, designed objects and ecology | Map-first and body-aware material culture; civic and ecological alternatives to war |
+
+Sources for these comparisons: [s_odyssey], [s_norse], [s_beow], [s_arth], [s_folk], [s_legend], [s_mac], [s_dun], [s_how], [s_tolk], [s_tolkl], [s_dnd], [s_ds2].
+
+### 2.1 Knights and dragons: the simplest myth is a complete design problem
+
+The medieval Saint George legend connects dragon-slaying with protection and religious symbolism [s_george]. Beowulf uses a treasure-guarding dragon within a broader heroic poem [s_beow]. Ancient Norse myth connects gods and supernatural forces with creation and cosmic destruction [s_norse]. These need not be expressed as a game of measurable spell damage or a species stat sheet.
+
+A dragon can be a natural predator threatening herds, a sapient neighbor with territorial needs, a guardian of a site, a supernatural obligation, a symbol within a contested myth, a character in a children's tale, or a civilization. A knight can be a sworn protector, a ruler's agent, a wandering oath-breaker, a local honorary role, or a mythologized figure. A dragon's existence, dangerousness, intelligence, and portrayal are different questions. Combine answers with locally generated geography, historical evidence, institutions, obligations and culture. The simplest story can emerge from innumerable different historical situations.
+
+### 2.2 Ten works for a foundational research library
+
+No defensible objective ranking of the ten most important works exists. This is a curated reading list prioritizing breadth of research value, including ancient and medieval precursors rather than just modern novels.
+
+| Work | Distinctive lesson |
+|---|---|
+| **1. The Odyssey** (traditionally Homer) | Mythic geography, homecoming, cunning, divine agency and sacred hospitality. Travel is a chain of obligations and encounters. [s_odyssey] |
+| **2. The Poetic Edda** | Norse myth traditions, domains of the divine, fate, origins and world-ending change. Define creation and successive ages. [s_norse] |
+| **3. Beowulf** | Heroic memory, kinship, obligation and monsters. Connect deeds, descendants, artifacts and the social meaning of loss. [s_beow] |
+| **4. Le Morte d'Arthur**, Thomas Malory | Chivalric romance, duty, loyalty, vows, divided rule and legendary quests. Produce complex social relationships from simple obligations. [s_arth] |
+| **5. Children's and Household Tales**, Brothers Grimm | Oral-story patterns, variable versions, extraordinary occurrences, prohibitions and cleverness. Generate conditional motifs rather than fixed scenes. [s_folk] |
+| **6. Phantastes**, George MacDonald (1858) | A pre-Tolkien literary Otherworld shaped by imaginative transformation. Allow symbolic world premises, not just medieval realism. [s_mac] |
+| **7. The Gods of Pegāna**, Lord Dunsany (1905) | Original pantheons and invented mythology before Tolkien's published epic. Generate cosmic domains, competing gods and mythic fragments. [s_dun] |
+| **8. Conan stories and The Hyborian Age**, Robert E. Howard | An invented ancient chronology supports personal-scale sword-and-sorcery. Generate rich prior history even for a local adventure. [s_how] |
+| **9. The Lord of the Rings and related legendarium**, J.R.R. Tolkien | Interconnected histories, geography, language, cultural memory and present existential crisis. [s_tolk], [s_tolkl] |
+| **10. A Wizard of Earthsea**, Ursula K. Le Guin | Establish geography early but elaborate local detail as needed; sensory precision makes an impossible world plausible. [s_leg] |
+
+**Second shelf, vital to the project:** A Song of Ice and Fire (history and dynastic politics), Discworld (urban institutions and social satire), Brandon Sanderson's fantasy (magic costs and rules), Redwall (ordinary community and nonhuman personhood), Dinotopia (cooperation, biological constraints and speculative civic design). Further research should include William Morris, C.S. Lewis, Fritz Leiber, Mervyn Peake, Michael Moorcock, Gothic literature and additional folklore traditions rather than claiming this list is comprehensive.
+
+### 2.3 When real events become fantasy and myth
+
+The British Library's treatment of Arthur demonstrates the uncertain historicity and enduring adaptability of legend [s_arth]. Howard explicitly prepared invented history as a background for fiction [s_how]. Martin describes drawing inspiration from history without directly mapping historical persons to fictional ones [s_mart]. Del Toro's Pan's Labyrinth intentionally mixes a historical setting with dark fable [s_pan]. These mechanisms differ: an adapted event, a composite historical inspiration, an invented prehistory, and an allegorical or symbolic interpretation are not equivalent. Do not conclude that every legend conceals a real historical event, or imply a particular author's allegory without evidence.
+
+**Proposed historical-memory pipeline:**
+
+    actual event -> witnesses -> recollection -> oral retelling
+    -> written versions -> symbols, statues, ritual, songs
+    -> political or religious reinterpretation -> contested histories
+
+Store an actual event with causes, changes and evidence. Store each claim separately with speaker, date, audience, medium, confidence, interpretation, and supporting or conflicting evidence. The actual historical truth can be fixed, unresolved, or deliberately unknowable.
+
+Original example: a reservoir collapse coincides with a rain rite. The engineering archive cites sediment and failed maintenance; a priestly chronicle blames an oath violation; downstream songs celebrate a rescuer. Centuries later, a monument, a festival, a shrine, and a water-rights dispute all descend from that same event. The player or reader may discover several incompatible versions without the generator making inconsistent canonical facts.
+
+## 3. Comparative creator methods: literature and film
+
+| Reference | Documented creator practice | Original engine lesson |
+|---|---|---|
+| Tolkien | Estate material describes maps and invented linguistic work as integral to worldbuilding. [s_tolk], [s_tolkl], [s_tolks] | Generate language families, dated maps, migration, cultural contact, place-name changes and history together. Do not copy distinctive names or languages. |
+| Le Guin | Her essay describes drawing a map before writing, then discovering local details as her story reaches them. [s_leg] | Commit coarse facts and progressively materialize local content. Precision and relevance beat exhaustive exposition. |
+| Robert E. Howard | The Hyborian Age provides fictional historical context for his stories. [s_how] | Generate the earlier world before selecting a local plot, but discard dated deterministic assumptions about peoples. |
+| George R.R. Martin | Discusses real history as inspiration rather than simple allegory. [s_mart] | Simulate succession, kinship, rival legal claims, alliances, debt and livelihoods; let histories change from choices. |
+| Terry Pratchett | In a Library of Congress interview, explains that attending to mundane city needs, like provisioning and plumbing, opens new fantasy stories. [s_prat] | Build the ordinary economy, social institutions, sanitation, provision and work. Treat satire as serious world systems seen through a comic lens. |
+| Brandon Sanderson | Advice emphasizes story-relevant worldbuilding and limits on magical power. [s_sand], [s_sand2] | Every ability should have sources, conditions, costs, limitations, user access and consequences. |
+| James Gurney, Dinotopia | Describes a relief map as a conceptual breakthrough, a fossil-inspired scope for creatures, and imagining sapient beings with different kinds of communication. His reflections emphasize vernacular urban design, technology choices and a reaction against excessively war-driven fantasy. [s_dino], [s_dino2] | Begin from biology, ecology and practical civic design. Generate nonhuman architecture and communication, interdependence, knowledge-sharing and challenges beyond battle. Treat this as speculative fiction, not evidence of actual prehistoric coexistence. |
+| Brian Jacques, Redwall | Publisher and author FAQ provide examples of animal people, communal traditions, legends and food. [s_red], [s_redpub] | Generate ingredients, feasts, landscapes, seasonal celebrations, kitchens, kinship, memory and everyday care. The engine must not assign moral traits by species. |
+| Weta Workshop, LOTR films | Workshop describes physical production of armor, props, costumes, prosthetics and miniature environments. [s_weta] | Compile purposeful material culture from resources, climate, bodies, historical age, craft and institutions. |
+| Guillermo del Toro, Pan's Labyrinth | Dark fantasy and fairy tale are interwoven with a historical setting and oppression. [s_pan] | Generate nested perception and uncertain supernatural causes; make symbolism compatible with the lived social world. |
+| The Green Knight | Costume designer Turzanska explains how historical research, fate, faith and selfhood inform her design work. [s_green] | Theme can shape visual language even when mythic design is not intended as archaeological precision. |
+| The Dark Crystal | Creator/puppeteer-focused making-of documentary provides context for the physical production of its invented world. [s_crystal] | Make creatures, environments and practical objects feel mutually appropriate, rather than fitting every people into a human-centered template. |
+
+Tolkien's integration is a benchmark, not an exclusive method. The engine should combine Le Guin's ability to leave room for later detail, Howard's historical background, Pratchett's urban logistics, Gurney's ecology, Sanderson's constraints, and film production's material design thinking.
+
+## 4. Games and tabletop: comparative research
+
+### 4.1 Authored RPGs and settings
+
+| Game | Specific documented finding | Inferred reusable worldbuilding cycle |
+|---|---|---|
+| **Skyrim / The Elder Scrolls** | Bethesda documents dragon language as part of the world's detail and setting; GDC discussion describes iterative level design. [s_sk], [s_skiter] | Macro lore → regions → modular design and materials → places → discoveries → testing. Generate layered architecture and linguistic evidence that make history visible. |
+| **Diablo IV** | Environment developers describe handcrafted distinct regions, grounded materials and architecture, climate, histories, lighting and contrasts between harsh landscape and refuge; separate story material establishes cosmology. [s_dia], [s_dialore] | Tone constraints → historical/geographic context → visual identity → local threats and refuge. Gothic darkness is independent from how powerful beings can be. |
+| **The Witcher 3** | Official description emphasizes morally complex choices and consequences. [s_witch] | Folklore + local institutions + actual threat + competing accounts → meaningful alternatives. Monsters are not automatically an entire moral category. |
+| **Baldur's Gate 3** | Developer describes world response to the player's character and developing choices. [s_bg] | History and world state + identities + actions → differentiated responses. |
+| **Dragon Age** | BioWare's developer journal describes crafted varied regions and lore discovered through places, artifacts and companions. [s_da] | Shared world bible → selected locations and cultural layers → character-specific knowledge. |
+| **Dark Souls** | Hidetaka Miyazaki explains fragmented storytelling and his exposure to Western fantasy literature and European architecture. [s_ds], [s_ds2] | Coherent hidden history → visible evidence → sparse stories and uncertainty. A Japanese creator's reinterpretation of European-inspired imagery is a distinct method rather than an imitation of Tolkien. |
+| **Elden Ring** | Publisher describes a realm fractured by struggle over divine power and succession. [s_er] | Foundational order → historical rupture → geographically distinct successor powers → present consequence and discovery. |
+| **World of Warcraft** | Developer panel summary connects design of regional inhabitants, culture, props, spells, environments and dungeons. [s_wow] | Generate coherent but internally diverse visual grammars, tied to historical chronology and regional culture. |
+| **Guild Wars 2** | Official descriptions juxtapose distinct societies, biology, magical science and the need for allies. [s_gw] | Model different capability portfolios, mutual dependencies, learned traditions and institutions. Do not treat species as one personality or immutable culture. |
+| **Pillars of Eternity** | Developer explains a new setting beginning with map, ancestry/nations/technology ideas and a premise about souls, followed by deity domains, relationships, symbols and manifestations. [s_pill] | Start from ontology and geography; generate laws, institutions, religions and conflicts based on how metaphysics actually works. |
+| **Kingdoms of Amalur** | Publisher credits R.A. Salvatore with extensive fictional chronology. [s_amal] | Anchor ages and deep backstories, then elaborate the periods relevant to present conflicts. |
+| **Pathfinder: Wrath of the Righteous** | Defined long-running supernatural catastrophe affects the world and prompts personal and institutional responses. [s_path] | Catastrophes can remain active long after an initiating event. Generate gradients, adaptation and competing goals across regions. |
+| **D&D** | The Strong Museum connects fantasy roleplaying and statistical mechanics to early computer RPGs. [s_dnd] | Player choice, procedural encounters, character development and modular content provide a toolkit, not the universal physics of fantasy. |
+| **Warhammer Fantasy / The Old World** | Designers explicitly describe The Old World as before a later apocalypse; magic institutions and interpeople teaching change after a crisis, while magical laws vary across provinces. [s_wh], [s_whmagic] | Generate region-specific magic laws, historical catalysts, different forms of governance, cross-cultural transfer and playable timelines prior to known events. |
+| **Warhammer Age of Sigmar** | Games Workshop describes the destruction of a prior world, survivors and later realms with renewed conflict. [s_aos] | An apocalypse can reshape or replace geography and metaphysics; track continuity, transformation and identity beyond the former world. |
+
+Next RPG research targets include Morrowind/Daggerfall, Ultima, Gothic, Planescape: Torment, Neverwinter Nights, RuneScape, Divinity: Original Sin, Fable, Dragon's Dogma as another cross-cultural example, and additional Pathfinder settings. These are candidates for subsequent research, not findings verified in this pass.
+
+### 4.2 Actual systemic/procedural generation references
+
+| Game/system | Documented technique | Proposal for our engine |
+|---|---|---|
+| **Dwarf Fortress** | Bay 12 documents generated persistent worlds and long histories, with technical detail about terrain/world generation available in the community wiki. [s_df], [s_dfgen] | Persistent geography and causal history; aggregate populations and events by importance. DF is much deeper than our initial prototype. Development roadmap items are not assumed to be shipped. [s_dfdev] |
+| **Caves of Qud** | GDC 2018 describes generating historical events and rationalizing them rather than fully simulating history; GDC 2019 discusses linked village history, culture, architecture, inhabitants and quests. [s_qud], [s_qudv] | Blend actual causal simulation with event skeletons and coherent contextual elaboration. This is science-fantasy, an adjacent reference. |
+| **Wildermyth** | Developer describes character aging and legacy; its event documentation describes eligible stories selected for situations. [s_wild], [s_wilde] | Eligibility-filtered templates, participant roles, consequences, character continuity. A random sequence of events alone is not a well-structured story. |
+| **Battle Brothers** | Overhype discusses generated worlds and settlement goods dependent on location, factions and regional variation. [s_bb], [s_bbgeo] | Make towns geographically distinctive. Settlement function, resource access and trade routes affect what stories are possible. |
+| **Crusader Kings III** | Simulated historical world emphasizing dynasties, people, power and legacy. [s_ck] | Model kinship, succession, alliances and competing authority. Its historical setting is not an example of full procedural geography. |
+| **Bannerlord** | Simulated supply and demand and regional exchange across settlements. [s_banner] | Aggregate food, goods, transportation, disruption and demand into social and historical processes. Adjacent medieval sandbox. |
+| **Age of Wonders 4** | Configurable realm traits and event system with conditions, contextual actors and choices. [s_aow], [s_aowe] | Composable profiles, conditional templates, and effects traceable to actual state. |
+| **RimWorld** | Developer presents generated worlds and an AI storyteller ordering events in a colony simulation. [s_rim] | Optional pacing layer selecting meaningful situations in a real state, not imposing unrelated drama. Adjacent science fiction. |
+
+A hybrid is preferable: use material and social simulation where causality matters; selectively generate key events; add context-aware storytelling, belief and interpretation; materialize fine detail only where requested. Procedural content evaluation is itself a research problem rather than a count of random possibilities [s_pcg].
+
+## 5. Fantasy levels and independent axes
+
+"High fantasy" may describe a secondary-world setting or sweeping epic stakes, whereas "low fantasy" may refer to fantastic intrusion into a familiar world or low everyday magical prevalence. The labels are inconsistent. Diablo's developers targeted grounded gothic darkness despite a major supernatural cosmology [s_dia], [s_dialore]. Tolkien's mythic stakes do not imply that ordinary inhabitants can routinely cast spells. Therefore, treat labels as presets rather than hard categories.
+
+| Axis | Example choices |
+|---|---|
+| World ontology | Earth-like realm, secondary world, dream/liminal realm, multiple planes, nested realms, alternative natural laws |
+| Magic availability | Absent, unverified, rare/local, specialists, widely available, industrial |
+| Magic magnitude | Personal, settlement, regional, planetary, cosmological |
+| Magic reliability/access | Ritual and uncertain, conditional gift, teachable, repeatable technology; restricted vs. shared knowledge |
+| Magic cost | Rare resource, labor, preparation, energy, ecological impact, ethical obligation, fatigue, risk |
+| Divine truth | Absent, unknown, distant, actively real, local spirits, falsely claimed |
+| Divine influence | None, indirect, sporadic, contract-bound, ordinary but limited, world-shaping |
+| Technology | Independent portfolios for material, energy, food, transport, information, health, construction, magic |
+| Parahuman personhood | Humans only; varied fictional ancestries; sapient animals; spirits; constructs; unknown persons |
+| Tone | Cozy, pastoral, chivalric, wondrous, tragic, Gothic, dark, grim, satirical |
+| Scale | Domestic, local frontier, kingdom, continent, cosmos |
+| Era / crisis | Origin, flourishing, pre-cataclysm, during, immediate aftermath, rebuilding, distant aftermath, cycles |
+| Conflict orientation | Cooperative, investigative, political, ecological, military, spiritual, restorative |
+| Presentation | Encyclopedic atlas, oral myth, fragments, journal, animated or illustrative, causal debug |
+
+Sixteen profile nodes in the graph cover grounded legendary, rare magic, enchanted medieval, high-magic, epic, dark, sword-and-sorcery, fairy tale, post-cataclysm, magitech, cozy, cooperative, anthropomorphic, portal, satire and cosmic. They combine. **High magic + cozy + multispecies + absent gods + post-cataclysm** is valid. **Low magic + epic + active crisis + rare divine intervention** is also valid.
+
+### 5.1 Comparing material implications
+
+| System | Grounded/knightly | Low-magic | Institutional high magic | Active gods/cosmic | Arcane industry | Pastoral/cooperative |
+|---|---|---|---|---|---|---|
+| Food | Seasonal crops, livestock, fish, storage | Similar, rare local magic | Enhanced provision where reliable and accessible | Divine fertility or weather with bounds | Devices, material inputs and maintenance | Shared reserves and communal food labor |
+| Weather | Ordinary meteorology and calendar | Occasional anomalies or omen | Specialists or protected districts | Intervention changes actual conditions if permitted | Measured weather manipulation or engineering | Seasons shape living, cuisine and care |
+| Geography | Terrain, water and access | Rare sacred or anomalous sites | Arcane travel networks, localized anomalies | Impossible landscapes, scars, creation or transformation | Gates, reservoirs, supply networks | Accessible mixed settlements, ecologically designed paths |
+| Economy | Land, labor, freight and exchange | Rare specialists and services | Licensing, education, uneven access | Religious rights, institutions and claims | Inputs, upkeep, expertise, technological dependency | Cooperation, conservation, reciprocity and negotiation |
+| Technology | Craft and gradual experimentation | Mundane alternatives to rare magic | Magic and engineering complement or compete | Dependence on domains or cosmological changes | Domain-specific advanced networks | Useful technologies, intentional rejection or alternatives |
+| Stories | Promises, justice, travel and heritage | Extraordinary events disrupt local life | Access, cultural traditions, changing laws | Faith, catastrophe, divine/mortal obligations | Repair, innovation, extraction, inequality | Care, exploration, festivals, community, ecological disputes |
+
+## 6. Geography, weather, food and ecology
+
+For an Earth-like baseline, USGS explains the water cycle and gravity-driven flow [s_water]; National Geographic shows how mountains and prevailing winds can cause rain shadows [s_rain]; FAO agro-ecological zoning assesses crop suitability from climate and soil requirements [s_fao]. Other fantasy laws are possible but should be declared. A deity creating a river is a different starting rule from a river forming naturally; either must consistently affect downstream systems.
+
+### 6.1 Spatial and material world cycle
+
+Realm -> landmass -> relief and seas -> watersheds -> climate and seasonality -> soils and biomes -> resources and hazards -> organisms -> settlements -> routes -> infrastructure and political regions.
+
+This is a dependency graph, not only containment. Rivers cross borders; trade networks link distant sites; cultures and regions overlap. Generate correlated fields, derive areas from them, then choose population sites and material culture. Physical constraints set opportunities but do not determine belief, identity, moral worth or politics.
+
+### 6.2 Food consumption as a real world system
+
+Track usable freshwater, available energy and nutrients, species-specific life needs, production, storage, trade, processing, ecological renewal and waste. Human-like and fantastical species have requirements appropriate to their fictional biology or metaphysical mechanisms. Do not treat underground fungal food as infinite: living producers and consumers need viable energy and nutrients. A moonlight-fed being may depend upon astronomical cycles; this is a declared fantastic rule with settlement and seasonal implications.
+
+A conceptual balance model:
+
+    food_available = local_production + retained_stocks + imports
+                     + validated_supernatural_supply - exports - losses
+    provision_ratio = food_available / modeled_population_need
+    next_stock = min(storage_capacity, max(0, surplus) * retention)
+
+Crops depend on weather, season, soil, labor, knowledge, seeds, water, energy and tools. Food supports cities, craft specialization, travel, public works and institutions. Scarcity may create migration, innovation, cooperation, political dispute or coercion; do not automatically generate war. Different social groups may have unequal access even when total supply is sufficient.
+
+Food is cultural as well as material: meals, ingredients, preservation, feast days, fasting, hospitality, cuisines, status, local specializations, rites, gardens and kitchens. Redwall is especially useful here [s_red]. Dinotopia supplies a thought experiment in shared society with deeply different forms of life [s_dino].
+
+### 6.3 One geography, multiple results
+
+Imagine a mountain range separating wet farmland from a dry basin. In a grounded setting, irrigation, springs and seasonal storage shape travel and trade. In low magic, an alleged rain rite may provide hope, political authority and tradition even if ineffective. In high magic, an engineered reservoir can change crop yield and settlement capacity but needs energy, operators, maintenance and materials. In a divine world, a real river spirit's jurisdiction may be bounded upstream, so intervention has downstream implications. If no gods exist, religious stories can still shape law and obligations without changing physical rain. During catastrophe, damaged infrastructure can lead to collaborative repair or competing interests. A ruined reservoir is not a random dungeon: it was originally an asset in a provision network.
+
+## 7. Peoples, power and relationships
+
+Use species/ancestry carefully. Fictional organisms may have truly distinct biology, unlike real human racial stereotypes. **Biology cannot determine intelligence ranking, moral worth, a single culture, technological advancement, or legal entitlement.** Model separate identities and personal diversity.
+
+1. Species, ancestry, physiology, lifespan, mobility, senses, body dimensions, resource needs and individual variation.
+2. Personhood and agency: actual or deliberately uncertain; distinct from legal recognition.
+3. Culture: learned values, language, ritual, etiquette, knowledge, food, art, kinship and disagreements.
+4. Religion or ideology: mutable beliefs overlapping cultures.
+5. Polity, faction, guild, household and class: distinct affiliations and resources.
+6. Capabilities: training, skill, equipment, infrastructure, magic access, logistics, allies and potentially inherited physical affordances.
+7. Status and rights: laws, property, freedom, legal protections, access, and local political conditions.
+8. Relationships: trade, kinship, friendship, migration, treaty, alliance, mistrust, competition, exploitation, resistance, reconciliation and mutual aid.
+
+Generate relationship edges with time, scope, direction, strength, causes, visibility and evidence. Mixed cities, hybrid cultural traditions and diasporas must be possible. People of different ancestries can belong to one magical academy. People of the same ancestry can disagree about belief and political institutions.
+
+### 7.1 Person versus monster
+
+A monster can be a naturally dangerous non-sapient animal, a supernatural phenomenon, a creature capable of negotiation, a person demonized by prejudice, or a mythic symbol. These are not interchangeable. Represent actual agency, actual danger, asserted identity, legal recognition, biological needs, and a narrator's label separately.
+
+A fictional society may engage in coercion, racism-like othering, forced labor or enslavement. Explore these through historically contingent systems of power, law, access, ideology, resistance, emancipation, repair and agency; do not assume every fantasy monster is an allegory or an author's intent. Avoid mapping real populations to inherently inferior or hostile species. The model can also generate cooperation and flourishing without a conflict over discrimination.
+
+| Relationship | Possible cause and change |
+|---|---|
+| Trade and specialization | Resource access, different technologies or occupations; can create mutual dependence |
+| Dominance or subordination | Monopoly of land, energy, transport, education, law or force; not biological superiority |
+| Prejudice | Transmission of misleading historical claims, political incentives or unjust law |
+| Religious divergence | Different interpretations of events or divine claims, sometimes negotiated, sometimes contested |
+| Coercive labor | Institutional and legal power; resistance, reform, emancipation and accountability have actors |
+| Coexistence | Shared infrastructure, accommodation of different bodies, translation, mixed households, mutual support |
+| Competition | Overlapping resources, divergent goals, legitimate disputes; outcomes range from treaty to conflict |
+
+### 7.2 Asymmetric capability and how traditions balance differences
+
+Context matters. A large body plan could offer strength/reach but require more food, equipment and space. A smaller body could offer accessible movement through confined spaces but require adapted tools. Amphibious physiology might favor certain environments and create a need for wet shelters. These are conditional affordances of fictional organisms, not inherited culture or automatic combat rank.
+
+Magic access depends on fit between mechanism and user, education, resources, location, tradition, legal status and equipment. A formally trained individual without natural magical aptitude may be effective with tools or engineering. A technically sophisticated society may rely on organized communication, medical care, transport and preparation; a place with little infrastructure may have deep ecological knowledge and resilient local techniques. Use portfolios and context rather than a universal "better species" score.
+
+Guild Wars 2, Warhammer's changes in magical teaching, and Dinotopia's mixed societies provide comparative inspiration [s_gw], [s_whmagic], [s_dino]. They are not templates to reproduce.
+
+## 8. Gods, metaphysics, magic, technology and science
+
+### 8.1 God existence and influence
+
+A religion can exist if gods do not. A deity may exist but never intervene. A verified miracle may still be interpreted differently. A machine, mortal or natural anomaly might be worshipped as a god. A pantheon may have real or merely claimed domains. Reality, belief, and political use of belief are separate.
+
+| Divine ontology | Landscape | Society |
+|---|---|---|
+| Gods absent | No divine causation; ordinary or non-divine magic remains possible | Beliefs, prayer, rituals, law, community and politics still exist |
+| Unknown/unresolved | Effects observed; actual divine cause intentionally not established | Competing interpretations, uncertainty, investigation, faith |
+| Distant god(s) | Creation premise, cosmology; no predictable current intervention | Tradition, theology, institutions, political claims |
+| Local spirits | If real, limited place/domain such as grove, spring or tide | Covenants, seasonal rituals, protected sites, caretakers, rights and obligations |
+| Active deities | Bounded change to water, weather, ecosystems, landscape, souls or other declared domains | Festivals, priesthoods, authority claims, conflict, service, reform, theological disputes |
+| False or constructed deity | Apparent miracles may have ordinary, magical or technological causes | Authority, worship and institutions can persist or change after discovery |
+
+Obsidian's Pillars of Eternity developer discussion identifies domains, symbols, alliances, foes and manifestations as powerful design inputs that help establish organizations and conflicts [s_pill]. Norse creation/destroying mythology and Diablo/Warhammer cosmologies offer contrasting ways to link cosmic agents to events [s_norse], [s_dialore], [s_aos].
+
+A deity record needs a truth policy, domain, scope, objectives, relationships, intervention budget, allowable manifestations, cost, jurisdiction, evidence and followers' interpretations. If a river deity alters rainfall, downstream agricultural effects must follow. If divine truth is unknown, text must not accidentally resolve it.
+
+### 8.2 The magic/science continuum
+
+Each actual magical mechanism requires:
+
+    source -> access -> procedure -> target -> effect
+           -> cost -> reliability -> limits -> side effects -> evidence
+
+Magic can be a mysterious phenomenon, symbolic ritual, spiritual grant, inherited ability with individual variation, a lost artifact, a testable field, reproducible craft or industrial technology. It may simply be a belief claim. Science is a method for systematic observation and testing, not necessarily an opposite to magic. Engineering is application of repeatable capabilities. Ask: what does it do, what cannot it do, who controls it, what does it cost, how can it be verified, and what alternatives exist?
+
+Water condensation magic might require energy, a special material and moisture. While a nearby society prefers hydraulic engineering, a magical academy may make devices available to farmers with training or licenses. Different trade-offs account for differential adoption. A successful weather device also creates repair workers, networks, monopolies or shared services, externalities and vulnerabilities. A world that allows genuinely limitless conjuration can be generated, but its material and social implications must be acknowledged.
+
+### 8.3 Generating technological ages
+
+Technological history is the evolution of **multiple capability portfolios**, not a single linear ladder. Names for ages may be retrospective; real societies do not all advance through the same sequence. Fictional civilizations can be highly capable in one field and limited in another, actively choose alternative practices, share discoveries, or lose infrastructure. The graph contains ten period concepts and eleven axis/dependency concepts.
+
+| Capability domain | Examples of transitions | Conditions and consequences |
+|---|---|---|
+| Food | managed gathering/fishing, domestication, irrigation, preservation, intensive/magical production | Climate, skill, water, species, labor; settlement size, diet, environmental pressure |
+| Materials | craft traditions, ceramics, metallurgy, alloys, composites | Resource access, energy, training, tools; trade, architecture, maintenance |
+| Energy | labor, wind, water, fuel, mechanical, geothermal or arcane | Infrastructure, resources, skill; productivity, dependency and vulnerability |
+| Transport | paths, ships, roads, canals, powered vehicles, magical gates | Engineering, geography, energy, safety, agreements; travel, migration, trade, access |
+| Information | oral knowledge, writing, archives, copying, printing, communication networks | Language, media, education, infrastructure; scholarship, law, censorship, preservation |
+| Medicine | care, sanitation, observation, reproducible remedies and magical treatment if real | Evidence, access, resources, training; public health, institutions and inequality |
+| Construction | vernacular shelter, public works, precision engineering | Materials, labor, skills, tools, maintenance; cities, roads, water management |
+| Arcane | anomaly, skilled ritual, reproducible craft, device, network | Verified rules, training, cost, materials; organizations, jobs, power distribution |
+
+An innovation should record inventor or institution, problem, prerequisites, experimentation process, use, transfer, adoption constraints, refusal, diffusion, beneficiaries, displaced livelihoods, environmental effects and maintenance. Technology loss should record which dependencies disappeared or which knowledge is restricted. Bookkeeping, tools, maintenance and communication can survive while a more advanced energy network collapses. Never call surviving peoples less intelligent because they lack access.
+
+Historical ages emerge from capability thresholds and qualitative change: an age of waterworks, an era of sail, a mixed-guild awakening, an industrial arcane era, a great disruption, an age of salvage and recombination. Different regions may label the same era differently based on local conditions. A 2,000-year history should track how these changes altered the balance of power among social groups, occupations, institutions and cultures, including who had access to new capabilities.
+
+## 9. Ancient structures, civilizations and apocalypse
+
+Structures must originally serve actual purposes. A great underground complex might once have been a mine, waterworks, granary, archive, burial place, refuge or energy system; later occupants may use it differently. Generate why the builders needed it, how they produced it, what materials and knowledge were available, who worked on it, how it was maintained, and how the landscape changed.
+
+    original purpose -> planning -> construction -> use -> modification
+    -> maintenance loss, destruction, abandonment or adaptive reuse
+    -> decay or preservation -> later interpretation and discovery
+
+| Structure | Origin and consequences |
+|---|---|
+| Reservoir/aqueduct | Supplies settlements; later breach, partial recovery, sacred attribution, disputes over water |
+| Archive | Records law, observation, trade or religion; later incomplete documents and conflicting claims |
+| Monument/tomb | Memory, worship, legitimacy; may be contested, preserved or repurposed |
+| Fortress/bridge | Defense, jurisdiction, refuge, mobility or tolls; later administration or housing |
+| Mine/workshop | Resource extraction and craft; knowledge and tools may outlast institutions |
+| Observatory | Calendar, navigation, empirical inquiry, ritual; later findings can change claims |
+| Arcane gate | Transport network serving real freight or communication needs; loss of power leaves an inert or reinterpreted structure |
+
+Ancient civilizations do not universally possess greater knowledge. Some capabilities may have been impressive, others extremely limited. A successor society may use better tools or different technologies, even if the earlier architecture appears grander. Archaeological evidence is incomplete: material persistence is affected by climate, burial, salvage and reuse. A robust engine generates multiple historical strata.
+
+### 9.1 Before, during, after — simultaneously
+
+- **Pre-cataclysm/flourishing:** active networks, innovation, expansion, social tensions, ordinary life.
+- **Pre-cataclysm/stressed:** warnings, disagreements, preparedness and uncertainty.
+- **During:** cascading disruptions, resource and infrastructure changes, local survival, social adaptation, varying regional effects.
+- **Immediate aftermath:** relocation, emergency food and shelter, broken infrastructure, uncertainty and surviving institutions.
+- **Reconstruction:** rebuilding, reuse, technological recombination, new legal systems, migration, disputed interpretations.
+- **Distant aftermath:** ruins, historically layered cultures, lost lore, reimagined rituals and renewed capabilities.
+- **Cyclical:** repeated transformation produces traditions and preparedness or institutional fragility.
+
+The Lord of the Rings exemplifies a present existential crisis layered over previous ages and remnants. Warhammer's official writers position The Old World before its later apocalypse and Age of Sigmar after the destruction of the earlier world [s_wh], [s_aos]. Elden Ring foregrounds a fractured prior order [s_er]; Dark Souls reveals history through traces rather than exhaustive exposition [s_ds]. The engine should allow threatened, flourishing and recovering regions at the same global date and multiple nested catastrophes across millennia.
+
+## 10. Proposed world engine and data architecture
+
+### 10.1 Three interconnected graphs
+
+1. **Research knowledge graph** (the delivered database): reference sources, works, motifs, themes, profile controls, qualitative relationships and proposed mechanics. These are patterns, not world truths.
+2. **Canonical world graph:** generated places, physical state, populations, assets, magical laws, capabilities, institutions, dates, people, relationships, events and causal traces. Canon can be fixed, versioned, expanded or forked.
+3. **Epistemic/presentation graph:** believers, historical assertions, witnesses, oral traditions, evidence, rumors, legends, observations, discovery, access and uncertainty. Views of the same world can differ.
+
+The runtime graph needs stable IDs and typed edges. Example entities: World, Realm, Region, Watershed, Resource, Species, Cohort, Individual, Culture, Language, Religion, ActualDeity, DeityClaim, MagicalLaw, Technique, Technology, Polity, Institution, Faction, Household, Structure, Artifact, Event, Age, HistoricalClaim, Evidence, StorySituation.
+
+Relationship fields: source, target, relation_type, start/end year, geographic scope, direction, intensity, provenance, cause_event_ids, evidence_ids, confidence, truth/visibility policy. Not all edges are causal. Located_at, member_of, flows_to, trades_with, built_by, interprets, believes, supports and contradicts have distinct meanings.
+
+A sample causal chain:
+
+    mountain terrain -> rain shadow -> water constraints -> crop output
+    -> food reserves -> trade dependence -> shared water agreement
+    -> regional political institution -> archive records -> competing legend
+    -> successor society investigates obsolete reservoir
+
+### 10.2 Generation cycle and feedback
+
+    profile compiler + laws/ontology
+         |
+    physical world -> ecology and bodies -> subsistence/economy
+         |                                    |
+         +------ magic/divine effects --------+
+         |
+    cultures, institutions and technologies
+         |
+    historical simulation: causal events, transitions, feedback
+         |
+    material history: artifacts, structures and archaeological layers
+         |
+    claims and traditions, theme planning, valid event candidates
+         |
+    atlas, map, story, local detail and observer-dependent disclosure
+
+Generate the global/region-scale skeleton using coarse simulation. Add more detail at historically significant sites and dates, or as the user explores. Use stable seeds per subsystem/entity, versioned generators, and deterministic order of state transitions. Fine details cannot contradict earlier facts. Use event templates with triggers, required roles, constraints, state effects, costs, possible outcomes, consequence hooks and presentation. Theme planner ranks eligible events without overriding prerequisites. A separate narrative pacing layer can ensure interesting presentation; do not inject disconnected crisis after crisis.
+
+Develop visual/cultural grammars from local climate, resources, body plans, technology, religion, historical layers and craft. A coastal settlement may have distinctive materials, wind protection and building plans; a mixed-species meeting space requires accessible seating, paths and communication. A magical workshop should show actual equipment and risks. Maps, ruins, objects, food and practices are evidence, not just decoration.
+
+## 11. Initial three 2,000-year comparative histories
+
+### 11.1 Method
+
+The companion Python prototype runs with only the standard library. It uses controlled same-seed geography, four invented regions (wet vale, mountain ridge, dry basin, estuary coast), three invented ancestry cohorts, eight domain capability indexes, five trade corridors, food stocks and exchange, population dynamics, aggregate migration, institutional/infrastructure indexes, corridor relationships and agreements, and structure purpose/lifecycle. It uses 25-year epochs (81 snapshots including initial year per region). Output contains **972 region snapshots, 1,215 relationship snapshots, 777 recorded events, and 46 constructed sites** across three runs. Each year represents a coarse time step, not a detailed personal chronology.
+
+All settings begin with 59k fictional inhabitants. The same deterministic seed (64129) produces shared weather perturbations. Profile changes include magic prevalence/reliability, access, cooperation, technological learning, deity truth, and shock parameters. Catastrophe dates and impacts are **deliberately configured scenario inputs**, not emergent forecasts. This is a stylized proof of concept, not calibrated demographic, ecological, archaeological or economic science. Food units and technology scores are abstract. Each profile changes several settings, so differences cannot be uniquely attributed to one variable.
+
+### 11.2 Results
+
+| World | Vows and Harvests | The Reservoir Crown | The Shared Shores |
+|---|---|---|---|
+| Profile | Grounded/low magic | High magical engineering | Cooperative ecological fantasy |
+| Deities | Absent | Real, active and bounded | Unresolved |
+| Configured main crisis | Dry cycle, year 1125 | Arcane network failure, year 1000 | Coastal inundation, year 1975 |
+| Acute duration | 75 years | 150 years | 100 years, ongoing after year 2000 |
+| Final phase | Distant recovery | Distant aftermath | Active calamity |
+| Final population (thousands) | 218.5 | 302.7 | 211.8 |
+| Worst regional food coverage | 59.5% | 36.5% | 46.3% |
+| Region-epochs below 90% provisioning, out of 324 | 123 | 114 | 137 |
+| Structures built | 14 | 18 | 14 |
+| Ruins at year 2000 | 0 | 12 | 0 |
+| Abandoned structures at year 2000 | 0 | 0 | 3 |
+| Adaptively reused structures at year 2000 | 4 | 0 | 0 |
+| Corridor agreements | 4 | 5 | 5 |
+| Final mean arcane capability, illustrative 0–1 index | .052 | .595 | .141 |
+| Events | 243 | 263 | 271 |
+
+Population trend (thousands of fictional persons):
+
+| Year | Vows and Harvests | Reservoir Crown | Shared Shores |
+|---:|---:|---:|---:|
+| 0 | 59.0 | 59.0 | 59.0 |
+| 500 | 146.8 | 169.5 | 156.0 |
+| 1000 | 176.2 | 216.6 | 193.4 |
+| 1125 | 180.1 | 161.7 | 207.1 |
+| 1500 | 203.7 | 253.5 | 229.3 |
+| 1975 | 219.9 | 304.6 | 226.4 |
+| 2000 | 218.5 | 302.7 | 211.8 |
+
+### 11.3 What emerged in each world
+
+**Vows and Harvests.** The first modeled regional exchange building opens near year 575; waterworks are constructed near 625 and archives from 925–975. The configured dry cycle begins in year 1125. In year 1150 four basin structures lose their original function: founding storehouse, waterworks, exchange and archive. In 1225 they are repurposed. Later historical claims include a religious explanation, even though deity truth is canonically absent. The user can generate a grounded adventure concerning an old water dispute, a duty to maintain a recovered resource, or a festival celebrating historical survival. Unlike a generic ruin, the structures had functional purposes and dates.
+
+**The Reservoir Crown.** The reliable magical profile develops exchange buildings and waterworks earlier and creates actual arcane relay structures about years 925–975. Their original function is to distribute industrial arcane effects. In the configured year-1000 network failure, capacity falls, local infrastructure becomes inaccessible, food provision drops and the population declines. The verified river-domain deity provides two bounded upstream relief events at an institutional cost. Twelve structures ultimately become ruins; each retains its material purpose and event history. At the end, aggregate arcane capability has recovered noticeably, but former infrastructure remains. This is a world for inquiry into abandoned technology, changed social power, rebuilding, competing historical claims and dependency on a once-functioning technical system.
+
+**The Shared Shores.** The cooperation-oriented world creates waterworks, regional exchanges and archives; all five corridor relationships formalize agreements before or by the end. Its magical capability remains modest. The late coastal catastrophe starts at 1975. Three coastal structures are abandoned, provision declines and relocation occurs. The current era is during the disaster, not merely after it. The communities have reasons to collaborate, years of history before the catastrophe and disagreements about its interpretation. A story may investigate claims, restore supply, relocate households, repair an institution or explore its possible past.
+
+### 11.4 Comparison against major fantasy worlds
+
+| Generated feature | Researched parallel | Difference or improvement needed |
+|---|---|---|
+| World A's ordinary provision and reused ruins | Redwall's feasts and communal life; Pratchett's provisioning and plumbing; Battle Brothers' settlement specialization | Need individual cultural traditions, recipes, household and civic life, readable chronicles and actual architecture. |
+| World B's arcane infrastructure and historical rupture | Guild Wars 2's magical science; Warhammer's technological/magical changes; Elden Ring/Diablo's crises; Qud's artifacts and histories | Need actual device dependencies, institutional actors, social access, varied arcane laws, rich material evidence and regional religions. |
+| World C's mixed community and ongoing disaster | Dinotopia's cooperative civic idea, Tolkien's contemporary crisis over earlier layers, Pathfinder's enduring disruption | Cooperation in this prototype is a coarse parameter. Need social institutions, political choices, individual agency, architecture and resource-sharing agreements with meaning. |
+| All three's geographic causality and history | Dwarf Fortress simulation, Qud event-history synthesis, Wildermyth eligible narrative events, Skyrim's material traces | The model is far less detailed than DF. Event prose is template-level; no named characters, map, actual scene planner, cultural generation or art design yet. |
+| Separation of evidence and truth | Folklore transmission, Souls fragmentary lore, Pillars' metaphysical world premise | Three basic claim templates demonstrate a distinction, not a full model of contradictory testimony and transmission. |
+
+This experiment succeeds as a first demonstration of differentiated chronology and persistent structures, **not** yet as a complete world generator. Problems observed: food shortages remain frequent; many events are repetitive; technology changes via coarse numerical learning rather than specific invention prerequisite graphs; ancestry affects provision and cohort composition but not yet a complete legal, cultural or interpersonal model; trust and occupational access are aggregate indicators; ruined structures are not restored in the current model; crisis causes/dates are imposed; there are no individual rulers, household-level events, complex faiths, actual map visualization or narrative-quality text. The next test should compare a single changed parameter across controlled seeds rather than interpreting these three scenarios as proof of causation. Prototype results are not empirical history.
+
+## 12. Database and implementation direction
+
+The portable SQLite database is an indexed relational implementation of a typed graph; it does not require a dedicated graph server. The JSON contains the same node/edge data. Node kinds include sources, works, traditions, profiles, themes, motifs, geography, ecology, society, magic, divine ontology, history, technology, engine modules and original examples. Edge basis is explicitly classified as source reference, comparative analysis, scientific baseline, design inference, proposed preset, or original example. Most are **qualitative connections**, not executable simulation rules or universally established causes. They can be refined into predicates, effects and testable mechanics.
+
+Tables:
+- nodes: id, kind, label, description, properties_json.
+- edges: id, source_id, relation, target_id, rationale, basis, evidence_source_id, condition_text.
+- metadata, and human-readable graph_edges view.
+
+Example SQL to examine how magic relates to ecology:
+
+    SELECT source, relation, target, rationale, basis
+    FROM graph_edges
+    WHERE source_kind='magic' AND target_kind='ecology';
+
+Find games, books and other works serving as research comparisons for divine ontology and historical events:
+
+    SELECT source, target, rationale FROM graph_edges
+    WHERE source_kind='reference_work'
+      AND target_kind IN ('divinity','history')
+    ORDER BY source, target;
+
+Walk three directed steps from the rain-shadow concept (semantic relations, not necessarily causal):
+
+    WITH RECURSIVE walk(id, depth, path) AS (
+      SELECT 'g_rainshadow', 0, '|g_rainshadow|'
+      UNION ALL
+      SELECT e.target_id, w.depth+1, w.path||e.target_id||'|'
+      FROM walk w JOIN edges e ON e.source_id=w.id
+      WHERE w.depth<3 AND instr(w.path,'|'||e.target_id||'|')=0
+        AND e.basis IN ('design_inference','scientific_baseline')
+    )
+    SELECT DISTINCT n.kind, n.label, w.depth
+    FROM walk w JOIN nodes n ON n.id=w.id
+    ORDER BY w.depth,n.label;
+
+Query the technology capability domains and age transitions:
+
+    SELECT source,relation,target FROM graph_edges
+    WHERE source_kind='technology_period' OR source_kind='technology_axis';
+
+### 12.1 Recommended module roadmap
+
+- Typed core world graph and temporal event log; versioned seeds and revision/fork semantics.
+- Profile compiler with orthogonal controls and condition validation.
+- Geography, resources, climate, magical physical overrides, ecological and biological viability.
+- Population and subsistence, dynamic economy, food reserves, logistics and institutional dependence.
+- Culture, languages, people, relationships, law, access, institutions and personhood.
+- Magical-law compiler and deity ontology/belief model.
+- Innovation and technology dependency graph, diffusion and loss.
+- Historical event and period engine, selective detail expansion, multiple crises and continuity.
+- Archaeological lifecycle and material identity, evidence and competing claims.
+- Thematic scenario/event planner, story consequences, discovery and visual presentation.
+- Inspectable atlas, custom world editing, canonical facts and exports, evaluation harness.
+
+### 12.2 Acceptance tests
+
+1. Same seed, data and version reproduce the same results; edits preserve committed identity and expose effects.
+2. Every persistent population has provision, trade or a documented shortage/adaptation.
+3. Geography connects water, terrain, climate and route accessibility unless explicitly overridden.
+4. Every magical effect has a valid mechanism or deliberate unresolved truth, defined limits and downstream effects.
+5. Timeline and artifact provenance remain coherent. Former institutions have actual historical purpose.
+6. Actual truth and claims are separable; inconsistent claims are permitted without corrupting canon.
+7. No biological ancestry automatically determines moral character, learned skills, social status or culture.
+8. Technology is multidimensional; specify prerequisites, institutional access, diffusion, rejection, upkeep and loss.
+9. Support multiple simultaneously unfolding crises, continuities and recoveries at different regional scales.
+10. Nonviolent themes and ordinary life are first-class: exploration, festivals, innovation, care, learning, trade, maintenance and cooperation.
+11. Test many controlled seeds, coherence, variation, repetition, performance and interpretability, not just generated content quantity.
+12. Generate only original world names, characters, geography, histories and assets.
+
+## 13. Conclusion
+
+The proposed engine is a **historical world simulator with a semantic research foundation and an interpretive narrative layer**. The objective is meaningful causality and a vast range of possible genres, from simple knights-and-dragons fairy tale to deep-history epic, speculative cooperative worlds, religious uncertainty, magical industry and cosmic catastrophe. Thousands of years of preparation can make a single room, feast, inscription or disagreement worth exploring.
+
+**Next milestone:** an interactive, region-scale v0.2 world atlas in which the user locks a seed, selects independent fantasy axes, steps through centuries and inspects why an event occurred. First improve production and food balance, explicit invention prerequisites, social institutions, distinct culture and belief, and reconciled historical claims. Demonstrate that changing a single axis, such as the reliability of water magic, produces changed agriculture, infrastructure, political access, material culture and history. Add a map and comparative timeline. No need to simulate every individual on a planet before the engine can be meaningful.
+
+## 14. Source register
+
+The following references are linked in the paper. They are public scholarship, museum/archive context, creator descriptions, development documentation, publisher accounts and interviews. This is a selective initial research pass rather than exhaustive reading of every cited work. Comparative classifications and engine proposals are original analytical inferences, and the simulated histories are original examples.
+
+- [s_df: Bay 12 Games, Dwarf Fortress features](https://bay12games.com/dwarves/features.html)
+- [s_dfgen: Dwarf Fortress Wiki, world generation (community technical reference)](https://dwarffortresswiki.org/index.php/World_generation)
+- [s_dfdev: Bay 12 development roadmap (aspirational features must not be treated as shipped)](https://bay12games.com/dwarves/dev.html)
+- [s_qud: Jason Grinblat, GDC 2018: Procedurally Generating History in Caves of Qud](https://gdcvault.com/play/1025379/)
+- [s_qudv: Bucklew and Grinblat, GDC 2019: End-to-End Procedural Generation in Caves of Qud](https://www.gdcvault.com/play/1026313/Math-for-Game-Developers-End)
+- [s_wild: Worldwalker Games, Wildermyth press kit](https://www.wildermyth.com/press/sheet.php?p=wildermyth)
+- [s_wilde: Wildermyth official wiki, Event Types](https://wildermyth.com/wiki/Event_Types)
+- [s_bb: Overhype Studios, Worldmap Update](https://battlebrothersgame.com/worldmap-update-released/)
+- [s_bbgeo: Overhype Studios, Worldmap Rework](https://battlebrothersgame.com/dev-blog-52-worldmap-rework/)
+- [s_ck: Paradox, Crusader Kings III](https://www.paradoxinteractive.com/games/crusader-kings-iii/about)
+- [s_banner: TaleWorlds, Bannerlord features](https://www.taleworlds.com/en/Games/Bannerlord/Features)
+- [s_aow: Triumph, Age of Wonders 4: Realms](https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-4)
+- [s_aowe: Triumph, Age of Wonders 4: narrative events](https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-6)
+- [s_rim: Ludeon, RimWorld](https://rimworldgame.com/)
+- [s_sk: Bethesda, Skyrim's Dragon language](https://elderscrolls.bethesda.net/en-US/news/1rL4bCScN6RYXaXQb4ownj/how-bethesda-game-studios-made-skyrims-dragon-language)
+- [s_skiter: Joel Burgess, GDC 2014: iterative level design](https://www.gdcvault.com/play/1020777/Procedural-Content-Generation-for-Open-Worlds)
+- [s_dia: Blizzard, Diablo IV environment quarterly update](https://news.blizzard.com/en-us/article/23788294/diablo-iv-quarterly-updatemarch-2022)
+- [s_dialore: Blizzard, Diablo IV: A New Saga](https://news.blizzard.com/en-us/article/23952501/diablo-iv-inside-the-game-a-new-saga)
+- [s_witch: CD Projekt Red, Witcher 3](https://www.thewitcher.com/us/en/witcher3)
+- [s_bg: Larian, Baldur's Gate 3, character creation](https://baldursgate3.game/news/community-update-8-character-creation_9)
+- [s_da: BioWare, Exploration Across Thedas](https://www.ea.com/games/dragon-age/dragon-age-the-veilguard/news/exploration-across-thedas)
+- [s_ds: Miyazaki interview, PlayStation Blog: fragmented storytelling](https://blog.playstation.com/?p=202220)
+- [s_ds2: Miyazaki interview, WIRED: Western fiction and European architecture](https://www.wired.com/story/dark-souls-3-hidetaka-miyazaki-interview)
+- [s_er: Bandai Namco, Elden Ring story setting](https://en.bandainamcoent.eu/elden-ring/news/what-elden-ring-about)
+- [s_wow: Blizzard, Art of World of Warcraft panel summary](https://news.blizzard.com/en-us/article/21187746/blizzcon-2017-world-of-warcraft-day-2-wrap-up)
+- [s_gw: ArenaNet, The Races of Tyria](https://www.guildwars2.com/en/the-game/races/)
+- [s_pill: Obsidian, Pantheon Design developer update](https://eternity.obsidian.net/eternity/news/update-40-orlan-first-look-and-ziets-on-pantheon-design)
+- [s_amal: THQ Nordic, Kingdoms of Amalur](https://kingdomsofamalur.thqnordic.com/)
+- [s_path: Owlcat, Pathfinder Wrath of the Righteous](https://wrath.owlcat.games/)
+- [s_wh: Games Workshop, Old World designers on lore](https://www.warhammer-community.com/en-gb/articles/FqUEcNcs/old-world-almanack-designer-round-table-on-how-the-new-old-lore-was-written/)
+- [s_whmagic: Games Workshop, Old World magic](https://www.warhammer-community.com/en-gb/articles/l0jgjaih/old-world-almanack-and-for-our-next-trick/)
+- [s_aos: Games Workshop, history of Age of Sigmar](https://www.warhammer-community.com/en-gb/articles/8sENrpuQ/40-years-of-warhammer-golden-warriors-descend-upon-bolts-of-lightning/)
+- [s_dnd: Strong Museum, genealogy of fantasy play](https://www.museumofplay.org/blog/a-genealogy-of-fantasy-play-with-a-special-nod-to-iceland/)
+- [s_arth: British Library, King Arthur: fable, fact and fiction](https://www.bl.uk/stories/blogs/posts/king-arthur-fable-fact-and-fiction)
+- [s_george: Metropolitan Museum of Art, Saint George and the Dragon](https://www.metmuseum.org/art/collection/search/467786)
+- [s_beow: British Library, Beowulf manuscript](https://www.bl.uk/stories/blogs/posts/beowulf-online)
+- [s_norse: World History Encyclopedia, Norse mythology](https://www.worldhistory.org/timeline/Norse_Mythology/)
+- [s_folk: Library of Congress, Magic Tales](https://guides.loc.gov/folktales-oral-storytelling/jack-tales-magic-tales)
+- [s_legend: Library of Congress, Legends and Belief Tales](https://guides.loc.gov/folktales-oral-storytelling/scary-stories)
+- [s_mac: Encyclopedia of Science Fiction, George MacDonald](https://sf-encyclopedia.com/entry/macdonald_george)
+- [s_dun: Encyclopedia of Science Fiction, Lord Dunsany](https://sf-encyclopedia.com/entry/dunsany_lord)
+- [s_how: Robert E. Howard, The Hyborian Age](https://www.gutenberg.org/ebooks/42182)
+- [s_tolk: Tolkien Estate, maps](https://www.tolkienestate.com/painting/maps/)
+- [s_tolkl: Tolkien Estate, invented languages](https://www.tolkienestate.com/scholarship/carl-hostetter-tolkiens-invented-languages/)
+- [s_tolks: Tolkien Estate, On Fairy Stories](https://www.tolkienestate.com/scholarship/verlyn-flieger-on-fairy-stories/)
+- [s_leg: Ursula K. Le Guin, Plausibility in Fantasy](https://www.ursulakleguin.com/plausibility-in-fantasy-an-open-letter)
+- [s_mart: George R. R. Martin, interview on worldbuilding and history](https://januarymagazine.com/profiles/grrmartin.html)
+- [s_prat: Terry Pratchett, 2007 National Book Festival interview](https://www.loc.gov/static/managed-content/uploads/sites/22/2022/05/nbf07-pratchett.pdf)
+- [s_sand: Brandon Sanderson, worldbuilding advice](https://faq.brandonsanderson.com/knowledge-base/do-you-have-advice-about-worldbuilding/)
+- [s_sand2: Brandon Sanderson, Second Law of Magic](https://www.brandonsanderson.com/blogs/blog/sandersons-second-law)
+- [s_dino: James Gurney, How a map led to Dinotopia](https://gurneyjourney.blogspot.com/2023/06/how-map-led-to-dinotopia-concept.html)
+- [s_dino2: James Gurney, Q&A on Dinotopia design](https://gurneyjourney.blogspot.com/2020/09/questions-about-dinotopia-from-bruderhof.html)
+- [s_red: Brian Jacques, official FAQ](https://www.redwall.org/faq.php?page=2)
+- [s_redpub: Penguin Random House, Redwall](https://www.penguinrandomhouse.com/books/289822/redwall-by-brian-jacques/)
+- [s_weta: Weta Workshop, Fellowship of the Ring](https://www.wetaworkshop.com/projects/the-lord-of-the-rings-the-fellowship-of-the-ring)
+- [s_pan: Criterion, Guillermo del Toro's influences](https://www.criterion.com/current/posts/4265-guillermo-del-toro-s-influences)
+- [s_green: Costume designer Malgosia Turzanska, The Green Knight](https://www.vogue.co.uk/arts-and-lifestyle/article/the-green-knight-costume-designer-interview)
+- [s_crystal: Netflix, The Crystal Calls behind-the-scenes documentary](https://www.netflix.com/title/80238013)
+- [s_water: USGS, water cycle](https://www.usgs.gov/faqs/what-earths-water-cycle)
+- [s_rain: National Geographic, rain shadow](https://education.nationalgeographic.org/resource/rain-shadow/)
+- [s_fao: FAO, agro-ecological zoning](https://www.fao.org/geospatial/our-focus/agro-ecological-zoning---land-evaluation/)
+- [s_pcg: Shaker, Togelius and Nelson, Procedural Content Generation in Games](https://www.pcgbook.com/)
+- [s_odyssey: Cambridge Guide to Homer, The Odyssey: An Overview](https://www.cambridge.org/core/books/abs/cambridge-guide-to-homer/odyssey-an-overview/87B5831A2781A4BC4F3C65737EAD93F9)
+
+[s_df]: https://bay12games.com/dwarves/features.html
+[s_dfgen]: https://dwarffortresswiki.org/index.php/World_generation
+[s_dfdev]: https://bay12games.com/dwarves/dev.html
+[s_qud]: https://gdcvault.com/play/1025379/
+[s_qudv]: https://www.gdcvault.com/play/1026313/Math-for-Game-Developers-End
+[s_wild]: https://www.wildermyth.com/press/sheet.php?p=wildermyth
+[s_wilde]: https://wildermyth.com/wiki/Event_Types
+[s_bb]: https://battlebrothersgame.com/worldmap-update-released/
+[s_bbgeo]: https://battlebrothersgame.com/dev-blog-52-worldmap-rework/
+[s_ck]: https://www.paradoxinteractive.com/games/crusader-kings-iii/about
+[s_banner]: https://www.taleworlds.com/en/Games/Bannerlord/Features
+[s_aow]: https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-4
+[s_aowe]: https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-6
+[s_rim]: https://rimworldgame.com/
+[s_sk]: https://elderscrolls.bethesda.net/en-US/news/1rL4bCScN6RYXaXQb4ownj/how-bethesda-game-studios-made-skyrims-dragon-language
+[s_skiter]: https://www.gdcvault.com/play/1020777/Procedural-Content-Generation-for-Open-Worlds
+[s_dia]: https://news.blizzard.com/en-us/article/23788294/diablo-iv-quarterly-updatemarch-2022
+[s_dialore]: https://news.blizzard.com/en-us/article/23952501/diablo-iv-inside-the-game-a-new-saga
+[s_witch]: https://www.thewitcher.com/us/en/witcher3
+[s_bg]: https://baldursgate3.game/news/community-update-8-character-creation_9
+[s_da]: https://www.ea.com/games/dragon-age/dragon-age-the-veilguard/news/exploration-across-thedas
+[s_ds]: https://blog.playstation.com/?p=202220
+[s_ds2]: https://www.wired.com/story/dark-souls-3-hidetaka-miyazaki-interview
+[s_er]: https://en.bandainamcoent.eu/elden-ring/news/what-elden-ring-about
+[s_wow]: https://news.blizzard.com/en-us/article/21187746/blizzcon-2017-world-of-warcraft-day-2-wrap-up
+[s_gw]: https://www.guildwars2.com/en/the-game/races/
+[s_pill]: https://eternity.obsidian.net/eternity/news/update-40-orlan-first-look-and-ziets-on-pantheon-design
+[s_amal]: https://kingdomsofamalur.thqnordic.com/
+[s_path]: https://wrath.owlcat.games/
+[s_wh]: https://www.warhammer-community.com/en-gb/articles/FqUEcNcs/old-world-almanack-designer-round-table-on-how-the-new-old-lore-was-written/
+[s_whmagic]: https://www.warhammer-community.com/en-gb/articles/l0jgjaih/old-world-almanack-and-for-our-next-trick/
+[s_aos]: https://www.warhammer-community.com/en-gb/articles/8sENrpuQ/40-years-of-warhammer-golden-warriors-descend-upon-bolts-of-lightning/
+[s_dnd]: https://www.museumofplay.org/blog/a-genealogy-of-fantasy-play-with-a-special-nod-to-iceland/
+[s_arth]: https://www.bl.uk/stories/blogs/posts/king-arthur-fable-fact-and-fiction
+[s_george]: https://www.metmuseum.org/art/collection/search/467786
+[s_beow]: https://www.bl.uk/stories/blogs/posts/beowulf-online
+[s_norse]: https://www.worldhistory.org/timeline/Norse_Mythology/
+[s_folk]: https://guides.loc.gov/folktales-oral-storytelling/jack-tales-magic-tales
+[s_legend]: https://guides.loc.gov/folktales-oral-storytelling/scary-stories
+[s_mac]: https://sf-encyclopedia.com/entry/macdonald_george
+[s_dun]: https://sf-encyclopedia.com/entry/dunsany_lord
+[s_how]: https://www.gutenberg.org/ebooks/42182
+[s_tolk]: https://www.tolkienestate.com/painting/maps/
+[s_tolkl]: https://www.tolkienestate.com/scholarship/carl-hostetter-tolkiens-invented-languages/
+[s_tolks]: https://www.tolkienestate.com/scholarship/verlyn-flieger-on-fairy-stories/
+[s_leg]: https://www.ursulakleguin.com/plausibility-in-fantasy-an-open-letter
+[s_mart]: https://januarymagazine.com/profiles/grrmartin.html
+[s_prat]: https://www.loc.gov/static/managed-content/uploads/sites/22/2022/05/nbf07-pratchett.pdf
+[s_sand]: https://faq.brandonsanderson.com/knowledge-base/do-you-have-advice-about-worldbuilding/
+[s_sand2]: https://www.brandonsanderson.com/blogs/blog/sandersons-second-law
+[s_dino]: https://gurneyjourney.blogspot.com/2023/06/how-map-led-to-dinotopia-concept.html
+[s_dino2]: https://gurneyjourney.blogspot.com/2020/09/questions-about-dinotopia-from-bruderhof.html
+[s_red]: https://www.redwall.org/faq.php?page=2
+[s_redpub]: https://www.penguinrandomhouse.com/books/289822/redwall-by-brian-jacques/
+[s_weta]: https://www.wetaworkshop.com/projects/the-lord-of-the-rings-the-fellowship-of-the-ring
+[s_pan]: https://www.criterion.com/current/posts/4265-guillermo-del-toro-s-influences
+[s_green]: https://www.vogue.co.uk/arts-and-lifestyle/article/the-green-knight-costume-designer-interview
+[s_crystal]: https://www.netflix.com/title/80238013
+[s_water]: https://www.usgs.gov/faqs/what-earths-water-cycle
+[s_rain]: https://education.nationalgeographic.org/resource/rain-shadow/
+[s_fao]: https://www.fao.org/geospatial/our-focus/agro-ecological-zoning---land-evaluation/
+[s_pcg]: https://www.pcgbook.com/
+[s_odyssey]: https://www.cambridge.org/core/books/abs/cambridge-guide-to-homer/odyssey-an-overview/87B5831A2781A4BC4F3C65737EAD93F9
+
+
+
+---
+
+# Part 2 — Original research paper
+
+# Contemporary fantasy media: a theory of living worlds
+## Phase 2 — comparative research and proposed world-generator principles
+26 December 2026 | Theory research, not an implementation specification
+
+### Executive finding
+
+The goal is not to produce the largest collection of fantasy lore. It is to produce worlds whose histories, environments, material conditions, peoples, institutions, supernatural forces, and relationships can support many different stories. A world capable of sustaining a quest, a political drama, a domestic comedy, a historical investigation, and a religious crisis is a much stronger achievement than one capable of producing a thousand variants of the same adventure.
+
+This is a companion to *Holistic Fantasy World Generation — Research and Engine Blueprint* (Phase 1). That foundation already includes a comparative historical genealogy, 43 reference works, a typed research graph, independent fantasy-profile dimensions, and three illustrative 2,000-year histories. This paper does not replace those sources or alter the graph or prototype. It proposes the next theoretical layer: **the relationship between a slowly developing world and the ways contemporary creators make that world meaningful to an audience.**
+
+The scope is primarily 2000s–2020s fantasy, especially prominent works of the 2010s and 2020s. It includes Japanese interpretations of Western-inflected fantasy, historical fiction as a control case, and science fantasy as a boundary case. The sample is deliberately comparative rather than statistically representative. It is not an assertion that every modern work follows the same trend, or that older fantasy was simpler. References identify what creators, studios, and scholars actually report; the interpretations and engine proposals are ours. Public evidence is not a reconstruction of confidential production processes.
+
+### 1. Re-establishing the original brief
+
+The entire conversation matters. The research must account for all these questions together, not merely title lists or a catalogue of trope labels.
+
+| Original research concern | This phase's theoretical contribution |
+|---|---|
+| High, low, dark, mythic, cozy, and endless hybrid forms of fantasy | Distinguish world ontology, everyday experience, stakes, presentation, political complexity, and emotional tone. |
+| Race, magic, discrimination, slavery, unequal technology, and ways cultures compensate for different abilities | Analyze access, legal standing, material dependency, collective organization, power asymmetry, and contested classifications. |
+| Food, consumption, weather, geography | Treat the environment as a set of opportunities and risks; food as labor, logistics, cultural identity, and narrative evidence. |
+| Ancient structures, prior advanced civilizations, magic | Separate creation, function, maintenance, abandonment, transformation, capacity to interpret, and contested memory. |
+| Before, during, and after apocalypse | Treat catastrophe as an evolving regional and institutional process, not a binary world flag. |
+| Gods that do or do not exist; effects on society and terrain | Separate metaphysical reality, evidence, beliefs, cults, institutions, divine action, and material transformations. |
+| Tolkien, pre-Tolkien, pre-D&D, pre-video-game traditions, knights and dragon lore | Explain the changing affordances of myth, romance, literary secondary worlds, tabletop rules, screen design and games; retain the older methods as independent options. |
+| Skyrim, Diablo, Warhammer, other major RPGs and the Souls series | Compare environmental archaeology, local material specificity, cosmology, historically located eras, meaningful unknowns, and player-visible consequences. |
+| Dinotopia and Redwall | Recover multispecies civic life, designed environments, food, hospitality, cooperation and cultural memory as primary worldbuilding, not deviations from combat fantasy. |
+| Real historical events retold in fantasy | Model a documented historical inspiration separately from the fictional transformation and thematic reading. |
+| Magic versus science/technology and technological ages | Treat knowledge, technique, institutions, supply chains, access, infrastructure and irreversible change as distinct. |
+| Thousands of years of created history, conflict, and a complete graph of connections | Distinguish latent causal history from lived experience, preserved traces, history as perceived, and stories generated at particular dates. |
+
+### 2. What contemporary media teaches that a chronology cannot
+
+A history generator can produce ten empires, wars and dynasties and still create a lifeless world. There is a missing layer between a sequence of events and the experience of being somewhere.
+
+Media scholar Mark J. P. Wolf treats imaginary worlds as objects of study that extend beyond the stories told within them and can be developed across media and by multiple authors [CM01]. Henry Jenkins examines the way game spaces can carry narrative information and enable players to uncover or produce stories [CM02]. His transmedia account emphasizes the distinctive contribution a medium can make to a larger fiction [CM03]. These are analytical tools, not proof that one method is superior.
+
+Our proposed distinction:
+
+1. **World state:** what materially and metaphysically exists or occurs, where the setting has established an answer.
+2. **Historical process:** how world state changed, including long processes without named historical events.
+3. **Situated meaning:** what particular people and institutions understand, remember, fear, value, contest, or ignore.
+4. **Representation:** what evidence, action, viewpoint, image, sound, map, document or behavior the audience actually encounters.
+5. **Experience:** what the reader, viewer or player can infer, feel, choose, or do.
+
+A flood barrier may actually be a mechanical weir. Its builder may have been a forgotten commoner. A village priest may understand it as a sacred covenant. An engineer may find repair marks. A child may know only that the spring festival happens on its banks. A game can make the consequences of opening the barrier legible through water flow. All these are relationships to the same entity. They are not contradictory assertions of equal truth.
+
+Conversely, the truth of a miracle may deliberately remain undecided. An author may wish to keep a legend open. The engine should distinguish an established fact, a disputed fact with a determinate answer, an authored mystery not to be resolved, a possible future, and an as-yet-ungenerated detail. Not every unresolved question must eventually have an answer.
+
+This extends Phase 1's separation of truth and belief into an explicit model of evidence, attention and interpretation. A complete chronology is neither necessary nor sufficient for a moving story. The generator should offer **adequate causal support for its chosen commitments while respecting intentional uncertainty and the limits of a viewpoint.**
+
+### 3. Comparative case studies: games, literature, animation, television and film
+
+Each case follows a pattern: evidence from the work or public creator accounts, comparative interpretation, and proposed reusable worldbuilding theory. The reusable mechanisms are not designed to reproduce the original works' settings, plots, characters or assets.
+
+#### 3.1 Arcane (2021–2024): technology and class are spatial relationships
+
+**Evidence.** Fortiche's production writing discusses visual design of the different city environments, architectural influences, and background details with imagined makers [CM04–CM05]. The show is a television adaptation of a world associated with *League of Legends*, but a viewer encounters the setting through characters, visual spaces, and specific social conflicts. The showrunners discuss magic and science and their societal consequences [CM06]. These sources indicate design decisions, not a complete private atlas.
+
+**Interpretation.** A city is not merely a political label or population. Its infrastructure distributes opportunity and risk. Transport, air, water, proximity to the centers of wealth, property, laboratories, education, public safety, and policing shape different experiences of the same civilization. A new technique can make an old institution powerful or obsolete. It can also enrich one group while displacing another, introduce dangers no one understands, and produce rival ethical positions. Architecture, street decoration, repair, clothing, personal possessions and work bear traces of the people who produced them.
+
+**Proposed rule.** A technology or magical capability needs a social biography. Track invention, support network, financing, who learns it, who can purchase/use it, who regulates it, who works to maintain it, who pays for side effects, and how it changes the spatial arrangement of power. When the thing is introduced, some region may have it, others may forbid it, and yet others may adapt it to a completely different use. Never confuse availability in the world with availability to an individual. A low-magic citizen can live inside a high-magic polity.
+
+The useful transfer is not the show's particular city divide, nor its visual style or characters. It is the structural relationship: invention -> unequal access -> changed infrastructure and labor -> new social dependencies and resistance -> visible consequences.
+
+#### 3.2 The Broken Earth (2015–2017): environmental systems and historical trauma
+
+**Evidence.** N. K. Jemisin's interviews explain the trilogy's geologically unstable setting, repeated natural catastrophes, and oppressive treatment of people with a relevant extraordinary ability [CM07–CM09]. Her reported worldbuilding discussion explicitly joins large-scale environmental design to small-scale social divisions. Literary scholarship has also analyzed the books through climate, race and the ethics of survival [CM10].
+
+**Interpretation.** Recurrent crises do not produce a society just once. They can change social organization over many generations. Food stores, preparedness, law, local knowledge and survival traditions take on political importance. Control over people whose abilities are vital can coexist with fear, exploitation and exclusion of them. Dependence on their skills grants bargaining opportunities but does not guarantee rights. Authority over disaster knowledge matters as much as physical strength.
+
+This case illustrates the difference between a natural risk and a politically produced vulnerability. The same event can harm people differently because wealth, social status, access to protection and legal freedom differ. Do not treat oppression as the natural or unavoidable consequence of biological difference. A fictional group with supernatural powers is not a one-for-one replacement for a real marginalized population.
+
+**Proposed rule.** Generate repeated environmental disturbance and changes to collective behavior. Institutions may codify lessons correctly, preserve obsolete ones, misattribute cause, or resist reform because of interests. Permit adaptations: mutual aid, mobility, contingency agriculture, rationing practices, rebuilt infrastructure, knowledge transmission or radical changes in law. Violence and coercion are possible, not predetermined. In the 2,000-year model, distinguish repeated hazards from singular global discontinuities and track which settlements have recovered, moved, adapted or ceased to exist.
+
+#### 3.3 Delicious in Dungeon (2014–2023 manga; 2024 anime): an ecological world is also a place to eat
+
+**Evidence.** Ryoko Kui has described grounding elements of the manga in familiar realities, including ecosystems and recognizable food, in an interview concerning the relationship between food, game-inspired fantasy and world design [CM11]. The licensed guide includes details about inhabitants, creatures, and the setting [CM12].
+
+**Interpretation.** A supposedly dangerous fantasy environment becomes more convincing when living organisms have relationships beyond being obstacles. Food connects anatomy to habitat, energy, scarcity, preparation, knowledge, trade, preferences, ethical restrictions and social intimacy. Creatures change depending on habitat and ecological function; knowledge does not reside equally in everyone. We learn about people from what they consider edible, disgusting, sacred or comforting, and from whether they are curious or afraid. The practical problem of nourishment supports wonder and comedy, not just survival penalties.
+
+**Proposed rule.** A creature dossier should be able to support many interactions: observe, avoid, study, negotiate where sapient, protect, cultivate, harvest, coexist, trade, tell stories about, or defend against. Define energy and resource relationships at a suitable level of abstraction. A dungeon need not be biologically possible in real physics; if magic creates its food or transforms its ecology, choose how that difference matters and what would happen if it changes. Generate culturally variable classifications of danger and usefulness, not a universal moral category called monster.
+
+This is an important companion to the user's Dinotopia and Redwall examples. It treats everyday needs as an entry point into the fantastic rather than an interruption of the adventure.
+
+#### 3.4 Frieren: Beyond Journey's End (2020– manga; 2023– anime): an age is experienced differently by different peoples
+
+**Evidence.** The licensed anime description starts from the aftermath of a completed heroic journey and a long-lived protagonist in a world of people with very different life spans. An editorial account discusses the central post-adventure premise [CM13–CM14].
+
+**Interpretation.** A victory does not stop history. It becomes something remembered by witnesses, commemorated by later generations, misinterpreted, institutionalized, celebrated, forgotten or reactivated. Two people may live through the same century yet experience it as a small interval or as the entire story of their family. A long-lived person is not automatically omniscient, perfectly remembering, a better scientist or a more capable ruler. Experience depends on access, disposition and context. A short-lived population can change rapidly, accumulate knowledge in writing, preserve expert succession, or lose context through interruption.
+
+**Proposed rule.** Every historical event that meaningfully shapes the present should connect to witnesses (if any), cultural memory carriers, written records, objects, rituals, buildings, school curricula, taboos and later reinterpretations. Model memory horizons from age, generations, lifespan, literacy, archival capacity and social choices, not elapsed years alone.
+
+The post-quest scenario is distinct from an apocalypse. It suggests a further selectable condition: after victory, during reconstruction, after the old heroes' departure, in a world where yesterday's adventure is tomorrow's uncertain history. A 2,000-year timeline should sometimes be accessible through surviving people and sometimes through only a few contradictory traces.
+
+#### 3.5 Wolfwalkers (2020): historical transformation and the meaning of monsters
+
+**Evidence.** Directors Tomm Moore and Ross Stewart describe their research into Irish folklore and history, environmental loss, and the film's historical setting. Moore's statement emphasizes locally rooted wolf folklore, empathy and an ecological relationship to the landscape [CM15–CM17]. The directors also describe story development and visual art development occurring together.
+
+**Interpretation.** A retelling is not a transcript of history. The creators chose a historical context, inherited stories, environmental patterns and a central human relationship, then constructed an imaginative work with contemporary relevance. A forest can simultaneously be a source of timber, habitat, sacred space, family home, borderland and fearsome wilderness. Control over language and categories — who is civilized, who is a dangerous outsider, whose knowledge is credible — is itself part of political power. Changing how land is used may also destroy relationships and bodies of knowledge.
+
+**Proposed rule.** Historical inspiration should be a research connection, not a claim that the fictional story is historical fact. Track the inspired process, selected themes, transformations, purpose and uncertainty. In the generated world, territorial conflict should allow multiple land relationships and moral perspectives. Different forms of perception can produce different maps of the same space. Ecology, power, folklore, cultural memory, and artistic viewpoint can carry the same story at once.
+
+#### 3.6 Hades (2020): divinity, repeated cycles and the social life of mythology
+
+**Evidence.** Supergiant describes a roguelike structure set in an adapted Greek mythological underworld, with experience and narrative unfolding over repeated attempts [CM18]. Creative director Greg Kasavin describes adapting mythology as a creative choice partly motivated by the fit with repeated gameplay [CM19]. The developer's account is about a particular adaptation, not an authoritative synthesis of Greek religion.
+
+**Interpretation.** Gods can be kin, patrons, institutional officeholders, capricious powers, embodiments, judges or social actors. A divine world may have bureaucracy, work, obligations, relationships, and local frustrations. Where supernatural cycles are real, repeated experience can change relationships even when locations or conditions recur. Mythology's inherited variations are fertile creative material rather than a defect to normalize into one universal canon.
+
+**Proposed rule.** Separate a repeating cosmological condition from interpersonal and institutional state. A god can affect terrain, access to resources, death, weather, legitimacy, promises or the calendar, directly or indirectly. Cult members may sincerely disagree on the divine will; a real divine agent's authority is not automatically moral legitimacy. A narrative can emphasize the intimate divine household while leaving worldly history mostly offstage. Conversely, a world with no actual gods may still maintain formidable religious institutions. Preserve these as independent settings.
+
+#### 3.7 Horizon Zero Dawn (2017): archaeology of a technological discontinuity
+
+**Evidence.** Guerrilla's announcement describes a far-future landscape of reclaimed ruins, machine creatures, and societies using both natural materials and recovered machine parts [CM20]. Production reporting describes design of the machines [CM21]; a lead-writer interview confirms the distant-future catastrophe premise [CM22]. It is principally science fiction with fantasy-adjacent adventure aesthetics, not traditional high fantasy.
+
+**Interpretation.** Powerful remnants do not imply current inhabitants have the knowledge, factory network or social organization necessary to reproduce them. A civilization can know how to use a device, repair one, modify one, activate one, scavenge one or worship one without knowing its original purpose. Inhabiting a later era does not require linear regression in every skill. Local techniques can be sophisticated, even if an earlier society had industrial capabilities that are now unavailable. Artifacts can shape an economy centuries after their makers disappear.
+
+**Proposed rule.** Model technical continuity by capability and supply chain rather than a global technology level. For every significant surviving artifact, distinguish origin, function, condition, material durability, knowledge requirements, energy, dependencies, contemporary users and interpretations, risks, and reuse. Ancient facilities may continue operating when owners are absent, fail when inputs vanish, or be rehabilitated by later societies. A site can have several life histories rather than one designated era.
+
+#### 3.8 The Legend of Zelda: Breath of the Wild (2017) and Tears of the Kingdom (2023): a system is convincing when it produces usable expectations
+
+**Evidence.** Reporting from Nintendo's 2017 GDC presentation describes a combination of physics and chemistry designed to yield many interactions and artistic cues that help players anticipate them [CM23]. Nintendo's own later developer interview describes combining available components and expanding exploration in the sequel [CM24–CM25].
+
+**Interpretation.** Interactive fantasy has a test of coherence unavailable to a book: players can try an interaction to check their understanding. A player learns a world through consistent affordances in material, weather, terrain and the tools available. This is not a requirement for every fantasy work; a game may deliberately simplify or abstract an operation to fit its rhythm. The worldbuilding lesson is that a modest set of meaningful relations can generate many consequences instead of requiring a custom scripted fact for every encounter.
+
+**Proposed rule.** Use broadly applicable relations when a setting promises them: material reacts to environmental conditions, creature depends on habitat, device consumes an energy source, institution enforces a rule, trade route depends on a crossing. Generate locally appropriate reactions and exceptions. An exception can arise from special magic or an unusual material; the commitment must be legible enough for the intended mode. For a mythic story, symbolic constraints may matter more than precise mechanics. For a simulation, consistency between declared relations and possible interactions matters more.
+
+#### 3.9 Pentiment (2022): a historical control case for centuries of fantasy
+
+**Evidence.** Obsidian's official description emphasizes consequences across years in a fictional sixteenth-century Bavarian community [CM26]. Director Josh Sawyer describes choosing a small community affected by wider changes of the era and using historical artistic forms [CM27]. Official material describes a 25-year span [CM28]. Pentiment is historical fiction, included to test what rich worldbuilding can do with little or no invented cosmology.
+
+**Interpretation.** Geographic scale and historical richness are independent. A single village can represent a global shift through what happens to a household, a guild, prices, literacy, religious authority, work, education, inheritance and local art. Revisit locations and people over periods of change; the effects of prior events become visible without needing to narrate the whole world's history. Those born afterward inherit constraints and stories, not the original experience.
+
+**Proposed rule.** Generate entities that persist and transform: buildings, families, offices, local disputes, property claims, ceremonies, works of art, inherited obligations and traditions. Generate consequential change at the household and institutional scale, not merely replacement of borders on a map. The world ought to be able to support a multi-decade local story without summoning a world-ending conflict.
+
+#### 3.10 Legends & Lattes (2022): power does not determine what a person wants
+
+**Evidence.** Travis Baldree discusses moving away from conventional high-intensity adventure toward career change, community and the experiences of a character opening a business [CM29]; the publisher explicitly presents the novel as high-fantasy setting with comparatively small stakes [CM30].
+
+**Interpretation.** A world with supernatural beings and violent pasts also contains retired people, businesses, customers, friends, interests, crafts and affection. The life of a person is not determined by species or a former occupation. Food and commerce can be central to plot, while ancient history and magic remain relevant. Conflict need not mean combat: uncertain income, belonging, identity, relationships, conflicting obligations, or fear of failure can all matter.
+
+**Proposed rule.** Generate occupational change, local services, aspirations and community ties alongside war. Provide positive reasons for a place to survive. Leisure, play, care, craft, celebration and ordinary infrastructure are world state, not cosmetic garnish. Cozy fantasy and epic fantasy can coexist in the same country and on the same date. Avoid forcing cozy scenes to ignore real setting-specific hardship; vary stakes and viewpoint without necessarily changing the world's core ontology.
+
+#### 3.11 The Goblin Emperor (2014): the technology of an institution
+
+**Evidence.** Katherine Addison recounts the novel's origin in the conjunction of elves, airships, a historical disaster as inspiration, and a classic unexpected-sovereign premise [CM31]. Critical description emphasizes the protagonist's unfamiliarity with court politics and precarious institutional circumstances [CM32].
+
+**Interpretation.** A court depends on succession rules, etiquette, access to people, office, records, servants, education, competing interests and inherited habits. Political skill is not measured by magical strength. A newcomer may possess legal authority but little practical power; others may lack title yet control information or relationships. Sociotechnical innovation can create new kinds of vulnerability, not merely new weapons.
+
+**Proposed rule.** Institutions have procedures and gatekeepers. Model legitimacy, formal authority, actual capacity, knowledge and social support as separate relations. In a multispecies polity, ancestry may have political meaning because laws and norms assign it one, not because political competence is innate. A new ruler or technology can disrupt who benefits from old practices and how institutions reproduce their own status.
+
+#### 3.12 House of the Dragon (2022–): a fantastic asset can reorganize a political system
+
+**Evidence.** Warner Bros. Studios public production reporting discusses staging major settings and identifies a dynastic succession dispute [CM33]. A model-maker's account of developing a fictional historical city's model describes research into site, urban plan, and architecture [CM34]. These glimpses illustrate adaptation and production work; they do not establish the entire writers' method.
+
+**Interpretation.** What would family, law, inheritance, fortress design and diplomacy become if some people possessed unusually powerful living beings? The question is not merely who has a powerful creature. Ownership or bonding, the training and provision of the creature, permitted use, succession, vulnerability, religious symbolism and monopoly over access all affect politics. A dynasty might have historical claims but vulnerable logistics. A society can continue to bargain, trade and organize even where force is very unequal.
+
+**Proposed rule.** Track power over an extraordinary entity as a compound relationship: access, compatibility, caregiving/maintenance, permission, legitimacy, social negotiation, constraints and time. Exceptional power can define one kind of asymmetry, but cannot answer every dispute. A chronicler or later adaptation might privilege dynasty and elite conflict; show the consequences for ordinary populations separately. Make the relation portable to completely different fantastical assets, without copying this franchise.
+
+#### 3.13 Piranesi (2020): not every meaningful setting needs a fully specified planet
+
+**Evidence.** Susanna Clarke describes the book's origins in an imagined unusual space inspired by Borges and explains the contrasting relationships characters have to understanding it [CM35].
+
+**Interpretation.** A world may be compelling because its rules are philosophically puzzling or mysterious rather than because every feature is explained geologically. Perception, memory, trust, classification, and the experience of place matter. In such a work, geographic or explanatory incompleteness can be intentional rather than an error.
+
+**Proposed rule.** The generator must support realms, isolated domains, mythic spaces, dreamlike worlds and ambiguous metaphysics in addition to fully mapped planets. Require coherence appropriate to the world and its artistic promise. Do not impose ordinary geography, economic models or exhaustive explainability on sacred, miraculous or deliberately uncanny spaces. Still provide the local patterns and meaningful relationships the story relies upon.
+
+### 4. Returning to the user's central reference worlds
+
+The previous section adds breadth. The major reference worlds in the original brief remain essential. The following comparison returns to their distinct methods and evaluates the new findings against them.
+
+| Reference | Distinctive mode of access to the world | Where the new theory extends it |
+|---|---|---|
+| Tolkien's Middle-earth | Long historical, linguistic and mythic continuity; epic action at a critical turning point; remnants of earlier ages and ordinary communal life. | A world can be a grand crisis viewed from a small home. Distinguish the threatened present, previous ruptures, and post-heroic memory. Compare Frieren, with its longer-lived witness, and Pentiment, with local continuity. Tolkien's Third Age crisis is an existential threat, not literally the same type of apocalypse as destruction of a planet. |
+| Skyrim / The Elder Scrolls | Players explore an already populated world with historical strata, abandoned places, languages, active factions and multiple possible activities. Bethesda's account of designing a dragon language describes language as a setting-wide trace [CM36]. | Every historic language needs carriers, audiences, geographic reach and changes in use. An inscription may remain long after understanders are gone. Connect archaeology to skill, social position and claims; build discoverable evidence rather than infodumps. |
+| Diablo IV | Cosmic conflict expressed through the experience of Gothic horror. Blizzard's environment update emphasizes distinct regions and coordinated environmental design with a comparatively grounded low-fantasy artistic direction [CM37]. | Darkness is not identical to frequent magic, evil civilizations, low technology, or absence of comfort. The same world may depict fear in one location and refuge in another. Use climate, regional materials, culture and everyday response to make supernatural threat visible. |
+| Dark Souls / Elden Ring | Fragmentary world presentation through a journey among traces, ruins, altered landscapes and remaining witnesses. Miyazaki explicitly describes the fragmented storytelling method [CM38]; see Phase 1 for his discussion of cultural inspirations and the publisher's description of Elden Ring. | Generate clues with provenance, incomplete records, alternate interpretations and inference. Select the amount of truth the audience receives. Don't turn all mysteries into quests and don't treat ambiguity as randomly missing lore. |
+| Warhammer Fantasy / The Old World / Age of Sigmar | Setting spans historical eras, catastrophes and metaphysical changes. The Old World designers explicitly position the newer setting before the apocalypse previously told in Warhammer Fantasy [CM39]; Phase 1 treats the succeeding Age of Sigmar separately. | Let the user place a world before a known catastrophe, in its unfolding, amid uneven aftermath, during reconstruction, or several cycles later. Include uncertain prophecy, local adaptations, alternate trajectories and continuity across world ages; do not force one franchise's canonical fate on every generated world. |
+| The Witcher | Folkloric creatures, politically complex societies, competing accounts, and decisions with local consequences. | A creature's real danger, personhood, religious meaning, historical reputation and legal treatment are separate. Wolfwalkers and Delicious in Dungeon show that interaction does not always need to be slaying. Keep specific true dangers and moral nuance; avoid simplistic reversal that every monster must be secretly harmless. |
+| Dragon Age, Baldur's Gate, Pillars of Eternity | Different ancestries, traditions, magical disciplines, religious institutions and reactivity to personal choices. Phase 1 documents these examples and their public developer materials. | Move beyond static faction reputations: relations have context, jurisdiction, era and power. A group may be protected by a guild, feared by a village, eligible for one office, denied access to another, and intermarried with neighbors. |
+| Dinotopia | Illustrated speculative civic ecology, interspecies coexistence, map-based and biologically informed design choices. | Test that diverse bodies, communications, diet, architecture, governance and specialist capacities fit a shared civic environment. Cooperation can be the dominant dynamic without abolishing disagreement or history. Compare Dungeon and Wolfwalkers. |
+| Redwall | Domestic routines and feasts, communal institutions, inherited stories, hospitality, and heroic or threatening events in a readable landscape. | A place worth defending needs an ordinary life. Generate seasonal work, shared kitchens, ingredients, age groups, craft skills, holidays and cultural memory. Do not import species-wide moral assignments as biological law. Compare cozy fantasy and post-heroic narratives. |
+| Ancient epic and chivalric/knight-and-dragon tales | Sacred or enchanted encounters, virtues, kinship, obligation, monstrous danger, symbolic tests, significant journeys; many retellings. | A simple encounter may not require a thousand mapped cities. It does require an intelligible local social and mythic relationship. Contemporary adaptation can reinterpret a monster, preserve it as a genuine threat, or let different communities tell different stories. |
+
+**Pushback worth retaining:** not all fantasy stories stand on thousands of *explicitly authored* years of history. Some derive their strength from mythic timelessness, one unusual region, emotional archetypes, or uncertainty. Our engine can generate 2,000 years or more underneath such a story when appropriate, but the output should not insist the entire timeline be specified or exposed. A coherent small world can be at least as effective as a huge encyclopedia. The goal is not to make every author work like Tolkien; it is to support Tolkien-like depth *when requested*, alongside the distinct logic of other traditions.
+
+### 5. The changing forms of Western fantasy
+
+These are overlapping traditions and affordances, not dates after which prior forms disappear. A contemporary writer may deliberately work in the manner of a medieval storyteller or an orally transmitted myth. A Japanese author may use a tabletop-derived fantasy vocabulary while transforming it. Media and cultural lineage cross; neither replaces the other.
+
+| Tradition | Dominant possible unit of coherence | Distinctive way of presenting history | Risk of reducing it to a game generator |
+|---|---|---|---|
+| Ancient epic, myth and vernacular legend | Sacred order, genealogies, kinship, landscape, mythic action | Ritual, memory, alternate versions, exemplary deeds | Converting sacred uncertainty into an arbitrary list of monsters, power levels and quest rewards |
+| Medieval romance and fairy tale | Quest, hospitality, vow, moral or magical condition | Legendary setting, authorized or local traditions; symbolic geography | Requiring precise map distances and realistic logistics when wonder is the central promise |
+| Pre-Tolkien secondary worlds and pulp adventure | Otherworld, uncanny encounter, imagined setting or background historical age | Poetic narration, legends, recurring adventures | Assuming pre-Tolkien equals no worldbuilding or low magic |
+| Tolkien and postwar literature | Linguistic, geographical, cultural and historical interdependence; many alternate literary approaches | Text, invented scholarship, songs and chronicles, objects and remembered events | Mistaking quantity of names and ages for coherence |
+| D&D-era tabletop and wargames | Shared playable rules, scenario, setting, collaborative response | Player-facing lore, rulebooks, campaigns, oral narration, accumulated play | Treating combat balance and game stats as the literal ontology of every world |
+| Video-game era fantasy | Spatial exploration, interactive consequences, scripted or emergent encounters, visible artifacts | Discoverable clues, simulated change, authored scenes, repeated play | Assuming all content must be interactable or that the world exists only to serve the player |
+| Contemporary adaptation and cross-cultural fantasy | Multiple perspectives, medium-specific experiences, revisable conventions | Television, animation, comics, books, games, fan discussion and reinterpretation | One universal definition of fantasy, or flattening culturally distinctive uses into generic labels |
+
+Tolkien did not invent all fantasy, D&D did not invent all playable myths, and video games did not eliminate the need for literary technique. Each made some worldbuilding tasks especially visible. The generator should preserve their differences. A medieval-style quest can take place within a densely modeled modern fantasy world without requiring the narrator to explain its entire economy.
+
+### 6. A multidimensional model of fantasy
+
+The original Phase 1 profiles become more useful if we split **ontology** (how the world works) from **presentation** (which parts are encountered). High fantasy is not a single slider representing magical intensity, setting type, heroism and scope. Nor is low fantasy merely a depleted version of high fantasy. The terminology is inconsistent across critics and communities, so the following are design coordinates, not universal genre definitions.
+
+| Coordinate | Useful range / distinct states | Illustrative comparison |
+|---|---|---|
+| Reality frame | Historical/familiar world with intrusion; secondary world; connected worlds; mythic domain; science-fantasy future | Wolfwalkers vs Arcane vs Piranesi vs Horizon |
+| Supernatural prevalence | None; rumor; rare; specialized; commonplace; industrial/ambient | Pentiment as historical control, vs Hades' overt divinity and Arcane's arcane technique |
+| Rule resolution | Consistent explicit; locally known; occult; conditional symbolic; intentionally undecided | Zelda's interactive expectations vs Piranesi's mystery |
+| Distribution | Universal potential; different aptitudes; institutional license; costly technique; divine patronage; unequal access | Broken Earth, Arcane, court fantasy; no moral character difference is implied |
+| Personhood | Humans only; humans with nonperson creatures; multiple sapient peoples; nonhuman society; ambiguous other minds | Pentiment, knight tale variants, Dinotopia, Redwall |
+| Temporal condition | Before crisis; ongoing; localized aftermath; long-recovered; cyclic; threatened; post-victory; apparently timeless | Warhammer, Broken Earth, Horizon, Frieren |
+| Technical portfolio | Independent abilities in agriculture, transport, engineering, medicine, recordkeeping, magical technique and more | Unequal distribution and retention in Arcane and Horizon |
+| Story stakes | Personal; household; town; institutional; polity; civilization; cosmological | Legends & Lattes through epic and divine stories |
+| Tone | Comic; comforting; romantic; tragic; uncanny; Gothic; heroic; mixed | Do not infer tone from number of gods or quantity of magic |
+| Audience discovery | Exposition; exploration; inference; lived routine; viewpoint shifts; unreliable testimony; background details | Skyrim, Souls, Arcane, novels, oral myth |
+| Causal granularity | Symbolic; relational; material constraints; long-run processes; playable system | Folktale through systemic games; all can be internally coherent |
+
+A few sensible combinations:
+
+- Secondary-world high fantasy, plentiful magical entities, low public magical access, local personal stakes, warm tone: a civic or cozy world.
+- Historical low-supernatural fantasy, magical ambiguity, institutional stakes, unsettling tone: historical or folkloric drama.
+- Metaphysically spectacular world, harsh low-access ordinary life, recurring disaster, tragic tone: dark science fantasy or cosmic epic.
+- After an ancient advanced civilization, mechanical relics, limited production capabilities, sapient nonhuman societies, hopeful reconstruction: post-apocalyptic civic fantasy.
+- Mythic world, no known historical chronology, isolated sacred encounter, strong symbolic logic: legend or chivalric wonder.
+
+These examples need not be presets that enforce dependencies. They are illustrative user-accessible configurations. A profile can set suggested relationships, but a designer may override them; intentionally impossible cosmology must be distinguished from unsupported internal contradiction.
+
+### 7. Cross-cutting worldbuilding theory
+
+#### 7.1 Civilization is a portfolio of capacities and dependencies
+
+A civilization is not one global technology number. To build fantasy technological ages, distinguish discovery, reproducibility, availability, diffusion, adoption, repair, scaling, training, institutional control, abandonment, and rediscovery. A device may precede the age named for widespread adoption by centuries; names of periods are often later interpretations.
+
+For each group and place, describe capabilities rather than a ranking of intelligence. Example domains: cultivating crops, managing water, extracting and processing materials, moving goods, power/energy, storing information, saving and transmitting knowledge, healing, forecasting, architecture, warfare, cooperation, and magical practice. These may advance or decline independently.
+
+Magic is not automatically the opposite of science. At least four distinct relationships are possible:
+
+- **Naturalized:** magic is an ordinary observable force with reliable effects; artisans develop techniques.
+- **Agent-mediated:** results depend on bargaining, gifts, permission, or relationships with another being.
+- **Symbolic or ritual:** effects depend on meaning, prescribed conditions, interpretation or place; exact universal reproducibility may be intentionally absent.
+- **Epistemic gap:** effects appear magical to a population that lacks the knowledge to understand them, whether or not they truly depend on unusual metaphysics.
+
+Technology is the social application of skills and knowledge, not simply machinery. Empirical inquiry is a means of gaining knowledge. Magical science, craft, priesthood and practical expertise may overlap; they may also compete over methods, authority, and what counts as evidence. No universal answer is required.
+
+#### 7.2 Biological differences, culture, magic and power interact; none is destiny
+
+For the original question about races and whether tradition and ability can even out a fight: yes, *conditional* compensating relationships are a powerful generative mechanism. A group might have little access to a technique, yet hold topographic knowledge, social alliances, specialized logistics, defensive infrastructure, greater familiarity with local conditions, or an institution that permits coordinated practice. That does not guarantee equality, and the world should not be artificially balanced like a competitive game unless requested.
+
+Generate three distinct forms of asymmetry:
+
+1. **Capabilities:** physical, sensory, technical, magical, ecological, logistical, organizational.
+2. **Access:** geographic, economic, institutional, educational, legal, interpersonal.
+3. **Consequences:** ability to exercise agency, bargaining power, safety, mobility, health, legal standing, cultural influence and dependence.
+
+A physically different being might need distinct buildings or food; a culturally different neighbor may share the same biology. Communities can be mixed, divided internally, migratory, multilingual and politically opposed to their own kin. A human-only world can explore ethnocentrism or enslavement without nonhuman peoples. A multispecies world can be about solidarity, comedy or ecology without any analogue to racism. A genuinely nonperson predator can be dangerous without being a representation of a human group. A sapient entity treated as property requires explicit analysis of coercion, law, interests, resistance and consequences, not a mechanical explanation that the enslavement follows inevitably from ability.
+
+Maintain the distinction between authorial intent, an audience's interpretation, and claims about real history. Do not make more advanced technology evidence of greater moral worth, assign immutable behavior by ancestry, or treat oppression as a necessary step in historical development. Model institutions capable of mitigating, enforcing, contesting, or transforming different distributions of power.
+
+#### 7.3 Weather, geography and food shape the historical possibilities of a world
+
+A generator should start with a place's real or fantastic conditions: seasonality, freshwater, distance, permeability of terrain, soils, hazards, local organisms, and access to needed materials. People respond through choices: mobile or settled lifeways, husbandry, foraging, cultivation, storage, preparation, trade, cooperative organization, engineering and magic. This is constraint and opportunity, not geographic determinism.
+
+Food can be generated at different levels:
+
+- Mythic: a meal creates obligation, restores a guest, violates a taboo or marks a sacred season.
+- Domestic: a dish expresses what the family can afford, remember, grow or celebrate.
+- Material: calories and resources are abstracted at settlement scale with supply chains and seasonal shortfalls; include labor and preservation, not just a crop name.
+- Fantastic: unusual organisms or magical inputs expand possibilities, and their availability shapes traditions and dependencies.
+- Political: provisioning is controlled or shared, with unequal access and relief mechanisms, or food becomes central to legitimacy and revolt.
+
+Similar distinctions apply to weather: predictable seasonal patterns, extraordinary hazards, god-mediated change, local weather manipulation, interpretation as omen, and an intentionally magical unknown. The generator should be able to say which of these is true, publicly believed, disputed or unset. A rainmaking ritual may organize cooperation in a godless world; if it really changes rainfall, track beneficiaries, constraints, downstream effects and dependency. Different world scales can abstract these effects differently.
+
+#### 7.4 Gods are metaphysical and social actors — or social actors alone
+
+Use four connected but independent graphs: cosmology, causality, history, religion. Are deities real? Are they active? Can their action be verified? Which beings, places or people interpret it? Does a god control a domain directly, influence it under certain conditions, or merely symbolize it? Can an actual god be mistaken, dead, absent, limited, deceiving, one of many, or misunderstood? Can the creator intentionally leave divine reality unresolved?
+
+A temple could serve as an irrigation authority, hospice, archive, political office, marketplace, or pilgrimage center. It might control a route, preserve agricultural knowledge, establish a legal jurisdiction, or organize public festivals. It can exist in a world with no verified god. A physically real deity could relocate a lake while having no worshippers. Belief can legitimize or contest the use of magic. A community may be politically secular or religiously plural even with demonstrable divine agency. Do not conflate the objective existence of a being with the truth of every doctrine associated with it.
+
+#### 7.5 Apocalypse is a temporal and geographic condition, not an aesthetic preset
+
+Distinguish the hazard, affected systems, exposure, vulnerability, immediate disruption, survival mechanisms, persistence, migration, and later reconstruction. Catastrophe can be environmental, magical, cosmological, technological, economic or political; a setting may combine causes. A smaller crisis can be existential for a culture even if the planet survives. A region can be in recovery while another remains prosperous and a third still fails.
+
+Possible story times: suspected or prophesied threat; precursors and experiments; initial disruption; extended crisis; retreat and resettlement; stabilization; rebuilding; changed order; memorialization, forgetting, recurrence or a new world. Permit non-apocalyptic historical change too. Different generations and cultures may date a catastrophe differently. Some inhabitants may never realize they inhabit what scholars later call the end of an age.
+
+The strongest sign of collapse is not a generic ruin. It is a changed relationship among people, things and places: a broken route, missing specialist knowledge, a different language, an inherited procedure, changed diet, contested claim, rebuilt structure, dispersed population, obsolete title, protective ecology or altered supernatural law.
+
+#### 7.6 History must leave evidence, not merely dates
+
+Every consequential historical process should make a reasonable number of persistent changes. Possible traces include altered terrain, redistributed populations, traditions, architecture, diseases or immunity changes if relevant, surviving records, eroded artifacts, property relations, law, words, conflicting commemorations, oral stories, ancestral relationships, ecological change and institutions. No event should be required to leave a decipherable inscription; memory can disappear.
+
+An ancient structure has a process history: commissioned or collectively undertaken, surveyed, supplied, constructed, used, maintained, repaired, repurposed, abandoned, damaged, rediscovered, claimed, interpreted. Age alone does not explain its durability. A forgotten technology requires an explanation only to the extent its existence and current effects matter to the chosen setting. Use plausible selective preservation, not a blanket claim all earlier peoples were vastly superior.
+
+For a 2,000-year world, one deep time segment might be sparse with uncertain episodes; a recent period might have detailed records. Generate at scales appropriate to periods, evidence, and intended focus. Named heroes should be rare among the many hands that maintain society.
+
+### 8. Proposed media-aware theory of graph relationships
+
+The existing research graph indexes works, concepts, motifs, relationships and sources. Do not merge the empirical research graph with fictional truth. The next phase could distinguish three interconnected conceptual graphs:
+
+| Graph | Nodes | Relationship examples |
+|---|---|---|
+| Research graph | Works, creators, interviews, historical sources, motifs, themes, methods, media, citations | uses, adapts, inspired_by, described_by, interpreted_as, contrasts_with, supports_proposal |
+| Generated world graph | Places, climates, organisms, persons, communities, institutions, knowledge, capabilities, structures, objects, deities, events, processes, norms | depends_on, enables, alters, governs, practices, maintains, supplies, inhabits, teaches, inherits, restricts, contests, transformed_by |
+| Knowledge and presentation graph | Observers, witnesses, accounts, memories, stories, records, evidence, interpretations, viewpoints, scenes, playable affordances | remembers, records, depicts, believes, disputes, reveals, conceals, accessible_to, corroborates, misinterprets, can_interact_with |
+
+Important distinctions:
+
+- A person believes that a god built a monument; an account documents that belief. Neither is proof that the god objectively did it.
+- A magical aptitude belongs to a particular individual or potentially distributed population; a school teaches technique; a government restricts practice; a family holds local knowledge. Never substitute ancestry for all four.
+- A resource requires an accessible supply, transport and a relevant capability. Mere geological occurrence does not make a country wealthy.
+- An old building has original and later purposes, not one immutable type. Each relevant claim has a date range, geographical context, evidence or generated commitment, and status.
+- A theme is a lens or recurring pattern inferred from relations; it is not normally an in-world entity exerting causal force. "Loss of home" is not a historical actor; displacement, memory, lost access, settled claims and characters' feelings make the theme possible.
+- A symbolic constraint can govern a mythic world. A genre tag alone cannot explain why the crops failed, a temple flourished, or a treaty worked.
+- In a fictional generation, uncertainty about facts is distinct from intentional metaphysical ambiguity, and both differ from uncertainty in our external research.
+
+Illustrative causal chains (not required outcomes):
+
+    Ecological shock -> changed harvest -> difficult provisioning -> altered labor/trade
+    -> competing institutional responses -> new local customs -> remembered history
+
+    Invention -> capacity -> dependencies -> adoption barriers -> unequal use
+    -> new roles or disputes -> modification/reform -> physical and cultural traces
+
+    Divine action or belief -> changed expectation -> ritual or rule -> collective practice
+    -> material consequence -> divergent interpretation
+
+    Difference in lifespan -> different witness horizon -> memory and transmission patterns
+    -> institutional responses -> historical narratives and relationships
+
+Every link should be contextual or explicitly uncertain when appropriate. These are candidate relationships, not implementation requirements approved by the user.
+
+### 9. One original location, different contemporary media
+
+The following is a made-up demonstration, not a simulation and not derived from the specific setting of any reference work.
+
+A settlement called Reed Narrows sits in a wet valley. A communal water gate was originally built 430 years ago to keep spring high water out of fertile land. Three communities with different bodies and occupational cultures have contributed to maintenance over time. A disaster 170 years ago ended reliable production of a particular component. Repair knowledge survives in part through a craft association; a religious institution maintains inscriptions explaining the gate as the gift of a river spirit. A newer trading company proposes to reopen an old channel. Several downslope farms depend on the current water regime. Whether a river spirit is objectively real is left undecided in this demonstration.
+
+| Lens | What an audience encounters | Which graph relations matter |
+|---|---|---|
+| Epic literature | The gate is an inheritance worth protecting, with ancestors, oaths, an approaching regional crisis and incomplete legends. | inheritance, allegiance, migration, sacred belief, prior events |
+| Cozy or domestic fantasy | A cook prepares a festival meal, neighbors join repair work, a newcomer learns a custom, rival households reconcile or disagree. | seasons, ingredients, labor, trust, hospitality, local continuity |
+| Political television drama | An argument about the channel involves competing rights, flood exposure, economic benefit and legal records. | ownership, access, dependency, authority, negotiations |
+| Gothic/archaeological game | Entering an unused maintenance space exposes mismatched repairs and contradictory accounts; not every clue yields certainty. | artifact provenance, discovery, evidence, belief, loss |
+| Systemic adventure game | Players encounter water levels, obstructions and passage; choices produce coherent changes for the settlement. | conditions, causal interaction, affected places, trade-offs |
+| Folkloric animation | The gate and river are perceived differently by residents and visitors; a child's experience of the spirit legend organizes the film's imagery. | worldview, ritual, place meaning, perspective, uncertainty |
+| Historical fiction | Characters experience several decades of changed maintenance, education, political authority and changing traditions. | time, succession, skill diffusion, costs, memory |
+
+Same facts, different experiences. These are hypothetical representations of a common setting, not an instruction to reproduce the creative expression of the references. If a scene requires a particular new commitment, the generator can elaborate it while checking earlier commitments. If the user wants ambiguity, forbid later reveals that silently turn it into a solved fact.
+
+### 10. A worldbuilding cycle for the engine, derived from the comparisons
+
+A single top-down pipeline is too rigid. Some creators start with geography, invented languages or ecology; others start with a relationship, a myth, a political event, a visual image, a desired interaction or the demands of an adaptation. Public interviews support the existence of diverse starting points, not a universal sequence.
+
+The proposed conceptual cycle:
+
+1. **Select commitments.** Decide the kind of experience, cosmology, ordinary life, historic depth and uncertainty. Leave optional areas open.
+2. **Establish enabling world conditions.** Geography or realm logic, resources, beings, techniques, distances, cultures, and metaphysics.
+3. **Generate interactions over time.** Reciprocal dependencies, environmental changes, innovations, migrations, institutions, traditions, relationships, crises and cooperation.
+4. **Sample a lived viewpoint.** Select a region and date, characters and their social position, skills, affiliations, beliefs and ordinary concerns.
+5. **Find and create evidence.** Decide which traces and experiences make the environment and its history legible. Show what is relevant to this perspective, not a complete database dump.
+6. **Check and elaborate.** If a new scene exposes a missing condition, add a consistent relationship or choose to retain mystery. If it contradicts established truth without a legitimate fictional reason, repair the contradiction or revise the premise transparently.
+7. **Continue.** New actions become part of the world's history. Different stories can visit the same world at earlier or later points, or use different modes of presentation.
+
+This is iterative rather than one-way. Connections among layers can be established at different times but must remain coherent wherever the work has made a promise. It preserves authored choice alongside procedural processes.
+
+### 11. How we should judge a generated two-millennium world
+
+The previous prototype demonstrated basic variation; it is not evidence that an engine would already meet these criteria. In the next theoretical review, use these comparisons as qualitative requirements, not invented numerical benchmarks.
+
+| Test | Question |
+|---|---|
+| Ordinary life | Can the world explain a meal, a business, a home's construction, work, and a local celebration in that place and date? |
+| Time | Can one local institution or monument be examined at three meaningfully different dates without invented contradictions? |
+| Unequal capability | Can the world explain how two communities have different techniques, rights or magical access, and what relationships mitigate or intensify the differences? |
+| Historical depth | Can a setting's present features be traced to multiple earlier decisions or processes, rather than a single all-purpose ancient empire? |
+| Monuments | Can a structure's origin, use, repair, decay, reuse and later meaning be understood at the appropriate depth? |
+| Catastrophe | Prior to, during and after the same crisis, can the world describe mixed adaptation, disruption and survival across regions? |
+| Divine truth | Can the world support both active gods and completely godless institutions, as well as deliberately unresolved divine reality? |
+| Material consequences | If an established crop, river, magical practice, or route changes, can relevant downstream relationships respond? |
+| Social nuance | Can two members of the same ancestry disagree, cooperate with outsiders, change jobs or identity, or participate in a shared institution? |
+| Presentation | Can the same place support mythic, intimate, political, exploratory or cozy storytelling without replacing its underlying history? |
+| Interpretive depth | Can two incompatible explanations coexist as beliefs, with evidence adequate to the intended mode and no accidental contradiction of established truth? |
+| Cultural respect | Can historically inspired fiction be clearly distinguished from documented history, avoiding monocausal analogies and deterministic stereotypes? |
+| Originality | Does the result carry the *mechanisms* learned from references without reproducing their distinctive settings, characters, plots, visual vocabulary or maps? |
+
+### 12. Conclusion and next research direction
+
+Contemporary fantasy shows that worldbuilding is not only an account of what exists. It is the relationship between **what exists, how it got there, who needs it, who understands it, who can change it, and how it is encountered**. The central goal remains an exceptionally deep world generator with countless potential combinations. But merely expanding the number of events, races, monsters, technologies and deities will not produce that depth.
+
+We should pursue the causal links and meaningful dependencies that generate traditions, environments, power structures, stories and material traces. We should also preserve the capacity to tell simple stories in complex worlds and complex stories in small worlds. The user's emphasis on conflict is correct as a source of dramatic movement; the thing characters can lose or protect must already matter. Cooperation, ordinary work, care, art and aspiration build that meaning. They are not optional padding.
+
+**Next theory phase:** examine in detail how technological, magical, political, biological and religious capacities evolve through one historical transition and compare it at the regional, institutional and household levels. A subsequent research phase could deepen the contemporary case library by studying more of mainstream RPGs' design documents, fantasy adaptation practices, literary fantasy beyond the current selection, and noncombat or civic settings. No code or graph revisions are authorized by this paper alone.
+
+### Sources and research boundaries
+
+These are public primary accounts where available (creator interview or statement, publisher/studio/developer release), research literature and selected reliable reporting. The work itself supplies context; analytical readings above are explicitly our interpretations. The following links support specific factual and production claims rather than claiming full access to unpublished world bibles. Phase 1's source register remains the reference for earlier traditions and additional titles not freshly researched here.
+
+- **CM01** — Mark J. P. Wolf, *Building Imaginary Worlds: The Theory and History of Subcreation* (2012), [publisher description and contents](https://www.routledge.com/link/link/p/book/9780415631204). Scholarly framework; only public description/contents examined here.
+- **CM02** — Henry Jenkins, [Game Design as Narrative Architecture](https://electronicbookreview.com/publications/game-design-as-narrative-architecture/) (2004). Scholarly primary text.
+- **CM03** — Henry Jenkins, [Transmedia Storytelling 101](https://henryjenkins.org/blog/2007/03/transmedia_storytelling_101.html) (2007). Author's teaching essay.
+- **CM04** — Fortiche, [The Art and Making of Arcane](https://forticheprod.com/blog/the-art-and-making-of-arcane-artbook-arcane/). Studio account.
+- **CM05** — Fortiche, [Arcane in Paris: the creative inspiration behind Zaun](https://forticheprod.com/blog/arcane-in-paris-the-creative-inspiration-behind-zaun/). Studio account.
+- **CM06** — HardwareZone, [Interview with cast and crew of Riot Games' Arcane](https://www.hardwarezone.com.sg/entertainment/tv-movies/feature-netflix-interview-cast-and-crew-riot-games-arcane-weigh-their-experiences). Direct interviews in trade reporting.
+- **CM07** — Wisconsin Public Radio, [The Not-So-Distant Future Of N. K. Jemisin's Broken Earth Trilogy](https://www.wpr.org/books/not-so-distant-future-nk-jemisins-broken-earth-trilogy). Author interview.
+- **CM08** — WIRED, [N. K. Jemisin on writing science fiction](https://www.wired.com/story/nk-jemisin-how-to-write-science-fiction-wired25/). Reported author discussion.
+- **CM09** — Barnes & Noble, [N. K. Jemisin discusses the Broken Earth trilogy](https://www.barnesandnoble.com/blog/the-logistic-of-throwing-mountains-n-k-jemisin-discusses-the-broken-earth-trilogy). Author interview.
+- **CM10** — *Elementa: Science of the Anthropocene*, [Repairing the Broken Earth: N. K. Jemisin on race and related questions](https://online.ucpress.edu/elementa/article/doi/10.1525/elementa.364/112493/Repairing-the-Broken-Earth-N-K-Jemisin-on-race-and). Scholarly secondary reading; not a medical or scientific claim about magic.
+- **CM11** — Anime Trending, [Exploring Delicious in Dungeon with manga author Ryoko Kui](https://anitrendz.net/news/2024/06/29/exploring-delicious-in-dungeon-with-manga-author-ryoko-kui/). Author interview (2024).
+- **CM12** — Yen Press, [Delicious in Dungeon World Guide: The Adventurer's Bible](https://yenpress.com/titles/9781975338664-delicious-in-dungeon-world-guide-the-adventurer-s-bible). Licensed publisher guide description.
+- **CM13** — Oricon, [Editorial account of Frieren's development](https://www.oricon-group.com/news/1295/). Reported editor account.
+- **CM14** — Crunchyroll, [What is Frieren: Beyond Journey's End?](https://www.crunchyroll.com/news/guides/2023/11/15/what-is-frieren-beyond-journeys-end-the-fantasy-adventure-series-explained). Licensed distributor description.
+- **CM15** — European Film Academy, [Wolfwalkers: director's statement](https://www.europeanfilmawards.eu/efa-movie/wolfwalkers/). Direct creator statement.
+- **CM16** — Animation World Network, [Tomm Moore and Ross Stewart talk Wolfwalkers](https://www.awn.com/animationworld/tomm-moore-and-ross-stewart-talk-wolfwalkers). Filmmaker interview.
+- **CM17** — National Board of Review, [Wolfwalkers Q&A with Tomm Moore and Ross Stewart](https://nationalboardofreview.org/2020/11/qa-with-tomm-moore-and-ross-stewart/). Filmmaker discussion of process.
+- **CM18** — Supergiant Games, [Hades: early access announcement](https://www.supergiantgames.com/blog/hades-coming-soon-to-steam-early-access/) (2019). Developer statement on linked story and gameplay.
+- **CM19** — GameDaily, [Greg Kasavin on development of Hades](https://www.gamedaily.biz/escaping-the-underworld-supergiants-greg-kasavin-on-the-development-and-success-of-hades/). Creator interview.
+- **CM20** — Guerrilla Games / PlayStation Blog, [Announcing Horizon Zero Dawn](https://blog.playstation.com/2015/06/15/announcing-horizon-zero-dawn/). Studio announcement.
+- **CM21** — PlayStation Blog, [Building the Towering Machines of Horizon Zero Dawn](https://blog.playstation.com/?p=184264). Production account.
+- **CM22** — GamesBeat, [Guerrilla Games explains the story behind Horizon Zero Dawn](https://gamesbeat.com/guerrilla-games-explains-the-story-behind-the-playstation-4s-horizon-zero-dawn/). Lead writer reporting.
+- **CM23** — Thumbsticks, [Designing Breath of the Wild's green and pleasant land](https://www.thumbsticks.com/gdc17-designing-zelda-breath-of-the-wild/). Reporting on a 2017 GDC developer presentation; not an independent analysis of game code.
+- **CM24** — Nintendo, [Ask the Developer: Tears of the Kingdom, Chapter 4](https://www.nintendo.com/en-gb/News/2023/May/Ask-the-Developer-Vol-9-The-Legend-of-Zelda-Tears-of-the-Kingdom-Chapter-4-2383838.html). Developer interview.
+- **CM25** — Nintendo, [Ask the Developer: Tears of the Kingdom, Chapter 3](https://www.nintendo.com/th/interview/totk/03.html). Developer interview.
+- **CM26** — Obsidian / Xbox Wire, [Pentiment Available Now](https://news.xbox.com/en-us/2022/11/15/pentiment-available-now/). Developer/publisher release.
+- **CM27** — The Guardian, [Pentiment: the 16th-century mystery that looks like a playable tapestry](https://www.theguardian.com/games/2022/aug/24/pentiment-the-16th-century-mystery-that-looks-like-a-playable-tapestry). Director interview.
+- **CM28** — Xbox Wire, [November 2022 Game Pass announcement](https://news.xbox.com/en-us/2022/11/15/game-pass-november-2022-wave-2-announce/). Official description of 25-year narrative span.
+- **CM29** — The Fantasy Hive, [Interview with Travis Baldree](https://fantasy-hive.co.uk/2022/12/interview-with-travis-baldree-legends-and-lattes/). Author interview.
+- **CM30** — Macmillan, [Legends & Lattes](https://us.macmillan.com/books/9781250886095/legendslattes/). Publisher description.
+- **CM31** — The Fantasy Hive, [Author Spotlight: Katherine Addison](https://fantasy-hive.co.uk/2021/07/author-spotlight-katherine-addison-the-goblin-emperor/). Author interview.
+- **CM32** — Kirkus Reviews, [The Goblin Emperor](https://www.kirkusreviews.com/book-reviews/katherine-addison/goblin-emperor/). Critical overview.
+- **CM33** — Warner Bros. Studios Leavesden, [House of the Dragon: Season 2](https://www.wbsl.com/studios/2024/06/18/house-of-the-dragon-s2-made-at-wbsl/). Studio production account.
+- **CM34** — Grŵp Llandrillo Menai, [House of the Dragon role for former student](https://www.gllm.ac.uk/news/house-of-the-dragon-role-for-former-student-beth). Direct account of research and design work from a model-maker.
+- **CM35** — Better Reading, [Susanna Clarke shares the inspiration behind Piranesi](https://www.betterreading.com.au/news/author-related/susanna-clarke-shares-the-inspiration-behind-her-enchanting-new-novel-piranesi/). Author interview.
+- **CM36** — Bethesda Game Studios, [How Skyrim's Dragon language was made](https://elderscrolls.bethesda.net/en-US/news/1rL4bCScN6RYXaXQb4ownj/how-bethesda-game-studios-made-skyrims-dragon-language). Studio account.
+- **CM37** — Blizzard, [Diablo IV Quarterly Update, March 2022](https://news.blizzard.com/en-us/article/23788294/diablo-iv-quarterly-updatemarch-2022). Developer accounts of environment production and tone.
+- **CM38** — PlayStation Blog, [Interview with Hidetaka Miyazaki on Déraciné and fragmented storytelling](https://blog.playstation.com/?p=202220). Direct interview on storytelling approach.
+- **CM39** — Games Workshop, [Old World Almanack: Designer Round Table on How the New Old Lore Was Written](https://www.warhammer-community.com/en-gb/articles/FqUEcNcs/old-world-almanack-designer-round-table-on-how-the-new-old-lore-was-written/). Designer interview.
+
+**Limitations:** This is a selected qualitative synthesis of public-facing research, not exhaustive reading of all works and full scripts, an empirical anthropological study, a universal genre taxonomy, or validation of a new generator. Some sources are interviews in specialist media; these report creative intentions rather than providing production data or historical proof. Examples reflect different national/cultural and industrial contexts. Unresolved fictional questions need not be settled. The graph concepts and cycle are proposals and have not been implemented. Existing Phase 1 documentation, source code, graph and simulations were not altered.
+
+
+
+---
+
+# Part 3 — Original research paper
+
+# Civilization through the people who sustain it
+## Phase 3 — interdisciplinary theory of labor, technology, maintenance and historical ages
+26 December 2026 | Companion to Phases 1 and 2 | Proposed theory, not approved implementation
+
+### Finding
+
+A civilization is not the sum of its rulers, wars, buildings and inventions. It is a changing network of people, beings, knowledge, resources, traditions and institutions that repeatedly perform work. A functioning civilization reproduces its capacities across generations. A ruined civilization may leave enormous buildings but have lost some of the relationships needed to keep them working.
+
+This research extends the original brief about ancient civilizational history, magic, technology, weather, food, intelligent peoples, unequal power, gods and catastrophes. It also addresses the request to see a world through the eyes of different professions and academic disciplines. The companion historical-media study looks at 1950–2009 in greater depth, with particular emphasis on *Dinotopia*. We retain the original research graph, prototype and simulated histories unchanged.
+
+The proposal is not that everyone in a fantasy world should have a modern job title. Names and divisions of labor are historically contingent. A household, kin group, council, guild, temple, traveling specialist, cooperative, institution, machine or supernatural being might perform the same function in different settings. Stateless and mobile societies are not incomplete civilizations waiting to become states. We use “civilization” descriptively here to refer to the systems and practices by which communities sustain shared life, not as a ranking of human or nonhuman worth.
+
+### 1. What different fields ask about the same world
+
+| Field | Primary object of inquiry | Worldbuilding questions |
+|---|---|---|
+| Geography and climatology | Spatial pattern, seasons, terrain, risk, movement | Where do people go? What changes over a season or century? What routes are reliable? |
+| Ecology and biology | Organisms, habitats, interdependence, life cycles | What does each being need? What limits its population? How do beings alter habitats? |
+| Agricultural and food systems | Production, access, storage, processing, consumption | Who eats what? Who grows it, moves it, prepares it, and controls stocks? |
+| Engineering | Loads, energy, resources, interfaces, reliability | What makes a structure function? How is it built, inspected, repaired or replaced? |
+| Industrial design and ergonomics | Objects, users, material processes, usability | Can different bodies actually use the same tools, buildings and transportation? |
+| Archaeology | Material traces, layered contexts, manufacturing evidence | Who made this, why, when, how, and what can be inferred from the remains? |
+| History | Change, continuity, causation, documentary context | How did institutions arise? Whose accounts survive? Which periods are retrospective labels? |
+| Anthropology | Lived culture, kinship, ritual, classification, power | How do people organize work, belonging, knowledge and exchange? What meanings differ? |
+| Sociology | Networks, roles, inequality, institutions | Who has access, influence, mobility and status? How do rules reproduce inequality? |
+| Economics | Resources, incentives, exchange, provisioning, distribution | What trade-offs matter? Who receives the benefits? Who bears the costs? |
+| Political science and law | Governance, authority, bargaining, rules | Who makes, interprets and enforces decisions? How can people contest them? |
+| Public-health history | Community well-being and collective risks | How do environments and institutions shape health, care and recovery? |
+| Religious studies | Ritual, belief, sacred space, organization | What do people believe? Is a god real? Which institutions have authority independent of truth? |
+| Linguistics and education | Communication, meaning, learning, transmission | How is expertise acquired? How are communities connected across languages and generations? |
+| Art, architecture and media studies | Representation, design, style, transmission | How are beliefs, technological ages and inequalities materialized and perceived? |
+| Maintenance and repair studies | Continuity, fragility, care, adaptation | What stops working if routine work is interrupted? What persists despite changed conditions? |
+
+These are complementary research lenses, not factions the engine has to generate. They can disagree on explanations and attend to different time scales. A geologist's description of a spring does not invalidate a relevant religious or cultural meaning. A real miraculous intervention would add a causal relationship; it would not make the other social and material relations disappear.
+
+### 2. A functional atlas of civilization
+
+A useful role model begins with functions, then generates the culturally appropriate people, tools and organizations that perform them. The full set below is illustrative; it should be extended or combined as a world requires. Some duties are paid, some exchanged, some unpaid, some coerced. The model must account for invisible and undervalued work as well as prestige.
+
+| Function cluster | Example roles (setting-dependent) | Dependencies, outputs and historical signatures |
+|---|---|---|
+| Food cultivation | Grower, seed keeper, gardener, irrigation worker, orchardist | Soil, water, climate, seeds, knowledge, labor; seasonal harvest, seed exchange, changed field systems |
+| Animal keeping and mobility | Herder, animal caretaker, drover, breeder, pasture steward | Fodder, access, routes, animal biology, care; paths, seasonal shelters, negotiated grazing rights |
+| Fishing, hunting and gathering | Fisher, forager, hunter, guide, ecologist | Habitat, knowledge, access, season, relevant tools; customary territories, preserved food, ecological signs |
+| Food transformation and storage | Miller, baker, cook, brewer, preserver, storekeeper | Energy, vessels, ingredients, time, storage facilities; cuisine, workshops, granaries and feast traditions |
+| Water and sanitation | Water carrier, well keeper, hydraulic engineer, street cleaner, sanitation worker | Access to water, maintenance, labor, shared rules; drainage channels, water rights, repaired infrastructure |
+| Shelter and building | Carpenter, mason, plasterer, roof maker, surveyor, architect, scaffold worker | Materials, skills, transport, organization, site conditions; foundations, tool marks, architectural changes |
+| Raw materials | Quarry worker, miner, woodcutter, forester, clay collector, resource steward | Deposits, access, techniques, energy, environmental limits; quarries, mines, refuse, landscape alteration |
+| Material transformation | Potter, smith, smelter, glassmaker, paper maker, textile worker, tanner | Raw inputs, fuel, labor, equipment, craft learning; finished goods, waste, repaired tools and workshops |
+| Tooling and machinery | Toolmaker, wheelwright, millwright, instrument maker, machinist, arcane engineer | Existing capabilities, precision, materials, energy, technical practice; machinery, standards, spare parts |
+| Transport and mobility | Sailor, boat builder, ferryman, carter, road worker, navigator, route guide, animal/vehicle handler | Terrain, routes, fuel or food, weather, legal access; ports, wayhouses, road layers, route markers |
+| Communication | Messenger, signal keeper, interpreter, translator, scribe, network operator | Language, literacy or alternative media, accessible networks, trust; letters, signs, archives, towers |
+| Commerce and coordination | Merchant, market organizer, broker, porter, accountant, credit keeper, warehouse steward | Transport, demand, money or exchange systems, trust, rules; storage, accounts, market sites and standards |
+| Household and social care | Parent, caregiver, domestic worker, elder, kin coordinator, community volunteer | Time, food, shelter, relationships, accessibility, social support; household layout, support networks, traditions |
+| Healing and well-being | Healer, herbalist, midwife, attendant, surgeon, community health organizer | Skills, observation, access, materials, trust, institutions; care spaces, records, healing traditions |
+| Learning and memory | Teacher, storyteller, craft mentor, scholar, librarian, record keeper, historian | Teaching time, transmission systems, resources, guardianship; literacy and oral knowledge, archives, curricula |
+| Science and inquiry | Observer, botanist, astronomer, alchemist, natural philosopher, experimental craftsperson | Instruments or senses, materials, methods, patrons, access; observations, innovations, theories, teaching |
+| Governance and law | Mediator, judge, council member, clerk, tax collector, diplomat, elected or hereditary officeholder | Legitimacy, records, negotiated rules, information, enforcement; contracts, laws, boundaries and civic spaces |
+| Security and protective work | Watchkeeper, rescuer, guard, scout, firefighter, sworn protector, militia member | Training, logistics, authority, trust, cooperation; protective institutions, refuge infrastructure and public memory |
+| Ritual and religious life | Priest, ritual specialist, caretaker of sacred land, pilgrim host, mourner, sacred musician | Belief, attendance, traditions, sacred materials, possible divine relationships; rituals, temples, festivals, contested interpretations |
+| Leisure and expression | Musician, artist, cook, actor, artisan, player, game maker, festival organizer | Leisure time, audiences, craft materials, shared culture, patronage; performances, art, stories, designed objects |
+| Design and accessibility | Design craftsperson, tool adapter, accessibility maker, community planner | User diversity, knowledge of forms and senses, materials, consultation; adaptable interfaces, varied rooms and paths |
+| Environment and waste | Waste collector, recycler, compost keeper, watershed steward, repairer, forest steward | Material flows, institutions, commons, ecological knowledge; managed habitats, reused objects and waste landscapes |
+| Specialized magic | Ritual mediator, magical teacher, curse investigator, magical healer, ward maintainer, researcher | A setting-specific source, cost, consent, training, rules, access; effects, artifacts, institutions, transformed landscapes |
+| Reconstruction and conservation | Repairer, salvage worker, conservator, surveyor, rebuilding coordinator, archivist | Site safety, remembered skills, usable remains, replacement materials, changed needs; reconstructed places, layered ruins, reinvented practices |
+
+The core question for each row is not simply “Does this profession exist?” It is “Who meets the need, in what way, how reliably, and for whom?” A person can perform several functions, a household can be seasonal and diversified, and a temple or village council can undertake work that elsewhere is sold in a market. Some services are provided directly by the physical world, a symbiotic species, or a supernatural force. In mythic fantasy, the relevant labor may even be an oath or performance rather than a measurable material input.
+
+### 3. The professional viewpoint as a generative method
+
+Generate a situated role description rather than a decorative occupation label:
+
+- **Purpose and responsibility:** what condition the person or institution helps create or maintain.
+- **Capabilities:** learned or innate capacities; tools, knowledge, techniques and credentials; not a moral classification of an ancestry.
+- **Inputs:** materials, energy, water, time, money or exchange obligations, care, cooperation, access and permissions.
+- **Outputs:** goods, services, relationships, risks, by-products, beliefs, knowledge, or protection.
+- **Rhythm:** seasonal tasks, routine maintenance, emergencies, training, downtime; the person has a life outside work.
+- **Constraints:** geography, legal status, ecological limits, bodily and sensory needs, social power, and the world's magical rules.
+- **Knowledge:** what this person knows through doing, what can be observed, what is taught, what is hidden, and what they misunderstand.
+- **Authority and exposure:** who can make decisions or challenge them, who pays, who benefits, who bears risks, and available alternatives.
+- **Succession:** how the work is passed to others, what happens if the practitioner leaves, and how social and technical traditions change.
+- **Narrative evidence:** what a character leaves behind — a well-made object, an unusual repair, a debt, a taught apprentice, a song, a record, a rescued community.
+
+A profession may appear only when demand, skills, inputs, viable support, and a meaningful division of labor make it worthwhile. This does not require every paid specialist to be supported by measurable agricultural surplus on a single universal model. Households, shared obligations, trade, part-time work, cooperative provision, patronage and magical provisioning can support specialization differently.
+
+A convincing character is not the average member of the role. Individuals disagree, change careers, invent, resist, retire, combine work with care and leisure, and hold different cultural affiliations. This is the key contribution of the professional lens to Phase 2's distinction between a world and the ways people experience it.
+
+### 4. Real-world reference cases
+
+#### 4.1 Guédelon: a castle is a network, not a model
+
+Guédelon is a modern experimental construction project in France, recreating a thirteenth-century-style fortified castle using historical techniques and materials. Its public account identifies stone extraction and shaping, masonry, carpentry, smithing, timber work, tiles, ropes and transport among the participating trades [P01]. It is a modern project informed by research, not a time machine or proof that every medieval building site worked identically.
+
+The relevant theoretical insight is that the castle's existence depends on a whole network of work. Its construction is constrained by geology, trees, transport, the capabilities of tools, site access, design decisions, training, provisioning and scheduling. After construction, rain, repair and changing uses create additional histories. A spectacular monument is a poor historical detail unless its origin is connected to the society capable of producing or commissioning it — or a deliberately supernatural alternative has been chosen.
+
+A builder's questions about the world's history generate additional geography, workshops, infrastructure, resource flows, neighborhoods, patronage, labor relations, and material culture. Ancient walls might display a sequence of repair styles rather than a perfectly preserved snapshot.
+
+#### 4.2 Mills: technologies reorganize daily life
+
+Historic England's archaeological guide describes water- and wind-powered mills, transport access and changing site associations [P02]. John Langdon's historical work examines both grain processing and medieval industrial uses of mills [P03]. Different mills depend on water or wind, materials, access, craft knowledge and power over the site.
+
+Extract the mechanism, not a required historical analogy. Mechanized processing creates different labor arrangements, service dependencies, specialized repairs, water management disputes and opportunities for other crafts. A place with new power technology may adopt it selectively, use it to augment human labor, resist it, or combine it with older methods. Old tools can survive as fallback or preference. A magical replacement can similarly change who controls food provision, who can afford a service, and what happens when delivery fails.
+
+#### 4.3 Craft knowledge: technical skill is not only written information
+
+Archaeological approaches to reconstructing production sequences examine the ordered steps and physical traces involved in making objects [P04–P05]. UNESCO's work on living craft heritage emphasizes transmission through continuing practice [P06], while its guidance recognizes informal learning and apprenticeship [P07].
+
+A technical age therefore depends on more than recipes. Track raw materials, tools, gestures, experience, sensory judgment, shared standards, conditions of practice and mentors. An old description may be comprehensible but unusable without a specialist or the right equipment. Conversely, a community may continue a successful procedure without writing or formal theory. Innovation may occur during repair or adaptation. Generate workshops, learning routes, institutional support and specialist mobility. Archaeologists may later infer skill differences from material traces, but their interpretations need not be certain.
+
+#### 4.4 Food and pastoral lifeways: civilization moves
+
+FAO's food-systems framework connects multiple activities and social, economic and environmental contexts [P08]. UNESCO's transhumance heritage documentation describes seasonal movement of herders, livestock, and cultural practices along routes [P09].
+
+The model must allow seasonal networks, mobile households, distributed settlements and diverse production systems. Food provision is not always a town consuming crops produced within its immediate border. A people may maintain expertise over a broad landscape, travel along negotiated routes, exchange goods at certain times, or rely on reciprocal obligations. A weather shift can alter the timing or accessibility of a route, not simply subtract food. Pastoral traditions need not be relics destined to disappear as cities grow.
+
+#### 4.5 Governance of resources: more than kings and merchants
+
+Elinor Ostrom's Nobel lecture describes governance arrangements involving communities, governmental bodies and private actors operating at multiple scales [P10]. This supports considering alternative institutional arrangements rather than assuming a binary choice between unregulated markets and central authority. It does not establish that every local system works well or that conflict disappears.
+
+Our fantasy world should generate rules for rivers, pastures, magical reservoirs, forests, shared roads, research knowledge and sacred places. The same resource may have several overlapping authorities. Access, obligations, consultation, monitoring, dispute resolution and collective investment matter. A polity may centralize one function while leaving another to local institutions; governance can break down, adapt or remain plural. If a god exists, it may be one actor among many rather than automatically the sovereign.
+
+#### 4.6 Care and community well-being: work often omitted from history
+
+The ILO differentiates paid and unpaid care and connects it to the functioning of wider society [P11]. This is modern research, used as an analytical lens rather than as a direct reconstruction of ancient employment categories. Guy Geltner's research on medieval public health examines premodern collective attempts to address environmental and behavioral risks [P12–P13]. Premodern cities should not be assumed to have no understanding of community well-being because they lacked later scientific explanations.
+
+The engine should include care and domestic work without assigning it exclusively or permanently to any sex, gender or species. Time spent caring, teaching, resting, recovering or performing community obligations affects how much other work is possible. A person who keeps an apprentice alive and educates them contributes to the continued existence of a technical capability. Collective health and care shape recovery, labor, household structure, migration, and the built environment. No real-world treatment guidance is implied.
+
+#### 4.7 Material and trade networks: the reality behind an age label
+
+The British Museum's Stonehenge exhibition guide discusses early bronze working materials, fuel and specialist skill [P14]. UNESCO's account of Lübeck connects its urban structure and historic buildings to commercial networks [P15]. Neither example implies identical historical development in every society.
+
+A society with abundant ore might lack the necessary energy, skilled processing, transport or social organization to exploit it. Another community might access tools through trade and be highly skilled at repairing them without producing raw material. Commercial routes create intermediaries, information exchange, storage facilities, shifting political relations, and changes to towns. If a supply chain fails, the consequences are domain-specific. It may affect some workshops but not others, and substitutions may emerge.
+
+#### 4.8 Maintenance and repair: the overlooked center of historical theory
+
+Steven J. Jackson's *Rethinking Repair* argues that maintenance, breakdown and care are productive lenses for technology and social life [P16]. A cross-cultural example outside the primary Western historical scope is Djenné, where UNESCO documents recurring surface plastering and conservation of earthen architecture, alongside additional stabilization efforts [P17]. Its lesson is that some buildings persist through repeated intervention rather than through inherent permanence.
+
+Apply this to fantastic structures. The identity of a 1,200-year-old hall does not require every stone to be 1,200 years old. Its form, name, purpose, location, legal identity, physical material and cultural significance may change at different times. A sacred building maintained by annual labor can be more historically durable than a seemingly indestructible machine whose controls no one understands. Habits of maintenance can become festivals or obligations; specialized magical repair can become a crucial form of community authority.
+
+### 5. Dinotopia as a central benchmark
+
+James Gurney's Dinotopia (first illustrated book published in 1992) is not a peripheral example. It is a demanding counterexample to treating fantasy as chiefly a combat or empire simulator.
+
+Gurney describes a map as a conceptual breakthrough, selected varied landscapes, established premises for the imagined creatures, and considered different ways intelligent nonhuman beings could communicate [P18]. He relates his early work to conversations with archaeologists and paleontologists and later scientific consultation [P19]. His account of research-based painting describes iterations from preliminary study to finished reconstruction with specialists involved [P20]. These are creator accounts, not evidence for a literal coexistence of humans and extinct non-avian dinosaurs. Dinotopia is fantasy using naturalistic observation and deliberately counterfactual premises.
+
+The key is **functional interdependence**. Instead of defining a people primarily by its combat statistics, ask:
+
+| Professional lens | Questions for an original multispecies civilization |
+|---|---|
+| Architect and industrial designer | What doorways, heights, floor strengths, seating, signs, circulation routes and devices accommodate different body sizes, locomotion and senses? Can public spaces be shared without every facility serving every body identically? |
+| Agricultural specialist | Which food sources meet different bodies' requirements? How much land, water, storage and labor are needed? What forms of sharing, seasonality or competing uses result? |
+| Ecologist | What habitats do people and nonperson animals require? How do settlements affect ranges, waterways and predator-prey relations? What supernatural exceptions exist, if any? |
+| Translator and teacher | How do beings with different sensory and communication systems learn shared meanings? Which gestures, signals, artifacts or interpreters provide access? |
+| Transport designer | Who needs movement, what loads can tools or willing partners handle, and what conditions make mobility safe and accessible? Distinguish consensual partnerships from exploitation. |
+| Healer and caregiver | How do different bodies and life cycles change care, spaces, expertise and family obligations? |
+| Lawmaker and mediator | Who has standing? How are agreements communicated and enforced? How are misunderstandings, unequal bargaining power and conflicting bodily needs addressed? |
+| Archaeologist | What earlier ideas, instruments, structures or relationships remain? How have previous communities transformed the environment? |
+| Artisan and maintenance worker | Which materials and skills accommodate different forms of life? Who can use, inspect, repair or teach the tools? |
+| Historian and storyteller | What founding relationships and past conflicts are remembered? What stories differ across communities? How has cooperation been built, sustained or contested? |
+
+The questions should generate actual relationships. If one group has broad environmental knowledge, another fine manipulation skills, and a third specialized methods of transport, each could benefit from exchange and cooperation. None must be restricted to a single species-wide occupation. A person can refuse a role, acquire alternate training, or negotiate terms. Being biologically capable of a task is not consent to do it.
+
+Our model should support both a successful plural society and societies that struggle to achieve it, without forcing perpetual oppression or conflict. Dinotopia provides an exceptionally useful conceptual test: can the generator create a world worth visiting even when the central activity is exploration, learning, design, civic life, or cooperation?
+
+### 6. How technological and magical ages emerge from work
+
+Do not select twelve global ages and advance all peoples together. Period labels can reflect later historians' views, while actual capacities have local adoption curves and change at different rates.
+
+A historical transition can move through:
+
+1. **Need or curiosity:** a problem, opportunity, environmental change, experiment, tradition or artistic ambition motivates exploration.
+2. **Discovery, invention or encounter:** a new technique, resource, tool, phenomenon or relationship becomes available.
+3. **Proof and learning:** people determine whether, when and how it works; knowledge may be empirical, ritual, symbolic, or independently gifted.
+4. **Supporting capability:** production, training, maintenance, energy, material access and organization make use possible.
+5. **Diffusion:** travelers, teachers, trade, migration, borrowing, coercion, institutions or independent development distribute knowledge or devices.
+6. **Adoption or resistance:** communities select, modify, reject or restrict it. Costs and benefits differ.
+7. **Reorganization:** settlements, schedules, livelihoods, laws, relationships and cultural practices change.
+8. **Dependency and maturity:** later generations build further capacities on the technique. Old alternatives may coexist, decline or survive for particular uses.
+9. **Transformation, abandonment or failure:** inputs change, the ecology shifts, specialists migrate, institutions dissolve, a competitor emerges, or beliefs change.
+10. **Continuity, rediscovery or reinvention:** some techniques endure, others become harder to use, and new communities adapt surviving knowledge and artifacts.
+
+The process can be reversed, repeated or interrupted. An invention can exist for centuries as a specialist technique before becoming common; a powerful magical entity can make an extraordinary feat possible without general reproducibility. People in another region may never adopt it, or may prefer an equally sophisticated alternative in a different domain.
+
+Jeremiah Dittmar's historical study investigates the relationship of early European printing adoption and later urban growth [P21]. Rather than use its reported estimate as a fantasy-world constant, take the broader question: what new institutions, jobs and relationships emerge when information production becomes easier? Manuscript-making itself required materials and multiple skilled tasks; Getty's guide describes these production processes [P22]. Even an extraordinary information technology may depend on education, shared language, standards, affordability, access, trust, and transmission. Models that track only the year of invention or call all users “advanced” miss the actual transition.
+
+Magic can take the place of a technique, supplement it, introduce a separate supply chain, or depend on agency and symbolic commitments. The same function may be fulfilled by invocation, craft, engineering, collective labor or ecology. Each method has its own limits and required relationships.
+
+### 7. Three different manifestations of the same transition
+
+Consider an original small region attempting to solve persistent water scarcity. Nothing here is a claim about an actual historical society, nor is this a simulation.
+
+| Position | Low-supernatural material fantasy | High-access arcane fantasy | Divine or mythic fantasy |
+|---|---|---|---|
+| Water provider | Well diggers, collectors, watershed keepers, carriers | Channel-maintainers, material specialists, magical operators, ordinary collectors | Custodians of sacred waters, devotees, hydrologically skilled farmers, households |
+| New capacity | Improved storage and conveyance | Reliable but costly water-lifting technique | A blessing, verified or disputed, dependent on a particular relationship |
+| Adoption hurdle | Materials, construction labor, land access, maintenance | Scarce operators, training, enabling substance, control of equipment | Ritual obligations, authority to interpret conditions, uncertainty, location |
+| Resulting tensions | Allocation rules, building costs, downstream impacts | Unequal access, dependence on rare capabilities, potential side effects | Disagreement about sacred duties and legitimacy, risk that blessing ceases |
+| Cultural response | Water-sharing custom, craft apprenticeship | New institutions, standards and hybrid occupations | Pilgrimage, festivals, rival interpretations, obligation and gratitude |
+| Failure or change | Damage, drought, changed input or upkeep interruption | Lost technique, unavailable resources, magical shift | Changed relation or failed belief; other water sources may persist |
+
+The difference is not merely whether a magic variable is true. Different professions, institutions, infrastructure, knowledge, obligations, and rhythms emerge around a common function. It may be possible to combine all three in a single locality.
+
+### 8. Historical depth and catastrophe from the maintainer's perspective
+
+Archaeological scholarship debates how collapse is defined and how social transformations, resilience and resistance should be studied [P23]. Avoid representing collapse as the total disappearance of all people or a universal reset of knowledge.
+
+An illustrative 2,000-year civic history, not a numerical run:
+
+| Years | Change | Work and knowledge | Material or cultural legacy |
+|---|---|---|---|
+| 0–250 | Seasonal settlements consolidate around a crossing | Shared cultivation and mobile herding, home crafts, oral route knowledge | Paths, temporary shelters and repeated gathering sites |
+| 250–500 | Cooperative management of water expands | Specialist builders and water stewards emerge; local councils agree on duties | Channels, customary rights, seasonal work rituals |
+| 500–780 | New material technique spreads from neighbors | Toolmaking, trade and workshops expand; part-time skills coexist with full-time ones | New building materials, workshops, reused early structures |
+| 780–1050 | A large communal facility combines several techniques | Skilled operators, apprentices, record keepers, distribution and maintenance institutions | Complex equipment, archives, service districts |
+| 1050–1250 | Repeated environmental or supernatural disruptions | Some specialists leave, repairs become harder, residents improvise and move | Partial failures, relocated settlements, retained household tools |
+| 1250–1500 | Regional trade reorganizes; communities recover unevenly | Mobile professionals teach variants, different methods return, institutions change | Rebuilt sections, repurposed facilities, altered techniques and stories |
+| 1500–1800 | A new energy or magical capability gains local adoption | New professions and regulatory disputes coexist with older work | Redesigned neighborhoods, hybrid tools, different access across communities |
+| 1800–2000 | Present: several coexisting technical and cultural arrangements | Some societies maintain old facilities, others use substitutes, researchers interpret remains | Multiple recognizable ages, contested history, practical evidence of continuity |
+
+At each moment, ask the farmer, caregiver, operator, craft mentor, merchant, engineer, historian and priest what changed in their work and relationships. The same catastrophe may mean migration for one family, reduced services for another, changed legitimacy for a council, or the opportunity to reopen an old trade for someone else. Avoid reducing people to their labor productivity.
+
+If the world is pre-apocalyptic, the generator must be able to represent vulnerability and uncertainty rather than secretly predestine a known catastrophe in every timeline. During catastrophe, track exposure, response, uneven continuity, and changed social roles. After catastrophe, track what continues, what becomes inaccessible, what gets reinterpreted, and what is invented anew. Catastrophe can be natural, social, divine, magical or technological.
+
+### 9. Learning from systemic and narrative games
+
+| Media reference | Documented approach | Transferable insight |
+|---|---|---|
+| Dwarf Fortress | Persistent generated histories and civilizations with material crafting, trade, social institutions; its development notes describe taverns, performance, and libraries [P24–P25]. | A world needs production *and* expression, individual relationships, memory and continued history. Do not copy its simulation or presume all features are necessary at all scales. |
+| Manor Lords | Developer describes landscape-influenced settlement growth, historical visual references, seasonal and work processes [P26]. | Generate a settlement's morphology from routes, terrain and activities, rather than decorative buildings placed at random. Design claims are not proof of historical accuracy. |
+| Against the Storm | The publisher-hosted game wiki describes seasonal rain-powered production with resulting hazards [P27]. | A fantastic environmental phenomenon can enable whole professions and impose new maintenance duties. A game mechanic is not automatically a law every fantasy setting must share. |
+| Victoria 3 | Developer diaries describe population grouping by profession, workplace, culture and religion [P28]. | A political economy can connect job structure and distinct social affiliations. Abstract populations for long-run simulation, then elaborate particular individuals at story scale. |
+| Frostpunk | The developer describes survival as management of citizens and infrastructure [P29]. | A climatic disaster transforms work and governance together; analysis of trade-offs must include people and distribution rather than only efficient production. |
+| Book of Hours | Developer describes restoring a damaged occult library, cataloguing and helping visitors [P30]. | A profession concerned with care, reconstruction and knowledge can sustain an entire fantasy game. Magical history need not be primarily combat history. |
+| Dinotopia | See section 5 and the companion historical media paper. | Generate designed interdependence among diverse bodies, daily occupations, civic infrastructure and ecology. |
+
+### 10. Proposed graph and evaluation
+
+Keep research evidence separate from generated world facts. Extend the *proposed* world relationships using conceptual node types, not a new implemented schema:
+
+- Function; practice; role; practitioner or participating being; skill; knowledge carrier; tool; input; output; institution; site; body/access requirement; season; relationship; maintenance activity; failure; substitute; historic transition.
+- Role performs function. Person participates in role. Practice requires skill, inputs, site conditions or consent. Institution enables/prohibits/coordinates practice. Practice produces outputs and affects ecology. Service supports households or another practice.
+- Skill is taught by a person, preserved in records, learned by observation, supported by equipment, restricted or shared by institutions. Teaching consumes time; records may be incomplete; continuity is not automatic.
+- Artifact was constructed through practices, by participants/organizations at a date, maintained under changing arrangements, reused or abandoned, now carries evidence.
+- Technology supports function, spreads through relationships, is adopted at a specific place and time, depends on resources and skills, alters work and authority, has unintended consequences, is maintained or replaced.
+- Person has affiliations and interests beyond a role or body. Access varies by law, economy, species/body requirements, geography, status and individual circumstances.
+- Catastrophe affects places, resources, institutions, practices and knowledge transmission. Cultural memory records, disputes, commemorates and later transforms the event.
+
+At world scale, use aggregate service adequacy, capabilities, environmental conditions, demand and capacity; at regional scale, institutions and networks; at local scale, particular tasks, objects, routines and relationships. Avoid simulating every breath, meal, gesture or hammer strike over 2,000 years. Generating detail when needed should honor already-established commitments, evidence and constraints.
+
+Minimum qualitative tests:
+
+1. A palace, pump, village, migrating community, school, market, or magical site has a reason to exist, a feasible origin, and a credible maintenance arrangement or deliberate supernatural exception.
+2. A person can make a living, learn a skill, care for others, move between roles, and pursue nonwork life.
+3. A new technique changes work and relationships, not merely an equipment list.
+4. A community can continue a capability without writing, lose a capability despite surviving writings, or retain and repurpose ancient artifacts.
+5. People with different bodies and lifeways may cooperate and build accessible spaces without being assigned predetermined professions or moral value.
+6. A society can function without a modern economy, king, formal priesthood, wage labor, or an advanced technical hierarchy.
+7. A failed system produces proportionate consequences, alternative approaches and uncertainty rather than universal instant collapse.
+8. A single location can support a bedtime story, civic drama, archaeology adventure, mythic epic, or industrial fantasy.
+9. A successful world provides things worth protecting, maintains ordinary life, and supports flourishing, not only conflict.
+
+### 11. Sources
+
+Primary institutional/creator and scholarly sources; their specific claims support the comparative observations. The fictional mechanisms, role atlas, test cases and proposed relationships are our theory, not externally validated historical laws.
+
+- P01. Guédelon, [construction project and trades](https://www.guedelon.fr/en/).
+- P02. Historic England, [Mills: Introductions to Heritage Assets](https://historicengland.org.uk/images-books/publications/iha-mills).
+- P03. John Langdon, [Mills in the Medieval Economy: England 300–1540, introduction](https://doi.org/10.1093/oso/9780199265589.003.0001).
+- P04. [New Approach to Prehistoric Migrations: Bayesian Chronological Modelling and Ceramic Technology](https://www.cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/new-approach-to-prehistoric-migrations-bayesian-chronological-modelling-and-ceramic-technology-shed-new-light-on-the-emergence-of-corded-ware/F8C0292EEEEE0E820911F0B282CB4AEC), *Proceedings of the Prehistoric Society*.
+- P05. M. H. G. Kuijpers, [A Sensory Update to the Chaîne Opératoire in Order to Study Skill](https://pubmed.ncbi.nlm.nih.gov/30100700/) (2018).
+- P06. UNESCO, [Traditional craftsmanship](https://ich.unesco.org/en/traditionalcraftsmanship-00057).
+- P07. UNESCO, [Intangible cultural heritage transmission guidance](https://ich.unesco.org/doc/src/07390-EN.pdf).
+- P08. FAO, [Sustainable food systems and value chains](https://www.fao.org/sustainable-food-value-chains/framework/sustainable-food-systems-and-value-chains/en).
+- P09. UNESCO, [Transhumance, seasonal droving of livestock: 2023 decision](https://ich.unesco.org/en/decisions/18.COM/8.B.14).
+- P10. Elinor Ostrom, [Beyond Markets and States: Polycentric Governance of Complex Economic Systems](https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf), prize lecture (2009).
+- P11. ILO, [Care work and care jobs for the future of decent work](https://www.ilo.org/publications/major-publications/care-work-and-care-jobs-future-decent-work) (2018).
+- P12. Guy Geltner, [Premodern Public Health](https://www.monash.edu/arts/philosophical-historical-indigenous-studies/premodern-public-health), research project.
+- P13. Guy Geltner, [Roads to Health](https://www.pennpress.org/9780812251357/roads-to-health/) (2019), publisher overview.
+- P14. British Museum, [The World of Stonehenge exhibition guide](https://www.britishmuseum.org/sites/default/files/2022-02/The_world_of_Stonehenge_The_British_Musuem_large_print_guide.pdf) (2022).
+- P15. UNESCO, [Hanseatic City of Lübeck](https://whc.unesco.org/en/list/272).
+- P16. Steven J. Jackson, [Rethinking Repair](https://doi.org/10.7551/mitpress/9780262525374.003.0011) (2014).
+- P17. UNESCO, [Restoration works at the Great Mosque of Djenné](https://whc.unesco.org/en/news/574/) (2009).
+- P18. James Gurney, [How a map led to the Dinotopia concept](https://gurneyjourney.blogspot.com/2023/06/how-map-led-to-dinotopia-concept.html) (2023).
+- P19. James Gurney, [Questions from Joseph](https://gurneyjourney.blogspot.com/2020/05/questions-from-joseph.html) (2020).
+- P20. James Gurney, [Interview about Science-Based Art](https://gurneyjourney.blogspot.com/2015/06/interview-about-science-based-art.html) (2015).
+- P21. Jeremiah E. Dittmar, [Information Technology and Economic Change: The Impact of the Printing Press](https://doi.org/10.1093/qje/qjr035) (2011).
+- P22. Getty, [Making a Medieval Manuscript, from Raw Materials to Illuminated Masterpiece](https://www.getty.edu/news/making-a-medieval-manuscript-from-raw-materials-to-illuminated-masterpiece/).
+- P23. [Towards a Model for Sociocultural Transformation: Anthropocentric Approaches to Resilience, Collapse, and Resistance](https://doi.org/10.1515/janeh-2022-0012), *Journal of Ancient Near Eastern History*.
+- P24. Bay 12 Games, [Dwarf Fortress features](https://bay12games.com/dwarves/features.html).
+- P25. Bay 12 Games, [2015 development notes](https://www.bay12games.com/dwarves/dev_2015.html).
+- P26. Slavic Magic, [Manor Lords developer overview](https://manorlords.com/).
+- P27. Hooded Horse's official wiki, [Against the Storm: Rainpunk](https://wiki.hoodedhorse.com/Against_the_Storm/Rainpunk).
+- P28. Paradox, [Victoria 3 Dev Diary #56: Cultures and Religions](https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-56-cultures-and-religions).
+- P29. 11 bit studios, [Frostpunk](https://11bitstudios.com/games/frostpunk/).
+- P30. Weather Factory, [Book of Hours production/press description](https://weatherfactory.biz/book-of-hours-streamer-press-kit/).
+
+**Research limitations:** The selected sources span modern social science, archaeological history, heritage documentation and creative industries; they are lenses, not universal anthropological laws. Some book and paper evidence is drawn from accessible abstracts or overviews, not complete monographs. The era and role examples are hypothetical. No new program, simulation, or graph alteration was performed. The proposed model has not yet been tested. The companion 1950–2009 media study is a separate theoretical research deliverable.
+
+**Recommended next step:** evaluate the proposed functional atlas against the existing world histories and identify which capabilities each civilization can truly reproduce, who performs and sustains them, and which dependencies are missing. Do this at theory level before expanding implementation.
+
+
+
+---
+
+# Part 4 — Original research paper
+
+# Western fantasy worldbuilding through media, 1950–2009
+## Phase 4 — six decades from literary myth to interactive civilizations
+26 December 2026 | Comparative research companion | Theory, not implementation
+
+### Executive finding
+
+The period between the 1950s and the end of the 2000s contains several different revolutions in the construction and presentation of imaginary worlds. The first is not simply Tolkien inventing a genre, followed by Dungeons & Dragons and then video games. There are parallel traditions: literary myth, imaginative anthropology, storytelling about ordinary life, science fantasy, children's and animal fantasy, weird fiction, cinematic design, wargames, collaborative roleplaying, and interactive simulations. Their different approaches remain useful in a modern generator.
+
+*Dinotopia* is a central comparative case, not an afterthought. Its imaginative naturalism, maps, nonhuman communication, historical inquiry and peaceful civic interdependence show how a fantastical world can be exceptionally detailed without requiring continual war. The user's original questions about ancient structures, magical/technological ages, material culture, ecology, gods, racial relationships and how civilization works should remain connected in this research.
+
+The study spans six decades, 1950 through 2009 inclusive. Works begun earlier that influenced the period are distinguished from works first released within it; later creator recollections may provide evidence about earlier works, but later adaptations and settings are identified separately. Scope is Western fantasy and selected cross-cultural or genre-boundary comparisons, not a claim that Japanese fantasy, Middle Eastern folklore, and European literary fantasy are the same cultural tradition. It is a qualitative selection rather than a definitive popularity ranking. The study separates documented creative method from our interpretations and proposed lessons.
+
+**Core proposal:** The generator should absorb methods, not protected fictional expression. Build original worlds that can be experienced as legends, novels, cinematic environments, tabletop campaigns, open-world RPGs, or histories of everyday life. No copying of characters, maps, plots, lore, distinctive designs, or proprietary game assets.
+
+### 1. Chronological overview
+
+| Decade | Literary examples | Screen, visual, tabletop and game examples | What becomes especially visible |
+|---|---|---|---|
+| 1950s | *The Lord of the Rings*, *The Chronicles of Narnia*, *The Dying Earth* | *The 7th Voyage of Sinbad*, mythic cinematic adventure | Deep secondary-world history, portal and sacred myth, distant-future science fantasy, physical manifestation of fantastic creatures |
+| 1960s | *Earthsea*, *Prydain*, early Elric, *The Last Unicorn*, *Dragonflight* | *Jason and the Argonauts*, Glorantha's early conception | Magical knowledge and restraint, antiheroic and cosmic alternatives, culture-specific geography, biological/futurist interpretation of myth |
+| 1970s | Further Earthsea, *Watership Down*, fantasy anthologies, *The Silmarillion* | D&D, RuneQuest/Glorantha, early computer dungeon adventures, animated adaptations | Collaborative rule-based fantasy, different eras and mythic religions, animal societies, gameplay grammar |
+| 1980s | *Discworld*, *Redwall*, *The Book of the New Sun*, *Dragonlance* | *Excalibur*, *Conan the Barbarian*, *The Dark Crystal*, *Labyrinth*, Warhammer, Ultima, Wizardry, Dragon Quest, Final Fantasy | Designed screen worlds, satire of ordinary life, play-facing lore, professional/ethical roles, cross-cultural recreation of fantasy grammar |
+| 1990s | *Dinotopia*, *The Wheel of Time*, *A Song of Ice and Fire*, *His Dark Materials*, *Harry Potter*, early Malazan | *Princess Mononoke*, Elder Scrolls, Diablo, Warcraft, Baldur's Gate, Planescape: Torment, Final Fantasy VII | Detailed history and institutions, civic ecology, alternative interpretations of magic and science, open-world and multiplayer foundations |
+| 2000s | *Jonathan Strange & Mr Norrell*, *Mistborn*, continued long-form epic series, later Dinotopia books | Jackson's LOTR, *Pan's Labyrinth*, Morrowind, Oblivion, WoW, The Witcher, Dragon Age: Origins, Demon's Souls, Shadow of the Colossus | Large-scale cross-media adaptation, historically situated fantasy, resource-based magical systems, environments as evidence, character-specific perspectives and multiplayer worlds |
+
+This is a map of research directions, not a claim that each decade introduced each concept. Selected cases receive detailed discussion below; illustrative additional titles in the table identify candidates for further research and are not all independently studied. Many media forms existed concurrently. For example, the 1990s saw both immensely long epics and an illustrated speculative civilization whose focus was coexistence.
+
+### 2. The 1950s: three distinct commitments, not one canonical formula
+
+#### 2.1 Tolkien: language, geography, the threatened present and deep time
+
+The Tolkien Estate documents the role of working maps in the author's creative process, including maps from different historical periods and changes to the world [H01]. Carl Hostetter's discussion of the invented languages describes their development prior to the published narrative and their relationship to the legendarium [H02].
+
+*The Lord of the Rings* (1954–1955) is a landmark in literary secondary-world fantasy. Its present is an existential crisis overlaid upon earlier ages. It is reasonable to read this as fantasy during an impending civilizational apocalypse, while distinguishing it from the physical destruction of an entire planet. The term “apocalypse” needs a definition in any generated world: threatened populations, lost institutions and world order, metaphysical transformation, or literal world-ending disaster.
+
+**Lesson:** the history and linguistic/cultural practices of a place may be prior to the adventure narrated there. An old name, a poem, a route, a remembered obligation, a ruin or an inherited relationship can support the present. Generate meaningful cultural continuity and surviving traces. The home a character leaves behind has ordinary life worth protecting. Do not require every literary mode to build Tolkien's specific density, or import his languages and fictional cultures.
+
+A new settlement in our generator could have names established by past inhabitants, trade-language equivalents, changes in political jurisdiction, differences in oral histories, and structures built for no-longer-obvious purposes. A person may understand only one of these histories.
+
+#### 2.2 Narnia: the world as sacred and symbolic reality
+
+*The Chronicles of Narnia* (1950–1956) provides a contrasting structure: travelers enter an extraordinary otherworld whose chronology, cosmology, moral relationships, and time differ from their ordinary experience. An essay on Lewis's official site situates his children's fantasy in an interest in myths and fairy tales as carriers of meaning, and discusses wartime evacuation in his life [H03]. A further essay discusses how the world's creation is perceived differently by characters [H04]. These accounts provide context; they do not establish a simple one-to-one allegory or reduce the entire work to wartime biography.
+
+**Lesson:** some worlds are anchored in sacred creation, symbolic time and meaningful moral encounters. Fantastic weather can represent a metaphysical or political condition instead of normal climatology. Divine existence may be clear to one perspective and resisted by another. Temporal relationships between realms may be a fundamental law. Permit creation, end, resurrection, revelation, and alternate time conditions if chosen. A worldbuilder can honor symbolic coherence without calculating every agricultural consequence when such detail is beyond the artistic promise. When events *do* depend on ordinary provisioning, support those commitments.
+
+A generator must permit genuinely mythic worlds as well as physically rigorous ones. Magic need not be explained as energy, and symbolic logic need not be interpreted as a defect in science.
+
+#### 2.3 Jack Vance: a world beyond the end of technology
+
+The *Encyclopedia of Science Fiction* positions Vance's *The Dying Earth* (1950) within a distant-future tradition in which magic has become fundamental after earlier science has faded, and discusses influence of its magic on tabletop roleplaying [H05–H06].
+
+**Lesson:** the apparently archaic fantasy age may follow extraordinary technological civilizations. It need not be a straightforward medieval past. Former scientific knowledge can cease to be practiced, survive as occult tradition, transform beyond recognition, or coexist with real new supernatural conditions. Specify whether effects are understood, reproducible, still functioning, or interpreted incorrectly. Present-day people may be intelligent and adaptive while having a smaller technical portfolio. The existence of an advanced past does not imply all surviving devices are obtainable or repairable.
+
+This connects Vance to the user's ancient structures question, to *The Book of the New Sun* in the 1980s, to *Pern*, to post-apocalyptic roleplaying, and to contemporary science fantasy examined in Phase 2.
+
+#### 2.4 Myth on screen: Ray Harryhausen
+
+The Harryhausen Foundation's material documents the animator's original concept artwork for *The 7th Voyage of Sinbad* (1958), and retrospective exhibitions include *Jason and the Argonauts* (1963) and *Clash of the Titans* (1981) [H07].
+
+**Lesson:** cinematic fantasy can make an encounter credible through designed creature movement, physical interaction, performance, visual scale and a dramatic place, even when little systematic history is explained. The ancient monster or guardian is not necessarily a species requiring a complete population and economy. The storytelling promise determines whether it is a unique mythical entity, a natural animal, a magical punishment, a guardian, a sapient negotiating partner, or a member of a culture.
+
+Sinbad's source tradition is not Western European in origin. Its inclusion concerns Western filmmaking's adaptation of different storytelling traditions. Distinguish the historical tradition, its adaptation and our original invention.
+
+### 3. The 1960s and 1970s: divergent cosmologies, anthropology and playable worlds
+
+#### 3.1 Ursula K. Le Guin: culture and the ethics of knowledge
+
+In *Earthsea*, beginning with *A Wizard of Earthsea* (1968), an archipelago, cultures, travel and linguistic magic support a fantasy markedly different in focus from territorial conquest. Le Guin's own site discusses names as magic [H08]. Her later interviews criticize adaptations that retained names and characters but changed the substance of the narratives [H09].
+
+**Interpretation:** knowledge can be a form of power, and power is constrained by consequences and responsibility. Training, language, institutions, moral choice, and limits can be more important than the quantity of magical energy. A teacher, local healer, artist, sailor or apprentice experiences the world differently from a royal or legendary hero. Earthsea's evolving series also invites comparison of voices and cultural assumptions across time. Do not impose a fixed class-based spell system on such a world.
+
+**Engine theory:** magical disciplines should have traditions, acquisition paths, limitations, social authority, ethical disputes and ecological consequences where relevant. Translating a world into another medium requires preserving its meaningful commitments rather than its names alone.
+
+#### 3.2 Michael Moorcock and the alternate logic of cosmic conflict
+
+The *Encyclopedia of Science Fiction* describes Moorcock's sword-and-sorcery work and his challenge to straightforward good/evil categories, as well as his multiverse concept [H10–H11].
+
+**Lesson:** order, chaos, nature, progress, death, fate, and divinity can be competing or interdependent cosmic principles rather than equivalent moral factions. A cosmic agent can have self-interested motives; humans and others may interpret its moral significance differently. A multiverse can support overlapping, incompatible cosmologies, local physics, spiritual domains and historical recurrence. Do not infer that a champion or supernatural patron always has moral legitimacy.
+
+This is an alternative to the singular heroic quest, not an instruction to make all fantasy morally gray. A traditional old knight-and-dragon legend can still possess moral clarity.
+
+#### 3.3 Anne McCaffrey's Pern: fantastic beings and technology
+
+The *Encyclopedia of Science Fiction* describes the science-fantasy *Pern* series beginning with stories in 1967 and *Dragonflight* in 1968. The fictional dragons have an engineered origin, detailed in the 1988 prequel *Dragonsdawn* [H12].
+
+**Lesson:** a world can contain a creature that appears mythic, has extraordinary biological capacities, plays important roles in a society, and has an origin in earlier science rather than a god's creation. A recurring environmental threat can create specialized institutions and reciprocal relationships between beings, jobs and settlement patterns. Distinguish a creature's needs, personhood, consent, communication, capabilities, origin, and cultural meaning. A history of genetic or magical alteration does not automatically make the beings mere tools or property.
+
+This is a counterexample to the belief that dragon stories always require simple monster-slaying or that advanced technology and myth must be mutually exclusive.
+
+#### 3.4 Dungeons & Dragons: worlds become collaborative procedures
+
+The Strong National Museum of Play describes D&D's emergence from wargaming, Gygax and Arneson's addition of roleplaying, and players' participation in a world moderated by a Dungeon Master [H13–H14]. That is a shift in how audiences participate, not the invention of fantasy worldbuilding itself.
+
+**Lesson:** a world requires usable rules and support for improvisation when multiple participants can change it. But combat statistics, experience points, class progression and encounter balance are not necessarily the literal metaphysics of the fiction. A story can contain merchants, farmers and clergy who do not conform to an adventuring class. D&D's rule-facing construction should be available as one mode, not required for every genre.
+
+An original generator should have a canonical world independent of the selected play interface, with clear separations between player capabilities, actual world capabilities, and the way those capabilities are abstracted in play. Collaborative authorship can add facts; it must keep earlier commitments and consequences coherent where they matter.
+
+#### 3.5 RuneQuest and Glorantha: religion as a system of life
+
+Chaosium traces Glorantha to Greg Stafford's 1966 conception, its publication in 1975, and RuneQuest in 1978. Its own overview emphasizes influences from ancient Bronze Age cultures rather than generic medieval Europe, active gods, everyday magic, and affiliations with communities and cults [H15–H16]. The cited setting descriptions are from the later official presentation of a setting with decades of expansion; individual historical rules may differ.
+
+**Lesson:** generate a domain-specific divine and cultural relationship network. Cult, geographic place, household, craft, ritual, myth and actual supernatural action can overlap. A sea-related religion could organize sailors and seasonal navigation, and also shape trade routes, rites and political alliances. The existence of a deity does not guarantee uniform religious practice. A person might belong to several institutions, and roles vary across regions and years.
+
+Glorantha is one of our strongest comparators for the original questions about deities, magic traditions, personhood, pre-medieval technological ages, cultural differences, and myth as a lived reality. It demonstrates why the engine must support more than a variable for magical abundance and temple types.
+
+### 4. The 1980s: fantasy materializes, becomes playable, and turns inward
+
+#### 4.1 The Dark Crystal and Labyrinth: a world designed as a tangible environment
+
+ACMI's curatorial account of *The Dark Crystal* (1982) describes visual development from Brian Froud's artwork, including landscape, plants, creatures and characters before the script was complete, and the craft of puppet makers, set builders and costumiers [H17]. The Henson company archive describes the years of collaboration and the film's development and audience testing [H18]. BFI's account of *Labyrinth* (1986) highlights its hand-made aesthetic and conceptual costume design [H19].
+
+**Lesson:** worldbuilding can proceed from appearance, movement and designed objects rather than historical chronology or plot first. The shape of a creature affects the design of clothing, doors, tools and spaces; a physical set or model tests plausibility. Art can imply ways of living and past events without verbal exposition. Film production crafts are a practical model for the industrial designer: material choices, fabrication, appearance and performance translate abstract lore into something materially credible.
+
+A visual language should be generated from regional conditions, use, bodies, crafts and aesthetic traditions, not copied from existing media. A deliberately fantastical world can have physical credibility even if its biology or cosmology defies ordinary natural law.
+
+#### 4.2 Excalibur and the continuing relevance of old legends
+
+BFI notes John Boorman's interest in Grail mythology and the way *Excalibur* (1981) adapts the Arthurian cycle [H20]. Alongside the film's epic drama, the 1980s offered films such as *Conan the Barbarian* (1982), adventure fantasies and fairy-tale films.
+
+**Lesson:** old Western fantasy continued alongside D&D, computer RPGs and increasingly complex secondary worlds. A mythical monarchy may be bound to land, sacred obligation, moral conduct, a symbolic object, an uncertain prophecy or the actions of a king. Model consequential social and metaphysical relationships rather than requiring exhaustive bureaucratic realism. The simple knight-and-dragon myth remains a coherent scenario: a living threat, a social duty, a vow, a mythic condition, or a conflict in how people classify a being.
+
+This is why media history should not be simplified into myth -> literature -> tabletop -> video games, as though older modes became obsolete.
+
+#### 4.3 Discworld: a city must function before it can be funny
+
+Terry Pratchett's 2007 Library of Congress interview identifies urban infrastructure and provisioning as starting points for new stories and explains the humor that emerges from treating everyday aspects of fantasy seriously [H21]. He did not need to reject wonder or fantasy to ask how a city actually works.
+
+**Lesson:** generate a city's systems of work, transport, care, sanitation, law, information, trade, markets, education and cultural change. People who work in these systems can be protagonists. Their professions interact with mythology, different species, new inventions and political power. A city has non-heroic residents performing tasks for their own reasons. Unusual magic may alter these systems, but not every ordinary object needs a magical explanation.
+
+This comparison is especially important for Phase 3. Pratchett offers an explicit creative method — investigate the practical consequences of a premise — rather than a requirement to imitate his particular city, plots or comedic voice. Combine with serious and mythic modes as well as satire.
+
+#### 4.4 Redwall: community is a subject, not only an endangered setting
+
+The publisher describes Brian Jacques's work for children, his descriptive style, and the series beginning in the 1980s [H22]. Publisher material describes the abbey community and its defense [H23]. One publisher page dates the initial book to 1987 while the author biography identifies 1986 as the beginning of the series; we use 1986 for initial publication and acknowledge the difference in editions/dating rather than treating it as two separate works.
+
+**Lesson:** food and feasts, domestic routines, landscape, hospitality, community, friendship, traditions, legends, and homes can establish why dramatic stakes matter. A hero's society is not just a fortress with a morale bonus. Create the people, preparations, and cultural rhythms of ordinary life. A settlement can depend on a shared kitchen, elders, archives and everyday craftsmanship.
+
+Animal-person fantasy must be treated as a set of imaginative premises, not as a requirement to assign virtues, villainy or professions to biological ancestry. We can retain the joy of anthropomorphic societies while making identity, capability and ethics independently generated.
+
+#### 4.5 Warhammer: worlds develop through wargames, lore and publishing
+
+Games Workshop's retrospective identifies the first Warhammer release in 1983 as combining historical wargaming with mythic fantasy; it also records the eventual development of a fiction publishing arm [H24–H25].
+
+**Lesson:** worldbuilding can develop iteratively from distinct army cultures, artifacts, geographical regions, faction organization and material identities, with later fiction adding history and characters. However, a war-focused medium emphasizes military forces; the generator should also model the workers, logistics, beliefs, traditions, civic and economic activities behind them. An army represents only one institution in a civilization. Rules and published lore evolve; distinguish original Fantasy Battle-era material from later End Times and Age of Sigmar history, then allow before/during/after models as the user requested.
+
+Warhammer's long history demonstrates multi-author, multi-medium expansion, not the inevitability that all sufficiently old worlds become grim or end in destruction.
+
+#### 4.6 Ultima and early computer RPGs: the player can participate in moral systems
+
+Richard Garriott describes responding to players' nonheroic choices in earlier Ultima games by making *Ultima IV* (1985) embody expectations of virtuous behavior [H26]. It is an unusual case of a designer changing the focus of world interaction rather than only adding stronger opponents.
+
+**Lesson:** interaction with inhabitants should matter. The player is not the universal measure of a civilization's moral truth. Communities may have virtues, laws, reputations, social sanctions, competing moral traditions and differing judgments. A game can use explicit mechanics to express some of these, but the world should preserve distinctions between behavior, actual consequences, perceived reputation and independent values.
+
+Early computer RPGs such as Wizardry and Ultima also gave designers ways to represent spatial exploration, parties, inventory, progression and repeated encounters. Such affordances can be valuable while omitting other vital parts of world state. The absence of a detailed household economy in an early game does not prove the fictional world has no care or food production.
+
+#### 4.7 Cross-cultural translation: Dragon Quest and Final Fantasy
+
+A career interview with Yuji Horii describes *Dragon Quest*'s 1986 release and its development into a major console RPG tradition [H27]. The encyclopedia/editorial frame must be careful here. This is not simply Western fiction produced elsewhere. Japanese creators reinterpreted inherited game grammar, visual motifs and storytelling conventions, with different audience expectations and artistic traditions.
+
+**Lesson:** a worldbuilding style and a medium travel through cultural contexts and change. Avoid classifying every use of knights, dragons or spellcasters as the same narrative worldview. Japanese RPGs add a critical comparative pathway leading toward Souls, Zelda and contemporary Japanese manga and animation. The original engine should support different cultural perspectives, aesthetic modes and meanings without treating any one region's fantasy as a derivative or inferior version of another.
+
+### 5. The 1990s: the world as ecosystem, history, institution and navigable space
+
+#### 5.1 Dinotopia: the centerpiece of a civilization-centered theory
+
+*Dinotopia: A Land Apart from Time* (1992) and its later books, including *The World Beneath* (1995) and *Journey to Chandara* (2007), belong in the same foundational research shelf as epic, mythic and interactive fantasy. They are illustrated speculative fantasy, not a literal account of dinosaur biology.
+
+**Documented creative process.** James Gurney recounts that a map with varied terrains provided a breakthrough for connecting imagined images into a coherent island [H28–H29]. His background includes archaeological illustration and consultation with archaeologists and paleontologists [H30–H31]. Gurney explains creative choices about the range of organisms, contemporary scientific knowledge informing appearances, and different forms of communication among intelligent beings. The later author discussion of *The World Beneath* describes illustrated exploration of earlier civilizations and includes behind-the-scenes sketches, storyboards, photos and physical maquettes [H32]. These direct creator accounts are unusually useful for reconstructing a worldmaking approach.
+
+**What makes this different.** Consider the central thought experiment: what would a shared society need if its intelligent inhabitants were profoundly different in body, diet, sensory access, methods of communication and movement? Fighting is not the only logical relation among groups. They may exchange knowledge, share infrastructure, develop distinct tools, collaborate, form partnerships, or disagree about practices. Landscape, material culture and civic design become mechanisms for worldbuilding. Earlier structures and the memory of prior societies create reasons for exploration. Scientific knowledge informs how fantasy is presented, without making the invented premise a fact.
+
+A comparison with other traditions helps sharpen the core:
+
+| Worldbuilding question | Tolkien | Warhammer | Dinotopia | Generalizable generator lesson |
+|---|---|---|---|---|
+| How do long histories appear? | Languages, stories, ruins, ages | Faction history, institutional changes, prior crises | Imagined archaeology, journeys, built environments and past civilizations | Connect events to material traces, traditions and present uses. |
+| What is a nonhuman being? | Distinct peoples and mythic entities | Divergent peoples, forces and factions | Intelligent organisms with different bodies and communication | Separate anatomy, personhood, culture, interests, knowledge, rights and role. |
+| What gives civilization meaning? | Home, ancestry, relationships and moral stakes | Institutions, identity, survival and conflict | Civic coexistence, learning, practical design, exploration | Generate many possible relations, not only hostility. |
+| What causes a story? | Epic crisis, travel, obligation | Conflict, catastrophe, ambition, cosmic threats | Curiosity, relationships, exploration, discoveries | Generate the things participants value before choosing conflict intensity. |
+| Material credibility | Geography and history, crafted objects | Region-specific visual and practical cultures | Naturalistic illustration, imagined ecology and compatible environments | Design for actual users and their conditions. |
+
+These are comparative interpretive lenses, not absolute summaries of the works. Tolkien and Warhammer contain ordinary life and cooperation; Dinotopia contains risk, divergence and historical mystery. None should be reduced to one adjective.
+
+**A proposed Dinotopia test for the generator.** Pick an entirely original multispecies settlement. Explain what people eat, who provides food, how they communicate, how buildings support different bodies, how they travel, how conflicts are mediated, who cares for the young, what the inhabitants choose to learn, and which craft and ecological capacities sustain them. Give the settlement a past with meaningful changes without requiring universal war. If the model can generate threats but not plausible cooperation, it is incomplete.
+
+**The industrial design lesson.** Don't start with an attractive building and then assign it a race. Start with inhabitants and activities, environmental constraints, materials, accessibility, technology, meanings and relationships. A shared water system or market may require multiple user interfaces. A tool may need separate variants for different manipulators or senses. A communication infrastructure can support interpreters or other means of mutual comprehension. A person's natural abilities can be an advantage, but never guarantee willingness, occupation or political worth. The results should be original and not copy Gurney's specific societies, characters, city designs or transportation systems.
+
+#### 5.2 Political epic and the reinvention of historical inspiration
+
+George R. R. Martin's *A Song of Ice and Fire*, beginning with *A Game of Thrones* (1996), uses historical inspirations without reproducing an exact historical timeline. In an interview he describes considering a historical approach to the Wars of the Roses and choosing fantasy partly to permit unexpected outcomes [H33]. The later screen adaptation lies mainly outside this paper's period and is treated separately in Phase 2.
+
+**Lesson:** historical process can inspire fiction rather than supply its immutable plot. Generate competing claims, succession institutions, inheritance, loyalties, political economy, family relations, regional identity and unequal access to fantastic powers. In a fantasy world, the presence of a powerful supernatural being can reorganize diplomacy and society but is constrained by institutional and material dependencies. History may unfold differently because the premise differs.
+
+Robert Jordan's *The Wheel of Time* (beginning 1990) provides an epic comparison built around cycles, cultures, prophecy and historical transformation; a preserved 1998 interview reports his wide reading of history and anthropology rather than an attempt to reproduce real cultures [H34]. Steven Erikson, an archaeologist and anthropologist by training, began *The Malazan Book of the Fallen* in 1999 [H35]. Both demonstrate useful theoretical directions: imagine societies with traditions, multiple historical perspectives, and consequential long duration. Do not assume all works derived from identical sources or that fictional historical density proves a complete private simulation.
+
+#### 5.3 Princess Mononoke: professions and environmental moral complexity
+
+Studio Ghibli identifies Hayao Miyazaki's 1997 film and production credits [H36]. In a published interview collected in *Turning Point: 1997–2008*, Miyazaki distinguishes his historical inspirations from the film's fictional industrial settlement, explaining that the work interweaves fiction and history [H37]. This is a Japanese historical fantasy, not a retelling of European mythology. It is included as an important cross-cultural comparator.
+
+**Interpretation:** work and technology sustain livelihoods while changing habitats and relationships with spiritual forces. Inhabitants of an industrial settlement may find autonomy or social inclusion there even as industrial activity harms the surrounding environment. The stakes are not reduced to the moral character of an entire species or profession. A forest can be homeland, sacred domain, material resource, refuge, source of livelihood, or danger depending on the participant and world facts.
+
+**Lesson:** resource use has consequences, but social institutions and values determine how benefits and harms are distributed. Environmental and technical change should be considered through workers, leaders, excluded people, ecologists or other nonhuman participants. More industrial capability is neither automatically good nor automatically evil. Consider negotiation, adaptation, cooperation, ambiguity and loss as well as war.
+
+#### 5.4 Diablo: procedural encounters within an authored supernatural world
+
+Blizzard's retrospective describes *Diablo* (1996) and original randomized elements of its exploration, including room and encounter variation [H38]. The franchise's 1990s beginnings and *Diablo II* (2000) precede the detailed Diablo IV environment research in Phase 1.
+
+**Lesson:** procedural spatial variation and an authored world history are two different things. Generating a dungeon layout does not generate the reasons the structure was built, its changing uses, inhabitants, role in the supernatural cosmology, or consequences for surrounding communities. Our generator should connect procedural environments to history while remaining flexible about whether an experience is primarily atmospheric, mythic, tactical or social.
+
+Dark fantasy can depict repeated spiritual danger, desperate communities and mundane refuge. It does not require every settlement to be equally hopeless or every inhabitant to be a monster. Gothic aesthetics and cosmic powers are independent world-profile dimensions.
+
+#### 5.5 The Elder Scrolls: world scale, exploration and authored density
+
+Bethesda's official career retrospective documents Daggerfall (1996), Morrowind (2002), Oblivion (2006) and the development of its world-creation approach [H39]. Its Daggerfall description demonstrates how a historical powerful artifact and competing political claims are central to an authored premise [H40].
+
+**Lesson:** separate geographical scale, procedural space, authored details, and meaningful history. A large traversable world can give an impression of possibility, but the local details of buildings, religions, landscapes, material culture and institutions make places differentiated. A geographically small region can contain complex historical relationships. The generator should support sparse broad history, denser focal regions, and subsequent elaboration, with consistency at the relevant resolution.
+
+Morrowind offers a particularly valuable follow-on case for region-specific architecture, religion, history and differently situated communities, while Daggerfall is useful for thinking about enormous explorable space. Do not assume that either game dynamically produced its entire setting's history. The exact balance of authored and generated content is a technical research question for a later phase.
+
+#### 5.6 Planescape: Torment and metaphysical difference
+
+Chris Avellone's preface to the enhanced-edition manual looks back on the 1999 game, describes its tabletop setting, and identifies belief as a powerful aspect of reality [H41]. Planescape gives our original graph a special challenge: what if a belief is not merely an interpretation of a fact, but a cause capable of changing the world?
+
+**Lesson:** retain separate categories for objective world state and beliefs, while allowing explicit metaphysical rules to link them when the selected setting requires it. Belief may alter actual material conditions, identity, geography or access under defined or intentionally mythic conditions. A setting may center philosophy, mortality and relationships instead of geographical economics; ensure the appropriate form of coherence without enforcing universal physical realism.
+
+### 6. The 2000s: worlds become massive, adapted, interactive and historically self-aware
+
+#### 6.1 Peter Jackson's Middle-earth: materializing written history
+
+Wētā Workshop describes costume, armor, prosthetics, props, miniatures, creatures, and environments designed and manufactured for the 2001–2003 trilogy [H42]. This develops the literary example into a cross-media design case.
+
+**Lesson:** production design can work like a team of civilizational specialists, translating history and cultural differences into architecture, garments, objects, movement and texture. The fact that an object must be physically made and used by an actor exposes relationships not spelled out in a book. A generated world should be able to produce coherent object briefs: user, function, materials, production capacity, markers of origin, social context, maintenance, wear and alteration. A fictional object can be magical, but it still has relationships to its users and world.
+
+#### 6.2 Pan's Labyrinth: real history as a mythic lens
+
+Criterion describes the film's (2006) historical setting in the aftermath of the Spanish Civil War. Its director interview material situates del Toro's interest in fairy tales and the organic transformation of artistic influences [H43–H44].
+
+**Lesson:** a fantasy work may use one limited historical setting and an uncertain or wondrous realm to explore a period's political and emotional realities. Fantastical encounters can express vulnerability, resistance, autonomy, or the experience of oppressive institutions. Do not treat the invented creatures and events as evidence of actual history, and do not convert all such narratives into a speculative alternate military chronology. Historical inspiration, documented history and the fictional transformation remain distinct links in the research graph.
+
+#### 6.3 Mistborn: designing magic at the intersection of science and roles
+
+Brandon Sanderson describes the original 2006–2008 *Mistborn* trilogy's hybrid epic and heist premise and explains designing powers in relation to roles, industrial-era sensibilities, and an intentionally science-like magical system [H45–H46].
+
+**Lesson:** start from the experience and functions that a magical system needs to enable, then choose meaningful costs, limits, conditions and materials. Ask how ordinary people, institutions, professions and political power would respond to that distribution of capabilities. An empirically investigated supernatural effect might produce a new specialist profession or industry. Some magic remains symbolic or divine; not every fantasy system should be similarly explicit. Do not copy Sanderson's distinctive system or resource/power mappings.
+
+This connects with Phase 3's theory of occupational capabilities and the bridge between magic and technology.
+
+#### 6.4 Final Fantasy VII (1997) as a precursor to the 2000s and contemporary industry fantasy
+
+Square Enix's description of the later remake identifies the original release year and the core premise concerning an extraordinary energy resource and corporate power [H47]. We use this only as evidence for the broad shared premise, not for changes introduced after 2009.
+
+**Lesson:** a fantastical energy source can underpin transport, infrastructure, production, industry, political authority and ecological harm. Compare the long-run social consequences with *Arcane* and *Princess Mononoke*. It is not enough to generate a magical mineral and a powerful city. Ask where resources are found, who controls access, what techniques and labor sustain consumption, which groups benefit, how others are affected, and what alternatives exist.
+
+#### 6.5 World of Warcraft: a world experienced by large communities of players
+
+Blizzard's retrospective includes original WoW designers discussing its development [H48]. The Warcraft universe originated in the 1990s and expanded to massively multiplayer roleplaying with WoW in 2004 [H49].
+
+**Lesson:** a fictional society becomes the backdrop and affordance for an additional social world of players. Players can form communities, create emergent economic and cultural activity, and reinterpret official history. It is important to distinguish authored lore, player roleplay and behavior, game rules, and the truth of the fictional setting. Persistent interaction does not automatically mean every aspect of world history is continuously simulated.
+
+A generator can support different persistence modes: immutable historical past, ongoing regional dynamics, a playable snapshot, shared world state with explicitly controlled edits, or several branching versions. Those are conceptual choices, not required network features.
+
+#### 6.6 The Witcher and Dragon Age: context changes relationships
+
+CD Projekt records the 2007 Witcher game as set in Andrzej Sapkowski's fantasy world [H50]. The original literary work began in the 1980s and expanded across languages and media. The adaptation highlights the possibility of a fantastic profession situated among conflicting expectations and political contexts. Different entities may be dangerous, misunderstood, sapient, protected, exploited, or subject to competing classifications.
+
+EA/BioWare's 2009 announcement describes six distinct *Dragon Age: Origins* starting perspectives, each with its own early locations, relationships and events [H51]. A common larger narrative is approached through different social positions and experiences.
+
+**Lesson:** generate a world first as a set of overlapping societies, institutions and histories. A character's ancestry, knowledge, religion, culture, legal standing, wealth, role, location and individual actions affect how they experience the same situation. Avoid a universal immutable “race relation” score. A village and a magical institution may act differently toward an individual despite the same ancestry or ability; relationships should be contextual, historical and contested. Distinguish real-world racism and enslavement from invented metaphysical differences, rather than suggesting that either is a necessary response to biology.
+
+#### 6.7 Shadow of the Colossus and Demon's Souls: meaning from absence and interaction
+
+PlayStation retrospective material recognizes *Shadow of the Colossus* (2005) and its sparse landscape and heroic isolation [H52]. Atlus's 2009 article on *Demon's Souls* describes individual worlds with intermittent communication and multiplayer interaction [H53]. The later *Dark Souls* series and its creator's fragmented-storytelling discussions were addressed in Phase 2.
+
+**Lesson:** a vacant or ruined landscape need not be filled with towns, vendors, quests or extensive dialogue to be meaningful. Absent infrastructure, remnants, scale, difficulty and ambiguous signs may be the artistic point. The generator must be able to represent apparent absence, lost functions, deliberate narrative ambiguity and histories that are not fully recoverable. Other players or witnesses can provide a partial experience of a world rather than omniscient exposition. Do not confuse a technically repeated game interaction with a literal metaphysical law unless the fiction establishes that connection.
+
+### 7. Comparing eras of presentation rather than levels of sophistication
+
+| Mode | Relevant reference | What the generator needs to support |
+|---|---|---|
+| Mythic/symbolic | Narnia; Excalibur; ancient legends adapted in cinema | Meaningful places, symbolic relationships, sacred obligations, conditions, ambiguity and flexible time |
+| Philological historical | Tolkien | Language and culture through time; geography; inherited artifacts and memory |
+| Ethnographic and relational | Earthsea; Glorantha; Dinotopia | Multiple worldviews, traditions, modes of life, people, roles and institutions |
+| Post-technological/future | Dying Earth; Pern | Lost and transformed capabilities, prior histories, mixed technological portfolios, relic provenance |
+| Civilizational and satirical | Discworld; Redwall; Dinotopia | Ordinary provision, professions, designed spaces, cooperation, social aspiration |
+| Visual material world | Dark Crystal; Lord of the Rings films | Bodies, craft, environment, coherent artifact biography, usable visual cues |
+| Playable collaborative | D&D; RuneQuest; Warhammer | Character actions and consequences, shared authorship, settings and abstract rules |
+| Interactive exploration | Ultima; Elder Scrolls; Diablo; Demon's Souls | Navigable spatial evidence, region-specific detail, authored or emergent history, different abstraction levels |
+| Political and social | Martin; Dragon Age; Witcher | Institutions, competing claims, social inequality, role-based knowledge, choices and interpretations |
+| Magical science and industry | Mistborn; Final Fantasy VII | Conditions, inputs, access, research, occupations, maintenance, social transformation |
+| Historical fable | Pan's Labyrinth; Princess Mononoke | Documented inspiration, deliberate transformation, situated viewpoint, multiple interpretations |
+
+Different modes can coexist in an original world. A work can have symbolic myth, rigorous local materiality, political institutions, a sparse region, and an intensely domestic viewpoint. A genre label should be a navigable configuration over characteristics, not a ceiling on the world.
+
+### 8. Integrating the original brief with both media studies
+
+A series of linked continuums is more useful than a fantasy ladder.
+
+- **Geography, climate, food and basic needs:** ordinary causal constraints (Pratchett, Dinotopia, Redwall), extraordinary phenomena (Narnia, Glorantha), and meaning-laden landscapes (Mononoke). Model the chosen commitments and their consequences, including work.
+- **Races, species and monsters:** from mythic unique creature to sapient multicultural world, animals with human-like societies, engineered beings, otherworldly agents, human-only societies, or ambiguous minds. Personhood and culture do not follow automatically from anatomy.
+- **Religion and gods:** from sacred cosmology (Narnia), cult and divine action (Glorantha), morally complicated cosmic forces (Moorcock), belief shaping reality (Planescape), uncertain or absent deity, to sociocultural institutions with no supernatural commitments. Different meanings of truth are explicitly selectable.
+- **Technology and magic:** distant-future archaeology (Vance, Pern), magical reasoning and knowledge (Earthsea, Mistborn), magical energy and political economies (Final Fantasy VII), craft and provision (Discworld, Dinotopia). Avoid universal technological levels. Model what people do and can sustain.
+- **Ancient structures and ages:** a building may carry linguistic history (Tolkien), physically implied craft (cinema), an earlier technological origin (Dying Earth), mysterious purpose (Shadow of the Colossus), or religious or civic use (Glorantha, Dinotopia). Track history of use and maintenance, not just date.
+- **Apocalypse:** before catastrophe, crisis unfolding, uneven aftermath, post-victory, cyclical worlds, transformed cosmic order, technological decline, and long recovery. Vance, Tolkien, Warhammer, Pern and later contemporary references illuminate different meanings of the term. A cataclysm in one area may be distant history to another.
+- **Historical inspiration:** use the evidence of the underlying historical process and the creator's account of transformation. Keep artistic interpretation and documentary fact separate (Martin, del Toro, Miyazaki).
+- **Professions and culture:** Gurney's naturalistic worldmaking, Pratchett's urban provisioning, Redwall's domestic community, RuneQuest's religious institutions, magical specialists in Mistborn and situated roles in Dragon Age. Conflict is one powerful generator of narrative, but a civilization must have functioning institutions, care and material systems to give a disruption significance.
+
+### 9. Proposed consequences for future knowledge graph research
+
+Add a conceptual research axis for time, media, creator practice and historical lineage. No existing graph is edited by this document. A work can have dates of original publication, adaptation, edition, retrospective interview, and in-world historical period. These must not be merged. An adaptation can preserve, reinterpret, depart from, or add to a setting. A documented inspiration differs from a suggestive similarity between works.
+
+Candidate research relationships:
+
+- work uses worldbuilding_method; work released_in decade; work belongs_to medium; work explores theme; work depicts institution/practice;
+- adaptation based_on earlier_work; adaptation transforms premise; creator discusses method in source; scholar offers interpretation;
+- method contrasts_with other_method; motif derived_from or influenced_by earlier tradition **only when supported**; otherwise mark an analytical comparison;
+- profession/practice depends_on another capability; role represented_in work; institution organizes function; domain supports or threatens ecology; magical capability changes access to a service;
+- research example supports conceptual proposal, with uncertainty and provenance; no copyrighted universe-specific material is treated as a template for original output.
+
+A strong engine preserves the differences between world ontology, historical causality, modeling depth and presentation. It can generate data that supports multiple media without requiring every media encounter to reveal all the underlying world state. It can let us think as a historian, farmer, artisan, anthropologist, artist, storyteller or player.
+
+### 10. Sources
+
+Direct creator/studio/heritage accounts where available; accessible scholarly or specialist reference descriptions where appropriate. Later sources are retrospective evidence about the earlier period. Dates in the overview and unfocused titles are orientation, not a complete cataloguing exercise.
+
+- H01. Tolkien Estate, [Maps](https://www.tolkienestate.com/painting/maps/).
+- H02. Carl Hostetter, [Tolkien's Invented Languages](https://www.tolkienestate.com/scholarship/carl-hostetter-tolkiens-invented-languages/).
+- H03. C. S. Lewis official site, [Echoes of Eden](https://www.cslewis.com/echoes-of-eden-2/), contextual essay.
+- H04. C. S. Lewis official site, [With their Christianity Latent: C. S. Lewis on the Arts](https://www.cslewis.com/with-their-christianity-latent-c-s-lewis-on-the-arts/), interpretive essay.
+- H05. *Encyclopedia of Science Fiction*, [Jack Vance](https://sf-encyclopedia.com/entry/vance_jack).
+- H06. *Encyclopedia of Science Fiction*, [Dying Earth](https://sf-encyclopedia.com/entry/dying_earth).
+- H07. The Ray and Diana Harryhausen Foundation, [1958 Sinbad concept artwork](https://www.rayharryhausen.com/the-7th-voyage-of-sinbad-prints-available-on-artuk/) and [film series retrospective](https://www.rayharryhausen.com/ray-harryhausen-film-and-lecture-series-at-science-museum-oklahoma/).
+- H08. Ursula K. Le Guin, [Ursula on Ursula](https://www.ursulakleguin.com/ursula-on-ursula).
+- H09. Ursula K. Le Guin, [Author Hour Interview](https://www.ursulakleguin.com/author-hour-interview).
+- H10. *Encyclopedia of Science Fiction*, [Sword and Sorcery](https://sf-encyclopedia.com/entry/sword_and_sorcery).
+- H11. *Encyclopedia of Science Fiction*, [Michael Moorcock](https://sf-encyclopedia.com/entry/moorcock_michael).
+- H12. *Encyclopedia of Science Fiction*, [Pern](https://sf-encyclopedia.com/entry/pern_series).
+- H13. The Strong National Museum of Play, [Dungeons & Dragons](https://www.museumofplay.org/toys/dungeons-dragons/).
+- H14. The Strong, [Dungeons & Dragons: Innovative Role-playing Game](https://www.museumofplay.org/blog/dungeons-dragons-innovative-role-playing-game-merits-hall-of-fame-induction/).
+- H15. Chaosium, [About Glorantha and RuneQuest](https://rqwiki.chaosium.com/rules/).
+- H16. Chaosium, [The World of Glorantha](https://rqwiki.chaosium.com/glorantha/).
+- H17. Australian Centre for the Moving Image, [The Dark Crystal](https://www.acmi.net.au/works/126919--the-dark-crystal/).
+- H18. Jim Henson Company archive, [The Dark Crystal premiere](https://www.henson.com/jimsredbook/2013/12/12131982/).
+- H19. BFI, [Labyrinth](https://whatson.bfi.org.uk/Online/default.asp?BOparam%3A%3AWScontent%3A%3AloadArticle%3A%3Acontext_id=&BOparam%3A%3AWScontent%3A%3AloadArticle%3A%3Apermalink=labyrinth2022).
+- H20. BFI, [Excalibur](https://whatson.bfi.org.uk/Online/default.asp?BOparam%3A%3AWScontent%3A%3AloadArticle%3A%3Apermalink=excalibur).
+- H21. Terry Pratchett, [Library of Congress 2007 National Book Festival interview transcript](https://www.loc.gov/static/managed-content/uploads/sites/22/2022/05/nbf07-pratchett.pdf).
+- H22. Penguin Random House, [Brian Jacques author biography](https://www.penguinrandomhouse.com/authors/14286/brian-jacques/).
+- H23. Penguin Random House, [Redwall publisher description](https://www.penguinrandomhouse.com/books/722141/redwall-by-brian-jacques/).
+- H24. Games Workshop, [Company history timeline](https://jobs.games-workshop.com/our-history/timeline).
+- H25. Games Workshop, [40 Years of Warhammer – Boxed Games Through the Ages](https://www.warhammer-community.com/en-gb/articles/ySR9wOok/40-years-of-warhammer-boxed-games-through-the-ages/).
+- H26. GamesBeat, [Richard Garriott retrospective interview](https://gamesbeat.com/ultima-creator-richard-garriott-looks-back-on-nearly-four-decades-making-video-games/).
+- H27. Game Developer, [25 Years of Dragon Quest: Interview with Yuji Horii](https://www.gamedeveloper.com/business/25-years-of-i-dragon-quest-i-an-interview-with-yuji-horii).
+- H28. James Gurney, [How a map led to the Dinotopia concept](https://gurneyjourney.blogspot.com/2023/06/how-map-led-to-dinotopia-concept.html).
+- H29. James Gurney, [Worldbuilding with Maps](https://gurneyjourney.blogspot.com/2013/04/worldbuilding-maps.html).
+- H30. James Gurney, [Questions from Joseph](https://gurneyjourney.blogspot.com/2020/05/questions-from-joseph.html).
+- H31. James Gurney, [Interview about Science-Based Art](https://gurneyjourney.blogspot.com/2015/06/interview-about-science-based-art.html).
+- H32. James Gurney, [Dip pens and Dinotopia](https://gurneyjourney.blogspot.com/2012/08/dip-pens-and-dinotopia.html).
+- H33. Tripwire, [Classic George R. R. Martin interview](https://tripwiremagazine.co.uk/headlines/classic-george-rr-martin-interview/).
+- H34. Robert Jordan, [1998 Waldenbooks interview transcript, preserved by Theoryland](https://www.theoryland.com/intvmain.php?i=82). Third-party transcript, lower evidentiary confidence than an original recording.
+- H35. *Encyclopedia of Science Fiction*, [Steven Erikson](https://sf-encyclopedia.com/entry/erikson_steven).
+- H36. Studio Ghibli, [Princess Mononoke production details](https://www.ghibli.jp/works/mononoke/).
+- H37. Hayao Miyazaki, *Turning Point: 1997–2008*, interview “We need to think more deeply about the existence of human beings as living creatures.” Accessible indexed interview excerpt consulted; do not treat the film's inventions as historical facts. Official English-edition [publisher description](https://www.viz.com/manga-books/book/turning-point-1997-2008-hardcover/product/3463) (2014); see also the licensed distributor's [film synopsis](https://gkids.com/films/princess-mononoke/).
+- H38. Blizzard, [Diablo rerelease announcement and original randomized environments](https://news.blizzard.com/en-us/article/22887361/diablo-now-available-on-gog-com).
+- H39. Bethesda, [Todd Howard AIAS Hall of Fame announcement](https://elderscrolls.bethesda.net/en-US/news/nZm22QkVwWEA0qC2USeEE/todd-howard-to-be-inducted-into-aias-hall-of-fame).
+- H40. Bethesda, [The Elder Scrolls II: Daggerfall](https://elderscrolls.bethesda.net/zh-CN/daggerfall).
+- H41. Beamdog, [Planescape: Torment Enhanced Edition manual, Chris Avellone's introduction](https://files.beamdog.com/files/PSTEE_Manual_en.pdf).
+- H42. Wētā Workshop, [The Lord of the Rings: The Fellowship of the Ring](https://www.wetaworkshop.com/projects/the-lord-of-the-rings-the-fellowship-of-the-ring).
+- H43. Criterion, [Pan's Labyrinth](https://www.criterion.com/films/28948-pan-s-labyrinth).
+- H44. Criterion, [Guillermo del Toro's Influences](https://www.criterion.com/current/posts/4265-guillermo-del-toro-s-influences).
+- H45. Brandon Sanderson, [How did you come up with the magic system?](https://faq.brandonsanderson.com/knowledge-base/how-did-you-come-up-with-the-magic-system-2/).
+- H46. Brandon Sanderson, [The original Mistborn trilogy](https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy).
+- H47. Square Enix, [Final Fantasy VII reimagining and original release information](https://eu.store.square-enix-games.com/final-fantasy-vii-remake-intergrade---digital).
+- H48. Blizzard, [WoW Classic with creators](https://news.blizzard.com/en-us/article/23090141/watch-now-wow-classic-with-creators).
+- H49. Blizzard, [A Message From Warcraft](https://news.blizzard.com/en-us/article/23891316/a-message-from-warcraft).
+- H50. CD Projekt, [2015 consolidated financial report, earlier games and development](https://www.cdprojekt.com/en/wp-content/uploads-en/2016/03/3Q2015_Consolidated_FR_CDP_SA.pdf), p. 50.
+- H51. EA/BioWare, [BioWare reveals all six Dragon Age origin stories](https://news.ea.com/press-releases/press-releases-details/2009/BioWare-Reveals-All-Six-Dragon-Age-Origin-Stories/default.aspx) (2009).
+- H52. PlayStation Blog, [20 years of PlayStation Store: developers reflect on games](https://blog.playstation.com/2026/11/02/20-years-of-playstation-store-devs-share-the-great-games-that-surprised-them-most/) (2026, retrospective description of 2005 original).
+- H53. Atlus / PlayStation Blog, [Demon's Souls PS3 Video Walkthrough Part Two](https://blog.playstation.com/?p=16435) (2009).
+
+**Limitations and next steps:** These case studies and chronology provide conceptual breadth, not exhaustive review of every edition or private production pipeline. Some famous additional works in the table, including Prydain, Harry Potter, Dragonlance, and other films and games, remain planned avenues for more focused study. Some references are retrospective, secondary or brief public descriptions; the paper deliberately qualifies what they establish. The analysis does not attempt to rank genres or cultures by sophistication. All phase-1 and phase-2 artifacts remain unchanged, as do the prototype and graph. The next step is to cross-index the methods documented in the two new papers with the existing cases and historical axes, before committing to new implementation.
+
+
+
+---
+
+# Part 5 — Original research paper
+
+# Civilizational trajectories and historical change
+## Phase 5 — a theory of formation, flourishing, stagnation, crisis, collapse, continuity and recovery
+
+**26 December 2026 | Comparative historical and interdisciplinary research | Proposed theory, not implemented**
+
+### Executive finding
+
+A compelling fantasy world's civilizations must be capable of changing over thousands of years, yet a civilization is not a single entity that moves predictably from birth to old age and death. People, communities, settlements, states, religions, languages, species, technologies, ecosystems and institutions have different histories. They interact, but they do not all begin, flourish, decline or end at the same time.
+
+The central theoretical proposal is that **history is the changing configuration of interconnected capacity, dependency, meaning and agency**. A kingdom can disintegrate while its farms, language, religious communities and building traditions continue. A prosperous city can lose its regional importance without becoming a ruin. An advanced magical facility can survive while the knowledge and institutions needed to maintain it disappear. A decentralized society can flourish without becoming an empire. Successor communities can innovate while inheriting older material and cultural traditions.
+
+This paper develops the direction approved after Phases 3 and 4. It builds on the original Western fantasy research blueprint, graph, three early 2,000-year prototype histories, the contemporary-media comparison, the functional atlas of civilization, and the 1950–2009 media study. It concentrates on historical theory and causal relationships, not a new implementation. Three original illustrative 2,000-year trajectories test the conceptual accounts; these are authored thought experiments, not new numerical simulations.
+
+## 1. Correcting a misleading historical model
+
+A familiar chronology describes civilization as a sequence:
+
+    Founding → growth → golden age → decadence → collapse → dark age → rebirth.
+
+This is a useful *storytelling* pattern, but an unreliable universal generator of history. The pattern assumes everyone lives on the same historical clock. It implies centralized states are the natural goal of social evolution, innovation is always progressive, cultural flourishing means imperial strength, and any prolonged stability without territorial expansion is failure.
+
+Our proposed replacement uses **overlapping, conditional trajectories**:
+
+- People form, split, move, combine, adopt new identities, maintain old ones, and exchange knowledge.
+- Settlements aggregate, disperse, relocate, change use, merge, prosper, stabilize, or redevelop.
+- Institutions emerge to perform functions or exercise power, become customary, transform, lose legitimacy, reproduce, compete, or disappear.
+- Polities consolidate, federalize, centralize, negotiate, expand, fragment, or coexist.
+- Capabilities are invented, shared, adopted, maintained, lost, replaced, reinvented, or deliberately abandoned.
+- Environments change over different timescales, and communities respond through their own circumstances and institutions.
+- Cultural traditions persist, change, gain new meaning, and may travel even when a territory or government no longer exists.
+- Metaphysical conditions can be stable, variable, cyclic, discontinuous or ambiguous depending on the fantasy's commitments.
+
+A historical age is a meaningful *description* of changes across a particular region, community and period, not a switch in the entire world. A society can be prosperous in one capacity and decline in another. A culture with no centralized ruler can possess highly sophisticated systems of knowledge or interdependence. A community need not expand to flourish.
+
+This is also a moral and intellectual constraint. Do not rank peoples by worth, “civilization level,” inherent aptitude, complexity, technology or proximity to a supposed endpoint. A prosperous polity may be oppressive. A society that shrinks may offer some inhabitants greater freedom and security. Enduring institutions may preserve obligations or injustice as well as beneficial knowledge. Demographic change, innovation and social organization help explain differences; none proves innate superiority.
+
+## 2. Historical theories: what to adopt, what to resist
+
+No one historical theory explains all real societies, much less all fictional worlds. Compare frameworks as lenses and generate diverse circumstances. The following research accounts support the qualitative mechanisms; they do not supply universally valid simulation constants.
+
+| Theory or approach | What its researchers emphasize | Transferable mechanism | Essential limitation |
+|---|---|---|---|
+| Ibn Khaldun's theory of dynastic change | The relationship between group solidarity, rule and changing dynasties [C01] | Cohesion, alliances, intergenerational change in legitimacy, and the formation or fragmentation of ruling institutions | A historically situated model, not a rule that mobile people conquer settled states or every dynasty must fall after a fixed number of generations |
+| Socio-political complexity and diminishing returns (Joseph Tainter) | Investment in increasing complexity can yield declining returns as problem-solving and maintenance become costly [C02–C03] | Administrative, logistical and infrastructure burdens; expansion can eventually strain the relationships that enabled it | Complexity can also improve coordination, redundancy and adaptability; costs and returns vary; not a universal explanation of collapse |
+| Demographic-structural cycles (Turchin and Nefedov) | Feedbacks among population, economy and political instability in particular historical settings [C04–C05] | Long time lags, recurrent tensions, constraints on resources, changes to opportunity and political bargaining | A model and debated research program, not a fixed calendrical cycle or predictive law for every human or fictional society |
+| Institutional change and path dependence (Douglass North) | Rules and constraints shape choices and the circumstances in which later institutional change occurs [C06] | Pre-existing property arrangements, authority, habits, infrastructure, obligations and standards can make some options easier than others | Persistent institutions are not necessarily efficient or beneficial; outcomes depend on history, agency and institutions |
+| Collective action and polycentric governance | Different groups and scales may coordinate public goods, resources and authority [C07–C08] | Shared provision, negotiated rules, overlapping jurisdictions, accountability, cooperative alternatives to state or market monopoly | Collective action can fail, exclude people and conflict with other arrangements; community is not synonymous with equality |
+| Technological change and inertia (Joel Mokyr) | Innovation and diffusion depend partly on social conditions and interests that may discourage adoption [C09–C10] | Knowledge, adoption barriers, investment, training, resistance, maintenance, differing trajectories of innovation | Industrial-era evidence and historical theories do not imply that rejecting a new technique is irrational or that every society must industrialize |
+| Social-ecological resilience and transformation | Systems can absorb disturbance, adapt or shift toward different organizational arrangements [C11] | Buffers, substitutions, feedback, response, partial continuity, changing functions, transformation | Resilience must be judged for a specific function or population; a harmful institution can be resilient, too |
+| Archaeology of collapse and its critiques | Collapse research examines varying political, material, environmental and cultural disruptions; scholars dispute simple, universal narratives [C03, C12–C13] | Separate state failure, abandoned sites, economic disruption and enduring people or memories; allow heterogeneous outcomes and uncertainty | Archaeological evidence is incomplete; do not convert scientific disagreement into a deterministic stage model |
+
+Ibn Khaldun's analysis is a valuable additional comparative perspective from outside the primary Western-fantasy media focus. It would be a mistake to treat the history of the world as a single European sequence. The fictional engine must remain open to different social organization and historical experience without extracting real cultures as exotic templates.
+
+**Proposal:** No mandatory civilizational birth-to-death cycle. The engine can create repeated expansion-and-fragmentation patterns, prolonged stability, catastrophic breaks, cultural evolution, migration, quiet continuity, dramatic technological acceleration, or supernatural temporal cycles when supported by the generated world and its profile.
+
+## 3. What are we actually tracking?
+
+Civilization is an analytical term, not an individual organism with a lifecycle. Distinguish independent entities and relationships:
+
+| Unit | What can change | What can survive its loss |
+|---|---|---|
+| Person or household | Roles, occupation, life stage, location, family, resources and beliefs | Knowledge conveyed to others, objects, obligations, descendants, friendships, records |
+| Population or community | Composition, lineage, identities, affiliations, language, mobility patterns, access and well-being | Diasporic relationships, cultural practices, mixed or successor communities |
+| Settlement | Population, territory, function, morphology, services, property and built structures | Reuse of location, foundations, routes, sacred sites, associated stories |
+| Institution | Purpose, membership, capacity, procedures, legitimacy, authority and rules | Other institutions performing related functions, practitioners, practices, archives |
+| Polity | Leadership, sovereignty, territorial claims, administrative reach, fiscal capacity, authority and external relations | Residents, competing polities, law, knowledge, regional institutions and material remains |
+| Cultural tradition | Practice, members, location, social meaning, forms of transmission | Modified traditions, language and reinterpretations in other communities |
+| Technical or magical capability | Discovery, access, scale, reproducibility, skill, supporting inputs, repair and adoption | Artifacts, partial knowledge, adaptation, alternative practices, rediscovery |
+| Ecosystem or supernatural environment | Climate, habitats, hazards, resources, physical or metaphysical conditions | Refuge zones, adapted communities, residual structures or transformed landscapes |
+| Network | Flows, connections, capacities, alternates, trust, costs, access and dependencies | Local self-provision, route substitutes, rerouted exchange, new networks |
+| Historical memory | Witnesses, evidence, stories, narrative position, belief and disputes | Unrecognized material traces, revived records, oral memory, intentional silence |
+
+A region may be in a crisis of political continuity, a flourishing in local craft production, a period of religious transformation, and an era of ecological recovery simultaneously. This is not contradictory. These are descriptions with different subjects and evaluative criteria.
+
+Political boundaries are not cultural boundaries. Shared culture does not mean universal loyalty or political unity. A group can be multilingual, mixed, internally divided, religiously plural, or territorially dispersed. Political rule can cross many communities. Distinguish a material-culture classification made by an archaeologist from the ways inhabitants understand themselves [C03].
+
+## 4. Formation: how organized societies emerge
+
+The first group in a generated region should not automatically found a kingdom and a capital. Even a long-established community may not have a single original founding date. Settlements develop gradually from repeated occupation, migration, local cooperation, environmental change, exchange and political contingencies. A historical founding legend, a later charter, and the oldest physical traces may disagree.
+
+### 4.1 Multiple possible routes to organization
+
+| Pathway | Conditions that can support it | Emerging practices and institutions |
+|---|---|---|
+| Seasonal gathering and mobility | Complementary environments, gathering sites, access rights, recurring needs | Route knowledge, shared customs, markets, stewardship, kin alliances |
+| Agricultural settlement | Favorable or engineered conditions, knowledge, secure access, storage | Land arrangements, communal work, seasonal coordination, food distribution |
+| Port, crossing or exchange hub | Connections, navigability, recurring exchange, information flows | Transport specialties, storage, market norms, interpreters, agreements |
+| Sacred or educational center | Meaningful landscape, ritual or teaching authority, visitors, supporting communities | Pilgrimage, hospitality, archives, schools, communal assistance, ritual governance |
+| Craft and resource cluster | Materials, fuel or energy, skills, transport, demand | Workshops, apprenticeships, extraction rights, shared knowledge, trade networks |
+| Defensive or political aggregation | Perceived risks, negotiation or coercion, protection, existing settlements | Alliances, councils, protective services, fortifications, taxation or wider coordination |
+| Refuge and reconstruction | Displacement, safe surroundings, access, social support, rebuilding | Mixed communities, mutual aid, new property arrangements, reconstructed traditions |
+| Multispecies symbiosis | Different compatible needs/capacities, communication, willingness, practical access | Shared infrastructure, design variants, negotiated rights, complementary specialties |
+| Magical or divine organization | A repeatable phenomenon, sacred relation, remarkable site, patronage, belief | Ritual practices, specialist roles, access norms, arcane science or unusual civic systems |
+
+These pathways are not mutually exclusive or stages. A mobile confederation can have durable institutions without a fixed capital. A high-magic village can sustain a large transient population with extraordinary logistics but limited written records. An institution may arise to solve a practical problem but later acquire spiritual significance. A faith may itself motivate building projects, learning and gatherings. A founding event can be voluntary or coercive, and neither determines all future outcomes.
+
+### 4.2 Real-world comparison: Uruk and Trypillia
+
+The Metropolitan Museum of Art discusses Uruk's early urban growth, institutional estates, accounting and development of writing [C14–C15]. Its account also notes that the reasons for the broader population expansion remain debated. This suggests a relationship between scale of coordination, record keeping and material obligations; it is not proof that all writing arose from identical causes or that an early city required an identical form of rule.
+
+Research on the fourth-millennium BCE Trypillia megasites in Eastern Europe addresses an independent and unusual urban development [C16]. A 2024 study uses variation in house sizes to investigate household material inequality and suggests mechanisms of social leveling [C17]. The political and demographic organization of these sites is a topic of continued research, and building size does not establish every aspect of social equality.
+
+**Generator implication:** Permit both concentrated institutional organization and other large-scale arrangements. Form does not determine governance. A massive settlement's plan can express shared access or hierarchy, but these relationships must arise from circumstances actually present in the generated world. Ancient cities need not originate with a tyrant, a single religion, magical superiority, or a great war.
+
+### 4.3 The social basis of a new civilization
+
+The actual work of building a place includes surveying, gathering and transporting materials, acquiring and teaching skills, producing food, accommodating bodily needs, setting norms, maintaining water and shelter, and caring for each other. At an appropriate scale, the engine should generate the enabling relationships behind a settlement's growth.
+
+Phase 3's functional atlas provides the component categories. Instead of a rigid role list, ask whether a required function is supplied through households, associations, traders, political authorities, religious institutions, nonperson organisms, willing sapient partners, machines or supernatural effects. People may combine many seasonal tasks. The absence of specialized job titles is not evidence of an incapable society.
+
+## 5. Growth and flourishing: what permits a society to sustain more relationships?
+
+Growth is not synonymous with expansion. Define what changes: number of residents, access to services, geographic reach, knowledge, output of a capability, cultural exchange, quality of care, artistic activity, ecological stability, manufacturing efficiency, authority, or free time. A thriving society can be small, dispersed, outwardly quiet or composed of very different species.
+
+### 5.1 Potential reinforcing processes
+
+| Process | Illustrative causal chain | Constraints and possible adverse effects |
+|---|---|---|
+| Provisioning and specialization | More dependable provisioning → time for additional activities → new skills and better methods → changed provision | Distribution, rights, ecological strain, compulsory work, dependence on particular inputs |
+| Exchange | Reliable routes → opportunities for exchange and learning → increased demand for coordination → route support | Diversion of trade, unequal terms, concentrated suppliers, changes in demand, contagion of disruption |
+| Learning | Teaching, experimentation and practice → improved knowledge → new uses and specializations → more opportunities to learn | Training time, access, lost instructors, incompatible traditions, exclusion or monopolization |
+| Cooperation | Mutual benefit and experience → greater capacity for collective work → better services → renewed incentives to cooperate | Distrust, exclusion, changing costs, conflicting interests, elite capture, coordination failure |
+| Infrastructure | Building investments → reduced barriers to transport, communication or provision → greater opportunities | Fixed maintenance costs, aging, bottlenecks, environmental impacts, unequal service access |
+| Cultural creativity | Spare time, exchange, aspiration, worship, leisure and skills → new art, practices, stories and institutions | Patronage and access can constrain participation; culture flourishes under diverse conditions |
+| Magical innovation | Repeatable technique or new relationship → useful capacities → experimentation, teaching and supporting work | Unequal aptitude or access, scarcity, side effects, restrictions, divine agency or changed metaphysical conditions |
+
+These are candidate feedbacks, not universal economic laws. Some may never activate. The engine should distinguish an expansion in aggregate supply from access to it. A prosperous port may have food insecurity among those unable to acquire the goods arriving there. A magical society may achieve extraordinary construction while denying most inhabitants admission to training or public life.
+
+### 5.2 The material and temporal basis of prosperity
+
+Every new capacity draws upon a mixture of resources, knowledge, people, time, cooperation and environment. The costs of maintaining it may increase, decrease or change as techniques mature. Histories can turn on relatively ordinary decisions: whether to replace aging tools, accept new apprentices, keep a reserve, maintain shared access, permit newcomers, disperse expertise, or fund an additional route.
+
+Examples of prosperity measures, deliberately separate:
+
+- Food and water reliability, and distribution.
+- Safe and accessible shelter and services.
+- Free time and the possibility of care, art and learning.
+- Continuity and transmission of desired knowledge.
+- Political participation, agency and protection of rights.
+- Ecological health and capacity to adapt to changes.
+- Reliability and access to technical or magical capacities.
+- Local security, trust and ability to settle disputes.
+- Cultural vitality and diversity of livelihoods.
+- Material output, trade and fiscal resources.
+- Scale of administration or territory.
+
+A “golden age” can be a later description by participants, scholars, elites or popular storytellers. Store that judgment separately from actual generated conditions. An empire that calls its most extensive territorial period a golden age may have prosperous artisans, exploited laborers, ecological degradation and newly developing institutions of resistance at the same time. A culture might value stability and knowledge more than increasing production.
+
+### 5.3 Comparative historical cases: trade and ecology
+
+Venice's UNESCO documentation emphasizes the interrelationship of its settlement structure and lagoon environment and the historical layering of architecture [C18]. A conservation mission report also discusses the lagoon's long-term provision of food and the importance of its ecosystem [C19]. The useful lesson is not a template for building an imitation Venice. It is that geography, designed infrastructure, livelihoods and social identity can become mutually constitutive for centuries.
+
+Research comparing Indigenous Mesoamerican urban societies finds considerable variation in institutions, infrastructure, public organization, financing and management of ecological risks [C20]. A separate archaeological study examines associations between material inequality and settlement persistence [C21]. Housing-derived measures are proxies, and statistical association is not a causal rule. Use this evidence to motivate independently varying distributions, forms of governance and durability; do not hard-code that one type of political regime or degree of inequality always guarantees success.
+
+## 6. Stagnation, stability, resistance and transition
+
+“Stagnation” deserves special care. A long period without new inventions, great monuments or expansion does not mean nothing happened. A society may be stable, consolidating, repairing, adapting quietly, improving distribution, expressing new cultural forms, protecting valued traditions, or deliberately limiting incompatible developments. Later chroniclers often preferentially record exceptional events.
+
+### 6.1 Distinct conditions often mistaken for stagnation
+
+| Condition | Description | Possible outcome |
+|---|---|---|
+| Durable equilibrium | A society meets needs with routines that reproduce desired capacities | Long continuity, shifting cultural detail, or slow improvement |
+| Consolidation | Growth slows while new infrastructure, law or learning systems mature | Increased resilience, deferred costs, or institutional transformation |
+| Technical inertia | A new technique is not adopted due to costs, conditions, vested interests or values | Rejection, selective adoption, alternative innovation, later diffusion |
+| Low capacity for change | Inputs, skilled practitioners, access, time or institutions limit experimentation | Continued use of old methods, adaptation elsewhere, or inability to respond to a shock |
+| Structural inequality | Access to opportunity and authority is restricted; some benefit from the status quo | Stability for elites, insecurity for others, organized reform or persistent exclusion |
+| Maintenance debt | Repairs and renewal repeatedly deferred as people prioritize other demands | Degraded services, need for costly intervention or partial failure |
+| Ecological pressure | Activities approach changing ecological constraints | Adaptation, negotiated limitations, relocation, deterioration, or recovery |
+| Observational stagnation | Few records survive, or a historian focuses only on elite activity | Later reappraisal of knowledge, crafts, population or ordinary continuity |
+
+Mokyr's work on technological inertia examines social resistance to invention [C09]; North's institutional account explains how earlier arrangements shape later choices [C06]. Jackson's repair-oriented study, used in Phase 3, provides a further corrective: the maintenance and adaptation of existing systems themselves require knowledge and can create innovations [C22].
+
+**Proposed rule:** generate alternative responses before declaring a decline. A well-established craft can adapt by changing inputs, modifying tools, altering training, sharing scarce knowledge, using alternative materials, and negotiating access. A society may accept the loss of some activities in order to pursue desired goals. Stagnation is a possible observed pattern, not an inevitable stage.
+
+This provides a solution for 2,000-year fantasy worlds that seem to remain technologically in one recognizable period. The period may conceal domain-specific improvements, cycles of adoption, limits imposed by magic, differences between regions, institutional resistance, periods of consolidation and repeated reconfiguration. It should not simply be said that nothing changed for two millennia. If the premise truly contains a supernatural stasis, specify its scope (aging, knowledge, population, change in material, or history itself) and its consequences or narrative ambiguity.
+
+## 7. Crisis and cascading disruption
+
+Separate the causes, conditions, unfolding effects and interpretations of a catastrophe.
+
+- **Hazard:** environmental, biological, magical, cosmological, political, economic or technological change.
+- **Exposure:** which resources, places, people, systems and relationships encounter it.
+- **Vulnerability:** what those parties need, lack, or depend on that makes the hazard consequential.
+- **Buffers:** reserves, alternative routes, redundant capacities, social support, skills, mobility and governance.
+- **Response:** coordination, repair, improvisation, aid, migration, negotiation, refusal, hoarding, reform, or other choices.
+- **Cascade:** indirect disruptions propagate through dependencies, potentially compound, lag, or stop.
+- **Outcome:** different rates of continuity, harm, adaptation, recovery, transformation or loss.
+- **Meaning:** later accounts may describe punishment, evidence of earlier failures, a miracle, a victory, an ending, or a disputed event.
+
+A political failure can disrupt trade and repair, which then disrupts a water system. A climate disturbance can raise food pressure while leaving many institutions intact. An extraordinary magical event can harm the practitioners needed to maintain some infrastructure, or change its energy source. The same exposure is experienced differently by different bodies, occupations, settlements and affiliations.
+
+Contemporary resilience frameworks discuss diversity, backup capacity, and coordination as ways of preserving services [C23]. Apply this as an analytical comparison, not a guaranteed formula. Redundancy costs resources and may fail when alternative systems depend on the same underlying resource. Diversity brings adaptation possibilities but does not ensure cooperation. Maintaining relationships requires work.
+
+### 7.1 Historical comparison: the Late Bronze Age
+
+Eric Cline and colleagues discuss the interconnected eastern Mediterranean societies around 1200 BCE and a hypothesis that combined disturbances propagated through their networks [C24]. Cline's later *After 1177 B.C.* focuses on divergent outcomes and subsequent transformations [C25]. Guy Middleton's review questions whether the evidence supports a single synchronous destruction horizon [C26]. The timing, severity, causes and local sequences remain subjects of debate.
+
+**Transferable theory:** interconnected economies and institutions may increase prosperity during stable conditions, but links can transmit disruptions. A shared trade route can sustain several communities; a disturbance may affect metal supply, craft production, trade income, provisioning, public authority and population movement differently. Some regions preserve or rebuild institutions. Others undergo prolonged change. The "end of the age" is an analyst's regional description, not a literal claim that everything ended in one year.
+
+Do not generate a universal "bronze collapse event" with predetermined causes. Instead, generate linked conditions, alternative response capacities, separate regions and uncertain accounts of the result. A society might lose a material-production network but continue farming, learning and storytelling.
+
+### 7.2 Historical comparison: medieval Norse Greenland
+
+Archaeological work examines the connections between medieval ivory exchange and Norse Greenland, including how specialization and ecological depletion may have contributed to its vulnerabilities [C27–C28]. These studies propose contributing mechanisms rather than proving a single cause of the abandonment of Norse settlements. Greenland's Indigenous inhabitants and histories are distinct and cannot be erased by calling the entire region an abandoned civilization.
+
+**Transferable theory:** the same specialization can initially enable prosperity and later increase dependency. A region that supplies a valued material may become vulnerable to ecological depletion, changing demand, transportation limits, unfavorable conditions, or political shifts. Its inhabitants may adapt, move, diversify or reorganize with incomplete information. A magical export can create analogous dependencies without treating its production as identical to a real resource.
+
+### 7.3 Historical comparison: the Black Death and unequal social responses
+
+Economic historian Şevket Pamuk's study compares demographic and wage changes in Europe and adjacent regions over the late medieval and early modern periods [C29]. Mark Bailey's historical study of rural Suffolk examines changed access to land, labor and consumption after the Black Death [C30]. These findings describe particular historical conditions, with different outcomes across regions and groups.
+
+**Transferable theory:** a demographic shock changes not only population size, but family structure, work, labor bargaining, land access, care, demand, political conflicts and the ability of institutions to reproduce themselves. This is not a claim that tragedy is beneficial or that improved bargaining is automatic. Surviving populations experience grave harm, social loss and different responses, and institutions may facilitate or obstruct changing freedoms. The world needs policy, conflict, adaptation and community relationships, rather than mechanically increasing prices or wages after every population loss.
+
+## 8. Collapse is partial by default; total dissolution is possible but exceptional
+
+Define the subject of each collapse.
+
+| Kind of collapse or disruption | Specific change | Possible remaining capacity |
+|---|---|---|
+| Political | Central authority or ruling arrangement fails | Local government, residents, institutions, shared law traditions |
+| Settlement | A place is substantially abandoned, damaged or ceases its previous function | Migrants, memories, continued occupation nearby, material traces |
+| Economic/network | Exchange, demand or supply relationships cease to function | Household provisioning, alternate routes, regional production, adaptation |
+| Functional infrastructure | A service becomes unreliable or ceases | Parts, structure, operators, substitutes, repairs |
+| Knowledge | A skill, method, language use or record tradition is lost or inaccessible | Related techniques, rediscovery, surviving artifacts, continued expertise elsewhere |
+| Cultural | A specific institution, identity, or practice ends or transforms | Descendants, diaspora, transformed customs, other identities and continuing culture |
+| Ecological | A habitat or resource system undergoes major change | Adapted populations, refuges, other ecosystems, new uses |
+| Metaphysical | A supernatural law, divine relationship or cosmic arrangement changes | Residual effects, new practices, a different cosmology or intentional uncertainty |
+| Civilization-wide existential catastrophe | Many critical systems fail together or physical reality changes radically | Whatever is supported by the premise: refugia, continuity, alternate realms, or genuine ending |
+
+A real collapse can be devastating. Emphasizing continuity does not minimize harm, displacement or suffering. The challenge is distinguishing actual loss from the assumption that a population and its culture vanish whenever its elite regime fails.
+
+### 8.1 Historical comparison: the Western Roman Empire and its successors
+
+The historical dissolution of Western Roman imperial power and the formation of successor kingdoms contrasted with the trajectory of the Eastern Roman Empire. Ward-Perkins emphasizes the severity of the disruption to interconnected material provision [C31]. Research on the afterlife of Roman cities discusses regional fragmentation and divergence between West and East [C32]. A broader archaeological review surveys the continuing debates around collapse [C13].
+
+**Transferable theory:** define continuity by function and place. An imperial administrative network may disappear while the local community, language, religious institutions, buildings and some forms of exchange continue or change. In other locations specific goods, infrastructure, organization and capabilities may be substantially lost. An empire's fall does not establish a single region-wide state of collapse at identical dates. A successor polity can claim the former empire's authority without inheriting its administrative capacity or borders.
+
+The original fantasy brief asks why ancient structures appear as ruins next to newer settlements. A former road, bridge, aqueduct, canal, observatory or temple may become particularly useful, part of a different network, obsolete or practically impossible to repair in a changed environment. Its political identity is not the same as its material identity. A later community need not understand the historical conditions that created it, and may build new capabilities around it.
+
+### 8.2 Historical comparison: Maya continuity and changing political centers
+
+High-resolution archaeological research at Ceibal examines separate episodes of instability and decline of political centers [C33]. These regional processes had individual site histories. The Smithsonian's living Maya project emphasizes enduring Maya communities and connections to their homelands [C34]. Maya peoples are living peoples, not a vanished ancient population.
+
+**Transferable theory:** distinguish state, cultural and population histories even when later outsiders use a single broad name. A culture may continue long after the dissolution of some political systems. Descendants create new languages or identities, maintain or transform old ones, live nearby or elsewhere, and may interpret inherited structures in different ways. An archaeologist's material category is not automatically the people’s name for themselves.
+
+## 9. Recovery, adaptation and transformation
+
+Recovery does not require returning to the previous political arrangement, technology or balance of power. Walker and colleagues distinguish resilience, adaptability and transformability in social-ecological systems [C11]. The distinction is productive for fantasy: continuity of a function, changes to how it is supplied, or a fundamentally different system can each be meaningful outcomes.
+
+Nine proposed response patterns:
+
+1. **Absorb:** maintain the same service through reserves and distributed capacity.
+2. **Repair:** restore the former service through available skills, resources, and organization.
+3. **Substitute:** preserve the goal using a new practice or resource.
+4. **Adapt:** revise use, expectations, organization or behavior to reduce exposure.
+5. **Relocate:** change location, seasonal pattern or network while retaining some relationships.
+6. **Decentralize or recombine:** distribute authority or capabilities differently; form new cooperative arrangements.
+7. **Rediscover:** use inherited evidence, learning or exchange to recover a capability, sometimes modified.
+8. **Transform:** establish substantially different practices or institutions when earlier ones become untenable or undesirable.
+9. **End or abandon:** discontinue an activity or institution without necessarily ending the people or culture; it may be replaced, remembered, mourned or forgotten.
+
+The same group can use multiple patterns. A former urban population might disperse, preserve a particular craft through migration, adapt its religious practices, and form a new community elsewhere. A surviving royal court might reorganize governance and fiscal commitments. A monastery might lose its buildings but preserve its knowledge; another might keep buildings but lose readers. A valley might recover population years before re-establishing its earlier industrial specialization.
+
+### 9.1 The social basis of rebuilding
+
+Reconstruction is a historical age in its own right, not an empty time skipped between collapse and a new empire. People build new claims and obligations, trade in reusable materials, share experience, rebuild care, learn, disagree about which traditions to preserve, re-establish or reinvent institutions, and develop new forms of expression. Later inhabitants may have no interest in restoring the former empire or its hierarchy.
+
+Different occupations see different priorities. A farmer needs reliable access to land, seeds, water and social support. A builder needs usable materials and participants. A community mediator needs credible arrangements for resolving competing claims. A teacher needs learners, time and knowledge carriers. A historian may seek records but have incomplete evidence. Religious specialists and communities may respond to uncertain metaphysics or actual changed divine relationships. Artisans invent solutions when old supply chains fail. The work of recovery gives us rich, original narratives that are not simply about slaying monsters.
+
+### 9.2 Recovering a capability is not finding a blueprint
+
+A saved map, formula, component, manuscript or artifact can preserve some knowledge but not necessarily the tacit skills, manufacturing ecosystem, language, permission, energy or supply arrangement needed to use it. UNESCO's description of traditional craftsmanship emphasizes ongoing transmission of skills and knowledge, complementing the maintenance research in Phase 3 [C35].
+
+Specify what survived: instructions, active practitioner, partial oral tradition, functional artifact, tool, work site, material stock, skilled network, political institution, permission, source of power, independent experimental practice, or magical conditions. Some are prerequisites for restoration. Others can be replaced. A technique abandoned because it is no longer useful need not be resurrected, even if it could be. People can develop successful alternatives instead.
+
+## 10. Gods, magic, biology and cycles of civilization
+
+The preceding mechanisms add depth to ordinary worlds. Fantasy introduces independently variable conditions rather than merely stronger technical assets.
+
+### 10.1 Divine and magical transformations
+
+| Setting premise | Historical effects to consider | Distinguish from |
+|---|---|---|
+| No actual gods | Belief, ritual, moral order, institutions, law, cooperation, dissent, sacred places | Direct supernatural changes to geography or resources |
+| Gods exist but are absent or limited | Traditions, uncertain evidence, historical events, agency of inhabitants | Assuming gods control all outcomes |
+| Gods actively communicate | Religious authority, competing interpretations, obligations, relationships and institutional change | Treating every doctrine or command as morally legitimate |
+| Divine beings directly alter physical or cosmic conditions | Changed landscapes, ecological dependencies, time, resources, magical practices | Ordinary environmental causes; social response still matters |
+| Magic empirically dependable | Specialized inquiry and application, maintenance, training, altered social and industrial relationships | Inventing universally available magic simply because it exists |
+| Magic dependent on agents, ritual, symbolism or meaning | Access conditions, agreements, cultural practices, social changes, unpredictable consequences | Requiring physics-style reproduction of every effect |
+| Intentionally ambiguous supernatural reality | Conflicting accounts, historical beliefs, constrained evidence and open meaning | Incomplete documentation that the engine simply forgot to generate |
+| Metaphysical disaster or shift | Some previous rules stop operating, sites become unsafe or changed, capacities are reassessed, societies respond | A generic natural disaster reskinned with magic |
+
+An invented rain-giving deity might actually change weather, or be a religious interpretation of ordinary rainfall. Where the action is real, food provision, flood management, ritual and knowledge may connect to it. A divine source that ceases to provide can disrupt dependent systems, without implying a whole people necessarily die. Other communities may have independent capability, social practices or alternative relationships. Where deity existence is unknown, avoid automatically resolving it just because a story is generated.
+
+### 10.2 Different lifespans, capabilities and cultural institutions
+
+The original brief asks how different peoples' physical or magical abilities, traditions and technology may offset differences in power. Use local and historical relationships rather than a fixed species advantage table.
+
+Lifespan can affect duration of experience and the rate of intergenerational turnover, but does not make an individuals' memories complete. Oral, written and living transmission can sustain knowledge independently of lifespan. A group with long-lived artisans may become vulnerable if very few teachers share a technique. A community of shorter-lived practitioners can sustain it through distributed apprenticeship and reliable records. A person with unusual sensed information may aid environmental observation, but may need tools, cooperation and consent to apply that capacity. A group with few practitioners of a certain magic may possess alternative techniques or institutions. Some communities cooperate; some negotiate unfair arrangements or resist exploitation. A world may have only humans, or many intelligent species, or nonperson creatures plus rare unique supernatural beings.
+
+**Dinotopia benchmark:** Can a multispecies society maintain flourishing, adapt to changing weather or resources, and evolve culturally without relying on species-wide predestined occupations, universal hostility or successive civilizational catastrophes? Can different bodies participate in designing shared architecture and institutions? Can their relationships change over centuries? Gurney's own account of the imagined world's map and different communication capacities is a starting point, not a template [C36].
+
+## 11. Ancient structures as histories of work and reuse
+
+A ruin is a record of *multiple* processes, not an ancient civilization token. Our material history must connect structures to causal time.
+
+For each historically meaningful structure establish as far as needed:
+
+| Phase | Questions |
+|---|---|
+| Origin | Who proposed and commissioned or cooperatively built it? What functions, beliefs or threats motivated it? |
+| Feasibility | What matter, capabilities, location, workforce, transport, fuel, supernatural conditions and skills enabled construction? |
+| Operation | Who used it, under what conditions? Who maintained it? Was access unequal? |
+| Changes | Were parts added, repaired, replaced, converted, reinforced, destroyed, or moved? Which user needs changed? |
+| Interruption | What relationships failed or became obsolete? Was it selectively abandoned, deliberately decommissioned, magically transformed, or damaged? |
+| Survival and reuse | Why did some material traces persist? What parts are still functional? Who adapted them? |
+| Discovery and meaning | Who knows its purpose or claims authority over it? What records, traditions, physical traces or magical signs exist? |
+| Future | Can it be maintained, reconstructed, stabilized, repurposed, protected, studied, or left alone? At what cost or consequence? |
+
+This is where the professions atlas, geology, geography, ecology, technological ages, archaeology and narrative design meet. Even an utterly extraordinary monument should have an origin and consequences appropriate to its ontology: erected by skilled labor, a natural feature reinterpreted as a shrine, created by a divine act, conjured by lost magic, or something deliberately unexplained. Do not simulate ordinary construction for a mythic impossibility that is central to a premise, but do establish the relations its existence entails.
+
+## 12. Comparative experiment: three 2,000-year histories
+
+**Purpose:** Test whether the theory can create fundamentally different historical shapes instead of simply reskinning a single empire-and-collapse story.
+
+These are original, qualitative thought experiments, not additional runs of the earlier Python prototype. All begin with broadly comparable river basins, coasts, uplands, navigable water, seasonal rain and small settlements. The three configurations vary multiple factors deliberately; they are not controlled experiments establishing the independent effect of any one variable. Years belong to a neutral authoring chronology; the inhabitants use their own calendars. Each interval summarizes several generations' changes, not a single instantaneous transition.
+
+| Dimension | A. The Basin of Many Hearths | B. The Saltwater Cantons | C. The Luminous Watershed |
+|---|---|---|---|
+| Peoples | Humans and two sapient nonhuman species differing in locomotion, diet, sensory range and lifespan | Human societies; dangerous nonsapient fauna; distinct coastal and upland cultures | Humans and a long-lived sapient people; multiple culturally diverse magical traditions |
+| Magic | Low, local and relational; limited practical effects; reproducibility uncertain | Rare, disputed and weakly demonstrable; most infrastructure relies on ordinary physical processes | High, testable and infrastructural; energy drawn from a supernatural substrate with finite local throughput |
+| Religion | Multiple overlapping traditions; divine existence unverified | Competing ancestral cults, pilgrim faiths, secular civic law and skepticism | A genuine supernatural intelligence initially mistaken for a unitary benevolent god; religions disagree about its identity and obligations |
+| Economy | Mixed horticulture, pastoral production, fisheries, craft exchange, regional commons | Maritime commerce, farming, mining, credit, tolls and privileged monopolies | Agriculture combined with enchanted water control, artificial lighting, alchemical production and managed seasonal conditions |
+| Political organization | Network of federations, villages, shared projects and independently governed institutions | City-states, mercantile league, consolidated state, successor polities | Local custodians, temple federations, centralized infrastructure authority, then distributed settlements |
+| Broad historical shape | Incremental and contested flourishing; recurring disturbances without systemic collapse | Uneven prosperity, dependency, political fragmentation and recovery | Expansion through supernatural infrastructure, delayed recognition of risk, metaphysical catastrophe, cultural survival and radically different recovery |
+| Fantasy emphasis | Civic and ecological fantasy; interspecies society and belonging | Historical and low fantasy; commerce, institutions and uncertain wonders | High fantasy, science-fantasy and post-apocalyptic reconstruction |
+
+### 12.1 Shared chronology, distinct transitions
+
+| Years | A. Many Hearths | B. Saltwater Cantons | C. Luminous Watershed |
+|---|---|---|---|
+| 0–250 | Seasonal congregations trade, negotiate grazing rights and build common flood shelters. Species-specific spaces develop beside shared kitchens, meeting grounds and paths. Different life cycles produce different schooling and apprenticeship schedules. | Fishing villages and upland pastoral communities exchange salt, wool and ore. Harbors gain importance through sheltered access and boatbuilding knowledge. Seasonal merchant assemblies gradually keep records of obligations. | Springs exhibit repeatable supernatural effects. Several communities independently discover ways to move and store this energy. Healers, irrigators and ritual specialists exchange techniques, while religious interpretations remain plural. |
+| 250–500 | Flood years force intersettlement water agreements. Stable food reserves support specialized carpenters, mediators, translators and animal-care experts. Federations establish procedures for sharing grain and repairing causeways. | Shipyards, workshops and merchant houses grow. Ports adopt weights and contract registries, and inland settlements specialize in food export. An influential coastal league secures consistent market rules, but some contracts become coercive and landless work increases. | Local practitioners form supervised guilds. Water-lifting and temperature control improve food reliability in some districts. Temple associations retain different beliefs about the substrate even as engineering standards converge. |
+| 500–800 | A long-lived people's archive tradition preserves agreements, but shorter-lived residents demand accessible public copies and faster revision. Disease affecting one food species creates temporary shortages. Diversified agriculture, mutual aid and new seed varieties limit the disruption. | Credit and shipping make the largest port powerful enough to absorb neighbors. A capital, canals, warehouses and paved roads emerge. Tax capacity finances infrastructure while political exclusion and maritime slave labor become contested features. Resistance produces changes in trade policy and settlement. | Cheap magical power encourages dense urbanization and the replacement of seasonal food storage with just-in-time supply. Major works protect productive land and permit cultivation near former ecological limits. Smaller local institutions gradually lose authority to a centralized technical priesthood. |
+| 800–1100 | Urban nodes form without a single capital. New canals alter habitats; affected communities win limits on water diversion and compensation from users. Other communities decline to participate and maintain different technologies, making independence possible. | The consolidated state sponsors navigational astronomy, hydraulic works and standardized coinage. Revenue depends heavily on a few external trade routes and export markets. Some upland communities retain resilient subsistence patterns; others become dependent on purchased staples. | Skilled practitioners detect unusual substrate fluctuations. Engineers debate competing explanations. Reliable everyday services and political investment discourage fundamental change, although dissident researchers establish independent laboratories and emergency reserves. |
+| 1100–1400 | A prolonged change in rainfall triggers migration from fringe districts. Receiving settlements expand housing and adjust representation. Some corridors fall into disuse; there is no universal decline. Recovery includes managed relocation rather than restoring every settlement. | A sequence of poor harvests, disrupted sea routes and financial defaults strains provisioning. Provincial authorities with independent revenues take over public works. The capital loses effective control but fishing, agriculture, religious institutions and some formerly imperial workshops continue. | An accelerating failure in the magical substrate alters local seasons and destabilizes previously protected lands. Magical transit and water systems fail unevenly. The intelligence withdraws or changes beyond comprehension; its reality remains evident, but its motives cannot be established. Dense dependent districts fragment through shortages and displacement; local low-magic settlements survive more intact. |
+| 1400–1700 | New regional councils manage watershed monitoring and try different kinds of dispute resolution. Crafts and architecture diversify; some archaic practices persist because they work well. Public historians document both successful cooperation and failures. | Smaller polities develop competing taxation, labor and trade arrangements. Local engineers salvage older works and build simpler systems. Some former imperial elites seek restoration; cooperatives, inland towns and independent farmers have different interests. Shared law survives in fragments and is revised. | Survivors combine surviving guild knowledge, hand-operated infrastructure and new ecological observations. Local magical enclaves pursue cautious research. Former ritual hierarchies lose authority in some places and gain it in others; migrant communities mix technologies and languages. A few monumental facilities become hazardous landscapes and others become sources of components. |
+| 1700–2000 | Translation colleges, distributed research, improved public health and low-impact production support a sustained, contested civic flourishing. Unequal access remains an ongoing political question. Ancient foundations persist beneath continually repaired and inhabited towns; preservation of all inherited institutions is neither possible nor desirable. | Coastal trade resumes on altered routes under many states. The former capital becomes a smaller regional center. New navigation methods and a changed energy economy create opportunities elsewhere. A shared cultural heritage survives without political reunification. | Reliable limited magic returns in selected environments with transparent monitoring and independent food and water fallbacks. Some communities choose no magic at all. New religious movements interpret the catastrophe in contradictory ways. The founding civilization is not resurrected; descendants create a new kind of society. |
+
+### 12.2 Compare the same professions at year 2,000
+
+| Person | Many Hearths | Saltwater Cantons | Luminous Watershed |
+|---|---|---|---|
+| Farmer | Works with locally shared water rules, seed exchange and species-specific market requirements. | Pays local tolls, responds to variable port demand and chooses between diversified subsistence and export. | Maintains ordinary irrigation and stores food as insurance against magical failure; uses magic only where independently verified. |
+| Builder | Repairs bridges that are designed for several body plans. Makes old stone structures accessible to current residents. | Reuses stone and drainage channels from an older imperial building; negotiates permissions with multiple authorities. | Evaluates structural enchantments, tests mundane redundancy and identifies sites requiring specialist containment. |
+| Teacher | Explains a 1,500-year treaty in multiple languages; revisions are taught alongside the original purposes. | Teaches several versions of the former empire's history, reflecting different political and regional claims. | Trains pupils to distinguish ritual teaching, surviving engineering knowledge, observed phenomena and unverified accounts of the former intelligence. |
+| Healer | Coordinates dietary and anatomical differences without assuming that one treatment suits all bodies. | Depends on trade for certain medicines; locally trusted practitioners vary across former imperial borders. | Uses mundane treatment whenever possible, comparing the benefits and risks of supernatural procedures under uncertain conditions. |
+| Archaeologist or local historian | Old places are still lived in; distinguishing changed use from abandonment is essential. | Former tax registers, coins, roads and burial practices preserve several overlapping timelines. | Evidence includes altered soils, unusable facilities, surviving records, ritual language and demonstrable residual magic. |
+| Political participant | Argues over access, contributions and representation within shared institutions. | Debates autonomy, trade treaties, labor obligations and claims inherited from a state that no longer exists. | Disagrees over whether to reactivate former facilities, abandon them, study them or prohibit their operation. |
+
+Each role can give rise to narrative without a central villain. A bridge may be repaired; a route may be reopened; a family may move; a scientist may challenge a church; a community may vote to retire an enchanted system. A story of translation, migration or maintenance can be compelling even when the civilization is safe and prosperous.
+
+### 12.3 One feature, three archaeological biographies
+
+Consider a monumental water-control structure first built around year 600.
+
+- **Many Hearths:** Built jointly by several settlements, expanded as water demands change, inspected for generations, strengthened following floods, and repurposed in part for wildlife passage. The oldest stone survives inside an active civic asset. Its importance is continued use, not lost secrets.
+- **Saltwater Cantons:** Expanded and standardized during consolidation, then divided among successors. Its upper channels remain useful; expensive downstream machinery ceases operation when the revenue network fractures. Parts are converted to workshops. Political arguments about the builder outlive their state.
+- **Luminous Watershed:** Built using a mixed physical and magical infrastructure. During the crisis some controls cease functioning and unusual local conditions make particular sections inaccessible. A small part is reclaimed using independent energy and water systems; another is monitored and left untouched. Its material state, associated danger and current beliefs are all distinct.
+
+An adventurer could visit all three. Only one needs to be a hazardous ruin. A convincing world must support functioning antiquity as well as abandoned antiquity.
+
+### 12.4 The histories they tell themselves
+
+At year 2,000 the same historical transition may have several meanings:
+
+| Perspective | Many Hearths, rainfall shift | Saltwater Cantons, political fragmentation | Luminous Watershed, catastrophe |
+|---|---|---|---|
+| Public chronicle | The era of revised watershed compacts | End of the unified state | The Great Interruption |
+| Family history | The generation that resettled a hillside community | The generation that gained or lost privileges | The generation that sought refuge |
+| Maintainer's record | New drainage regime; relocation and replacement of assets | Loss of procurement; local repair begins | A sequence of service failures and partial recoveries |
+| Religious tradition | A test of reciprocity, or an ordinary change in nature | A judgment, liberation, tragedy or condition of human politics | Divine abandonment, misunderstood natural process, or a transformation of a being |
+| Archaeological interpretation | Changes in site occupation and crop distributions | Regional shifts in material circulation, occupation and use | Abrupt changes in residues and infrastructure, with regional variation |
+| Ground truth | Regional rainfall and access conditions changed; institutions responded differently. | Several interacting stresses reduced the ability of centralized authorities to govern and fund services. | In the authoring model, the substrate changed; the intelligence's motives are not specified. |
+
+Do not allow any one of these accounts to automatically overwrite the others. A real god does not necessarily make every account of the god true. An archaeological inference may also be incomplete. The engine needs the distinction between what happened, what can be observed and what is believed.
+
+## 13. Comparison against fantasy worldbuilding
+
+The following is an interpretive synthesis, drawing on the works and production sources already catalogued in Phases 1–4. It describes transferable narrative structures rather than proposing to reproduce settings, distinctive characters, plot sequences, art, or lore.
+
+| Reference | Historical processes foregrounded | Useful contrast or extension for this engine |
+|---|---|---|
+| Tolkien, Middle-earth | Creation mythology, long chronology, successive ages, migrations, decline and inherited duty, and the fading or transformation of earlier powers | Histories can unfold at deeply different rates, and ruins can have multiple layers of memory. The War of the Ring is an existential crisis within an old world, not simply the universal end of all civilization. Honor the melancholy of loss without forcing every generated history toward decline. |
+| Warhammer Fantasy | Competing societies with deep, distinct histories, mythic threats and institutions, corruption and repeated conflict | Multiple societies can respond differently to shared cosmic conditions. Do not import its particular races, factions or setting; permit diplomacy, trade, coexistence and ordinary continuities as well as conflict. The End Times and different game-era settings are useful reminders that a snapshot's place in chronology matters. |
+| The Elder Scrolls, especially Skyrim | Empires, local identities, contested authority, religious differences, lost technologies, surviving monuments and competing accounts | Historical claims should be actor-specific; build ruins from specific former functions and relationships, not merely from a dungeon category. Local conflict sits inside longer geopolitical history. |
+| Diablo | An inhabited world exposed to competing supernatural powers; corrupted or damaged places; cyclical crises and religious institutions | Cosmological conflict can alter ordinary material and institutional life. Study displacement, loss of trust, provision, altered land and healing in addition to heroic combat. |
+| Dark Souls and related Souls works | Ambiguous histories, ruined institutions, cyclic or decaying cosmological orders, and indirect material evidence | Build layers of physically and culturally meaningful evidence. Ambiguity should derive from partial knowledge or incompatible testimony, not arbitrary contradictions. Mythic transformation need not obey mundane economic assumptions, but its consequences should follow the premise. |
+| Dinotopia | Designed interspecies coexistence, infrastructure, travel, daily roles, food, visual and cultural detail, and positive social aspiration | A benchmark for living history. Can differences in anatomy, cognition and ecological needs become reasons to develop complementary skills, access systems and design practices? Can maintenance, exchange and mutual dependence create depth independent of war? Do not equate civic aspiration with perfect harmony. |
+| Redwall | Community refuge, seasonal cycles, food, stewardship, hospitality, inherited places, oral tales and defense | Institutions and rituals at small scales can carry historical continuity. Food, craft and communal identity are worldbuilding, not background decoration. Avoid treating species stereotypes as unalterable moral laws in the generator. |
+| Glorantha | Deep mythology, culture-specific interpretations, gods as active forces, myth as an aspect of social reality | Cosmological assumptions can organize institutions and conflict differently. Distinguish supernatural facts from local claims even where myth has tangible influence. |
+| Arcane | Technology, resource extraction, infrastructural inequality, scientific ambition and unequal access to progress | Invention is a social event: who controls it, who profits, who bears pollution or extraction and who can join the profession matter as much as discovery. |
+| The Broken Earth | Recurrent environmental catastrophe, survival institutions, oppressive systems, environmental knowledge and competing histories | A society can be adapted to prolonged disaster without becoming just. The structures that protect some lives may actively harm others. |
+| Frieren | Long lives and different experiences of time; the centuries' accumulation of relationships, knowledge and changing practices | Track personal and institutional lifespans. Historical events are personal memories for some actors and inherited prehistory for others. |
+| Horizon | Archaeology of a technologically advanced past, catastrophe, competing cultural accounts and variable access to inherited knowledge | Future-oriented science fantasy can share worldbuilding mechanisms with ancient high fantasy. Understanding an old system does not automatically permit manufacturing or safely operating it. |
+| Dwarf Fortress | Procedural histories, material relationships, settlement processes and persistent consequences | A generator can derive stories from interactions across time, but a sheer number of events is not equivalent to the cultural depth explored by the preceding works. Include functions, constraints, interpretations and the ability to explain change. |
+
+The comparison reveals three distinctions:
+
+1. **A story's crisis is not the whole history of its setting.** Most worlds require thousands of mundane years, not thousands of years of uninterrupted adventure.
+2. **Spectacular historical events are useful but not mandatory.** Ninety generations of quiet repair, research, landscape management, migration and changing family traditions can leave a just as layered material world.
+3. **The medium changes how history is conveyed.** A book can foreground memory and narrated tradition, an illustrated work such as Dinotopia can make infrastructure and coexistence visible, film may convey cultural change through material and social environments, a game can let the player encounter observable effects and test possibilities, and a simulation can expose causes. These are complementary, not competing, models.
+
+## 14. Proposed causal theory for the knowledge graph
+
+**Theory, not implementation:** A historical event is a transition in a network of entities, capabilities, relationships and interpretations that leaves traces and changes the next set of possibilities.
+
+The earlier graph is a research resource describing works, concepts, themes and mechanisms. An actual generated world's historical graph should be logically separate, with cross-references to research concepts. A claim about what happens in a novel is not itself a universal rule about civilizations.
+
+### 14.1 Essential relationships
+
+| Subject | Relationship | Object | Historical qualification |
+|---|---|---|---|
+| Population or household | resides in, migrates from/to, descends from, joins | Place or population | Valid interval, partial group, available evidence |
+| Association or institution | supplies, maintains, regulates access to | Service or shared asset | Geographic scope, level of service, eligible users, financing |
+| Polity | claims, directly governs, delegates, taxes, negotiates with | Territory, institution or population | Claims and demonstrated capacity are distinct |
+| Occupation or practitioner | learns, teaches, uses, maintains, adapts | Skill, process, instrument, infrastructure | Apprenticeship and tacit knowledge; access and transfer requirements |
+| Production process | consumes, depends on, produces, alters | Material, energy, ecological condition, service | Rate limits, prerequisites, alternatives, byproducts, delay |
+| Research tradition | investigates, models, disputes, tests | Physical or supernatural phenomenon | Reliability, institutional support, replication conditions |
+| Species or population | has, adapts to, possesses access to | Biological trait, condition, environment, capability | Intraspecies variation, learned behavior, social organization and interspecies exchange |
+| Religious institution or tradition | reveres, denies, interprets, petitions, governs | Entity, concept, community, practice | Claimed belief distinguished from verified intervention |
+| Artifact or site | was built by, used for, modified by, repurposed as | Actor, function, event, later function | Sequential and overlapping uses, material survival and knowledge |
+| Hazard and dependency | exposes, disrupts, cascades through, is mitigated by | Asset, service, population, network | Exposure, vulnerability, buffer, scale and lag |
+| Event | changes, preserves, displaces, restores, transforms | Relationship, function, capacity, population | Scoped to affected participants and time; outcomes can be mixed |
+| Witness, archive, tradition or researcher | records, infers, believes, disputes | Claim about an entity or event | Provenance, date, viewpoint, confidence and epistemic status |
+
+Every entity should have identity independent of its name and controller. A village may be absorbed by a city, a temple may change faith or function, an institution may survive a polity, a technology may diffuse into many cultures, and competing traditions may refer to the same event under different names. Some relationships can last two weeks and others centuries.
+
+### 14.2 A proposed reasoning sequence
+
+- Start with physical, biological and metaphysical premises. Establish the local conditions under which the relevant processes can occur.
+- Generate livelihood systems, resource flows, settlement patterns, capabilities and obligations as mutually influencing relationships, not isolated attributes.
+- Generate institutional choices by actors with different objectives and knowledge. Institutions can be formal, informal, centralized, distributed, coercive, cooperative or mixtures.
+- Model relevant stocks and flows conceptually: water, soil condition, labor availability, stored food, materials, skill transmission, infrastructure condition, reserves, accessible magical capacity, and trust or obligations where their simplification is justified. Not all require numerical representation.
+- Identify changes and pressures. Test exposure, vulnerability, existing buffers, actor responses, alternatives and time lag.
+- Update only affected relationships and functions. Track indirect effects without assuming universal collapse.
+- Model adaptation, learning, path dependence, historical continuity and the material traces left by change.
+- Record alternative interpretations; present history at the desired resolution and from the desired viewpoint.
+
+Do not convert historical analogies into universal probabilities. For example, population growth does not inevitably produce state collapse; abundant magic does not automatically create egalitarian society; strong social institutions are not always inclusive; and more complex society is not synonymous with more advanced people. Empirical calibration, when useful, is a separate undertaking from choosing a fantasy premise.
+
+### 14.3 Questions for a future graph to answer
+
+- Why does this city exist here, and what currently supports it?
+- Which three capabilities would be hardest to replace if its central academy ceased operating?
+- Who actually maintains the bridges, irrigation and wards, and who funds them?
+- Which populations would experience a shortage, and which could switch to independent provisioning?
+- Why do two nearby societies use different technologies despite similar available materials?
+- What surviving institutions connect a former political regime to the present?
+- Why does this species have economic or political advantages in this particular context, and how do learned practices, technology, alliances and access alter them?
+- Which existing artifacts were created by a god, according to whom, and by what evidence?
+- What parts of a ruin have original construction, later repair, secondary occupation or changed use?
+- Which event happened first, what joined it to later events, and what historical interpretations contest that connection?
+- What would a farmer, engineer, religious scholar, merchant and child each remember about the same crisis?
+- Which processes continue to function if the capital falls or an important spell ceases working?
+
+A narrative answer should be traceable to the simulated relationships or explicitly identified as inference, rumor or myth. This supports procedural consistency without requiring a single exhaustive account of every individual's life.
+
+## 15. Research methodology for deeper causal modeling
+
+Real comparative databases already demonstrate some of the challenges.
+
+- The Seshat Global History Databank assembles historical and archaeological observations in order to examine long-term social change [C37]. Its value here is methodological: explicit units, coded observations, provenance and uncertainty. Its data, choices of categories and proposed findings are not ready-made fantasy algorithms or a definitive ranking of societies.
+- D-PLACE integrates published datasets on cultural variation, geography, languages and environments [C38]. The project offers an example of joining ecological and anthropological evidence. Cross-cultural datasets also have limits: variable observation dates, uneven coverage, changing terminology, contested categories and colonial-era accounts can introduce biases. A real population is not merely a combination of dataset traits.
+- Use archaeological research to refine possible material traces and distinguish settlement occupation, economic function and political governance.
+- Use historical and anthropological research to refine the range of institutional arrangements, their local contexts and uncertainty. Do not infer the desirability or intelligence of a population from state complexity or technology.
+- Use specific creators' and production teams' accounts to understand fictional design decisions; distinguish the creator's stated intent from the interpretation of the world and the mechanics inferred by this project.
+- Use fantasy media as evidence of narrative design and the variety of imaginable conditions, not evidence that magic obeys the laws of the historical world.
+- Keep licenses, community rights, attribution and cultural sensitivities separate from the technical question of what can be indexed. No outside dataset is imported or licensed for the engine by this paper.
+
+The proposed historical research records should eventually distinguish a source's statement, its historical or fictional scope, confidence and debated interpretations, and a separately authored design heuristic. This is more useful than accumulating thousands of decontextualized facts.
+
+## 16. Evaluation framework for long histories
+
+The following tests are theoretical acceptance criteria, not results from software tests. Apply them to the original three 2,000-year simulations and future worlds at multiple fantasy levels.
+
+| Test | Pass condition |
+|---|---|
+| Causal coherence | A major development has intelligible prerequisites, supporting actors, local conditions, and consequences. Events can still include contingency and coincidence. |
+| Distributed agency | History can be changed by households, workers, engineers, communities, researchers, religious figures, and institutions as well as prominent leaders. |
+| Environmental integrity | Weather, territories, water, soil, biomes, diet and logistics are compatible with the world's physical or supernatural premises. Disturbances have geographically variable consequences. |
+| Maintenance and repair | Existing buildings, knowledge, productive capability and magical devices have ongoing support or a reason they no longer need it. |
+| Independent clocks | Political change, population movement, craft capacity, language, religion and ecological change can occur at different speeds. No automatic reset of every system when one fails. |
+| Differential technological ages | Capabilities differ by region, sector, population and institutional access. Old and new systems coexist, and loss or diffusion has a mechanism. |
+| Species and cultural diversity | Physiology, culture, technology, agency and political dominance are distinguishable. Differences are neither erased nor made into automatic moral hierarchies. |
+| Divine and magical diversity | The model supports no gods, uncertain gods, accessible or distant gods, divine pluralism, and radically different cosmologies. Magic may be ordinary craft, restricted research, alien or unknowable force, or absent altogether. |
+| Archaeological intelligibility | Sites, structures, artifacts and landscapes have biographies: origins, uses, changes, maintenance, material traces and present meanings. |
+| Historical continuity | Collapse does not imply automatic disappearance. Communities can survive, transform and inherit knowledge under new arrangements. |
+| Flourishing without catastrophe | The system produces interesting institutions, conflicts of interest, cultural exchange, invention and daily life over centuries without requiring a world-ending event. |
+| Apocalypse as a parameter | Before, during and after disaster are distinct conditions. Catastrophe may affect selected systems or change the world's fundamental rules. It is never a mandatory era. |
+| Plural viewpoints | Multiple credible, fallible accounts of the same events can coexist; the system distinguishes observation, interpretation, lore and author-specified fact. |
+| Resolution independence | A 2,000-year summary, a 25-year city history, a one-year occupational perspective and a single building's biography remain mutually consistent. |
+| Originality | Generate new settings and histories from abstract mechanisms. Do not regenerate recognizable fictional locations, characters, maps, proprietary artwork or canonical histories. |
+| Narrative variety | The same physical location can support peaceful work, social reform, exploration, spiritual inquiry, ordinary family life, comedy, mystery, disaster, and conflict. No built-in presumption that adventurers must kill inhabitants or recover loot. |
+
+A useful initial stress test: introduce the same six-year disruption of one ordinary supply system into all three qualitative histories, in each case at two different historical dates. Ask how builders, farmers and households adapt; which institutions retain legitimacy; and which material traces remain 100 years later. Run a separate version with no disaster, to test whether ongoing social life produces enough historical novelty. The resulting contrasts are more informative than simply comparing how many battles the histories contain.
+
+## 17. Integration with the earlier phases and recommendation
+
+This phase extends the foundation from a catalogue of worldbuilding phenomena to a theory of their historical interdependence.
+
+| Earlier research | Historical extension |
+|---|---|
+| Phase 1: holistic research, knowledge graph and history prototype | Move from categories and events toward functions, scoped historical transitions and consequences; use the initial histories as test material rather than treating them as final. |
+| Phase 2: contemporary media | Relate complex magic, science, ecology, social identity, class, institutions and unreliable memories through change over time. |
+| Phase 3: civilization through its professions | Identify the people who create, operate, repair, teach, regulate and reinterpret systems; map how changing conditions affect their work. |
+| Phase 4: fantasy media 1950–2009 | Compare the inherited ancient-world structures, alternative social ideals, fantastic histories, mythic cyclicality and long-form setting traditions from that period. |
+| Phase 5: civilizational trajectories | Explain how all of these elements form, persist, diverge, interact and transform in thousands of years of lived time. |
+
+### Proposed direction for the next research phase
+
+Develop a **causal relation atlas of civilization**: for each domain (food, water, ecology, energy, transport, magic, technology, settlement, governance, faith, knowledge, health, social relations, trade, household life and maintenance), catalogue its prerequisites, capabilities, constraints, actor objectives, failure and adaptation patterns, traces, and links to other domains. Use evidence-supported mechanisms and clearly marked fictional extrapolations. Distinguish the underlying relation type from the world-specific configuration.
+
+Then apply that atlas to the earlier simulation outputs and identify where a simulated event needs more prerequisites or where an enormous amount of history is mistakenly compressed into a single variable. This is a theory and validation task before more code.
+
+**Final proposition:** We want a generator whose history creates the present, whose present contains both the visible and invisible inheritance of its past, and whose people retain agency over its future. A civilization need not be a state, a technological ladder, an empire, or a fallen civilization. It is a living assemblage of relationships, and the particular ways it works, changes, and is understood are the deepest sources of worldbuilding variety.
+
+---
+
+## Source register
+
+The numbered references below support historical and conceptual propositions in this chapter. Several journal and book links provide abstracts, introductions, excerpts, or publisher summaries rather than full unrestricted text. The synthesis, application to imaginary worlds, and proposed graphs are authored design interpretations, not claims that the sources endorse a fantasy generator. Contrasting historical explanations are included because they are contested, not because all have equal empirical support. Fantasy media references in Section 13 build on the work and source registers in Phases 1–4; they are not additional independent historical evidence.
+
+- **C01** Bryan S. Turner, “The Rise of the Sociology of Islam,” in *Understanding Islam*. Cambridge University Press. Historical discussion of Ibn Khaldun and social theory. https://www.cambridge.org/core/books/abs/understanding-islam/rise-of-the-sociology-of-islam/F7463BF151A50752164B820FF22867B3
+- **C02** Joseph A. Tainter (1995), “Sustainability of Complex Societies,” *Futures*. https://doi.org/10.1016/0016-3287(95)00016-P
+- **C03** Guy D. Middleton (2017), “Introducing Collapse,” *Understanding Collapse: Ancient History and Modern Myths*. Cambridge University Press. https://www.cambridge.org/core/books/understanding-collapse/introducing-collapse/58BEF759BB7D095A3AE6B1C2B5E4E1B9
+- **C04** Peter Turchin (2009), “Long-term Population Cycles in Human Societies,” *Annals of the New York Academy of Sciences*. https://pubmed.ncbi.nlm.nih.gov/19432642/
+- **C05** Peter Turchin and Sergey A. Nefedov (2009), *Secular Cycles*. Princeton University Press. https://press.princeton.edu/books/hardcover/9780691136967/secular-cycles
+- **C06** Douglass C. North (1990), *Institutions, Institutional Change and Economic Performance*, chapter on institutional change and performance. Cambridge University Press. https://doi.org/10.1017/CBO9780511808678.003
+- **C07** Elinor Ostrom (2009), “Beyond Markets and States: Polycentric Governance of Complex Economic Systems,” Nobel Prize lecture. https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf
+- **C08** David M. Carballo and Gary M. Feinman (2024), *Collective Action and the Reframing of Early Mesoamerica*. Cambridge University Press. https://www.cambridge.org/core/elements/abs/collective-action-and-the-reframing-of-early-mesoamerica/7977197F5C70EE1EAB24C0EBE647C813
+- **C09** Joel Mokyr (1992), “Technological Inertia in Economic History,” *Journal of Economic History*. https://doi.org/10.1017/S0022050700010767
+- **C10** Joel Mokyr, “The Contribution of Economic History to the Study of Innovation and Technical Change,” *Handbook of the Economics of Innovation*. https://doi.org/10.1016/S0169-7218(10)01002-6
+- **C11** Brian Walker, C. S. Holling, Stephen R. Carpenter and Ann Kinzig (2004), “Resilience, Adaptability and Transformability in Social–ecological Systems,” *Ecology and Society*. https://ecologyandsociety.org/vol9/iss2/art5/inline.html
+- **C12** Patricia A. McAnany and Norman Yoffee, eds. (2010), *Questioning Collapse: Human Resilience, Ecological Vulnerability, and the Aftermath of Empire*. Cambridge University Press, front matter. https://assets.cambridge.org/97805215/15726/frontmatter/9780521515726_frontmatter.pdf
+- **C13** “Collapse Studies in Archaeology from 2012 to 2023,” *Journal of Archaeological Research*. https://doi.org/10.1007/s10814-024-09196-4
+- **C14** Metropolitan Museum of Art, “Uruk: The First City,” Heilbrunn Timeline of Art History. https://www.metmuseum.org/essays/uruk-the-first-city
+- **C15** Metropolitan Museum of Art, “The Origins of Writing,” Heilbrunn Timeline of Art History. https://www.metmuseum.org/es/essays/the-origins-of-writing
+- **C16** Bisserka Gaydarska and colleagues, “Trypillia Megasites in Context: Independent Urban Development in Chalcolithic Eastern Europe,” *Cambridge Archaeological Journal*. https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/trypillia-megasites-in-context-independent-urban-development-in-chalcolithic-eastern-europe/C33D85AF4EE4BA2D61AAB77D3E399E4D
+- **C17** Robert Hofmann and colleagues (2024), “Trypillia Mega-sites: A Social Levelling Concept?” *Antiquity*. https://doi.org/10.15184/aqy.2024.18
+- **C18** UNESCO World Heritage Centre, “Venice and its Lagoon.” https://whc.unesco.org/en/list/394/
+- **C19** UNESCO/ICOMOS/RAMSAR (2020), report concerning Venice and its Lagoon. https://whc.unesco.org/document/185773
+- **C20** David M. Carballo, Gary M. Feinman and Raúl López Corral, “Mesoamerican Urbanism: Indigenous Institutions, Infrastructure and Resilience,” *Urban Studies*. https://doi.org/10.1177/00420980221105418
+- **C21** Dan Lawrence and colleagues (2025), research on housing inequality and settlement persistence, *Proceedings of the National Academy of Sciences*. https://doi.org/10.1073/pnas.2400696122
+- **C22** Steven J. Jackson (2014), “Rethinking Repair,” *Media Technologies*. MIT Press. https://doi.org/10.7551/mitpress/9780262525374.003.0011
+- **C23** OECD (2014), *Guidelines for Resilience Systems Analysis: Facilitation Guide*. https://www.oecd.org/content/dam/oecd/en/publications/reports/2014/12/guidelines-for-resilience-systems-analysis-facilitation-guide_2cd0b032/a0714975-en.pdf
+- **C24** Stephanie E. Galaitsi and colleagues (2025), “Navigating the Precipice: Lessons on Collapse from the Late Bronze Age,” interdisciplinary research. https://pubmed.ncbi.nlm.nih.gov/40107852/
+- **C25** Princeton University Press, author discussion of Eric H. Cline's *After 1177 B.C.: The Survival of Civilizations*. https://press.princeton.edu/ideas/ideas-podcast-after-1177-bc
+- **C26** Guy D. Middleton (2023), “Getting Closer to the Late Bronze Age Collapse in the Aegean and Eastern Mediterranean (c. 1200 BC),” *Antiquity*. https://www.cambridge.org/core/journals/antiquity/article/getting-closer-to-the-late-bronze-age-collapse-in-the-aegean-and-eastern-mediterranean-c-1200-bc/482564326A668899FF183DD949FC520F
+- **C27** James H. Barrett and colleagues (2020), “Ecological Globalisation, Serial Depletion and the Medieval Trade of Walrus Rostra,” *Quaternary Science Reviews*. https://doi.org/10.1016/j.quascirev.2019.106122
+- **C28** University of Cambridge (2018), “Lost Norse of Greenland Fuelled the Medieval Ivory Trade, Ancient Walrus DNA Suggests,” research summary. https://www.cam.ac.uk/research/news/lost-norse-of-greenland-fuelled-the-medieval-ivory-trade-ancient-walrus-dna-suggests
+- **C29** Şevket Pamuk (2007), “The Black Death and the Origins of the ‘Great Divergence’ across Europe, 1300–1600,” *European Review of Economic History*. https://doi.org/10.1017/S1361491607002031
+- **C30** Mark Bailey, “The Rural Economy, 1350–1500,” *Medieval Suffolk*. Cambridge University Press. https://www.cambridge.org/core/books/abs/medieval-suffolk/rural-economy-13501500/F4DFEA646183064CEB1EEE22E37A4B7E
+- **C31** Bryan Ward-Perkins, historian interview concerning the end of the Roman Empire and material change, Boston University. https://www.bu.edu/historic/hs/perkins.pdf
+- **C32** *The Afterlife of the Roman City*, chapter “Ceremonial Armatures: Porticated Streets and Their Architectural Appendages.” Cambridge University Press. https://www.cambridge.org/core/books/afterlife-of-the-roman-city/ceremonial-armatures-porticated-streets-and-their-architectural-appendages/B7B8BA35A54CEBFA45B63071F940B55D
+- **C33** “High-precision Radiocarbon Dating of Political Collapse and Dynastic Origins at the Maya Site of Ceibal, Guatemala” (2017), *Proceedings of the National Academy of Sciences*, 114(6), 1293–1298. https://www.pnas.org/content/pnas/114/6/1293.full.pdf
+- **C34** Smithsonian National Museum of the American Indian, *Living Maya Time*, “The Maya World,” including Julián Cruz Cortés's contribution. https://maya.nmai.si.edu/the-maya/maya-world
+- **C35** UNESCO Intangible Cultural Heritage, “Traditional Craftsmanship.” https://ich.unesco.org/en/traditionalcraftsmanship-00057
+- **C36** James Gurney (2023), “How a Map Led to Dinotopia Concept,” creator's account. https://gurneyjourney.blogspot.com/2023/06/how-map-led-to-dinotopia-concept.html
+- **C37** Seshat: Global History Databank, “About Us.” https://seshatdatabank.info/seshat-about-us
+- **C38** D-PLACE: Database of Places, Language, Culture and Environment, “About.” https://d-place.org/about
+
+
+
+---
+
+# Part 6 — Original research paper
+
+# Phase 6 — Causal Relationship Atlas of Civilization
+
+Status: theoretical proposal; no implementation or database changes. This is a standalone synthesis continuing the preceding phases as summarized in the conversation, not a verified revision of their full documents.
+
+## Research basis
+
+- Donella Meadows, *Leverage Points: Places to Intervene in a System*, https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/ — stocks, flows, feedback, delays, rules and information.
+- Elinor Ostrom, *A General Framework for Analyzing Sustainability of Social-Ecological Systems* (2009), https://doi.org/10.1126/science.1172133 — context-dependent resource governance and self-organization; abstract consulted.
+- FAO, *Water-Energy-Food-Ecosystems Nexus*, https://www.fao.org/energy/areas-of-work/cross-cutting-areas/WEFE-nexus/en — cross-sector tradeoffs and synergies.
+
+The following is an original fantasy-engine design extrapolation, not an empirical historical model. Media examples are interpretive comparisons, not newly verified creator interviews.
+
+## Domain atlas
+
+Cosmology; divinity; magic; geology; climate; hydrology; ecology; biology; demography; agriculture; energy; materials; technology; infrastructure; economy; governance; social organization; religion; knowledge; language; health; culture; security; historical memory.
+
+Treat these as interacting systems, not sequential generation stages. Keep objective world state, beliefs, historical events, surviving evidence and narrative presentation separate.
+
+## Relationship register
+
+| Cause or enabling condition | Mechanism | Consequence | Countercondition |
+|---|---|---|---|
+| Relief and prevailing winds | Orographic precipitation | Regional water disparity | Weather magic or alternative winds |
+| Water availability | Irrigation | Crop production | Salinity, labor or soil constraints |
+| Food surplus | Storage and distribution | Occupational specialization | Unequal access or spoilage |
+| Population concentration | Shared demand | Infrastructure investment | Weak institutions or dispersed preferences |
+| Fuel access | Process heat | Metallurgical capacity | Alternative energy sources |
+| Skilled labor | Apprenticeship | Reproduction of capabilities | Migration or exclusion |
+| Transport network | Reduced delivery friction | Trade specialization | Tolls, insecurity, seasonal closure |
+| Shared resource | Negotiation and enforcement | Commons governance | Capture or failed monitoring |
+| Magical repeatability | Experiment and instruction | Arcane engineering | Secrecy or inaccessible inputs |
+| Magical monopoly | Control of essential services | Political leverage | Substitutes and counterinstitutions |
+| Divine intervention | Observable effects | Revised beliefs and institutions | Ambiguous evidence or rival interpretations |
+| Long lifespan | Extended personal memory | Historical continuity | Memory limits and unequal access |
+| Different body plans | Different access requirements | Architectural adaptation | Exclusion or assistive tools |
+| Ecological disturbance | Resource loss | Migration and adaptation | Reserves and diverse livelihoods |
+| Infrastructure decay | Service loss | Reduced productive capacity | Maintenance and redundancy |
+| Political collapse | Institutional discontinuity | Changed authority | Local continuity of skills and culture |
+| Ruin survival | Material persistence | Reuse and historical interpretation | Erosion, salvage or deliberate removal |
+| Literacy | External memory | Knowledge preservation | Restricted access or lost languages |
+| Ritual calendar | Coordinated social time | Collective labor and identity | Divergent calendars or secular alternatives |
+| Care work | Sustained health and skill formation | Workforce continuity | Overburdened households |
+
+## Edge semantics
+
+Distinguish requires, enables, produces, consumes, constrains, substitutes, amplifies, inhibits, maintains, transmits, governs, distributes, legitimizes, remembers, misinterprets, competes, adapts and transforms. Each causal claim needs scope, preconditions, mechanism, direction, delay, uncertainty, provenance and exceptions. A graph association is not automatically a causal rule. Use process nodes for multi-input mechanisms rather than assuming pairwise edges are sufficient.
+
+## Stocks and flows
+
+Track food reserves, population cohorts, trained workers, infrastructure condition, ecological resources, institutional trust and magical reserves where applicable. Changes must be consistent with inputs, outputs and world laws. A stock may be qualitative when quantitative data is unavailable. Distinguish replenishment from maintenance and invention from adoption.
+
+## Feedback loops
+
+- Reinforcing: reliable food supply -> specialization -> irrigation capability -> reliable food supply.
+- Balancing: declining fish stocks -> harvest restrictions -> regeneration, provided monitoring and enforcement work.
+- Fragility: magical infrastructure expansion -> dependency -> greater maintenance demand -> neglected maintenance -> failures -> reduced maintenance capacity.
+- Knowledge: teaching -> skilled workers -> teaching capacity; exclusion can interrupt the loop.
+- Cooperation: successful shared projects -> trust -> lower coordination friction -> further projects; unequal benefits can reverse the pattern.
+
+## Counterfactual laboratory
+
+Hold geography and initial populations constant. Compare three invented scenarios: rare magic, widely teachable weather magic, and weather magic monopolized by a priesthood. Track seasonal water, food, labor, institutions, trade, beliefs and evidence. Do not assume monopoly necessarily produces tyranny or open access necessarily produces equality. Test alternative governance, redundancy, substitution and shocks. These are proposed tests, not executed simulations.
+
+## Media benchmarks
+
+Dinotopia: shared infrastructure and ecology across body plans; peaceful exploration. Redwall: food, care, communal memory. Tolkien: inherited landscapes, languages and ages. Skyrim: historical evidence embedded in settlements. Diablo: cosmological pressures and regional identity. Dark Souls: decaying systems and ambiguous evidence. Warhammer: overlapping crises and transformations. Arcane: technology access and class. Earthsea: knowledge, restraint and magical responsibility. Delicious in Dungeon: ecology and diet. Discworld: institutions and ordinary urban work. The same causal framework should permit all of these emphases without copying their settings.
+
+## Validation criteria
+
+1. Trace a settlement's water, food, energy, labor and maintenance dependencies.
+2. Explain who benefits from an invention and who can access it.
+3. Preserve cultural continuity independently of political continuity.
+4. Generate plausible flourishing without compulsory war or catastrophe.
+5. Permit nonhuman bodies without assigning deterministic morality or social status.
+6. Distinguish a god's existence from belief and evidence; allow unresolved metaphysics.
+7. Account for ancient structures through creation, use, maintenance, abandonment and reuse.
+8. Explain historical consequences at multiple scales and with delays.
+9. Permit counterexamples and competing explanations.
+10. Keep research provenance separate from fictional world truth.
+
+## Next phase
+
+Develop a detailed causal rule catalog with competing mechanisms, boundary conditions and test scenarios. No numerical weights should be presented as calibrated until evidence and simulation testing support them.
+
+
+
+---
+
+# Part 7 — Original research paper
+
+# The Anatomy of a Living World
+## Phase 7 — Individuals, households, professions, settlements, regions, civilizations and worlds
+
+**26 December 2026 | Multiscale worldbuilding theory | Independent research chapter; proposed, not implemented**
+
+### Executive finding
+
+A convincing civilization is not a stage on which adventurers happen to stand. It is a continuously reproduced set of relationships among living beings, material environments, institutions, skills, memories, values and, where the premise permits, supernatural forces. Its history takes place at different spatial, social and temporal scales.
+
+The central proposal of this chapter is **scale-consistent worldbuilding**: a designer should be able to move from a global history down to a particular household or worker, and back up to the regional consequences of that person's activities, without contradicting the world. This does not require every individual action to be calculated everywhere for two millennia. It requires distinct representations, consistent shared facts, causal links across scales, and responsible handling of the detail that is still unspecified.
+
+This study continues Phase 6's 24-domain causal atlas and Phase 5's non-linear histories of civilizations. It incorporates Phase 3's occupational perspective and earlier media analysis, with Dinotopia remaining a central benchmark. It proposes no new executable engine, changes no previous research files, and does not pretend to have calibrated a historical simulation. The worked examples are original, authored conceptual tests.
+
+## 1. The research problem: the missing connection between epic history and daily life
+
+Many fantasy worlds use one of three approaches:
+
+- **Macro-history:** continents, creation myths, kingdoms, dynasties and decisive events.
+- **Local experience:** a town, refuge, school, journey, family or protagonist.
+- **Systemic interaction:** rules governing resources, jobs, needs, trade, settlement and events, usually in a game.
+
+All three are legitimate. The proposed engine must connect them, not choose just one. A history of a maritime empire says little about its apparent depth until one can infer how grain arrived at its port, how boatbuilders learned their work, which families paid tariffs, what different people called the sea, and what happened to a village that supplied the timber. Conversely, the description of a tailor's room is much stronger when its material contents, market conditions, inherited techniques and social meanings emerge from the wider history.
+
+Research on microhistory supplies a useful distinction: Carlo Ginzburg's methodological discussion treats close examination of particular evidence as a way to interrogate larger historical structures, rather than a merely decorative miniature of established macro-history [P7-01, P7-02]. At the regional level, Elinor Ostrom's social-ecological framework examines interacting resource systems, users, and governance [P7-03]. Cumming and colleagues identify the possibility of mismatches between the spatial or temporal scales of management and ecological processes [P7-04]. Together these point to a design principle: the boundaries of a community, resource, profession, jurisdiction and historical event will often be different.
+
+### 1.1 Seven lenses, not a hierarchy
+
+| Lens | Main units | Key question | Representative timescale |
+|---|---|---|---|
+| Individual | Person, life phase, capabilities, decisions, ties | How does someone live, interpret their situation and act? | Moments to a lifetime |
+| Household | Provisioning and care groups, dwellings, dependents, assets | How is life materially and socially sustained across days and generations? | Days to generations |
+| Profession | Skills, tasks, practitioners, teaching networks, equipment | How are capabilities obtained, exercised, shared and reproduced? | Tasks to multiple generations |
+| Settlement | Inhabited places, buildings, neighborhoods, public services | How do local needs and interactions shape places? | Days to centuries |
+| Region | Catchments, networks, corridors, landscapes, markets | How do interconnected communities exchange and manage resources? | Seasons to centuries |
+| Civilization | Interconnected cultures, institutions, knowledge and political arrangements | How do shared systems and meanings develop, persist and diverge? | Generations to millennia |
+| World | Biosphere, geography, climate, metaphysics and transregional connections | What is possible, how does it vary globally, and how do distant processes interact? | From sudden disturbances to geological or mythical time |
+
+A profession is not a layer subordinated to a household, a civilization is not necessarily a bounded territory, and a world may contain mobile groups with no permanent city. The labels are navigational lenses. A river guild can link many communities; a pilgrimage may reorganize a local market for one week; a divine presence may span territories or be inseparable from one place; a household can stretch across two towns.
+
+### 1.2 Different dimensions of scale
+
+We must distinguish **spatial extent**, **duration**, **number of participants**, **institutional reach**, **ecological scale**, and **point of view**. A very small geographic place may have planetary significance. An empire may claim a huge area while barely reaching scattered households. One minute of a local floodgate failure can change three generations of migration; a huge change in elite culture can leave a remote region's work largely unchanged.
+
+Consequently the graph should never treat a simple containment tree as the full organization of reality. Nested geographic units are helpful for maps, but overlapping networks and time-bounded relations are the stronger model.
+
+## 2. The individual: generate a person, not a racial statistic or a job title
+
+**Summary:** Individuals are situated actors whose physiology, experience, circumstances, relationships and preferences shape their possibilities without fully determining their behavior.
+
+A fantasy game's character sheet may be appropriate for play, but it is insufficient as a theory of personhood. A person's ability to manufacture an object, travel, receive care, qualify for work, understand a spell, vote, become a parent or migrate depends both on their characteristics and the surrounding society.
+
+### 2.1 A proposed person model
+
+| Dimension | Examples of generated information | Important distinction |
+|---|---|---|
+| Identity and biography | Names, languages, affiliations, origins, migration, chosen or assigned identities | Names and group identities can change without replacing the person's identity |
+| Body and life history | Anatomy, senses, life stages, mobility, sleep or environmental needs, variation within a species | Physiological requirements are not motives, intelligence, moral worth or inevitable occupations |
+| Skills and experience | Acquired knowledge, craft proficiency, informal expertise, certifications, memories | An ability to perform a task is distinct from permission, tools and opportunity |
+| Relationships | Care, kinship, friendship, mentorship, employment, debt, obligation, rivalry, companionship | Social ties can overlap, be contested or be unequal in both directions |
+| Access | Housing, land, transportation, education, healthcare, resources, rights, magical facilities | Availability in the world does not imply individual access |
+| Needs and desires | Safety, connection, autonomy, pleasure, learning, rest, participation, spirituality, status, affection | Do not use one universal numerical priority ladder for all persons or species |
+| Beliefs and perspective | Cultural knowledge, uncertainty, loyalties, religious understandings, social interpretations | A belief is not a world fact; people in one household can disagree |
+| Agency | Decisions, negotiation, refusal, help, discovery, departure, adaptation and everyday routine | Constraints shape agency without erasing it |
+| Time | Daily rhythms, season, age, inherited obligations, past experiences and changing circumstances | A life is a history, not a static template |
+
+The National Academies' synthesis of learning research emphasizes the interaction of individual development with cultural and social contexts [P7-05]. This supports separating learned capabilities from biological traits. It does not establish a universal psychology for hypothetical nonhuman minds. Where fiction introduces radically different cognition, memory, reproduction, sensory systems or life cycles, these must be explicit authoring premises.
+
+### 2.2 A life is a sequence of changing relationships
+
+Possible life transitions include early dependency; learning and play; expanding networks; caring for or receiving care from others; changing work; living independently or joining a new domestic group; migration; retirement or role change; death or another metaphysical transition. These are possibilities, not a compulsory sequence or ideal of a normal person.
+
+A long-lived population can preserve first-hand accounts across centuries, but familiarity with old events does not imply perfect memory, fixed beliefs or interest in political leadership. A short-lived people may achieve excellent continuity through institutions, records and distributed teaching. A magically duplicated memory may have an uncertain relationship to consciousness, consent, authenticity and personhood. A reincarnation system may affect inheritance rules and obligations only when the phenomenon is observable or believed in, and different institutions can disagree.
+
+This makes a key distinction among three clocks:
+
+1. Biological or supernatural life cycle.
+2. Socially recognized life stage and rights.
+3. Personal experience and historical memory.
+
+They can differ greatly. In a multispecies school, for example, chronological age is not a universal measure of learning readiness; schooling and pastoral care may be designed around functional needs. In a society with resurrection, access to resurrection may itself become an institution, an economic dependency or a subject of religious dispute rather than a mere extra life mechanic.
+
+### 2.3 Everyday agency
+
+Compare four decisions by an ordinary bridge worker in different configurations:
+
+| Situation | A plausible decision | What makes it meaningful |
+|---|---|---|
+| Stable, cooperative low-magic town | Take an apprentice, repair a damaged handrail and attend a neighborhood meeting | Work continuity, public service and social preferences influence the future |
+| Stratified commercial town | Take a second job, negotiate through a mutual aid group or move to another workshop | Distribution of income, legal status, rights and travel determine feasible responses |
+| High-magic infrastructure | Learn a testing procedure or request that a conventional backup remain operational | Expertise, trust, risk and institutional rules matter |
+| Post-catastrophe | Help neighbors improvise repairs, reuse salvage or locate a surviving instructor | Materials, knowledge, care and network survival are more important than abstract technology rank |
+
+The same person archetype produces different choices under different conditions. The engine should not automatically choose the maximally efficient action; individuals use imperfect knowledge, values, habits, obligations, emotions and limited opportunities. Some decisions are consequential, some simply reproduce an established way of living.
+
+### 2.4 Personhood and the category of monsters
+
+The user previously asked whether fantasy peoples and monsters represent ways of exploring racism, slavery, differential technological capabilities and unequal power. At the individual scale the first question is not whether a person belongs to a particular lineage, but what the world establishes or leaves unresolved about their agency, cognition, social life and rights.
+
+Use separate dimensions:
+
+- What the creature biologically or metaphysically is.
+- What capacities and experiences it may have.
+- What behavior is observed under particular conditions.
+- How each culture classifies it, and what interests that classification serves.
+- What moral and legal status different institutions assign it.
+- What alternative relationships are possible (avoidance, dialogue, negotiation, trade, care, protection, conflict).
+
+A nonsapient dangerous animal can be a real ecological hazard without being evil. A sapient creature can be dangerous, cooperative, oppressed, exploitative or simply busy living. The labels can conflict: an outlying court may call a population beasts while its trading partners recognize its institutions. The engine may support mythic embodiments with different metaphysical premises, but it should make those premises explicit rather than silently generalizing moral categories across real or fictional peoples.
+
+## 3. The household: the engine's missing social and material unit
+
+**Summary:** Households reproduce everyday life, capabilities and social relations. They are not identical to houses, nuclear families, bloodlines or economic accounts.
+
+Wilk and Rathje's foundational household archaeology paper connects variation in domestic organization to productive, distributive, property-transfer and reproductive functions [P7-06]. Stella Souvatzi treats household life as a changing set of activities, relations and material arrangements, including connections beyond a building [P7-07]. More recent studies of Scandinavian Iron Age households and Neolithic Çatalhöyük emphasize variation and the limits of treating a house plan as a transparent picture of social organization [P7-08, P7-09].
+
+This provides theoretical grounds for including households directly rather than approximating everyone as an autonomous worker. The generated household should be more flexible than the historical examples from which inspiration is drawn.
+
+### 3.1 Distinguish relationships that are often collapsed into one
+
+| Concept | Meaning in the atlas |
+|---|---|
+| Dwelling | A physical place or mobile shelter used for habitation |
+| Household | A durable or temporary arrangement through which people share provisioning, work, space, care or obligations |
+| Family | Socially recognized familial relationships, including chosen and adoptive forms |
+| Kinship | Cultural recognition of descent, affinity or other relational categories |
+| Corporate house | An enduring collective institution that may control property, name, status or ritual rights |
+| Tenure | The rights and responsibilities associated with use or control of space, land and resources |
+| Care network | Relationships through which care and help flow, possibly between households and across great distances |
+| Domestic enterprise | Work conducted in or linked to domestic space, including some production, services and trade |
+
+Example: two siblings live in separate settlements, share responsibility for an elder, and both contribute to a transport business. The business is not automatically a household, and their relationship continues when one temporarily lives aboard a boat. A religious community might share food and sleeping spaces without being a family. A multispecies cooperative dwelling may include occupants with incompatible temperature or water requirements who share storage, care and civic duties.
+
+### 3.2 Household functions and potential cultural variation
+
+| Function | Possible arrangements across fantasy worlds |
+|---|---|
+| Food procurement | Foraging, gardening, farming, fishing, markets, redistribution, allocation, magic, combinations |
+| Preparation and preservation | Individual kitchens, public bakeries, shared storage, communal meals, species-specific preparation |
+| Shelter | Owned, rented, customary, jointly occupied, mobile, constructed or magically sustained |
+| Water, warmth and sanitation | Household systems, district services, local commons, public works, ritual practices |
+| Care | Self, partners, extended kin, friends, neighbors, community institutions, professional or magical care |
+| Teaching and learning | Domestic instruction, public schooling, ritual obligation, apprenticeships, travel, archival access |
+| Production | Household craft, agriculture, hired employment, a workshop, professional association, communal work |
+| Resource sharing | Reciprocal gifts, internal pooling, individual accounts, trust-based access, compulsory obligations |
+| Inheritance | Personal property, collective holdings, rights linked to a role, rotating use, adoption, no inheritance |
+| Spiritual life | Domestic ritual, nonbelief, family tradition, visiting shrine, communal observance, private interpretation |
+| Identity | Language practices, cuisine, stories, naming, affiliation, contested traditions |
+| Transitions | New members, departure, marriage or other commitments, adoption, division, merger, temporary residence, aging, death |
+
+No household is assumed to perform all functions internally. What a household can delegate to institutions differs with geography, wealth, culture, technology and access. Domestic life is part of the economy, not a separate invisible sphere. The International Labour Organization's framing of paid and unpaid care and the UN's National Transfer Accounts and time-transfer framework show why production, consumption and support must be examined over life stages and beyond formal wages [P7-10, P7-11]. We use these as conceptual accounting inspirations, not as preindustrial statistical data.
+
+### 3.3 Daily and seasonal rhythms
+
+A household's schedule connects to seasons, work, body needs, transport, services and ritual. The following is a fictional comparison of ordinary rhythms, not dietary or lifestyle instructions.
+
+| Time | Temperate rural household | Urban artisan household | Multispecies wetland household |
+|---|---|---|---|
+| Morning | Check conditions and animals; prepare for work or learning | Collect materials; open workshop; share domestic tasks | Coordinate wet and dry living spaces; check varied daylight or tidal schedules |
+| Middle of day | Fields, teaching, caregiving, repairs, trade | Orders, production, customers, deliveries, care | Underwater inspections, terrestrial craft, interpretation, delivery |
+| Evening | Cooking, social visits, records, preparations, rest | Close shop, finish repairs, attend gatherings, plan next orders | Shared and distinct meal traditions, maintenance of interfaces, storytelling |
+| Seasonal changes | Planting, harvest, winter storage and movement | Fluctuating orders, fuel needs, festivals, contract periods | Changing water levels and habitats, relocation of facilities, species-specific rhythms |
+
+Many historical communities have coordinated seasonal movement rather than permanently occupying one fixed settlement. UNESCO's account of transhumance describes the interaction of seasonal livestock mobility, environmental knowledge, family traditions, communities along routes and related economic and cultural practices [P7-12]. The generalizable point is that a livelihood can constitute a moving spatial network, not that fantasy cultures should imitate the particular traditions of living communities.
+
+### 3.4 A domestic budget is more than currency
+
+A household's relevant accounts may include food or other nourishment, potable water, heat or environmental conditioning, physical space, care hours, labor time, material possessions, mobility rights, training opportunities, shared infrastructure access and obligations. Not all can be expressed in one currency. A community may exchange resources through reciprocal obligations or guarantee access independent of individual incomes. Money is only one possible medium.
+
+Model material flows at a level justified by the world and purpose. For illustration, suppose a fictional store begins a season with 100 units of a storable resource. It receives 60 units, releases 90 for local use, shares 20 with another store, and loses 5 to spoilage. End stock is 45 units. The receiving store records the 20-unit transfer as an inflow, not new production. The units are fictional inventory quantities, not human dietary recommendations. This modest calculation shows how a local detail can agree with a regional summary.
+
+Daily life need not be simulated hour by hour in a historical mode. Generate representative routines, preserve extraordinary commitments and bottlenecks, and account for the consequences of longer cycles. A household with unmet care needs may not have time to take up extra craft work, even if tools and markets are available. A region with enough food in aggregate can still have households facing deprivation because distribution or access fails. Preserve these differences.
+
+### 3.5 Archaeological reference: why the smallest artifacts matter
+
+- **Skara Brae:** Historic Environment Scotland identifies the well-preserved stone dwellings, passageways and furniture at the Neolithic site [P7-13]. An archaeological trace of storage or furniture is evidence about material possibilities and everyday space; the precise relations among people who used it need further evidence.
+- **Vindolanda:** The Oxford digitization of tablets from a Roman fort supplies written evidence of military and social life, and the British Museum's birthday invitation documents a particular personal relationship expressed in a letter [P7-14, P7-15]. Political and military history are present, but so are friendship, writing, mobility and domestic circumstances.
+- **Hohokam courtyard groups:** Douglas B. Craig's archaeological discussion, summarized by HRAF, relates arrangements of buildings around courtyards to proposed extended domestic groups and long-term occupation [P7-16]. This is an interpretation of particular remains, not a universal rule that courtyards identify kinship.
+
+Our proposed generator derives material traces from the lives that produce them. A chest, worn floor, duplicated inscription, repaired cooking vessel or annotated work ledger should reveal something about people and circumstances, rather than exist in a random list of loot. A generated history ought to be legible even in places never visited by emperors or heroes.
+
+## 4. The profession: capability is a social network
+
+**Summary:** Occupations connect people, households, tools, ecological inputs, training, institutions and recipients of services.
+
+Phase 3 studied civilization through the people who maintain it. Phase 7 examines how professional practices link personal lives to larger capacities. UNESCO's discussion of intangible craft heritage makes the distinction between preserving objects and sustaining know-how and practitioners especially clear [P7-17, P7-18]. A complete blueprint or artifact does not automatically restore a living capability.
+
+### 4.1 The anatomical parts of a profession
+
+A profession or recurring role comprises some combination of a service or output; tasks or procedures; trained capabilities; materials, tools and energy; places to practice; coworkers and support; learning arrangements; standards, ethics and quality control; access rights, permissions or informal constraints; recipients, compensation or obligation; and succession or replacement.
+
+The definition must include informal, unpaid, seasonal, part-time and communal roles. “Farmer,” “priest,” “teacher,” “healer,” “carpenter,” “caretaker,” “translator,” and “mage” should not be exclusive character classes. A person can do several tasks in alternating seasons or contribute a role only occasionally. Some roles are organized by guilds; some are transmitted in domestic groups; some are open or culturally restricted; some are institutional offices. A community may not recognize a particular activity as a discrete profession despite depending on it.
+
+### 4.2 Cross-professional dependencies
+
+Consider an original fictional water-wheel workshop. A wheelwright depends on timber selection, toolsmiths, dry storage, carpentry, surveying, water rights, transporting bulky components, food and rest, maintenance inspection, and learning. Millers depend on it; bakers depend on millers; farmers depend on grain markets or mills; households depend on food delivery and preparation. These loops need not all pass through markets. A public mill may employ rotating stewards, a communal kitchen may bypass bread sales, and some households may use alternative grinding or food sources.
+
+| Capability | Possible production arrangements | Risks and substitutions |
+|---|---|---|
+| Grain milling | Independent workshop; family mill; shared watermill; magical processing | Drought, broken part, inaccessible tolls; alternative mills, manual or enchanted paths |
+| Medical knowledge | Domestic know-how; traveling practitioner; public clinic; temple or academy | Training loss, unavailable ingredients, discrimination; plural traditions and accessible referrals |
+| Bridge repair | Local duty; professional association; municipal crew; distributed magical maintainers | Material shortage, hidden deterioration, labor or authority gaps; ferries, parallel crossings, redesign |
+| Knowledge transmission | Household practice; peers; apprenticeship; school; archive; magical memory | Secrecy, language loss, exclusion, instructor shortage; translation, exchanges, paid training |
+| Negotiation and interpretation | Community mediation; multilingual workers; legal specialists; ritual intermediaries | Translation mismatch, legal exclusion, bias; competing mediators, shared standards |
+| Ecological observation | Farmers and herders; skilled naturalists; wardens; formal research networks | Missing observations, political pressure, scale mismatch; shared monitoring and local expertise |
+
+### 4.3 Invention is not adoption; adoption is not capacity everywhere
+
+Imagine a local discoverer invents a repeatable small cooling charm. The generator should track whether the discovery can be demonstrated, preserved, explained, taught, practiced reliably, manufactured into devices, afforded, maintained, legally used, or culturally accepted. Each transition involves actors and resources. A magical discoverer may lack a teaching network. A nonmagical mechanic may work alongside a mage to manufacture casing. A healer, fish seller or archivist may see different uses. A region with cheap alternatives may adopt the charm slowly.
+
+A technological era is therefore a distribution of usable, accessible capabilities, including differences by sector and district. Magical and scientific ages can overlap. A society may have exquisite optical instruments, sophisticated irrigation and no reliable metal process for certain alloys; another may have enchanting but poor sanitation. Do not compress these into one linear intelligence score or technology level.
+
+### 4.4 The people who keep the technology alive
+
+| Change | Who should appear in the simulation? | Potential material or social trace |
+|---|---|---|
+| New process | Discoverers, demonstrators, instrument makers, early users, skeptics | Prototype, notes, competing terminology |
+| Diffusion | Teachers, trainers, translators, travelers, manufacturers, buyers or cooperatives | Teaching facilities, standardized tools, modified spaces |
+| Routine integration | Users, operators, inspectors, service recipients, replacement suppliers | Service schedules, tool wear, regulations, repair marks |
+| Change or crisis | Repairers, substitute-makers, affected households, decision-makers, organizers | Priority rules, adapted components, changed routes, protests or agreements |
+| Loss | Remaining practitioners, emigrants, inheritors, archivists, salvage workers | Abandoned equipment, partial records, altered building functions |
+| Recovery | Relearners, volunteers, apprentices, surviving specialists, researchers | Reconstructed instruments, changed terminology and standards |
+
+The same lifecycle should apply to magical practices, scientific knowledge and mundane craft, except where the fictional premise explicitly differs. Magic may be self-sustaining, divine, unique to one individual or inaccessible to experimentation; then the relevant dependencies change. A divine gift that needs no repair can still alter institutions, access, expectations and beliefs.
+
+## 5. Settlement: an inhabited landscape rather than a collection of buildings
+
+**Summary:** Settlements are arrangements of people, movement, productive work, care, services and meaning. Their form follows function, history, ecology, power and preference.
+
+A settlement cannot be derived from population count alone. It needs geographic position, relationship to surrounding land and other people, physical material, resources, climate, service arrangements, mobility, land tenure, historical layers and the bodies inhabiting it.
+
+Michael E. Smith's comparative archaeological study separates relatively small zones of frequent interpersonal interaction from larger administrative districts and reviews both local and top-down forces shaping ancient urban space [P7-19]. For the generator, a district as a legal unit, a neighborhood as a social environment, a market catchment and an infrastructure service area need not coincide.
+
+### 5.1 Settlement forms as alternatives, not evolutionary grades
+
+| Form | Typical organizing condition | Possible capabilities and variation |
+|---|---|---|
+| Dispersed homesteads | Land access, local production, environmental spacing | Shared schools or workshops; mobile services; regional identity |
+| Seasonal gathering | Recurring movements, climate, harvest, trade, ritual | Temporary structures, exchange, political assemblies |
+| Mobile habitation | Livelihoods dependent on changing access, travel or ecology | Portable infrastructure, logistical expertise, distributed archives |
+| Village or hamlet | Repeated local social or productive interaction | Specialized services, collective institutions, local craft |
+| Linear corridor settlement | Paths, coast, rivers, ridges or infrastructure | Highly connected but long internal travel distances |
+| Harbor or market town | Exchange junction, production or distribution | Storage, lodging, diverse languages, repair and trade |
+| Dense urban center | Relatively concentrated activities and habitation | Many interaction opportunities, shared services, possible access bottlenecks |
+| Low-density agro-urban landscape | Intermixed production, residences and civic nodes | Extensive water or path systems; multiple local centers |
+| Monastic, research or sacred center | Religious, scholarly, archival or other institutions | Pilgrimage, learning, care, specialized production; varying surrounding communities |
+| Mixed-habitat settlement | Different inhabitants' body needs and environments | Vertical, aquatic, underground, airborne or hybrid movement and accessible interfaces |
+| Refuge or reconstruction settlement | Movement away from hazard, oppression, or disrupted infrastructure | Adapted buildings, rapid temporary growth, new institutions; differing tenure |
+| Regionally distributed settlement system | Shared functions across several interacting places | A city's functions may be distributed without one dominant central city |
+
+The archaeological mapping of Angkor documents a large landscape of interconnected habitation and water management. Lidar subsequent to that initial mapping revealed more extensively organized and modified terrain than surviving monumental centers alone had indicated [P7-20, P7-21]. This is a crucial corrective to the simplistic game-map assumption that a city is necessarily one walled polygon. It also demonstrates a possible dependence on landscape-scale infrastructure rather than isolated monuments. Angkor is an example with its own history, not a model to overwrite diverse real or invented urban forms.
+
+Settlement scaling research from ancient Mexico and the Central Andes explores measurable relationships among aggregation, connectivity and material outputs in particular cases [P7-22, P7-23]. The design inference is to allow larger or more connected settlements to support different roles and coordination, not to guarantee prosperity or import a historical exponent into alien species or magical conditions. Urban density, access and benefit are not interchangeable.
+
+### 5.2 Generating functions before floor plans
+
+Each settlement need not contain every possible building. It needs plausible pathways to meet relevant functions:
+
+| Function | Possible spatial or institutional manifestations |
+|---|---|
+| Habitation and care | Individual and shared dwellings, mixed-use spaces, accessible shelters, visiting caregivers |
+| Provisioning and storage | Gardens, market stalls, public granaries, distribution sites, vessels, ponds, collective kitchens |
+| Water and waste | Springs, wells, tanks, streams, sewers, wetlands, magical cleaning, compost and sanitation arrangements |
+| Energy and comfort | Hearths, local fuels, shade, ventilation, mechanical power, communal heating, enchantment |
+| Work and learning | Workshops, open work areas, fields, schools, studios, apprentices' quarters, meeting places |
+| Movement | Footpaths, roads, waterways, ramps, ports, lifts, aerial routes, transit interfaces, shelters |
+| Governance and association | Meeting spaces, archives, courts, customary gathering sites, offices, public information |
+| Health | Care homes, clinics, baths where appropriate, visiting care, shared sanitation, medicinal cultivation |
+| Belief and memory | Shrines, secular memorials, ritual routes, contemplated landscapes, cultural centers, family sites |
+| Leisure and social life | Gathering grounds, gardens, games, performance spaces, taverns or other forms of hospitality |
+| Security and response | Communication, safe routes, mediation, maintenance reserves, shelters, protective works |
+| Ecological interface | Fields, forests, preserves, fisheries, drainage, habitat crossings, monitoring and waste systems |
+
+Generate functions and accessible routes first; generate building form, architectural materials and decoration conditional on the people, skills, cultural choices, weather, ownership, technology and geography. One hall may serve as council chamber, school and shelter at different hours; a clinic may be remote but reachable by a reliable route; a nomadic society may use portable facilities. Public buildings should not appear merely because a population threshold is crossed.
+
+### 5.3 Places have biographies
+
+A building is not synonymous with an institution or owner. A bakery's structure may become a meeting room while the bakers relocate. A temple may retain sacred status without a resident priesthood. A former fort can be a school, a store, a contested memorial, a naturalized habitat or a hazardous ruin. Materials may be replaced over centuries while the place maintains its identity; conversely, an institution may move to a new site. Graph these distinctions so local and macro histories agree.
+
+### 5.4 What makes a place feel inhabited?
+
+Generate evidence of normal use: equipment appropriate to work; personal belongings; accessible passageways; repair and alteration; shared provisions; signage or communication conventions; current tasks and schedules; changing seasonal conditions; observation points; differences in wealth or permission; noise, smell, weather and ecology consistent with premises; social encounters; records of former uses.
+
+Visual detail should be grounded in function. James Gurney's first-person accounts of Dinotopia describe how a physical relief map helped establish his setting, how numerous preliminary sketches developed a city, and how a simplified three-dimensional model helped retain consistency across illustrations [P7-24, P7-25, P7-26]. We can adopt his process-level lesson — establish geographical and spatial coherence, then elaborate views and individual life — without copying the location, architecture, maps or designs. Section 9 returns to the wider Dinotopia benchmark.
+
+## 6. The region: human and nonhuman geography is a network of actual relationships
+
+**Summary:** A region is an area of interacting processes, not necessarily a political administrative polygon.
+
+A single landscape can be divided in many ways. The catchment of a river, the range of a migrating species, the extent of a language, the market area of a town, the reach of a road system, the territory claimed by a state, the area where an enchantment functions, and a sacred landscape may overlap only partially. A generated map therefore needs several kinds of region independently.
+
+### 6.1 Types of region
+
+| Regional lens | Organizing relationship | What might change its boundaries? |
+|---|---|---|
+| Biophysical | Watersheds, climate, soil, geological and ecological processes | Rainfall shift, river diversion, succession, supernatural change |
+| Food system | Connected production, processing, storage and consumption | New crops, access, preservation, trade, migration |
+| Mobility network | Travel routes, transport services and feasible destinations | Flooding, seasons, roads, flight, portals, political restrictions |
+| Economic region | Market access, exchange, professions, capital or shared provisioning | Institutions and prices, discoveries, monopolies, distribution changes |
+| Cultural region | Languages, traditions, education and shared historical interpretations | Migration, translations, schooling, new affiliations |
+| Political region | Jurisdictions, customary authority and control | Treaties, governance, reform, fragmentation, expansion |
+| Religious geography | Sites, communities, pilgrimages and obligations | Religious change, sacred access, changing beliefs or actual intervention |
+| Technical service area | Connection to a power, water, information or magical system | Expansion, deterioration, standards and institutional decisions |
+| Lifeworld | Range and interconnected habitats of a being or community | Ecological shifts, new technology, different movement or care needs |
+| Historical landscape | Connected places and material remains from a given period | New material evidence, site reuse, changing interpretations |
+
+Treat a region as an indexed representation of a particular set of relationships. A merchant living in a port can be culturally connected across the sea and economically dependent on nearby agricultural land. A pilgrim may travel through territories with different gods, currencies, languages and obligations. A plant population or group of long-lived beings may require landscapes spanning jurisdictions with differing rules.
+
+### 6.2 Distance is experienced as accessibility
+
+The Stanford ORBIS project models variations in the costs and times of movement through the Roman world using routes, modes of travel and seasonal conditions [P7-27]. Its approach suggests a distinction between a geometric map and an experienced map. ORBIS represents a particular historical network with assumptions; it is not a general fantasy transport simulator.
+
+Our world should preserve geographic distance while calculating or describing feasible accessibility subject to:
+
+- Route and underlying terrain.
+- Mode, skills, body needs, carrying capacity and necessary transfer points.
+- Weather, season, currents, tides, hazards and operating schedule.
+- Cost, entitlement, language, permission and political control.
+- Reliable accommodation, rest, nourishment and services along the way.
+- Supernatural restrictions, availability, uncertainty and side effects.
+- Information about the route and its condition.
+
+A magical information network could transmit news quickly while heavy materials still travel slowly by boat. A species able to fly might find distant cliffs easily reachable but crowded enclosed structures inaccessible. A spirit that can cross mountains instantly might be unable to carry a stone or negotiate property rights. A portal can produce a distant neighbor without making the entire planet effectively local. Physical distance is only one variable, and different actors can experience different effective geographies.
+
+### 6.3 Urban and rural relationships
+
+UN-Habitat's principles for urban-rural connections and the FAO territorial food-system approach both focus on relationships across regions rather than isolated local sites [P7-28, P7-29]. Adapt the systems insight to varied fantasy premises without assuming modern agencies or markets exist in every society.
+
+| Urban or specialized need | Regional dependency | What the regional suppliers may receive |
+|---|---|---|
+| Staple foods and specialty ingredients | Farms, wetlands, pastoral routes, fisheries, forests, processing and transport | Tools, support, care, markets, education, political participation |
+| Construction materials | Stone, timber, fibers, clay, metals and transport | Skilled services, replacement materials, infrastructure, exchange |
+| Technical knowledge | Regional teaching networks and materials | Improved processes, repair expertise, archives, apprenticeship opportunities |
+| Fuel or magical throughput | Environmental conditions, energy collection and network connections | Maintenance, resilient alternatives, negotiated rights or financial support |
+| Watershed stability | Upstream and downstream management, soils and wetlands | Shared benefits, compensation, services or competing interests |
+| Population movement | Travel, household networks, accessible accommodation | New opportunities, remittances, transmission of knowledge and cultural exchange |
+
+Relationships can also be extractive or unequal, with coercive taxation, pollution, restricted access or displacement. Urban centers need not dominate all flows. Some regions have multiple specialized nodes; others rely on highly local systems; some use distributed production rather than a capital. For each important flow ask who controls it, who supplies it, who depends on it, who has alternatives, and who bears environmental or social costs.
+
+### 6.4 Scale mismatch as a generator of history
+
+A water institution governing one town may be unable to regulate the entire upstream watershed. A temple that maintains teleportation at several nodes may be able to enforce technical standards but not settle family disputes. A polity may establish common property law while seasonal migrant groups have customary rights beyond its boundaries. Different timescales matter: immediate crop needs compete with land restoration that takes years.
+
+The cross-scale mismatch research [P7-04] offers a precise kind of causal situation. Generate problems because institutional jurisdiction, resources and consequences are misaligned, not simply because a random evil actor exists. Possible responses include intercommunity agreements, fees and negotiated obligations, independent alternatives, institution-building, adaptation, migration, dispute or continued harm. No single political scale is inherently optimal.
+
+## 7. Civilization and world: large systems are sustained by the smaller ones
+
+**Summary:** Civilization is a historical network of institutions and shared practices; the world sets and changes the premises that those networks live within.
+
+### 7.1 Civilization is not synonymous with government
+
+A civilization's shared languages, ideas, production methods, exchange patterns, artistic practices, sacred sites and knowledge may span rival governments. Communities can simultaneously participate in multiple cultural continuities. Peoples can have local forms of governance, intersecting institutions and diasporic connections without forming a state.
+
+| Civilizational function | Smaller relationships that help sustain it | Possible outcomes of change |
+|---|---|---|
+| Governance | Negotiation, law, compliance, local institutions, resource flows, representation | Reform, new federations, decentralization, consolidation, fragmentation |
+| Cultural identity | Household practices, education, rituals, exchanges, language, art | Preservation, diffusion, hybrid forms, revival, loss, disagreement |
+| Technological capacity | Workshops, experiments, materials, tuition, maintenance, procurement | Adoption, geographic variation, loss, innovation, substitution |
+| Knowledge continuity | Teachers, records, oral tradition, translation, observation, debate | Competing histories, archival centers, lost languages, living traditions |
+| Health and care | Domestic and community care, sanitation, trained practitioners, access | Improved life opportunities, uneven outcomes, resilience, care shortages |
+| Economic production | Individual and collective work, tools, logistics, ecology, rights | Diversity, specialization, dependency, changing distribution |
+| Religious life | Personal belief, family practice, pilgrimage, ritual, institutions, extraordinary events | New traditions, reform, secularization, decline or flourishing; no predetermined direction |
+| Shared physical systems | Regional water, roads, buildings, energy, workers, reserves and agreements | Expansion, repair, changed use, partial failure or recovery |
+
+Historically contingent institutions create constraints and opportunities for the individuals who maintain them. Influence is bidirectional. A new school changes opportunities; a network of students and teachers changes the school. A customary agreement shapes resource use; accumulated local experience can lead to its revision. A substantial social change may arise from many ordinary actions instead of a single explicit founding event.
+
+### 7.2 What world-level design must establish
+
+- Spatial and temporal scales: planet, plane, enclosed world, archipelago or other premises; calendars and physical or mythic time.
+- Geography, geological processes, water, climate and seasonal variability appropriate to the fiction.
+- Ecological networks and the constraints or exceptions created by supernatural forces.
+- Species and populations, with variation, movement, interaction and histories.
+- The availability, conditions, reproducibility and limits of magic or other extraordinary capabilities.
+- Divine ontology: actual deities, possible deities, none, unresolved ontology, or variable supernatural beings. Who can observe intervention? How do effects differ from claims?
+- Cross-regional routes, information, resources, historical layers and interactions.
+- Nonhuman or divine agency, where relevant, and how it relates to ordinary life.
+
+Worldbuilding need not assume normal terrestrial physics if it is explicit about the premise. A floating continent could be a stable magical phenomenon, a periodically changing system or a conscious entity; the consequences differ. A world newly recovering from a cosmological transformation might have different effective geography and weather from the old world. A mythic world might deliberately leave some ultimate explanations beyond knowing. Do not invent a complete scientific mechanism merely to rationalize myth; articulate what can be observed and what must be consistent.
+
+### 7.3 From household to planetary consequences and back
+
+A pattern of small decisions can accumulate into distant effects: household material choices affect production; production affects regional demand; extraction affects landscape condition; landscape changes affect water and climate locally or regionally; communities adapt; new institutions can alter the original pattern. Conversely, a world-scale climatic or supernatural change can create highly unequal local outcomes. IPCC risk research emphasizes interactions among hazards, exposure, vulnerability and response across regions and sectors [P7-30]. We can use the structural insight without treating these contemporary climate findings as rates or predictions for a fantasy planet.
+
+The graph should represent these loops with explicit delays, stocks, flows and mechanisms where appropriate. Meadows' systems framework is a continuing theoretical foundation [P7-31]. At a world scale a material flow or demographic process may be represented statistically; at a household scale it may be represented as a specific event or choice. The two representations should agree on relevant constraints and histories without requiring identical granularity.
+
+## 8. Time at different scales: how history accumulates
+
+**Summary:** The engine needs multiple clocks and a record of transitions, not one annual event roll applied across the entire world.
+
+| Scale of time | Typical processes | Candidate representation |
+|---|---|---|
+| Hour or day | Work, sleep or rest, visits, messages, meals, inspections, immediate intervention | Routine template and exceptional events; detailed experience when required |
+| Week or month | Markets, temporary contracts, care arrangements, repair jobs, gatherings | Recurring schedules, service states and commitments |
+| Season | Climate, cultivation, harvest, travel windows, ecology, movement, ritual | Seasonal stock-flow changes and region-specific calendars |
+| Year | Training cohorts, demographic changes, production totals, construction, governance changes | Aggregated flows, notable events, milestones and records |
+| Generation | Succession, learning, migration, life histories, cultural transmission, new institutions | Cohort transitions, enduring relationships, important biographies |
+| Century | Major infrastructure cycles, institutional evolution, linguistic and technical change | Linked phase histories with regional variations |
+| Millennium | Long-lived ecological changes, civilization trajectories, deep cultural layers, religious and technological ages | Historical consequences, persistent traces, aggregate trajectories and selected detailed events |
+| Mythic or geological duration | Creation, continental changes, cosmological transformations, extraordinary long-lived beings | Premise-dependent history, evidence states, deliberate uncertainty |
+
+Time is not identical for all beings. The same event can be a childhood memory, a story heard from a grandparent, the founding myth of a village and a date preserved in an ancient record. Represent durations and intervals in a canonical authoring clock while allowing culture-specific calendars, overlapping seasons, and time-related phenomena appropriate to the world. If time itself differs between locations or planes, define how interactions cross those boundaries.
+
+It may be unnecessary to record every repetition of an undisturbed routine. For 80 years a bridge might be regularly inspected. Represent the maintenance regime, significant changes and persistent condition rather than inventing thousands of meaningless entries. Later choose a specific inspection for a story consistent with that regime. If an inspection leads to discovering damage or reform, it becomes a historical transition worth preserving.
+
+## 9. Comparative media: methods for conveying life at different scales
+
+The following readings are either from documented creator/producer accounts or interpretive comparisons. They are not a claim that fictional worlds are empirical histories or have fully simulated economies. The engine should learn from them without reproducing their specific settings or assets.
+
+### 9.1 Dinotopia: a central benchmark for a positive, functioning civilization
+
+Gurney's direct account of origin describes working outward from a painted relief map, specifying a varied island geography, setting constraints on what beings lived there, and imagining differences in their communication [P7-24]. His accounts of urban composition and simplified physical modeling show the usefulness of spatial planning and iterative design [P7-25, P7-26].
+
+What the work demonstrates for this project is not simply dinosaurs in an unusual landscape. It is the choice to make the operation of a shared society visible: relationships among inhabitants with substantially different physical forms, meaningful work and movement, differences in habitats, infrastructure, culture, shared aspirations and old histories. A designer can make a credible place visually and narratively by asking what its inhabitants use, how they navigate and communicate, and what they must sustain together.
+
+The theory extrapolates several questions, not established claims about canonical Dinotopian institutions:
+
+- What if a society designs shared standards for doors, streets and public communication but retains specialized domestic spaces for different beings?
+- How can care, food supply and work be coordinated across different life histories and diets?
+- What happens when complementary capacities are valued without rigidly assigning occupations by species?
+- How do mutual dependence and rights relate when some populations have greater access to specific tools or places?
+- How do traditions continue despite unequal lifespans, travel capabilities or education?
+- What forms of social tension arise even in a generally cooperative society, and which institutions resolve them?
+- How do ecology, old infrastructure, changing technology and discoveries produce peaceful exploration and meaningful historical change?
+
+The underlying design challenge is far broader than a theme of harmony. It includes accessibility, shared services, political participation, the material effects of physiology, negotiated interdependence and the ability to generate interesting life without an inevitable calamity.
+
+### 9.2 A particularly important additional reference: Always Coming Home
+
+Ursula K. Le Guin's 1985 *Always Coming Home* builds an imagined long-future culture after ecological catastrophe. The author site calls attention to its fictional ethnographic structure; the Library of America edition and editor discussion describe its combination of narrative, folklore, poetry, recipes, language-related material, maps and other forms [P7-32, P7-33]. This is especially applicable to the user's request for different temporal relationships to apocalypse: the existence of a devastated past does not prevent a later society from having a varied, flourishing present.
+
+Le Guin's *The Carrier Bag Theory of Fiction* provides a complementary literary perspective: ordinary tools, collecting and carrying, relationships and sustaining life can be as central to storytelling as conquest [P7-34]. This is a literary argument and provocation, not a universal archaeological finding about which invention occurred first.
+
+For the engine, the lesson is a **fictional ethnography mode**. Given a generated society, one might query a migration story, a seasonal meal tradition, a memorial landscape, a sample dwelling, a tool biography, a craft lesson, a current dispute, a historical narrative, an oral tradition, two competing interpretations of a celestial event, and a family account. Every item is an authored original derived from persistent world context. A world does not need a single central hero to be deeply realized.
+
+### 9.3 Pentiment: historical research at the scale of one community
+
+Although Pentiment is historical fiction rather than a conventional fantasy setting, it is a particularly relevant methodological example. Obsidian's description situates the game in a small Alpine community with choices whose effects persist across generations [P7-35]. Director Josh Sawyer discusses drawing on his history education, reading, and specialist historical consultants in manuscript production, the region's law and culture, and medicine [P7-36].
+
+This matches our emerging research methodology: historical context, occupations and ordinary life should be developed together; the wider changes in religion, information and institutions should manifest locally in recognizable consequences. The lesson is not to recreate the game's village or plot. Instead, choose an original community and examine it before, during and after an external change. Its inhabitants' lives should be more enduring than an individual adventure.
+
+### 9.4 Game simulation and presentation are distinct
+
+Bay 12's description of Dwarf Fortress explicitly highlights persistent generated worlds, histories, civilizations, sites, trade and materials [P7-37]. Its development notes separate implemented features from aspirations. This demonstrates a fruitful approach for connecting long history and local play; it does not mean every individual action is fully simulated for every century.
+
+RimWorld's original creator campaign explains the role of a storyteller system in selecting situations that create dramatic colony stories [P7-38]. Distinguish narrative selection from the historical generator itself. A drama director can select a story from feasible world events or introduce explicitly authorized perturbations; it should not write arbitrary calamities into world history simply because a tension curve demands them.
+
+Guild Wars 2's developer description of dynamic events and its Living World approach presents another form of apparent persistence [P7-39]. Changes experienced during a game session or through authored releases are different from a historical simulation. Both can make a place feel responsive, but neither automatically establishes a coherent multi-millennial history.
+
+A useful lesson from these games is the distinction between **world state**, **simulation or authored history**, **what is observable**, and **events selected for presentation**. If interesting details never appear to a player or author, the complexity may be wasted for that purpose. Conversely, attractive visible detail is not proof a consistent world lies underneath.
+
+### 9.5 Wider comparison across literature, games and film
+
+| Work or tradition | Scales strongly emphasized | Transferable principle and caution |
+|---|---|---|
+| Dinotopia | Individual, profession, settlement, region, world | Visible civic life and inclusive interspecies design; keep cooperative futures generatable |
+| Always Coming Home | Household, culture, settlement, memory, world | Fictional ethnography; descendants can have a distinctive post-catastrophe way of life |
+| Redwall | Household-like communal refuge, occupations, local landscape, memory | Food, hospitality, defense, tradition and place; avoid translating species characterization into deterministic moral biology |
+| Tolkien | Individual journeys, communities, languages, civilization and cosmic ages | Link personal acts and inherited landscapes across deep time; not every historical age needs a world-ending plot |
+| Earthsea | Individual learning, magical profession, regional place and cosmos | Knowledge and personal responsibility have social and metaphysical consequences |
+| Skyrim / Elder Scrolls | Individual encounters, towns, regional institutions, histories and cosmology | A traversable world can reveal history through places, occupations and contested accounts; do not infer the full society from compressed gameplay |
+| Diablo | Personal horror, settlements, spiritual institutions and cosmic conflict | Connect extraordinary threats to disrupted work, care, movement and community; not all life is a battle |
+| Warhammer Fantasy | Peoples, political networks, institutions, regions and supernatural pressures | Different groups respond unequally to shared threats; war-oriented genre focus is not a requirement of all histories |
+| Souls series | Individuals, material remains, changed institutions and cosmology | Fragmentary evidence and ruins acquire meaning through lost functions, transformations and uncertain accounts |
+| Frieren | Individual life histories, memory, language of magic and generations | The same historical moment has different experiential significance for different lifespans |
+| Delicious in Dungeon | Bodies, small group, food work, fantastic ecology and ruin | Food and ecological constraints make adventure material and social |
+| Arcane | Individual agency, households, technological work, urban inequality and political scale | Innovation interacts with class, power, access, pollution and institutions |
+| Discworld | Individuals, organizations, civic professions and cities | Ordinary services and bureaucracies yield both comedy and historical transformation |
+| Kiki's Delivery Service | Personal development, vocation, household relations, city | Magic can support everyday work and social participation, and the story can be compelling without war [P7-40] |
+| Princess Mononoke | Persons, industry, community, forest ecology and gods | Industrial production, livelihoods, dignity and sacred/nonhuman agency can conflict; distinguish consequences and interests rather than simple good/evil factions [P7-41] |
+| Pentiment | Individuals, households, craft, small community, regional history | Methodological historical-fiction comparator; local history changes across generations |
+| Dwarf Fortress | Persons, work, site, region, long history | Procedural consequences can generate narratives and material traces |
+| RimWorld (science fiction) | Individuals, small group, work, crisis | Emergent incidents and curated presentation are useful but should remain distinct |
+| Guild Wars 2 | Local events, exploration, changing setting | Observable changes and persistence at relevant play scales; distinguish authored updates |
+
+A chronological comparison of these emphases also helps answer the original pre-Tolkien, post-Tolkien, pre-D&D and video-game questions: a traditional tale can center a small number of actors around a mythic event; elaborate secondary worlds can make historical memory a major subject; tabletop role-playing broadens participatory viewpoints; digital games can represent persistent state and everyday systems. None of these periods monopolizes the ability to portray rich domestic or civic life. Modern media do not automatically produce a more realistic civilization; they expose different kinds of detail.
+
+## 10. Worked thought experiment: the Basin of Many Hearths, at seven scales
+
+Phase 5 established an original low-magic multispecies federation described as the Basin of Many Hearths, with a broad 2,000-year trajectory including seasonal gathering, negotiated flood management, diversification, local urban nodes, a rainfall shift, managed relocation and civic continuity. This section adds a possible local history beneath that chronology, without editing the earlier file or asserting that this new illustrative settlement was part of the earlier simulation. It is a candidate elaboration of the authored scenario, not a reproduction of Dinotopia.
+
+### 10.1 The proposed local setting
+
+Reedstep is a small cluster of dwellings and communal work sites on an inland channel connected to a larger river basin. The larger federation includes humans and two other sapient peoples: an amphibious people with distinct aquatic and terrestrial access requirements, and a longer-lived terrestrial people with a different body plan and sensory abilities. Within each population, learned skills, personalities, occupations and cultural affiliations vary. All three participate in local society; no profession is reserved by biological ancestry, although physical access conditions can shape methods. These invented attributes are choices for this example, not claims about real biology.
+
+- The wetland supports fisheries, water plants, reed crafts and some managed cultivation. Nearby raised dry terraces support households and horticulture. Multiple local livelihoods connect the site with upland and coastal communities.
+- Predictable small-scale seasonal flooding is part of ordinary ecological life. The basin's limited magic has local and relational effects; it does not replace conventional water systems wholesale. Residents disagree on divine presence.
+- A shared crossing, public storage and meeting space eventually develop. The district has no requirement to become a regional capital.
+- Shared infrastructure includes ramps appropriate to various body forms, dry and wetted routes where feasible, communication markers, storage schemes, repair facilities and agreed responsibilities.
+- Inhabitants sustain both shared institutions and distinct domestic customs. Different households participate unevenly, and governance disputes remain meaningful.
+
+### 10.2 Twelve centuries of growth and a further eight of adaptation
+
+| Interval | Regional history inherited from Phase 5 | Possible local history at Reedstep |
+|---|---|---|
+| 0–250 | Seasonal congregation and early agreements | A recurring gathering near the junction connects seasonal resource users. Site access changes by season; some occupants relocate; small portable stores and marked gathering places develop. |
+| 250–500 | Flood years encourage storage and coordinated works | A cooperative of nearby households constructs a raised crossing and shelter. Access and maintenance contributions are debated; independent fishing and wetland harvest continue. A mutually agreed schedule coordinates repair. |
+| 500–800 | Archives, translation and diversified livelihoods | Store records and water observations are preserved in more than one communicative format. Household food-related expertise and artisan roles diversify. A dispute over whose account of an agreement has authority creates accessible duplicate records. |
+| 800–1100 | Distributed urban nodes and habitat-related disputes | A regional canal changes local flow and fish habitat. Local monitors document changes; producers and downstream users negotiate amended operations. Some residents benefit from increased trade, others face a reduced harvest. |
+| 1100–1400 | Rainfall changes and migration | Repeated low-flow seasons cause some families to relocate within the basin. A secondary channel becomes less useful for navigation, and a nearby terrace settlement expands. Part of the old crossing remains in use, with paths adapted to new conditions. |
+| 1400–1700 | New regional councils and diverse local techniques | A teaching workshop inherits some old storage space. It experiments with more accessible ways to handle tools and publishes a common inspection practice, while independent maintainers retain locally useful methods. |
+| 1700–2000 | Distributed research, public health and sustained civic life | Reedstep remains a modest settlement rather than a metropolis; some older foundations are incorporated into newly adapted community facilities, and households, researchers and regional workers circulate among nearby places. The crossing is a living asset with visible layers rather than a dungeon. |
+
+At year 2,000, these are not just abstract events. They structure a person's day.
+
+### 10.3 Walk through one ordinary present-day morning
+
+| Perspective | The same present, expressed at a different scale |
+|---|---|
+| Individual | One young adult named Neri has chosen to learn water-control carpentry. She lives with other people who share some domestic work. She is not innately assigned to that occupation; she values the craft and has a mentor. |
+| Household | Neri's domestic group includes occupants with different environmental needs. They coordinate shared storage, work and care across separate living areas and negotiate which members can take a turn on the district's maintenance crew. |
+| Profession | At the teaching workshop, the mentor evaluates an older fitting. One component is no longer made locally, but a neighboring workshop can provide an alternative if the parts match agreed standards. Apprentice and instructor share a common record while using different tools. |
+| Settlement | The crossing connects residences, harvesting areas and meeting space. A community notice describes which route is open and who to contact about maintenance. The altered channel has reduced the use of a landing that now houses a small workshop. |
+| Region | The fitting depends on materials brought from an upland town and transport through shared corridors. A watershed council receives observations from several low-flow sites and negotiates operating rules with upstream users. |
+| Civilization | The right to contribute to or contest maintenance decisions descends from older agreements, revised after migration. Translation and education arrangements are political achievements, not universal natural laws. |
+| World | Changing rainfall, biological variation, available materials, ecological interactions and limited magic determine what work is feasible; the absence of demonstrable recurring divine intervention leaves space for divergent faiths. |
+
+The historical event in the background is the rainfall transition that began centuries earlier. No character needs to explain its entire history to make the world intelligible. The choice of a repair location, the current route and the records the apprentice uses already carry consequences.
+
+### 10.4 How the person and place could generate narratives
+
+- A new tool reduces effort for users with one body configuration but is harder to use with another. Designers and practitioners collaborate on alternatives rather than treating the first design as universal.
+- A traveling family arrives with a related but incompatible ritual of sharing water. A meal, meeting and revised local practice become an episode of cultural exchange.
+- An older traveler recalls a relocation but remembers it differently than the institutional chronicle. An archivist preserves both with appropriate context.
+- A repair proposal improves downstream movement but changes wetland habitat. People compare benefits, costs and alternative routes.
+- A courier asks to use the crossing as a historic delivery hub. Some residents want the resulting trade; others prioritize tranquility and reliable local access.
+- A local researcher tests an unusual magical effect near the old channel. A spiritual community interprets the result differently, and local uses may change depending on repeatability and risk.
+
+None requires an imminent apocalypse. None is guaranteed to resolve peacefully. Historical depth and meaningful disagreement are present regardless of genre.
+
+## 11. Controlled conceptual contrast: the same function in different fantasy configurations
+
+**Summary:** Compare mechanisms rather than compare entire worlds as if every variable were held constant.
+
+Phase 5's three illustrative histories varied multiple parameters. Here hold a functional question constant across the original configurations: how a settlement supplies and maintains water service. The comparison is still qualitative, but the narrower focus clarifies consequences. It complements, rather than replaces, Phase 6's proposed weather-magic counterfactual experiment.
+
+| Lens | Many Hearths (local, limited magic) | Saltwater Cantons (rare/disputed magic) | Luminous Watershed (high infrastructural magic) |
+|---|---|---|---|
+| Individual | Local attendant observes levels and coordinates repairs | Worker negotiates access, orders parts, reports to local jurisdiction | Technician monitors supernatural as well as material indicators |
+| Household | Direct supply and commons arrangements, varied access modes | Domestic reserves, purchase and local arrangements depending on wealth and jurisdiction | Benefits from network service, but backup and water access may differ between households |
+| Profession | Distinct skills and cooperating teams maintain diverse local systems | Ordinary hydraulic craft, transport, procurement and engineering | Technical magical knowledge, instruments, physical repair and mundane alternatives |
+| Settlement | Paths, channels, wells or other facilities and shared access arrangements | Local works, fees and repair contracts; variation among districts | Integrated systems can supply many locations; maintenance and distributed buffers vary |
+| Region | Watershed compacts and ecological monitoring | Trade, competing authorities, debt or contractual arrangements | Shared substrate and interconnected infrastructure cross local borders |
+| Civilization | Negotiated common services and local autonomy coexist | Multiple political arrangements and shared craft traditions | Central technical authority, research disagreements and dependence on rare capabilities |
+| World | Ordinary physical constraints with limited local effects | Conventional hydrology; metaphysical claims uncertain | A measurable supernatural substrate puts water supply partly under unusual conditions |
+
+Now introduce the same abstract disturbance: reduced availability of reliable water at one supply node for a season. Specify the cause for each world separately, rather than pretend the physical and magical systems are identical. In Many Hearths, low flow affects a small channel and raises questions of sharing; in Saltwater Cantons, disruption at an upstream water facility and delayed procurement expose contractual inequalities; in Luminous Watershed, impaired magical throughput disrupts pumps. Affected households might activate reserves, request aid, alter use, travel, organize repairs, seek alternatives, negotiate access, move, or experience loss. The exact outcome depends on service networks and local buffers, not the genre label.
+
+The exercise exposes cross-scale dependencies that a broad description of an empire or a magical catastrophe alone would miss. It also demonstrates why world-level danger does not produce identical local stories. A well-supported district can recover while elsewhere the damage persists, and the same crisis can drive institutional improvements in one place and injustice in another.
+
+### 11.1 A simple reconciled transfer example
+
+For an illustration of cross-scale accounting, consider three connected stores serving a fictional community. Units represent arbitrary quantities of a durable nonfood workshop supply, not a realistic historical dataset.
+
+| Store | Opening | Local production or imports from outside region | Internal receipts | Local use | Internal shipments | Other loss | Closing |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Upland workshop | 100 | 40 | 0 | 25 | 30 | 5 | 80 |
+| River depot | 50 | 20 | 30 | 30 | 15 | 5 | 50 |
+| Shore workshop | 60 | 10 | 15 | 40 | 0 | 5 | 40 |
+| Whole region | 210 | 70 | 45 | 95 | 45 | 15 | 170 |
+
+The internal shipments and receipts cancel at the regional boundary. The closing quantity is 210 + 70 - 95 - 15 = 170. The regional account and the three site accounts describe the same material. If a downstream household later receives a share from the shore workshop, account for it within the local-use quantity or as an additional explicit transfer; do not invent extra resources through increased narrative detail.
+
+A travel time, access right, task commitment, or population count may require differently appropriate reconciliation. For example, a mobile household present at a summer camp should not be counted simultaneously as additional permanent inhabitants of its winter settlement. Economic metrics are not interchangeable with wellbeing, and no invented resource account should pretend to quantify morality or value persons by production.
+
+## 12. Theory of representation: persistent history without simulating everything
+
+**Summary:** To reconcile historical breadth with depth, choose the resolution a question needs. All levels use consistent constraints and state.
+
+Real computational history already experiments with household-level agents and geographical conditions. Axtell and colleagues studied long-run population and settlement dynamics in Long House Valley, using reconstructed environmental conditions and a simplified multiagent approach [P7-42]. Their model is a methodological comparator, not a reconstruction of every person or a full explanation of the historical societies concerned. Ancestors of present-day Pueblo communities are not fantasy templates. Models may reproduce aggregate patterns with different candidate explanations.
+
+Grimm and colleagues' pattern-oriented modeling approach explicitly uses patterns across different levels as evidence for choosing and assessing models [P7-43]. Their later ODD documentation protocol provides a useful model-description practice [P7-44]. For a fantasy generator, replace empirical calibration where supernatural conditions are invented with explicit world premises, designed constraints, comparisons across internally observable patterns, and evidence-supported mechanisms only where applicable.
+
+### 12.1 Separate five kinds of detail
+
+| Kind | Meaning | Example |
+|---|---|---|
+| Canonical persistent fact | Established by premise, explicit author decision or committed simulation | Reedstep crossing is connected to the district water works |
+| Persistent relationship or constraint | Structures what can happen and can be changed by events | A workshop has a procurement agreement valid for a certain period |
+| Aggregated state or distribution | Represents many entities at lower resolution | Households by access arrangement; total supplies by region |
+| Generated local elaboration | Derives or proposes finer details consistent with established facts | Name, biography, routine and obligations of one apprentice |
+| Unspecified or intentionally uncertain | Not yet determined, not knowable to a viewpoint, or unresolved by design | The ultimate origin of a sacred phenomenon |
+
+These classifications are proposed, not a file schema. “Unspecified” must differ from “false”; an authoring uncertainty can differ from an in-world actor's ignorance. If a previously unspecified local event is accepted into history, preserve the decision and its relevant consequences. Do not regenerate it inconsistently when the user returns.
+
+### 12.2 Three resolution levels for the same event
+
+| Resolution | Description |
+|---|---|
+| World or civilization summary | Regional rainfall changes; some peripheral communities relocate; water allocation institutions are revised. |
+| Local history | Reedstep's secondary channel becomes less navigable, some families move, the crossing changes, and observations inform regional agreements. |
+| Lived experience | A boat builder chooses to shift work to a land-based workshop; family members differ on moving; a repair worker logs a changed route; a local ritual gains a new meaning. |
+
+These are compatible summaries, not three different histories. A detail resolves into its containing event when appropriate without eliminating local stories. The generator should support a designer's navigation among them.
+
+### 12.3 What not to do
+
+- Do not allocate an independent randomly named character to every historical demographic slot and assume the resulting list is a civilization.
+- Do not collapse people or institutions into one global resource value if local differences are the point of the world.
+- Do not fill every cell of the world with micro-events simply because it is technically possible.
+- Do not let an elaborated biography overturn established dates, material limits, population totals or major legal constraints without an explicit history revision.
+- Do not make famous people the only persistent individuals. An artisan, caregiver, migrant, teacher, religious participant or witness can become significant when the world is explored at a local scale.
+- Do not invent unsupported precision merely to have numbers. Descriptive states and ranges may be appropriate. Deliberately unknowable myths should remain such.
+- Do not silently infer cultural or personal traits from species membership, region or assigned occupation.
+
+### 12.4 Proposed cross-scale causal rule cards
+
+These are examples designed to bridge the Phase 6 edge register and the later comprehensive rule catalog. No calibrated weights or exact universal delays are claimed.
+
+| Mechanism | Initiating conditions | Cross-scale chain | Conditions, exceptions and traces |
+|---|---|---|---|
+| Care supports capability | Someone requires support and others can provide it | Caregiver time and support → household functioning → participation in learning and work → continuity of services | Access, reciprocity, burden distribution and changing needs; domestic arrangements, changed shifts and care institutions |
+| Apprenticeship diffuses skill | Practitioner, learner, time, means and opportunity | Instruction → individual capability → workshop staffing → settlement service → broader capacity | Teaching quality, access rights, tools, language and incentives; training records, instruments, branch traditions |
+| Seasonal movement reshapes region | Mobility and recurring variations in resources | Individual/group movement → temporary households or sites → exchange and service changes → regional networks | Route access, care, ecology, weather, accommodation; camps, tracks, recurring gatherings and traditions |
+| Increased supply changes work | New accessible source or technique | Household procurement changes → producers alter work → local distribution changes → regional land or labor use shifts | Ownership, substitutes, preferences and affordability; repurposed facilities, altered employment, cultural continuity |
+| Unequal access creates divergent outcomes | Resource or service available but unevenly reachable | Person or household experiences limits → organized requests, negotiation or exclusion → institution adapts or remains unequal | Rules, political agency, alternatives and historical discrimination; records, different housing and service geography |
+| Settlement growth increases coordination | Persistent arrival or concentration with available resources | More interactions → shared demands → local institutions or conflicts → regional dependencies | Environmental capacity, preferences, transport and governance; changed paths, workshops, neighborhoods or relocation |
+| Service failure cascades | Asset or supporting input unavailable | Operator unable to provide service → household adaptations → demand on alternatives → region-wide procurement or response | Exposure, reserves, redundancy, access and lags; repairs, changed schedules and replacement institutions |
+| Divine or magical event reshapes belief and function | Premise allows an observable or reported occurrence | Witnesses interpret → households and professionals respond → institutions revise practice → regions may change relations | Actual effects, claims, access, disagreement and reproducibility; physical traces, rituals, archives and counterclaims |
+| Material reuse preserves continuity | Durable structure or object and capable users | Salvage or adaptation → changed work or habitation → new settlement function → altered heritage meaning | Material condition, skills, rights, safety and value; mixed construction layers and competing narratives |
+| Collective monitoring changes management | Observers share information and decision-makers can respond | Local observations → shared knowledge → institution changes rule → regional ecological or service change | Incentives, information reliability, power and scale mismatch; public records and changed infrastructure |
+| Large institution fragments | Local and regional constraints weaken authority or shared capacity | Services reorganize → professional and domestic networks adapt → successor jurisdictions or arrangements emerge | Alternatives, independent funds, memory and resources; discontinuities in claims alongside continuing local practices |
+| Tradition persists through transformation | Practice retains relevance or meaning and has carriers | Repetition and reinterpretation across people → household or institutional continuity → culture-wide change | Consent, context and access; songs, rituals, craft variants, different calendars and memories |
+| Novel mobility reconnects places | Transport capability and feasible access | Individuals travel differently → households and occupations reorganize → regional flows change → institutions and identities adapt | Capacity, tolls, permissions, environmental and magical conditions; new nodes, altered languages and routes |
+
+The proposed atlas should retain causal preconditions and counterconditions, the roles of relevant actors, time horizons, and observable traces. In particular, a claimed social relationship does not become automatically causal simply by connecting nodes. Several inputs may be required for a mechanism.
+
+### 12.5 Phase 7 additions to the graph proposal
+
+| Subject | Relationship | Object |
+|---|---|---|
+| Individual | participates in / leaves / contributes to / receives support from | Household, association, institution |
+| Individual | learns from / cares for / collaborates with / communicates with | Individual or group |
+| Individual | possesses capability / has permission / has access | Skill, right, resource, tool or facility |
+| Household | occupies / uses / manages jointly / moves between | Dwelling, asset, place |
+| Household | receives / shares / produces / consumes / stores | Resource or service |
+| Role or practice | requires / is learned through / is adapted by | Task inputs, learning network, practitioners |
+| Site | hosts / previously hosted / services / connects | Activity, institution, population or site |
+| Route | is traversable by / connects / is restricted under | Mode or actor class, place, condition |
+| Region | aggregates / overlaps / is linked to | Sites, other regions, networks |
+| Institution | operates at / coordinates across / does not control | Jurisdiction, region, function |
+| Event | has localized outcome / propagates through / is observed by | Affected entity or function, network, actor |
+| Claim | is based on / disputes / is uncertain about | Observation, claim, event |
+| Summary | covers interval / describes / is elaborated by | Time, entity, consistent detailed history |
+
+The research graph may cite evidence for the relationship type; the generated world graph instantiates histories and relationships among invented entities. Keep provenance, temporal validity, authoring decisions and evidence status so the system can explain a world without falsely presenting a fictional claim as real-world research.
+
+## 13. Proposed evaluation: the scale-consistency, everyday-life and genre tests
+
+| Test | Evidence of success |
+|---|---|
+| Zoom-in | A selected location's ordinary residents, supply, work, culture and buildings agree with its documented context. |
+| Zoom-out | A local decision can contribute to wider effects via specified relationships; most small decisions need not produce large effects. |
+| Temporal | Individual dates and learning histories agree with institutions, technologies and events. |
+| Transfer | Material and population flows do not create duplicates when represented at different levels. |
+| Accessibility | Movement and shared facilities account for body plans, permissions, environmental conditions and substitutes. |
+| Care | Unpaid and informal life-sustaining work is visible; labor and time are not assumed unlimited. |
+| Plural household | Domestic organization differs across premises and populations without conflating buildings with families. |
+| Profession | A capability has a viable means of practice and continuity, or the premise explicitly explains why not. |
+| Settlement | Services fit local needs, environment and history; settlement form is not forced to be a dense city. |
+| Regional | Territories, cultural networks, ecological regions, trade and infrastructure boundaries may overlap without being identical. |
+| Magical ecology | Different levels and kinds of magic alter relevant dependencies; divine existence, beliefs and evidence remain distinct. |
+| Ancient structure | A specific object or place tells a materially understandable history of operation, alteration, loss, maintenance or reuse. |
+| Apocalypse | Before, during and after a catastrophe produce different local experiences and continuity, not universal erasure. |
+| Cooperative world | A society can sustain rich variation over millennia, with ordinary life, aspirations, disagreement and problem-solving rather than mandatory war. |
+| Viewpoint | Two people can accurately experience different access, interpretations or roles in one world without the factual context contradicting itself. |
+| Originality | Generated places, peoples, institutions and stories remain original; literary and game references contribute abstract insights rather than replicated settings. |
+| Performance realism | The theory supports varying detail rather than requiring exhaustive simulation of every historical actor; resource budgets must later be tested in an actual implementation. |
+
+Suggested experimental method: choose a macro event in each of the three Phase 5 histories. Write linked descriptions at all seven scales. Independently audit material flows, spatial access, temporal relationships, known facts, divergent interpretations and the possibility of alternative responses. Then hold a narrow functional problem constant while changing a single declared premise — such as access to reproducible magic — and examine which causal pathways change. This is a proposed design validation method, not an executed computational experiment.
+
+## 14. Synthesis and next phase
+
+The seven earlier-and-current phases collectively suggest a layered research program:
+
+- Phase 1: breadth of fantasy themes, relationships, historical conditions and early prototypes.
+- Phase 2: contemporary narrative and systemic media.
+- Phase 3: professions and civilization's operating functions.
+- Phase 4: historical media traditions and alternative fantasy worlds.
+- Phase 5: long-term change and continuity, distinct civilizational trajectories.
+- Phase 6: causal domains, relationship semantics and feedback loops.
+- Phase 7: the same world viewed at multiple social, spatial and temporal resolutions.
+
+These are research and design proposals, not automatically approved engine architecture. The recommended next phase is **Culture, Meaning, and Identity: how civilizations acquire distinctive ways of living**. This would examine language change, teachings, myths, family and kinship, naming, aesthetics, food traditions, ethics, rites, taboos, hospitality, status, art, literacy, institutional transmission, migration, cultural borrowing and transformation, including contested identity and resistance. It would extend the causal atlas with cultural mechanisms and examine how they arise from history without reducing a people to a biome, species, religion or government.
+
+The central standard for Phase 7 is that a generated world must be interesting to inhabit, investigate, build and maintain, not merely interesting to fight through. Its deep history should explain both extraordinary events and the quiet everyday world into which characters are born.
+
+---
+
+## Source register
+
+Research sources are numbered in the text. Several accessible records are abstracts, institutional summaries or extracts rather than complete publications; the interpretive applications and original hypothetical examples are separately identified above. Earlier fantasy references also rely on Phases 1–6; Section 9 is comparative interpretation, not a claim to have independently verified every creator's intentions. No third-party cultural data or fictional settings have been imported as procedural templates.
+
+- **P7-01** Carlo Ginzburg (1993), “Microhistory: Two or Three Things That I Know about It,” *Critical Inquiry* 20(1), translated by John and Anne C. Tedeschi. https://doi.org/10.1086/448699
+- **P7-02** Ginzburg, translated by Thaer Deeb (2018), same essay, *Ostour*, accessible abstract. This is another edition of P7-01, not independent evidence. https://ostour.dohainstitute.org/en/issue007/Pages/art07.aspx
+- **P7-03** Elinor Ostrom (2009), “A General Framework for Analyzing Sustainability of Social-Ecological Systems,” *Science* 325, 419–422. https://pubmed.ncbi.nlm.nih.gov/19628857/
+- **P7-04** Graeme S. Cumming, David H. M. Cumming and Charles L. Redman (2006), “Scale Mismatches in Social-Ecological Systems: Causes, Consequences, and Solutions,” *Ecology and Society* 11(1). https://dlc.dlib.indiana.edu/dlc/items/7619c355-7c86-44f9-adcd-fef88cad824e
+- **P7-05** National Academies of Sciences, Engineering, and Medicine (2018), *How People Learn II: Learners, Contexts, and Cultures*, chapter 2. https://www.nationalacademies.org/read/24783/chapter/4
+- **P7-06** Richard R. Wilk and William L. Rathje (1982), “Household Archaeology,” *American Behavioral Scientist* 25(6), 617–639, ERIC abstract. https://eric.ed.gov/?id=EJ266337
+- **P7-07** Stella G. Souvatzi, *A Social Archaeology of Households in Neolithic Greece: An Anthropological Approach*, Cambridge University Press, introduction excerpt. https://assets.cambridge.org/97805218/36890/excerpt/9780521836890_excerpt.pdf
+- **P7-08** “Beyond the Longhouse: On the Heterogeneity, Spatiality and Temporality of Scandinavian Iron Age Households,” *Cambridge Archaeological Journal*. https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/beyond-the-longhouse-on-the-heterogeneity-spatiality-and-temporality-of-scandinavian-iron-age-households/D160916F120D86D05D3D4C519D531751
+- **P7-09** “Material Geographies of House Societies: Reconsidering Neolithic Çatalhöyük, Turkey,” *Cambridge Archaeological Journal*. https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/material-geographies-of-house-societies-reconsidering-neolithic-catalhoyuk-turkey/37275CACFF91D1D6FC6041A96EC452B8
+- **P7-10** International Labour Organization, “Care Economy.” https://www.ilo.org/topics/care-economy
+- **P7-11** United Nations DESA, “Measuring the Generational Economy: National Transfer Accounts,” including National Time Transfer Accounts. https://www.un.org/development/desa/pd/content/national-transfer-accounts
+- **P7-12** UNESCO Intangible Cultural Heritage, “Transhumance, the Seasonal Droving of Livestock,” nomination description. https://ich.unesco.org/en/RL/transhumance-the-seasonal-droving-of-livestock-01964
+- **P7-13** Historic Environment Scotland, Skara Brae, history and stories. https://www.historicenvironment.scot/visit/all/skara-brae/history-and-stories/
+- **P7-14** University of Oxford Centre for the Study of Ancient Documents, “Vindolanda Tablets Online.” https://www.csad.ox.ac.uk/vindolanda-tablets-online
+- **P7-15** British Museum collection, writing tablet with a birthday invitation to Sulpicia Lepidina (registration 1986,1001.64), museum-provided presentation via Google Arts & Culture. https://artsandculture.google.com/asset/writing-tablet-with-a-letter-inviting-sulpicia-lepidina-the-commander-s-wife-to-a-birthday-party/kAHBJkxO7nDWsw?hl=en
+- **P7-16** Douglas B. Craig (2007), “Houses, Households, and Household Organization,” *Hohokam Millennium*, HRAF abstract. https://ehrafarchaeology.yale.edu/traditions/nt76/documents/093
+- **P7-17** UNESCO Intangible Cultural Heritage, “Traditional Craftsmanship.” https://ich.unesco.org/en/traditionalcraftsmanship-00057
+- **P7-18** UNESCO Intangible Cultural Heritage, “Transmission.” https://ich.unesco.org/en/transmission-00078
+- **P7-19** Michael E. Smith (2010), “The Archaeological Study of Neighborhoods and Districts in Ancient Cities,” *Journal of Anthropological Archaeology* 29(2), 137–154. https://doi.org/10.1016/j.jaa.2010.01.001
+- **P7-20** “A Comprehensive Archaeological Map of the World's Largest Preindustrial Settlement Complex at Angkor, Cambodia” (2007), *PNAS*. https://pmc.ncbi.nlm.nih.gov/articles/PMC1964867/
+- **P7-21** “Uncovering Archaeological Landscapes at Angkor Using Lidar” (2013), *PNAS*. https://pmc.ncbi.nlm.nih.gov/articles/PMC3732978/
+- **P7-22** Scott G. Ortman, Andrew H. F. Cabaniss, Jennie O. Sturm and Luís M. A. Bettencourt (2014), “The Pre-History of Urban Scaling,” *PLOS ONE*. https://doi.org/10.1371/journal.pone.0087902
+- **P7-23** Scott G. Ortman and colleagues (2016), “Settlement Scaling and Economic Change in the Central Andes,” *Journal of Archaeological Science*. https://doi.org/10.1016/j.jas.2016.07.012
+- **P7-24** James Gurney (2023), “How a Map Led to the Dinotopia Concept,” creator's account. https://gurneyjourney.blogspot.com/2023/06/how-map-led-to-dinotopia-concept.html
+- **P7-25** James Gurney (2021), “Planning Waterfall City, Part 1,” creator's account. https://gurneyjourney.blogspot.com/2021/01/planning-waterfall-city-part-1.html
+- **P7-26** James Gurney (2008), “Schematic Maquette,” creator's account retrieved as a search excerpt (direct open unavailable). https://gurneyjourney.blogspot.com/2008/06/schematic-maquette.html
+- **P7-27** Walter Scheidel and Elijah Meeks (2013), ORBIS: The Stanford Geospatial Network Model of the Roman World, project description. https://history.stanford.edu/publications/orbis-stanford-geospatial-network-model-roman-world
+- **P7-28** UN-Habitat (2019), *Urban-Rural Linkages: Guiding Principles*. https://unhabitat.org/knowledge/publications/urban-rural-linkages-guiding-principles
+- **P7-29** FAO Sustainable Food Value Chains Knowledge Platform, “Territorial Approaches.” https://www.fao.org/sustainable-food-value-chains/framework/territorial-approaches/en
+- **P7-30** IPCC (2022), *Climate Change 2022: Impacts, Adaptation and Vulnerability*, chapter 1 and summary for policymakers. https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-1/ ; https://www.ipcc.ch/report/ar6/wg2/chapter/summary-for-policymakers/
+- **P7-31** Donella H. Meadows (1999), *Leverage Points: Places to Intervene in a System*. https://donellameadows.org/wp-content/userfiles/Leverage_Points.pdf
+- **P7-32** Ursula K. Le Guin official site, *Always Coming Home*, book description. https://www.ursulakleguin.com/always-coming-home-book
+- **P7-33** Library of America (2019), interview with expanded-edition editor Brian Attebery concerning *Always Coming Home*. https://www.loa.org/news-and-views/1491-always-coming-home-the-ursula-k-le-guin-book-that-breaks-the-novel-form-8220wide-open/
+- **P7-34** Ursula K. Le Guin official site, *The Carrier Bag Theory of Fiction*, essay publication description. https://www.ursulakleguin.com/the-carrier-bag-theory-of-fiction?rq=carrier+bag
+- **P7-35** Obsidian Entertainment (2022), announcement of *Pentiment*. https://www.obsidian.net/news/obsidian/obsidian-entertainment-announces-pentiment
+- **P7-36** Xbox Wire, Josh Sawyer interview on *Pentiment* and historical research, transcript. https://news.xbox.com/en-us/podcast/pentiment-herman-miller-gaming/
+- **P7-37** Bay 12 Games, *Dwarf Fortress*, features and development notes. https://bay12games.com/dwarves/features.html ; https://www.bay12games.com/dwarves/dev.html
+- **P7-38** Tynan Sylvester, original *RimWorld* campaign description, hosted by BackerKit. https://www.backerkit.com/projects/2630/redirect_to_platform
+- **P7-39** ArenaNet, “Living World in Guild Wars 2,” developer account. https://www.guildwars2.com/en/news/living-world-in-guild-wars-2/
+- **P7-40** GKIDS, *Kiki's Delivery Service*, official synopsis. https://gkids.com/films/kikis-delivery-service/
+- **P7-41** GKIDS, *Princess Mononoke*, official synopsis. https://gkids.com/films/princess-mononoke/
+- **P7-42** Robert L. Axtell and colleagues (2002), “Population Growth and Collapse in a Multiagent Model of the Kayenta Anasazi in Long House Valley,” *PNAS* 99 Suppl. 3, 7275–7279. Historical terminology in the published title is retained; living Pueblo-descendant communities and their histories must be respected. https://doi.org/10.1073/pnas.092080799
+- **P7-43** Volker Grimm and colleagues (2005), “Pattern-Oriented Modeling of Agent-Based Complex Systems: Lessons from Ecology,” *Science* 310, 987–991. https://doi.org/10.1126/science.1116681
+- **P7-44** Volker Grimm and colleagues (2020), “The ODD Protocol for Describing Agent-Based and Other Simulation Models: A Second Update to Improve Clarity, Replication, and Structural Realism,” *Journal of Artificial Societies and Social Simulation* 23(2). https://doi.org/10.18564/jasss.4259
+
+
