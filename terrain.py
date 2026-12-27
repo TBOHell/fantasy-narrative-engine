@@ -1,0 +1,275 @@
+"""Seeded relief grid, shoreline-aware placement and drainage. Elevations in metres."""
+import base64
+from functools import lru_cache
+from heapq import heappop, heappush
+from math import cos,sin,hypot,exp
+from random import Random
+from struct import pack
+from semantics import check
+
+W,H=216,140
+FORMS={"random":"Random land formation","massif":"Mountain continent","chain":"Island arc",
+       "basin":"Inland sea","rift":"Rift valley","shield":"Volcanic caldera","neck":"Isthmus"}
+SEA={"normal":"Balanced","high":"High water","low":"Low water"}
+
+
+def noise(rng,span):
+    """Bicubic fade on a coarse random lattice, interpolated in two passes."""
+    def axis(n):
+        for i in range(n):
+            base,rem=divmod(i,span)
+            u=rem/span
+            yield base,u*u*(3-2*u)
+    X=list(axis(W))
+    lines=[]
+    for j in range(H//span+2):
+        points=[rng.uniform(-1,1) for _ in range(W//span+2)]
+        lines.append([points[i]+(points[i+1]-points[i])*u for i,u in X])
+    return [a+(b-a)*v for j,v in axis(H) for a,b in zip(lines[j],lines[j+1])]
+
+
+@lru_cache(maxsize=32)
+def grid(seed,form,sea):
+    rng=Random("relief2/"+seed)
+    if form=="random":
+        form=rng.choice(list(FORMS)[1:])
+    warp=noise(rng,36)
+    tilt=noise(rng,44)
+    rough=[0.]*(W*H)
+    ridges=[0.]*(W*H)
+    for scale,amp in [(47,.38),(24,.25),(12,.14),(6,.08),(3,.046),(1,.021)]:
+        layer=noise(rng,scale)
+        for i,v in enumerate(layer):
+            rough[i]+=amp*v
+            ridges[i]+=amp*(1-abs(v))**3
+    phase=rng.uniform(-1.4,1.4)
+    values=[]
+    for i,n in enumerate(rough):
+        x=(i%W)/(W-1)*2-1
+        y=(i//W)/(H-1)*2-1
+        u=x+.15*warp[i]
+        v=y+.17*tilt[i]
+        r=hypot(u,v)
+        edge=max(abs(x),abs(y))
+        rim=max(0,edge-.8)*4.6
+        ridge=ridges[i]
+        if form=="massif":
+            a=abs(u-.14*sin(5*v+phase))
+            h=.63-.53*r+.62*exp(-a*8)-.32*exp(-20*(v*v+a*a))
+        elif form=="chain":
+            h=.19-.63*abs(v-.35*sin(3*u+phase))+.15*cos(u*14+phase)
+        elif form=="basin":
+            h=.48-1.06*abs(r-.67)-.47*exp(-8*r*r)
+        elif form=="rift":
+            h=.52-.46*r-.58*exp(-48*(u+.13*sin(5*v+phase))**2)
+        elif form=="shield":
+            h=.87-1.02*r+.6*exp(-40*(r-.39)**2)-1.45*exp(-22*r*r)
+        else:
+            h=.56-.42*r-1.35*abs(x)*exp(-17*y*y)
+        values.append(h+n*(1.45 if form=="chain" else .94)+.3*(ridge-.35)-rim)
+    # Quantile sea level ensures usable land even on a fragmented map.
+    ocean={"high":.63,"normal":.40,"low":.22}[sea]+(.08 if form=="chain" else 0)
+    ordered=sorted(values)
+    level=ordered[int(len(values)*ocean)]
+    factor=rng.uniform(2250,4350)/max(.01,ordered[-1]-level)
+    heights=[]
+    for i,h in enumerate(values):
+        d=min(i%W,W-1-i%W,i//W,H-1-i//W)
+        m=(h-level)*factor
+        if d<4:
+            m=min(m,(d-3)*240)
+        heights.append(round(m if m>=0 else max(-3900,m*.72)))
+    return form,tuple(heights)
+
+
+def settings(brief,layout):
+    data=brief.get("direction",{})
+    form=data.get("formation","auto")
+    if form=="auto":
+        form={"pass":"massif","islands":"chain","neck":"neck","plain":"random"}[layout]
+    sea=data.get("sea","normal")
+    check(form in FORMS and sea in SEA,"unknown terrain controls")
+    seed=brief["seed"]+"/"+str(brief.get("relief",0))
+    actual,z=grid(seed,form,sea)
+    return dict(seed=seed,form=actual,sea=sea,peak=max(z),version=1)
+
+
+def place(pins,settings):
+    """Fit sites to the nearest available dry, low-gradient terrain."""
+    _,z=grid(settings["seed"],settings["form"],settings["sea"])
+    used=[]
+    land=[(i,4*(i%W),round((i//W)*554/(H-1))) for i in range(0,len(z),7) if z[i]>18]
+    for pin in pins:
+        x,y=pin["x"],pin["y"]
+        high=pin["kind"] in ("Observatory","Lookout","Crossing")
+        def score(p):
+            i,a,b=p
+            gradient=abs(z[i+1]-z[i-1])+abs(z[i+W]-z[i-W])
+            return ((a-x)**2+(b-y)**2 + min(gradient,800)*4
+                    + (0 if high else z[i]*1.35)
+                    + sum(max(0,1-((a-u)/163)**2-((b-v)/91)**2)*120000 for u,v in used))
+        candidates=[p for p in land if 80<=p[1]<=780 and 58<=p[2]<=492
+                    and all((p[1]-a)**2+(p[2]-b)**2>68**2 for a,b in used)]
+        i,a,b=min(candidates or [p for p in land if (p[1],p[2]) not in used],key=score)
+        pin.update(x=a,y=b,elevation=z[i],cell=i)
+        used.append((a,b))
+
+
+@lru_cache(maxsize=16)
+def drainage(seed,form,sea):
+    """Priority flood drains enclosed basins over their lowest spill point."""
+    _,z=grid(seed,form,sea)
+    seen=bytearray(len(z))
+    q=[]
+    downstream={}
+    order=[]
+    offsets=(1,-1,W,-W,W+1,W-1,-W+1,-W-1)
+    for i,h in enumerate(z):
+        if h<=0:
+            seen[i]=1
+            if 0<i%W<W-1 and W<=i<len(z)-W and any(z[i+d]>0 for d in offsets):
+                heappush(q,(0,i))
+    while q:
+        level,i=heappop(q)
+        for d in offsets:
+            j=i+d
+            if not seen[j]:
+                seen[j]=1
+                downstream[j]=i
+                order.append(j)
+                heappush(q,(max(level,z[j]),j))
+    flow=[1]*len(z)
+    for i in reversed(order):
+        flow[downstream[i]]+=flow[i]
+    groups=[[],[],[]]
+    def point(i):
+        return f"{4*(i%W)} {round((i//W)*554/(H-1))}"
+    for i in order:
+        if flow[i]>=65:
+            groups[int(flow[i]>185)+int(flow[i]>520)].append(f'M{point(i)}L{point(downstream[i])}')
+    return tuple("".join(g) for g in groups)
+
+
+def base(settings,sites):
+    seed,form,sea=(settings[k] for k in ("seed","form","sea"))
+    _,z=grid(seed,form,sea)
+    data=base64.b64encode(pack("<%dh"%len(z),*z)).decode("ascii")
+    html=[f'<rect width="860" height="554" fill="#b7d0cb"/><image class="relief" width="860" height="554" data-grid="{data}" data-width="{W}" data-height="{H}"/>']
+    for path,width in zip(drainage(seed,form,sea),(1.25,2,3)):
+        html.append(f'<path d="{path}" stroke="#267d9b" stroke-linecap="round" fill="none" stroke-width="{width}"/>')
+    return html
+
+
+@lru_cache(maxsize=512)
+def route(seed,form,sea,start,stop):
+    """Least-cost trail: prefer passes to steep grades and land to open water."""
+    _,z=grid(seed,form,sea)
+    q=[(0,0,start)]
+    cost={start:0}
+    previous={}
+    while q:
+        _,g,i=heappop(q)
+        if i==stop:
+            break
+        if g>cost[i]:
+            continue
+        for delta in (1,-1,W,-W,W+1,W-1,-W+1,-W-1):
+            j=i+delta
+            if j<W or j>=len(z)-W or j%W in (0,W-1):
+                continue
+            length=1 if abs(delta) in (1,W) else 1.414
+            slope=abs(max(0,z[i])-max(0,z[j]))/185
+            h=g+length*(1+slope+(1.15 if z[j]<=0 else 0))+(7 if (z[i]<=0)!=(z[j]<=0) else 0)
+            if h<cost.get(j,1e20):
+                cost[j]=h
+                previous[j]=i
+                heappush(q,(h+hypot(j%W-stop%W,j//W-stop//W),h,j))
+    path=[stop]
+    while path[-1]!=start:
+        path.append(previous[path[-1]])
+    return tuple(reversed(path))
+
+
+def xy(i):
+    return (4*(i%W),round((i//W)*554/(H-1)))
+
+
+def contours_svg(settings,sites):
+    from environments import BIOMES
+    pins=";".join(f'{s["x"]},{s["y"]},{BIOMES[s["biome"]][1][1:]}' for s in sites.values())
+    parts=base(settings,sites)
+    parts[0]=parts[0].replace('class="relief"',f'class="relief" data-colors="{pins}"')
+    return parts
+
+SCRIPT=r"""
+document.querySelectorAll('.relief').forEach(img=>{
+ const root=img.closest('.atlas'), nx=+img.dataset.width,ny=+img.dataset.height;
+ const raw=atob(img.dataset.grid),grid=new Int16Array(nx*ny);
+ for(let i=0;i<grid.length;i++)grid[i]=raw.charCodeAt(2*i)+256*raw.charCodeAt(2*i+1);
+ const colors=img.dataset.colors.split(';').map(s=>{const [x,y,c]=s.split(',');return [+x,+y,c.match(/../g).map(n=>parseInt(n,16))]});
+ const canvas=document.createElement('canvas'),w=canvas.width=1290,h=canvas.height=831;
+ const ctx=canvas.getContext('2d'), data=ctx.createImageData(w,h),pix=data.data;
+ const z=new Float32Array(w*h);
+ for(let y=0;y<h;y++){
+   const fy=y*(ny-1)/h, j=Math.floor(fy),v=fy-j;
+   for(let x=0;x<w;x++){
+     const fx=x*(nx-1)/w,i=Math.floor(fx),u=fx-i,k=j*nx+i;
+     z[y*w+x]=(grid[k]*(1-u)+grid[k+1]*u)*(1-v)+(grid[k+nx]*(1-u)+grid[k+nx+1]*u)*v;
+   }
+ }
+ const ramp=[[0,215,211,153],[150,156,186,124],[550,103,151,106],[1000,154,166,109],[1600,192,167,119],[2300,161,132,112],[2900,202,187,164],[3500,244,243,228],[5000,255,255,255]];
+ function render(){
+  const biomes=root.querySelector('.tint').checked, contours=root.querySelector('.isolines').checked;
+  root.classList.toggle("biome",biomes);
+  for(let i=0;i<z.length;i++){
+    const x=i%w,y=(i-x)/w,v=z[i],gx=z[x?i-1:i]-z[x<w-1?i+1:i],gy=z[y?i-w:i]-z[y<h-1?i+w:i];
+    let r,g,b;
+    if(v<=0){
+      const t=Math.exp(v/540);
+      r=25+94*t;g=69+119*t;b=91+95*t;
+      if(v>-45){r+=35;g+=25;b+=20}
+    }else{
+      if(biomes){
+        let best=Infinity, c;
+        const a=x/1.5-8*Math.sin(y/34.5)-3*Math.sin((x+y)/10.5),d=y/1.5-7*Math.cos(x/40.5)-3*Math.sin((x-y)/9);
+        for(const p of colors){let f=(a-p[0])**2+(d-p[1])**2;if(f<best){best=f;c=p[2]}}
+        [r,g,b]=c;
+      }else{
+        let k=1;while(k<ramp.length-1&&ramp[k][0]<v)k++;
+        const l=ramp[k-1],u=ramp[k],t=(v-l[0])/(u[0]-l[0]);
+        r=l[1]+t*(u[1]-l[1]);g=l[2]+t*(u[2]-l[2]);b=l[3]+t*(u[3]-l[3]);
+      }
+      const slope=Math.sqrt(gx*gx+gy*gy);
+      let shade=1-(gx+gy)*.44/Math.sqrt(4000+slope*slope);
+      if(contours && v>110 && Math.abs(v-Math.round(v/250)*250)<Math.min(40,.31*slope))
+          shade*=Math.round(v/250)%4===0?.55:.76;
+      if(v<30)shade*=.81;
+      r*=shade;g*=shade;b*=shade;
+    }
+    pix[4*i]=r;pix[4*i+1]=g;pix[4*i+2]=b;pix[4*i+3]=255;
+  }
+  ctx.putImageData(data,0,0);img.setAttribute('href',canvas.toDataURL());
+ }
+ root.querySelectorAll('.isolines,.tint').forEach(el=>el.onchange=render);
+ root.querySelector('.showplaces').onchange=e=>root.classList.toggle('bare',!e.target.checked);
+ root.querySelector('.showstops').onchange=e=>root.classList.toggle('nostops',!e.target.checked);
+ root.querySelector('svg').addEventListener('pointermove',e=>{
+    const box=img.getBoundingClientRect(),x=Math.floor(w*(e.clientX-box.left)/box.width),y=Math.floor(h*(e.clientY-box.top)/box.height);
+    if(x>=0&&x<w&&y>=0&&y<h) root.querySelector('output').textContent=Math.round(z[y*w+x]).toLocaleString()+' m';
+ });
+ render();
+});
+"""
+
+
+@lru_cache(maxsize=64)
+def positions(seed,form,sea,locations):
+    pins=[dict(x=x,y=y,kind=k) for x,y,k in locations]
+    place(pins,dict(seed=seed,form=form,sea=sea))
+    return tuple((p["x"],p["y"],p["cell"],p["elevation"]) for p in pins)
+
+
+def apply(pins,meta):
+    original=tuple((p["x"],p["y"],p["kind"]) for p in pins)
+    for p,(x,y,i,z) in zip(pins,positions(meta["seed"],meta["form"],meta["sea"],original)):
+        p.update(x=x,y=y,cell=i,elevation=z)

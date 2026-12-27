@@ -1,27 +1,78 @@
-# Fantasy Narrative Engine
+# Worldbook
 
-Research and design repository for an independent, procedural-first fantasy world composer. The existing historical civilization generator is optional, not a prerequisite.
+A single-author fantasy world composer built on the Phase 38 SQLite schema. It runs offline using Python 3.11+ with SQLite 3.38+ and JSON support. Tested with Python 3.14 on Linux. No package installation, accounts, AI or simulation services are required.
 
-**Status:** Phase 38 SQL foundation and procedural composition design. The SQLite schema and original candidate catalog are loadable; structural tests pass. The production composer, semantic validator, pattern interpreter and sampler are not yet implemented. SQL-backed graph persistence is approved; SQLite is the initial runnable candidate (see [ADR 001](design/decisions/ADR-001-embedded-SQL-storage.md)). Earlier simulation prototypes are historical research artifacts, not the new engine.
+## First world
 
-## Current engineering checkpoint
+From the unpacked source folder run `python3 play.py`. With the standalone download use `python3 Worldbook.pyz`. Windows users can substitute `py -3` for `python3`.
 
-| File | Purpose |
-|---|---|
-| [Phase 38 architecture](design/Phase_38_SQL_and_Procedural_Architecture.md) | Current physical design, procedural contracts, authority, limitations, build order |
-| [SQL schema](schema/001_initial.sql) | Fresh database schema, graph roles, scoped records, immutable revisions and views |
-| [Starter catalog seed](schema/002_starter_catalog.sql) | Load 19 types, 15 predicates, 13 original patterns and one device into a sealed release |
-| [Catalog JSON](catalog/starter_catalog.json) | Original machine-readable candidate contracts; not yet executable generation rules |
-| [Seed builder](catalog/build_seed.py) | Reproduce the catalog JSON and SQL seed |
-| [Query examples](schema/query_examples.sql) | Pinned graph queries and separated assertions/claims |
-| [Storage tests](tests/test_schema.py) | Standard-library structural and contract tests |
+Type `graph` to inspect the paths a reroll follows. Type `market` to change the neighboring settlement and goods. Type `practice` at the prompt to change the local custom. Try `maker` to change who the ferry keepers credit with building the ruin. The builder's actual identity stays open. Type `trace` to inspect the selections, `save` to accept, or `quit` to close. Rerolling creates a preview. Save again to make a new revision.
 
-Run tests from the repository root:
+For the local browser interface run `python3 studio.py` or `python3 Worldbook.pyz --browser`. The app opens a loopback URL. If no browser opens, use the printed address. Stop it with Ctrl+C. The left form starts a new world. Save the current preview before leaving it. The latest 100 browser previews are kept in memory during the session.
+
+## Examples
 
 ```sh
-python -m unittest discover -s tests -v
+python3 play.py --mode quiet --seed orchard --title "River House" --people "The ferrymen"
+python3 play.py --mode mystery --seed glass --godless --save --once
+python3 play.py --list
+python3 play.py --open PROJECT_ID --reroll maker --save --export account.json --once
 ```
 
-Phase 38 is a continuation of the [Phase 36 research master](research/Holistic_Fantasy_Worldbuilding_Master_Research_Phase_36.md), [technical design v0.2](design/Fantasy_Narrative_Engine_Technical_Design_v0.2.md) and ADR 001. Historical files are preserved unchanged. The new schema targets fresh world databases only: **never apply it to the historical knowledge graph.**
+Replace PROJECT_ID with an ID from the list. Use a fresh export filename. Both interfaces use ~/worldbook.sqlite3 by default. Use --db to choose another fresh database. Keep historical research databases separate. JSON downloads include a snapshot and a generation trace. They are inspection copies. Reopen the project from its database to continue editing.
 
-The research import is organized under `research/`, `design/`, `reviews/`, `archive/`, and `experiments/`. See [the import manifest](IMPORT_MANIFEST.md) for verification of all 41 distinct original source artifacts, including the original SQLite knowledge graph and both causal laboratory result CSVs. New Phase 38 engineering files are not historical import artifacts.
+## What is implemented
+
+* Woven, quiet, mystery and mythic briefs use a small original set of details. The original details cycle through four variations. Each market has six possible neighbors. The brief fixes the slot patterns and a seed selects their details. The lower-level composer also supports weighted choices across eligible families and patterns.
+* The interpreter handles the 13 starter patterns using explicit bindings, grants and bounded effect templates. The terminal and browser expose a subset. See tests/test_prototype.py for examples including event timing, author policy, optional holds and local law exceptions.
+* The sampler uses SHA-256 over compact sorted JSON for [version, seed, slot, stage, counter] in UTF-8. Candidate keys sort lexically. The first accepted digest modulo the weight sum is mapped through cumulative integer weights. There are at most 32 attempts. Reroll offsets wrap around the selected detail list. Reproducibility assumes unchanged definitions, details and code. Project and revision IDs are independent of the seed.
+* Accepted snapshots and traces live in SQLite. Branches and manual edits are available through the Python repository. Initial acceptance creates the project and populated revision atomically. Later writes verify the base revision. Earlier revisions remain readable.
+* Supported semantic rules include inherited deity restrictions, protected records, reserved builders, attributed accounts, opposite assertions, state conflicts, qualitative topology laws and overrides, event phases, and precedence cycles.
+
+## Current boundaries
+
+This is a local prototype with trusted author access. The browser is intended for a single local user. The author projection uses templates and includes author knowledge. No public reader permissions, procedural history simulation, general law language, free-text reasoning, policy release workflow or complete editing UI are implemented. The starter briefs do not cover every catalog pattern. See the [Phase 38 research checkpoint](PHASE_38.md) for the original design, schema, research and import manifest.
+
+## Verification
+
+Run `python3 -m unittest discover -s tests -v` from this folder. Run `python3 package.py` to create Worldbook.pyz and Worldbook-source.zip in the parent folder.
+
+## Connected worlds
+
+Run `python3 Worldbook.pyz --mode woven` or select Woven in the browser to combine all seven premise slots, a neighboring settlement, trade, and a seed fair. Older saves keep their original graph. Generate a new world to use this version.
+
+* The new local authoring layer uses the existing locations, practices, routes, exchanges and derived_from links. No schema migration or catalog reseed is required.
+* A deterministic selection among 72 community responses uses the actual local premise. Six trading partners carry distinct goods. Each of 24 pairings between a good and a custom has its own local use. The combinations are authored possibilities. A story about a builder remains a claim.
+* In the graph view each level is the shortest number of dependency links from a source. Rerolling a source rechecks all downstream records. The engine reconstructs the candidate from its brief, verifies the affected graph and copies only the allowed changes. Identical results may remain unchanged. Modified dependencies and locked changes can block a reroll.
+* Each brief includes a home and a trading partner. New Woven worlds also include a milling community. Conditions are qualitative. The seed fair is a practice, not a calendar simulation. Preserve the ordering of the custom options in world.py when extending the corresponding lists in catalog/crafts.json.
+* Run `python3 samples.py` to export a static, interactive comparison of several generated snapshots to the parent folder.
+
+## Shared history
+
+Woven is now the default for new worlds in both interfaces. Use `history` to cycle through four seed fair histories, or `charter` to try the other reform for the current history. Both actions preview changes. Choose Save revision or type `save` to keep them. Existing projects retain the features of their original brief.
+
+The fair calendar orders an incident, the founding of a shared institution two years later, and a charter revision ten years after that. Year 40 is the present. The growers and traders each offer a claim linked to its speaker. The founding follows the documented incident. Neither claim supplies its cause. Reforming the charter changes practices among growers, millers and traders. This is a finite set of authored histories and consequences, not an autonomous historical simulation.
+
+## Regional atlas
+
+Run `python3 Worldbook.pyz --browser` and generate a new world. Map size selects 5, 8 or 11 points of interest. Choose a pin or a place in the list to inspect objectives, or select an actor to highlight their sites. Use the connected places and linked goals to navigate. Rival factions, uneasy truces and open war give the guide and traders competing intentions at the crossing. Other settings give them cooperative goals. Story themes add investigation objectives.
+
+Complete and Reopen update a preview. Save the revision to keep progress. A reroll reopens a completed objective if its target name, owner name or briefing changes. Relationships are advisory and do not automatically complete other objectives. Download map creates an offline interactive reader with the current status. Use the running studio to change progress. The JSON export includes snapshot records and atlas metadata in the generation trace. Older saves remain readable without a map.
+
+The atlas is a regional schematic. Terrain is illustrative, paths can be explored in either direction, and travel time and territorial control are not simulated.
+
+## Writing around the map
+
+Select a layout in World controls. Mountain divide uses one pass between two regions. Island chain uses sea lanes. Two realms & a narrow border funnels travel through a single crossing. Open country has alternative routes. The layouts draw on familiar fantasy cartography and use original place names, routes and terrain.
+
+Population sets the number of featured contacts per location to one, three or five. Each opening scene is a writing prompt connecting a local character with a neighbor. Your characters and Your story & lore are separate free-text fields for each location. Save world & writing commits all pages with the current world. Rerolls keep your prose at its original map slot even if you change a market or landmark name. Check any names in your own writing after rerolls. Generating a new preview starts a different world. Save before switching. Download map includes saved author material, so review it before sharing.
+
+The generated cast uses graph entities. Characters you type and the written premise remain author notes and are not parsed automatically. Existing saves without a map remain unchanged.
+
+## Terrain and discoveries
+
+Choose a land formation and sea level. Terrain is a 216 × 140 seeded height field with shaded relief, 250 m contour intervals, drainage and paths that account for slopes and water crossings. Paths express narrative connections, including possible ferries. The world layout describes the travel network. Match layout uses a related land formation. Randomize terrain recomputes relief and placement while retaining the world and its writing.
+
+Switch on Environments to compare a single landscape, broad regions or tightly packed contrasting environments. A selected home environment takes priority. The border premise describes why contrasting environments coexist.
+
+Diamonds mark small route stories connected to an objective. Stars are independent discoveries placed in open terrain. Each has its own writing page. Set Independent discoveries to None for an atlas without them.

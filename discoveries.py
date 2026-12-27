@@ -1,0 +1,115 @@
+"""Unaligned places in the gaps between settlements and routes."""
+from random import Random
+from math import hypot
+import terrain
+from composer import record,link
+from semantics import check,payload
+from html import escape
+
+DENSITY={"none":"None","sparse":"Sparse · 3","normal":"Scattered · 7","many":"Abundant · 12"}
+WILD=[
+ ("Witch’s Bog","A crooked hut walks on a raft of roots. The witch trades remedies for memories of ordinary afternoons. A visitor has left a whole summer in a green bottle.","low"),
+ ("The Cursed Fen","Every footprint in the black mud fills with clear water. Looking into one shows the last thing its owner saw. A line of prints ends at your feet.","low"),
+ ("The Molt","A monster’s shed skin hangs between two stone pillars. Inside the lair a smaller creature has patched the skin with scraps of sailcloth and made a home.","high"),
+ ("Singing Teeth","Something enormous sleeps under a mound of ivory spines. The gaps whistle with each breath. The smallest spine has a little iron door.","high"),
+ ("The Hollow Stag","A stag with a lantern between its ribs grazes here. Through the openings in its sides you can see a starlit meadow in another season.","any"),
+ ("The Salt Bride","A figure made of salt stands in a dry basin. Each time it rains, the figure is found a little closer to the water, its wedding clothes freshly pressed.","low"),
+ ("The Borrowed Moon","A pond reflects two moons. One of them follows the first visitor to draw water, shining from the bottom of the pail.","low"),
+ ("The Bone Nursery","A family of feathered drakes tends a nest of skulls. From time to time one of the skulls sneezes, and a parent hurries over with a worm.","high"),
+ ("Glass Orchard","The fruit of these clear trees contains tiny storms. One cracked pear has kept a patch of grass green through thirty dry years.","any"),
+ ("The Long Echo","A voice in this hollow repeats whatever it hears a year later. Today it is rehearsing a very bad marriage proposal.","high"),
+ ("The Sleeper’s Cairn","The stones grow warm when someone nearby falls asleep. Under one of them is a drawing of the dream you had last night.","high"),
+ ("The Upside Well","Water climbs out of a broken well and vanishes overhead. Little silver fish swim down against the current to spawn.","any")]
+ORDINARY=[
+ ("The Blue Kettle","An abandoned kettle whistles whenever the wind blows from the east. The handle is polished from people stopping to warm their hands.","any"),
+ ("Foxglove Hollow","A family of foxes has lined its den with playing cards. Only one suit is missing.","any"),
+ ("The Leopard’s Table","A spotted cat has dragged a deer into a rocky cleft. The bones of older meals are arranged in a fan by the wind.","high"),
+ ("The Sunken Bath","Warm water rises through a floor of painted tiles. A stone shelf still holds a comb and a small bottle of rose oil.","low"),
+ ("The Absent Choir","Rows of rough seats face a cliff. From the last row a whisper at the foot of the cliff sounds as clear as a song.","high"),
+ ("The Paper Nest","Wasps have built a nest from fragments of a diary. A few sentences can still be read along the folds.","any"),
+ ("The Reed Maze","A channel twists between tall reeds. The only way out is marked by little boats made of leaves.","low"),
+ ("The Old Kiln","The kiln has collapsed around a final load of unglazed bowls. Each bears the thumbprint of a different child.","any"),
+ ("The White Steps","A mineral spring deposits a fresh white rim on each pool. Tiny flowers grow in the cracks.","low"),
+ ("Seven Flutes","Wind has bored holes in a rock shelf. A patient visitor can play a tune by covering them in turn.","high"),
+ ("The Empty Saddle","A wild pony grazes beside a leather saddle half buried in the grass. It will let people approach only if they sing.","any"),
+ ("The Last Bench","A low bench has been carved directly into the ridge. Someone comes here often enough to keep it swept.","high")]
+
+
+def scatter(doc,brief,sites,stops,settings):
+    density=brief["direction"].get("discoveries","normal")
+    check(density in DENSITY,"unknown discovery density")
+    count={"none":0,"sparse":3,"normal":7,"many":12}[density]
+    rng=Random("curiosities:"+brief["seed"])
+    grounded=brief["themes"]["fantasy"]=="grounded"
+    choices=ORDINARY[:] if grounded else WILD[:3]+rng.sample(WILD[3:]+ORDINARY,9)
+    if grounded:
+        rng.shuffle(choices)
+    _,z=terrain.grid(settings["seed"],settings["form"],settings["sea"])
+    used=[(p["x"],p["y"]) for p in sites+stops]
+    roads=[xy for s in stops for xy in s["path"][::5]]
+    land=[i for i,h in enumerate(z) if h>0 and 6<i%terrain.W<terrain.W-7 and 6<i//terrain.W<terrain.H-7]
+    sample=rng.sample(land,min(650,len(land)))
+    def clearance(i,points):
+        a,b=terrain.xy(i)
+        return min(hypot(a-x,b-y) for x,y in points)
+    trail={i:clearance(i,roads) for i in sample}
+    gaps={i:clearance(i,used) for i in sample}
+    out=[]
+    for j,(name,story,kind) in enumerate(choices[:count]):
+        def score(i):
+            fit=0 if kind=="any" else min(35,z[i]/45)*(1 if kind=="high" else -1)
+            return min(130,gaps[i])+.55*min(110,trail[i])+fit
+        pool=[i for i in sample if gaps[i]>=44 and trail[i]>=18] or sample
+        cell=max(pool,key=score)
+        x,y=terrain.xy(cell)
+        sample.remove(cell)
+        for i in sample:
+            gaps[i]=min(gaps[i],clearance(i,[(x,y)]))
+        key=f"wild.{j}"
+        record(doc,key,"type.location",name,"home",dict(story=story),{"origin":"connections-v1"})
+        link(doc,key,"scope_anchor","realm")
+        out.append(dict(id=key,x=x,y=y,elevation=z[cell]))
+    return out
+
+
+def pages(doc,places):
+    for p in places:
+        key="notes."+p["id"]
+        p["page"]=key
+        record(doc,key,"type.thread","Author page","home",dict(prose="",cast=""),{"origin":"author"})
+        link(doc,key,"targets",p["id"])
+
+
+def panel(doc,meta,sites,groups,live):
+    rows={r["record_id"]:r for r in doc["record_snapshot"]}
+    markers=[]
+    panels=[]
+    for p in meta.get("stops",[])+meta.get("wild",[]):
+        key=p["id"]
+        item=rows[key]
+        body=payload(item)
+        road="path" in p
+        color="#b35a23" if road else "#643967"
+        shape='<path d="M0 -10L10 0 0 10 -10 0Z"/>' if road else '<path d="M0 -11L3 -3 11 0 3 3 0 11 -3 3 -11 0 -3 -3Z"/>'
+        category="way" if road else "wild"
+        name=escape(item["label"])
+        markers.append(f'<g class="extra {category}" role="button" tabindex="0" aria-label="{name}" data-extra="{key}" transform="translate({p["x"]} {p["y"]})"><title>{name}</title><circle r="14" fill="transparent"/><g fill="{color}" stroke="#fff6dc" stroke-width="1.6">{shape}</g></g>')
+        tag="Independent discovery" if not road else ("Sea crossing" if p["elevation"]<=0 else "Wayside stop")
+        address=f'{p["elevation"]:,} m' if p["elevation"]>0 else "At sea"
+        text=f'<div hidden class="info minor" data-detail="{key}"><small>{tag} · {address}</small><h2>{name}</h2>'
+        if road:
+            a,b=sites[p["source"]],sites[p["target"]]
+            goal=b["goals"][0]
+            text+=f'<small>{escape(a["name"])} → {escape(b["name"])}</small>'
+        text+='<p>'+escape(body["story"])+'</p>'
+        if road:
+            text+=f'<p>{escape(body["task"])}</p><div class="scene"><small>{escape(groups[goal["owner"]])} · {escape(goal["title"])}</small><p>{escape(goal["context"] or goal["reason"])}</p></div>'
+            for site in (a,b):
+                text+=f'<button type="button" class="small" data-go="{site["id"]}">{escape(site["name"])} ↗</button> '
+        note=payload(rows[p["page"]])["prose"]
+        if live:
+            text+=f'<label>Your story &amp; lore<textarea rows="4" maxlength="30000" name="{p["page"]}.prose">{escape(note)}</textarea></label><button name="action" value="save" class="small page-save" formaction="/#atlas">Save world &amp; writing</button>'
+        elif note:
+            text+=f'<p style="white-space:pre-wrap">{escape(note)}</p>'
+        panels.append(text+"</div>")
+    return "".join(markers),"".join(panels)

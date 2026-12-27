@@ -1,0 +1,267 @@
+"""Regional atlas. Map pins reference stable graph identities, never cloned labels."""
+from collections import defaultdict
+from random import Random
+import terrain as topo
+import waypoints, discoveries
+import geography
+import environments as env
+import gazetteer
+from composer import record,link
+from semantics import roles, payload, check
+
+SCALES = {"local":"Local · 5 places","region":"Regional · 8 places","frontier":"Frontier · 11 places"}
+# Sites are spaced in a staggered layout. Positions vary with the seed.
+CELLS = [(390,280),(657,279),(161,305),(303,128),(554,448),
+         (533,115),(290,447),(736,131),(91,146),(760,432),(93,455)]
+ROADS = [(0,1),(0,2),(0,3),(0,4),(1,4),(2,3),(1,5),(3,5),(2,6),(4,6),
+         (5,7),(7,1),(8,3),(8,2),(9,4),(9,1),(10,2),(10,6)]
+LAND = {"desert":"Sunwell","peaks":"High Cairn","forest":"Rootgate","isles":"Kelp Sound",
+        "tundra":"Frostbank","city":"Copper Ward"}
+NAMES = [
+    ["Reedhaven","Low Lantern","Mothwick","Hearthwater","Saltbridge"],
+    [],["Seven Staves","Crowsbank","Limehouse"],["Raven Tor","Ivory Steps","Greywall"],
+    ["Copper Gate","The Long Ford","Split Rock"],["Beacon Hill","Starwatch","Brass Tower"],
+    ["Thistle Marsh","The Old Quarry","Heron Pool"],["Eastward Post","Tallow Fort","Wren Keep"],
+    ["Westward Camp","Old Boundary","Lost Signal"],["White Harbor","Last Anchorage","Needle Bay"],
+    ["Fern Hollow","Green Vault","Root Cellar"]]
+
+
+def generate(doc,brief,rows,fact,anchor):
+    rows.update({r["record_id"]:r for r in doc["record_snapshot"]})
+    rng = Random("atlas-v1:"+brief["seed"])
+    data = brief.get("direction",{})
+    scale = data.get("scale","region")
+    check(scale in SCALES,"unknown map scale")
+    count = {"local":5,"region":8,"frontier":11}[scale]
+    origin = {"origin":"connections-v1"}
+    def entity(key,kind,name):
+        rows[key]=record(doc,key,"type."+kind,name,"home",origin=origin)
+        return key
+
+    scout = entity("atlas.guide","being",rng.choice(["Ira Reed","Senn Vale","Orla Finch","Kes of the Narrows"]))
+    pins = []
+    terrain = data.get("landscape","open")
+    layout=data.get("layout","auto")
+    check(layout in geography.LAYOUTS,"unknown layout")
+    if layout=="auto":
+        layout={"isles":"islands","peaks":"pass","desert":"plain","city":"plain"}.get(terrain,"pass")
+    cells={"pass":geography.PASS,"neck":geography.NECK}.get(layout,CELLS)
+    edges={"pass":geography.PASS_EDGES,"neck":geography.NECK_EDGES,"islands":geography.ISLE_EDGES}.get(layout,ROADS)
+    use_mill = "mill" in rows
+    use_ruin = "gen.ruin.ruin" in rows
+    kinds = ["Home","Market","Mill" if use_mill else "Storehouse","Ruin" if use_ruin else "Lookout",
+             "Crossing","Observatory","Resource","Outpost","Camp","Anchorage","Sanctuary"]
+    fixed = {1:"landing"}
+    if use_mill:
+        fixed[2]="mill"
+    if use_ruin:
+        fixed[3]="gen.ruin.ruin"
+    flip_x,flip_y = rng.choice([True,False]),rng.choice([True,False])
+    for i,(x,y) in enumerate(cells[:count]):
+        x = 860-x if flip_x else x
+        y = 554-y if flip_y else y
+        key = fixed.get(i)
+        if not key:
+            name = rng.choice(NAMES[i])
+            if i==4 and layout!="plain":
+                name=geography.CROSSINGS[layout][0]
+            if i==0:
+                name = LAND.get(terrain,name)
+            if i==6 and "local.fall" in rows:
+                name={"stars":"Crown Crater","sea":"The Sunken Steps","ash":"Ash Fields"}[payload(rows["local.fall"])["cause"]]
+            key=entity("atlas.site."+str(i),"location",name)
+            anchor(key)
+        pins.append(dict(id=key,x=x+rng.randint(-21,21),y=y+rng.randint(-17,17),kind=kinds[i]))
+    regions=env.plan(brief,pins,fact) if brief.get("environments") else None
+    relief=None
+    if brief.get("topography"):
+        relief=topo.settings(brief,layout)
+        topo.apply(pins,relief)
+        record(doc,"atlas.terrain","type.concept","Topographic survey","home",relief,origin)
+        link(doc,"atlas.terrain","targets","realm")
+    gazetteer.populate(doc,brief,pins,anchor)
+    ids=[p["id"] for p in pins]
+    fact("atlas.home","located_in",subject="folk",place=ids[0])
+    anchor(scout,ids[4])
+    if use_mill:
+        anchor("fair.council",ids[1])
+    # Explicit routes are separate from the original realm-wide access condition.
+    roads=[]
+    for a,b in edges:
+        if layout=="plain" and (a,b) in ((1,4),(2,3),(3,5),(4,6),(8,2),(9,1),(10,2)) and rng.random()<.35:
+            continue
+        if max(a,b)>=count:
+            continue
+        key=f"atlas.road.{a}.{b}"
+        fact(key,"route",origin=ids[a],destination=ids[b],condition=env.passage(pins[a],pins[b],layout) if regions else geography.TRAVEL[layout])
+        roads.append("local."+key)
+
+    def goal(owner,site,title,reason,basis=None):
+        key="atlas.goal."+str(len(goals))
+        record(doc,key,"type.thread",title,"home",{"reason":reason,"status":"open"},origin)
+        link(doc,key,"participant",owner)
+        link(doc,key,"targets",ids[site])
+        if basis:
+            link(doc,key,"support",basis)
+        goals.append(key)
+        return key
+    goals=[]
+    home_goal=goal("folk",0,"Secure the next delivery","Find two carriers for the supplies used in this local custom.","local.use")
+    delivery=goal("neighbor",1,"Reopen the market road","Confirm the route condition before dispatching the next shipment.","local.exchange")
+    if use_mill:
+        goal("millers",2,"Prepare the mill","Arrange tools and workers to carry out the current charter.","local.duty")
+        goal("fair.council",1,"Collect testimony","Interview witnesses to the event that brought the council together. Keep the accounts separate.","local.incident")
+    else:
+        goal("folk",2,"Stock the storehouse","Put aside enough trade goods to cover a missed delivery.","local.exchange")
+    if use_ruin:
+        goal(scout,3,"Survey the ruins","Compare the masonry with the ferry keepers’ account. The builder is still unknown.","gen.maker.0")
+    else:
+        goal(scout,3,"Watch the horizon","Record the first sign of the weather the harvest depends on.","gen.weather.1")
+    survey=goal(scout,4,*geography.CROSSINGS[layout][1:],"local.route")
+    tension=data.get("tension","open")
+    if tension in ("rivals","war","uneasy"):
+        passage=goal("neighbor",4,"Restrict passage","Keep the survey private and allow only registered caravans across.","local.setting.tension")
+    else:
+        passage=goal("neighbor",4,"Supply the survey party","Bring materials for shared waymarks along the detour.","local.exchange")
+    link(doc,delivery,"affects",home_goal)
+    link(doc,passage,"affects",survey)
+    if count>=8:
+        beacon=goal("folk",5,"Keep the beacon lit","Organize a watch to signal when the passage opens.","local.route")
+        if "local.fall" in rows:
+            goal(scout,6,"Recover the old charts","Locate a surviving survey marker from before the disaster.","local.legacy")
+        else:
+            goal("folk",6,"Protect the commons","Agree on a gathering limit before the next market.","local.response.practice")
+        relay=goal("neighbor",7,"Establish a relay","Recruit a courier to meet crews arriving from the outpost.","local.journey")
+        link(doc,beacon,"affects",delivery)
+        link(doc,relay,"affects",delivery)
+    if count==11:
+        goal(scout,8,"Find the missing patrol","Follow the boundary stones and return with the patrol log.")
+        goal("neighbor",9,"Open a new supply line","Negotiate storage space for the next consignment.","local.exchange")
+        goal("folk",10,"Shelter travelers","Equip the refuge with provisions and leave a register for visitors.")
+    if regions:
+        for i in (0,4,6,9):
+            if i>=count:
+                continue
+            b=env.BIOMES[pins[i]["biome"]]
+            goal([scout,"neighbor","folk"][i%3],i,b[4],f"Organize a work party. Local guides advise travelers to {b[3]}.",pins[i]["environment"])
+    for i,thread in enumerate(data.get("threads",[])):
+        hook=rows["thread."+thread]
+        goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
+             payload(hook)["hook"],"thread."+thread)
+    stops,wild=[],[]
+    if relief:
+        stops=waypoints.generate(doc,brief,pins,roads,relief)
+        wild=discoveries.scatter(doc,brief,pins,stops,relief)
+        discoveries.pages(doc,stops+wild)
+    return dict(version=4,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+                opposed=[passage] if tension in ("rivals","war","uneasy") else [])
+
+
+def resolve(doc,atlas):
+    """Join live roles and links so a reroll never leaves copied names behind."""
+    rows={r["record_id"]:r for r in doc["record_snapshot"]}
+    args=roles(doc)
+    sites={s["id"]:dict(s,name=rows[s["id"]]["label"],goals=[],exits=[]) for s in atlas["sites"]}
+    links=defaultdict(list)
+    for edge in doc["record_link"]:
+        links[edge["from_record_id"],edge["link_kind"]].append(edge["to_record_id"])
+    for key in atlas["roads"]:
+        a,b=args[key]["origin"],args[key]["destination"]
+        sites[a]["exits"].append(b)
+        sites[b]["exits"].append(a)
+    groups={}
+    for key in atlas["goals"]:
+        owner,=links[key,"participant"]
+        site,=links[key,"targets"]
+        groups[owner]=rows[owner]["label"]
+        goal=rows[key]
+        basis=links[key,"support"]
+        reason=payload(goal)["reason"]
+        context=""
+        if basis:
+            ref=basis[0]
+            v=args[ref]
+            if ref=="local.exchange":
+                context=f'Trade in {rows[v["resource"]]["label"]} with {rows[v["partner"]]["label"].lower()} {v["condition"]}.'
+            elif ref=="local.incident":
+                context=payload(rows[ref])["summary"]
+            elif ref=="gen.maker.0":
+                context=f'{payload(rows[ref])["attribution"]} credit {rows[v["builder"]]["label"]}.'
+            elif ref=="local.route":
+                context="The passage opens "+v["condition"]+"."
+            elif "practice" in v:
+                context=rows[v["community"]]["label"]+" "+v["practice"]+"."
+            elif "condition" in v:
+                context="The crop needs "+v["condition"]+"."
+            elif v.get("property")=="environment":
+                biome=env.BIOMES[v["value"]]
+                context=f'{biome[0]} · People here {biome[2]}.'
+            elif "value" in v:
+                context=v["value"]
+        sites[site]["goals"].append(dict(id=key,owner=owner,title=goal["label"],reason=reason,
+                                        context=context,status=payload(goal)["status"]))
+    goals={g["id"]:g for s in sites.values() for g in s["goals"]}
+    for key,g in goals.items():
+        g["related"]=[]
+    for key,g in goals.items():
+        for other in links[key,"affects"]:
+            opposed=key in atlas.get("opposed",[])
+            for a,b,title in ((key,other,"Supports"),(other,key,"Supported by")):
+                dest,=links[b,"targets"]
+                goals[a]["related"].append(dict(site=dest,title=goals[b]["title"],
+                    relation="Competes with" if opposed else title,owner=groups[goals[b]["owner"]],
+                    done=goals[b]["status"]=="done"))
+    descriptions = {
+        "Home": f'The home of {rows["folk"]["label"]}.',
+        "Market": f'{rows["neighbor"]["label"]} bring {rows["goods"]["label"]} to this market.',
+        "Mill": "This mill takes a share of the silver barley harvest in exchange for flour.",
+        "Storehouse": "A loft above the trade road holds the settlement’s emergency supplies.",
+        "Ruin": "The builders remain unknown. The ferry keepers preserve one account.",
+        "Lookout": "A high platform overlooking the silver barley fields.",
+        "Crossing": "The regular passage opens "+args["local.route"]["condition"]+".",
+        "Observatory": "A watchtower with a clear view of the approach to the market.",
+        "Resource": args["local.legacy"].get("value","A gathering ground used by households from several settlements."),
+        "Outpost": "A relay station for the market caravans.",
+        "Camp": "The last patrol camp before the boundary stones.",
+        "Anchorage": "A sheltered landing with empty warehouses.",
+        "Sanctuary": "A waystation for travelers beyond the settled roads."
+    }
+    for site in sites.values():
+        site["description"]=descriptions[site["kind"]]
+    gazetteer.describe(rows,sites,atlas.get("layout","plain"))
+    env.describe(sites,rows)
+    return sites,groups
+
+
+def set_status(doc,trace,key,done):
+    from repository import encode
+    atlas=trace["graph"]["atlas"]
+    check(key in atlas["goals"],"unknown objective")
+    row=next(r for r in doc["record_snapshot"] if r["record_id"]==key)
+    body=payload(row)
+    body["status"]="done" if done else "open"
+    row["body_json"]=encode(body)
+    complete=set(atlas.get("complete",[]))
+    if done:
+        complete.add(key)
+    else:
+        complete.discard(key)
+    if complete:
+        atlas["complete"]=sorted(complete)
+    else:
+        atlas.pop("complete",None)
+
+
+def reconcile(before,old,edited,new):
+    """Carry progress only when owner, place and briefing are unchanged."""
+    oldmap=(old.get("graph") or {}).get("atlas")
+    if not oldmap or not oldmap.get("complete"):
+        return
+    def briefings(doc,meta):
+        sites,owners=resolve(doc,meta)
+        return {g["id"]:(s["name"],owners[g["owner"]],g["title"],g["reason"],g["context"])
+                for s in sites.values() for g in s["goals"]}
+    a=briefings(before,oldmap)
+    b=briefings(edited,new["graph"]["atlas"])
+    for key in oldmap["complete"]:
+        set_status(edited,new,key,a[key]==b[key])

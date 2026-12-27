@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 /new-world.sqlite
 /new-world.sqlite-*
+/worldbook.sqlite3*
+/Worldbook*.html
+/Worldbook*.pyz
+/Worldbook-source.zip

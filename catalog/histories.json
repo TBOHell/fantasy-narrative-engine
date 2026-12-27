@@ -1,0 +1,90 @@
+[
+  {
+    "name": "The Drowned Store",
+    "event": "Water ruined the silver barley in the common store.",
+    "growers": "the millrace backed up through the floor",
+    "traders": "the water came through a split in the roof",
+    "institution": "Three-Key Vault",
+    "purpose": "keep three copies of each seed lot in separate buildings",
+    "reforms": [
+      [
+        "Each community holds one key, and all three must attend a withdrawal.",
+        "send a key bearer to the fair a day early",
+        "elect a key bearer before sowing begins",
+        "hold the last cart until all three keys have arrived"
+      ],
+      [
+        "Two stewards may release seed if they leave a sealed sample for the third.",
+        "keep a shelf of small sample jars beside the mill door",
+        "send a second handful with each request for seed",
+        "take sealed samples back to households that missed the fair"
+      ]
+    ]
+  },
+  {
+    "name": "The Winter of Empty Husks",
+    "event": "Weevils hollowed out every sack in the west loft.",
+    "growers": "the insects arrived in a consignment of used sacks",
+    "traders": "the insects were already in the rafters before the sacks arrived",
+    "institution": "Winter Seed Circle",
+    "purpose": "hold a reserve for households whose seed does not survive the winter",
+    "reforms": [
+      [
+        "A handful from each deposit must sprout before the lot enters storage.",
+        "line the mill windows with numbered dishes of damp wool",
+        "start the journey a week early to allow time for sprouting",
+        "keep untested grain apart from the lots cleared for sale"
+      ],
+      [
+        "The reserve travels between three granaries every winter.",
+        "mark the next granary on every flour bag",
+        "mark the winter store on the first page of each seed ledger",
+        "change their delivery rounds each winter to follow the reserve"
+      ]
+    ]
+  },
+  {
+    "name": "The Two Bushels",
+    "event": "A load sold as twelve bushels measured eleven at the mill.",
+    "growers": "the mill used a larger measure than the fair",
+    "traders": "a sack went missing between the fair and the mill",
+    "institution": "House of Measures",
+    "purpose": "maintain a common barley measure and record each consignment",
+    "reforms": [
+      [
+        "Anyone may compare a basket with the public measure at sunrise.",
+        "hang a brass bushel outside the mill before first light",
+        "bring their oldest baskets to the mill for the sunrise check",
+        "lend a standard basket to visitors who arrive after sunrise"
+      ],
+      [
+        "A witness from each community signs the tally at both ends of the journey.",
+        "keep a spare bed for visiting tally keepers",
+        "draw lots for the journey to the mill",
+        "reserve three seats on every grain cart for the witnesses"
+      ]
+    ]
+  },
+  {
+    "name": "The Early Ear",
+    "event": "A row of silver barley ripened a month ahead of its neighbors.",
+    "growers": "the early grain came from seed saved by a single household",
+    "traders": "the early grain came from a mixed lot brought to the fair",
+    "institution": "Common Garden",
+    "purpose": "grow small trials of promising seed beside the mill",
+    "reforms": [
+      [
+        "Trial plots carry numbers until the crop has been judged.",
+        "keep the growers’ names in a locked box until harvest",
+        "submit their seed in plain unmarked packets",
+        "cover the makers’ marks on donated pots before judging"
+      ],
+      [
+        "Every household may name one plot and take home a spoonful of its seed.",
+        "carve a row of tiny measuring spoons each spring",
+        "teach children to name and tend a plot of their own",
+        "send visitors home with a folded paper seed pouch"
+      ]
+    ]
+  }
+]
