@@ -148,14 +148,18 @@ def fields(brief,options,names):
     return html+'</details><label>Your own premise<textarea name=notes rows=3 maxlength=600 placeholder="Saved verbatim with this world">'+escape(d.get("notes",""))+'</textarea></label>'
 
 
+def custom(brief,key):
+    """What was chosen for a setting. The kind of story fills in what was left open."""
+    chosen=brief.get("themes",{}).get("era") if key=="era" else brief.get("direction",{}).get(key,"open")
+    if chosen=="open" and not (key=="belief" and brief["godless"]):
+        chosen=genres.chosen(brief)["society"].get(key)
+    return chosen
+
+
 def generate(doc,brief,fact,record):
     data=brief.get("direction",{})
-    opts=brief.get("themes",{})
-    society=genres.chosen(brief)["society"]
     for key,(_,choices) in AXES.items():
-        chosen = opts.get("era") if key=="era" else data.get(key,"open")
-        if chosen=="open" and not (key=="belief" and brief["godless"]):
-            chosen = society.get(key)
+        chosen=custom(brief,key)
         if chosen in choices:
             label,practice=choices[chosen]
             fact("setting."+key,"practices",["local.place.folk"],community="folk",practice=practice)
@@ -176,8 +180,7 @@ def display(doc,brief):
     for key,(_,choices) in AXES.items():
         rid="local.setting."+key
         if rid in rows:
-            chosen=brief["themes"]["era"] if key=="era" else d[key]
-            result.append((choices[chosen][0],rows["folk"]["label"]+" "+values[rid]["practice"]+"."))
+            result.append((choices[custom(brief,key)][0],rows["folk"]["label"]+" "+values[rid]["practice"]+"."))
     for k in d.get("threads",[]):
         r=rows["thread."+k]
         result.append((r["label"]+" · Story hook",payload(r)["hook"]))

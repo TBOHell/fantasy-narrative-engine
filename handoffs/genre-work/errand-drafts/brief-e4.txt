@@ -1,0 +1,22 @@
+Read example.txt in this folder. It holds an errand from a text adventure: the reason the traveler is on the road, which is the plot of their own journey. Write 2 NEW complete errands, one for each kind of story below. A reader should know which kind of story this is from the opening alone, and each later piece should keep to it.
+
+folk: The old ways. A closed village does something every year and does not say why; this year it needs a stranger for it, and you have been asked. Uneasy, exact, humanly explained in the end, but with a real cost.
+voyage: Wonders of the road. You are on the way to see, draw, measure or bring back proof of something nobody believes in. The sights are real sights of the earth that sound like lies.
+
+How the pieces are used:
+- ERRAND: label (starts with "You are" or "You have"), sub, title, opening (60 to 90 words: what happened, what you carry or want, why it matters, at least one exact odd detail), aim (one or two sentences naming the places). Three stages, at "mid", then "far", then "small". Each stage has two choices: (label, what comes of it, mark). A later stage's text may be a dict with one text for each mark of the stage before it. ends has one text for each mark of the third stage. undone: one or two sentences if it is never finished.
+- TRACES: three lists of four, one list for each stage that is still ahead; small moments in the evening, one to three sentences each, that bring the errand to mind.
+- ASKED: a question to ask anybody in a town, and five different answers from people who do not have the answer but tell something of themselves.
+- PRESS: six scenes, two for each stage, in the order of the journey: before mid, before mid, before far, before far, before small, before small. Somebody or something puts pressure on the traveler BECAUSE of the errand. Each has title, scene, two choices (label, result, mark), ignored (what comes of walking past it), later (one sentence for each mark, seen days afterward). A PRESS scene must never settle or contradict a stage.
+Slots you may use: {home} {mid} {far} {small} are places ({small} is a small place near {far}); {who} is a person at {mid}, {other} a person at {far}. {who} and {other} may be anyone, so always they/them, never a trade, age or relation that is said as a fact about them. In PRESS use {who} and {other} only as somebody spoken of. In ASKED {who} is whoever is being asked. Places may be of any sort (a pass, a village, an island), so do not describe their buildings, rivers or weather. Never use other names for people or places.
+
+Rules:
+- The player is never gendered, never a sir or madam, never of a stated age or body, and nobody courts anybody. No romance anywhere. Love between friends and family is good.
+- Clear first: who is there, what is wrong, why it matters. A choice is an exact action starting with a verb, 4 to 9 words, under 75 characters, no final period. The result says what happens because of it, in concrete things, not a moral. The two choices must lead to truly different outcomes.
+- Must work in a world with no magic at all. No monsters. Nobody is purely evil. No gore.
+- Plain words, exact ordinary details, dry gentle humor where it fits. No dashes as punctuation, curly quotes ’ “ ”, no straight quotes inside texts, no names of weekdays or months, American spelling.
+- Do not reuse a situation from example.txt.
+
+Answer ONLY with Python, no commentary and no code fence: for each errand one assignment, in the shape of the example and using its exact field names:
+KEY = dict(ERRAND=dict(...), TRACES=[[...],[...],[...]], ASKED=("...", ["...",...]), PRESS=[dict(...),...])
+with KEY being the word before the colon above. Check that every bracket closes.

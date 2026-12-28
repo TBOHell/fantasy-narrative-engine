@@ -446,3 +446,7 @@ TRACES={
    "You hear a question from the other end of the table and wait for the answer. When the talk moves on, you find you’re still sitting with both hands flat on the wood."],
  ],
 }
+
+# Which errands suit which kind of story, the best first. See genres.py and genre_errands.py.
+SUITS={"gothic":("house",),"mystery":("blame","sister"),
+    **{k:(k,) for k in ("epic","sword","cozy","tale","folk","court","grit","hope","comic","voyage")}}

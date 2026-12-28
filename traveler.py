@@ -253,11 +253,20 @@ class Game:
     def do_past(self,key):
         self.s["past"]=key or self.pick("pasts",list(words.PASTS))
         return self.show("Before you set out",[words.PASTS[self.s["past"]][2],"Why are you on the road now?"],
-            [[v["label"],v["sub"],["errand",k]] for k,v in words.ERRANDS.items()]+[["Surprise me","You will know when you get there.",["errand",""]]])
+            [[words.ERRANDS[k]["label"],words.ERRANDS[k]["sub"],["errand",k]] for k in self.why_go()]+[["Surprise me","You will know when you get there.",["errand",""]]])
+
+    def why_go(self,fitting=False):
+        """The errands to choose from: first those that suit the kind of story, then a few others."""
+        own=[k for k in words.SUITS.get(self.s.get("genre"),()) if k in words.ERRANDS]
+        if own and fitting:
+            return own
+        rest=[k for k in words.ERRANDS if k not in own]
+        Random("errands:"+self.s["seed"]).shuffle(rest)
+        return own+rest[:6-len(own)]
 
     def do_errand(self,key):
         s=self.s
-        key=key or self.pick("errands",list(words.ERRANDS))
+        key=key or self.pick("errands",self.why_go(True))
         self.doc,self.trace=generate(s["seed"],s["kind"],s["voice"],s.get("genre","open"))
         self.read_world()
         rng=self.rng("start")
@@ -625,6 +634,10 @@ class Game:
                 scenes.append([m["title"],first(m["scene"])[0],["meeting",k]])
         new=sorted((k in s["skipped"],n,k,title,step) for n,(k,title,step) in enumerate(j.book.at(place)) if k not in j.deeds)
         happen=[[title,first(step)[0],["event",k]] for _,_,k,title,step in new]
+        # What is at home in the chosen kind of story is met first.
+        fits=lambda x:s.get("genre","open") not in genres.HOME.get(x[0],())
+        scenes.sort(key=fits)
+        happen.sort(key=lambda x:(x[2][1] in s["skipped"],fits(x)))
         # What goes on between people and what happens to the place take turns.
         mixed=[x for pair in zip_longest(scenes,happen) for x in pair if x]
         return found+mixed[:2]+closed+mixed[2:]
@@ -704,9 +717,9 @@ class Game:
 
     def do_more(self,n):
         things=self.things(self.s["at"])
-        choices=things[n:n+7]
-        if len(things)>n+7:
-            choices.append(["And what else?","",["more",n+7]])
+        choices=things[n:n+4]
+        if len(things)>n+4:
+            choices.append(["And what else?","",["more",n+4]])
         return self.show(self.j.name(self.s["at"]),["You ask what else is going on, and people tell you."],choices+self.back("That is enough for now"))
 
     def around(self,town):
@@ -715,7 +728,11 @@ class Game:
         return sorted(found,key=lambda p:self.finished(p["id"]))
 
     def finished(self,key):
-        return key in self.j.deeds or key in self.s["tasks"]
+        if key in self.j.deeds or key in self.s["tasks"]:
+            return True
+        # A corner of a larger story is over when that story is: its cooks do not wait for a wedding that was called off.
+        place=self.j.places.get(key,{})
+        return bool(place.get("nook")) and (self.finished(place["parent"]) or place["parent"]==self.tale["lair"] and self.s["main"]>LAIR)
 
     def do_around(self):
         s=self.s

@@ -1,0 +1,350 @@
+COMPLETE EXAMPLE (sister)
+{'ERRAND': {'label': 'You are looking for your sister',
+            'sub': 'She writes twice a year. She has missed two.',
+            'title': 'Two Letters Missing',
+            'opening': 'Your sister writes twice a year, to say that she is well and that you are not to come. She has now missed two letters. The last one was sent from {mid}. '
+                       'You have come.',
+            'aim': 'Your sister’s last letter was sent from {mid}. Begin there.',
+            'stages': [{'at': 'mid',
+                        'text': '{who} remembers her. “She worked for me until autumn. She was the only one who ever told me when I was wrong. She said that somebody might come, '
+                                'and that I was to say she was well.” {who} looks at you. “She was well. She wasn’t alone, either.”',
+                        'choices': [('Ask who was with her',
+                                     '“A child,” says {who}. “Not hers. She was quite clear about that, and she held its hand the whole time she was saying it. They went to '
+                                     '{far}.”',
+                                     'child'),
+                                    ('Ask why she left',
+                                     '“Two men asked about her,” says {who}. “Politely. She had her coat on before they had finished their soup. They went one way and she went to '
+                                     '{far}.”',
+                                     'men')]},
+                       {'at': 'far',
+                        'text': {'child': 'At {far} you ask after a woman with a child, and {other} says that there is nobody like that here. They say it before you have finished '
+                                          'asking. There is a very small pair of boots drying on their step.',
+                                 'men': 'At {far} you ask after your sister, and {other} says that they have never heard of her. “You are the third to ask,” they add. “The other '
+                                        'two were polite as well.”'},
+                        'choices': [('Say something only her family would know',
+                                     'You say that she cannot whistle, and has never admitted it. {other} looks at you for a while, and then goes in and comes back with a key. '
+                                     '“{small},” they say. “Knock twice, and then for goodness’ sake stop knocking.”',
+                                     'proved'),
+                                    ('Leave a message and wait',
+                                     'You leave a message: the name of a dog that you had when you were small. The next morning there is an answer under your door. It is the name '
+                                     'of the other dog, and below it: {small}.',
+                                     'waited')]},
+                       {'at': 'small',
+                        'text': 'Your sister opens the door at {small} with a bread knife, and then puts it behind her back as if you might not have seen. The child belongs to a '
+                                'house where bad things happened, and nobody there has the right to have it back, except by law. “I wrote to you twice,” she says. “I burned them. '
+                                'You would have come.”',
+                        'choices': [('Offer to help them get farther away',
+                                     'It takes four nights. You carry the child, who weighs nothing and has opinions about everything. On the last morning your sister whistles '
+                                     'for the ferry, or tries to. Neither of you says a word about it.',
+                                     'away'),
+                                    ('Offer to stand up in court with her',
+                                     'It takes a season, a borrowed coat and eleven witnesses. {other} is one of them, and is magnificent. When it is over, the child asks whether '
+                                     'you are an uncle or an aunt or what. “Or what,” says your sister, and cries for the first time.',
+                                     'court')]}],
+            'ends': {'away': 'The letters come four times a year now. They are written in two hands, and one of them cannot spell. They always say that you are to come.',
+                     'court': 'There is a house near {far} with three names on the door, one of them written very low down. A bed is kept made up in the back room. It is yours, '
+                              'and nobody will discuss it.'},
+            'undone': 'You have not found your sister. You tell yourself that she is well, in her voice.'},
+ 'TRACES': [['Somebody asks how often you hear from home. You nearly say twice a year.',
+             'Someone folds a scrap twice before putting it away. You remember how small your sister could fold a letter that said she was well and you were to stay put.',
+             'You save the better half of a piece of bread without thinking. Your sister used to notice when you did that and take the other half.',
+             'You count your coins for the road to {mid}. You’d have been glad to spend them on a reply to either of the letters that ought to have come.'],
+            ['A person at the table asks whether you have family at {far}. You take a moment over the little word “at”.',
+             'Someone remembers a traveler’s coat but can’t bring the face to mind. You think about what you could say at {far} that would bring your sister to mind at once.',
+             'You turn your cup by its rim, remembering how your sister used to lengthen a visit by saying she ought to go. You ask how early you can take the road to {far}.',
+             'A traveler tries out the words they’ll use to ask after someone. You know exactly how to say “my sister”, but you keep going over the words that come after.'],
+            ['You fold your coat over the back of a chair and remember your sister wearing it once with the cuffs turned back. It’s the first thing you’ve thought of saying at '
+             '{small} that sounds like you.',
+             'Somebody sets a cup down beside yours and waits for you to make room. You wonder how long to wait after you make yourself known at {small}.',
+             'At the table a laugh makes you turn before you know why. You try to remember whether your sister still sounded that way the last time you heard her.',
+             'Someone calls good night from the other side of a door. You wonder whether your sister will know your voice before she sees you.']],
+ 'ASKED': ('Ask whether they have seen your sister',
+           ['{who} asks what she looks like. You begin with her coat, and notice that you are describing one she had as a girl. They have not seen her.',
+            '“Is she running away or going somewhere?” asks {who}. You had not thought of it as two different things. They promise to listen when travelers talk.',
+            '{who} has not seen her. “If I had,” they add, “and she had asked me not to say so, I would tell you just the same thing in just this voice. I thought that you should '
+            'know.”',
+            '“Does she look like you?” asks {who}, and studies your face carefully, so as to know the other one if it ever comes by.',
+            '{who} has a brother who does not write. He lives four streets away. They say that they might go over this evening, now that you mention it.']),
+ 'PRESS': [{'title': 'The Held Post',
+            'scene': 'The woman who sorts the post at {home} finds you on the road. She has been holding a space for your sister’s letters because they come so regularly. The box '
+                     'is needed for somebody who pays. She wants an address to send anything that comes while you are gone, or enough money to keep the space. She brings the two '
+                     'little slips she puts out when she expects a letter. Both are blank.',
+            'choices': [('Pay to keep the space',
+                         'The woman puts the slips back in her purse and counts out what you owe for the next stretch. You have enough, if you walk to {mid}. She asks how long to '
+                         'hold a letter once it comes. You tell her as long as she can.',
+                         'held'),
+                        ('Give her your direction to {mid}',
+                         'She writes down {mid} and asks for the door. You have no door to give her. She puts the name of the settlement in larger letters and says she will ask '
+                         'whoever carries it to look for you. You hear how little that is as you thank her.',
+                         'forwarded')],
+            'ignored': 'A traveler from {home} tells you the box has gone to a man with a great many bills. You have to pay for a note back just to ask where the sorter puts a '
+                       'letter now.',
+            'later': {'held': 'The easiest seat on a cart goes past you at the price of a little square of empty wood.',
+                      'forwarded': 'An innkeeper near {mid} asks whether you are the person who expects letters without knowing where you sleep.'}},
+           {'title': 'In Her Own Hand',
+            'scene': 'A woman who takes bundles into {mid} hears you ask for your sister. She can put a sheet in every bundle if you lend her the last letter as a sample of the '
+                     'hand. People remember hooks and loops, she says. You unfold it far enough to see the line about staying where you are. She has her sacks open and is waiting '
+                     'for something to put in them.',
+            'choices': [('Copy a line for her yourself',
+                         'The woman watches you make the letters and tells you where your hand differs from your sister’s. You take another sheet and do it again. By the time she '
+                         'has something she will use, her sacks are tied and you lose your place on the cart.',
+                         'copied'),
+                        ('Pay her to ask without paper',
+                         'She takes payment for each door she is to ask at and makes you listen while she practices. At the third try she still says your sister is missing. You '
+                         'get her to say you are looking for her. She asks whether there is a difference.',
+                         'spoken')],
+            'ignored': 'You hear several days later that the bundle woman has asked anyway, using the coat you describe. A shopkeeper has put aside a coat your sister could have '
+                       'worn as a girl, and charges you for holding it.',
+            'later': {'copied': 'A bundle comes open in front of you and there is your best effort at your sister’s handwriting among the string.',
+                      'spoken': 'A person who hears you are looking for your sister asks what they get for telling her where to find you.'}},
+           {'title': 'A Place Going Spare',
+            'scene': 'A driver stops you beyond {mid} and asks if you are the one {who} was speaking with. There is room on the cart to {far}, next to a sack that can stand '
+                     'upright if you hold it. The driver wants a favor before you climb up. People have begun asking why there is so much coming and going, and the driver wants a '
+                     'plain answer to give at the stops.',
+            'choices': [('Let the driver say you’re family',
+                         'You get the place and keep the sack upright with your knees. At the first stop the driver says you are family. At the second you are family come to '
+                         'fetch somebody home. You correct that part, which gives everyone something to ask about.',
+                         'family'),
+                        ('Turn down the place and walk',
+                         'The driver puts the sack where you would sit and uses your place to take on another bundle. You can keep your business to yourself on foot. The cart '
+                         'stops twice within sight, and each time somebody turns to look back at you.',
+                         'foot')],
+            'ignored': 'You hear the driver tells people you cannot say what takes you to {far}. At a stop where the cart beats you, the keeper asks for a deposit before bringing '
+                       'you a bowl.',
+            'later': {'family': 'Someone in {far} asks if you have room for your sister at home and you hear the driver’s words in it.',
+                      'foot': 'You find the sack’s seam stamped in the dust where the driver sets it down to take on the other bundle.'}},
+           {'title': 'The Spare Bed',
+            'scene': 'On the approach to {far}, a woman carrying blankets asks whether you are looking for your sister. She lets beds by the week. She has heard you may need two '
+                     'and has turned somebody away on the strength of it. She wants a deposit now. You have yet to speak to anybody in {far} who can tell you what your sister '
+                     'wants, even if you find her.',
+            'choices': [('Put money down for both beds',
+                         'The woman gives you a slip for two and makes you repeat which house is hers. The deposit takes most of your loose money. She asks what she should say if '
+                         'your sister arrives first. All you can give her is what your sister calls you.',
+                         'reserved'),
+                        ('Pay the woman for one bed',
+                         'She puts one blanket back in her bundle and calls to the person she turned away. By the time you reach her door the second bed is taken. There is room '
+                         'enough for you and a peg beside yours that already has a coat on it.',
+                         'single')],
+            'ignored': 'A few days later you hear the woman has let both beds. One of the guests repeats a story about somebody’s sister making a fool of the people who wait for '
+                       'her. You know who supplies the story.',
+            'later': {'reserved': 'The woman sets a second basin beside yours and asks how much longer she should keep the water clean.',
+                      'single': 'You shift your own coat over on its peg each time the other guest comes in to hang theirs.'}},
+           {'title': 'The Next Turning',
+            'scene': 'Once you know to go to {small}, a young carter comes looking for you. You ask how he knows which turning you are taking. He points to the woman who sells '
+                     'bread. She hears directions all day and has started selling them along with the bread. The carter wants you to ride with him and tell the people at the next '
+                     'stop that he is taking you there on your own business.',
+            'choices': [('Ride along and answer for yourself',
+                         'He makes room beside him and drives up to the next stop with you in full view. You say that the business is yours. He gets through without anybody '
+                         'asking what he carries. You hear someone ask your name as the cart pulls away.',
+                         'ridden'),
+                        ('Buy his bread and walk alone',
+                         'The carter takes the sale and lets you lift the bread out yourself. You wait for his wheels to go on before taking the turning. The loaf costs what he '
+                         'says the ride would have cost, and you have to carry it in both hands.',
+                         'loaf')],
+            'ignored': 'You hear he still offers a ride to anyone looking for the traveler headed to {small}. A woman you trust hears it too and sends word that she has stopped '
+                       'keeping your things at her stall.',
+            'later': {'ridden': 'Someone who sees you on the cart asks the carter for news of you while you stand close enough to hear.',
+                      'loaf': 'A round of flour on the front of your coat gives away what you carry even after the bread is gone.'}},
+           {'title': 'Room on the Cart',
+            'scene': 'A woman from {far} comes up behind you on the road to {small}. She has heard you are going to see your sister and is taking her cart back the other way. She '
+                     'offers to wait at the turning and bring both of you back. She needs to know whether to give up a paying load to make room. You have two letters in your mind '
+                     'that never came and no answer you can give for your sister.',
+            'choices': [('Pay her to wait at the turning',
+                         'She unloads two sacks and tells the owner to find other wheels. You give her money for the space and ask her to leave it empty unless somebody comes to '
+                         'claim it. She asks for a name to listen for. You give her yours.',
+                         'waiting'),
+                        ('Tell her to take the load',
+                         'She calls the owner over and helps him snug the sacks against the side of the cart. By the time you go on, the space is full and she is counting her '
+                         'fee. She tells you where to find her if you have to ask again.',
+                         'loaded')],
+            'ignored': 'You hear a few days later that she waited until she lost the load, and then left. The next time you ask for a ride, she charges you for the seat that '
+                       'stands empty too.',
+            'later': {'waiting': 'You pass the turning again and see the marks of the wheels where a place was kept for you.',
+                      'loaded': 'You see the woman unload the last sack and catch yourself looking for somebody in the space behind it.'}}]}
+
+THE OTHER ERRANDS, only the errand itself
+{'letter': {'label': 'You are delivering one last letter',
+            'sub': 'It has been in the wrong bag for eleven years.',
+            'title': 'The Late Letter',
+            'opening': 'There is a letter in your coat. It turned up when a wall was taken down, behind the bench of a post house, eleven years late. It is addressed to {other} '
+                       'at {far}. You could have thrown it in the fire. Nobody would ever have known, which was the trouble.',
+            'aim': 'Bring the letter to {other} at {far}. Someone at {mid} may know the handwriting.',
+            'stages': [{'at': 'mid',
+                        'text': 'You show the envelope to {who}, without the name. {who} holds it at arm’s length and goes quiet. They know the hand. The one who wrote it lodged '
+                                'with them for a winter, paid in advance, and used to stand at the window when the post went by.',
+                        'choices': [('Ask what became of them',
+                                     '“They stopped standing at the window,” says {who}. “Then they were cheerful for a week, and then they left. I have often thought about that '
+                                     'week.”',
+                                     'asked'),
+                                    ('Ask whether you should deliver it',
+                                     '{who} thinks for so long that the kettle boils. “I would want it,” they say. “I would not thank you.”',
+                                     'warned')]},
+                       {'at': 'far',
+                        'text': '{other} takes the letter, reads the front, and puts it on the table between you. “I know who it is from,” they say. “I did my brother a wrong, '
+                                'and I wrote to ask whether I could come home. I waited two years. When nothing came I took that for the answer, and I built a life on it. It’s a '
+                                'good life. What if it says yes?”',
+                        'choices': [('Leave it on the table',
+                                     'You leave it on the table. As you go, you see {other} move the salt, and set the letter where the salt was, like something that lives there '
+                                     'now.',
+                                     'left'),
+                                    ('Offer to read it first',
+                                     'You read it, standing up, with your back turned. It takes one minute. Then you fold it, and {other} looks at your face, and that takes '
+                                     'longer.',
+                                     'read')]},
+                       {'at': 'small',
+                        'text': {'left': '{other} has asked you to come to {small}. They have the letter with them, still sealed, and a small fire, and have plainly been sitting '
+                                         'there since morning. “I thought that I should do it with a witness,” they say. “I haven’t decided what.”',
+                                 'read': '{other} has asked you to come to {small}, away from the house. “You know,” they say. “You have known all this time, and you have been '
+                                         'kind to me the whole time, and I can’t tell which way you are being kind.”'},
+                        'choices': [('Tell them to read it',
+                                     '{other} reads it, slowly. It says yes, and it says why it took so long to say it, and it asks for an answer by spring. {other} laughs until '
+                                     'they have to sit down. “Eleven springs,” they say. “Well. I had better write back.”',
+                                     'opened'),
+                                    ('Tell them that they answered it long ago',
+                                     'The letter goes into the fire unopened, and nobody hurries it. “I had a good life on the strength of that,” says {other}, watching it. “It '
+                                     'would be rude to argue with it now.” They walk home a little faster than they came.',
+                                     'burned')]}],
+            'ends': {'opened': 'A letter goes out from {far}, in answer to one that was eleven years late. There is no telling whether the brother still lives at the address. '
+                               '{other} has begun to stand at the window when the post goes by.',
+                     'burned': '{other} never asks what was in the letter. Once a year, on no particular day, a bottle of something good reaches you, wherever you are. There is '
+                               'no note.'},
+            'undone': 'The letter is still in your coat. It has begun to take the shape of your ribs.'},
+ 'boots': {'label': 'You are bringing home a friend’s things',
+           'sub': 'A pair of boots, a tin whistle and a promise.',
+           'title': 'A Pair of Boots',
+           'opening': 'In your pack are a pair of boots, a tin whistle and half a joke. They belonged to a friend who died in the spring, of nothing much, holding on to your '
+                      'sleeve. You promised to take them home. All you were told about home is that it is near {far}, and that somebody at {mid} would know the rest.',
+           'aim': 'Someone at {mid} knew your friend. The boots are meant to go home, somewhere near {far}.',
+           'stages': [{'at': 'mid',
+                       'text': '{who} knows the boots before they know anything else. “I sold those,” they say. “On credit.” They sit down. After a while they tell you that your '
+                               'friend left {far} at seventeen, by a window, and had been going back next year ever since.',
+                       'choices': [('Pay what is owed for the boots',
+                                    '{who} counts the money twice, gives half of it back, and will not say why. “Tell them that the account is closed,” they say. “They’ll know '
+                                    'that it’s a joke.”',
+                                    'paid'),
+                                   ('Ask what there was to run away from',
+                                    '“Nothing,” says {who}. “That was the shame of it. Good people, and a good trade waiting. Try telling anybody that you are running away from '
+                                    'that.”',
+                                    'asked')]},
+                      {'at': 'far',
+                       'text': 'At {far} it turns out that everybody thinks your friend is doing well. There have been letters: a shop, then two shops, then a garden with pears. '
+                               '{other} has kept them all. You were there for those years. There was no shop. “And what do you do there?” says {other}, making room for you on the '
+                               'bench. “Do you work in the shop?”',
+                       'choices': [('Say that you were a friend',
+                                    '“A friend,” says {other}, and looks at your pack, and at the shape of the boots in it. They are quiet for the length of time it takes to '
+                                    'understand something. “Were the pears real?” they ask.',
+                                    'truth'),
+                                   ('Say that you worked in the shop',
+                                    'You hear yourself say that you did the accounts. You describe the counter. By the evening you have given it a green door, and {other} has '
+                                    'asked you to come to {small} tomorrow and tell the rest of them.',
+                                    'shop')]},
+                      {'at': 'small',
+                       'text': {'truth': 'They have come to {small} to do it properly: eleven people, and a hole dug for a pair of boots. {other} has told them what you said, or '
+                                         'some of it. They look at you, because somebody has to say what your friend was like.',
+                                'shop': 'There are eleven of them at {small}, in good clothes, waiting to hear about the shop. {other} gives you a chair. Somebody has brought '
+                                        'pears.'},
+                       'choices': [('Tell them how it really was',
+                                    'You tell them. There was no shop. There was a tent, and a great deal of laughing, and someone who gave away their blanket and lied about it. '
+                                    'You tell the half of the joke you know. From the back, a very old voice gives you the other half.',
+                                    'plain'),
+                                   ('Tell them about the garden',
+                                    'You tell them about the garden. You are surprised at how well you know it: which tree leaned, which one never gave a thing. When you stop, '
+                                    '{other} takes your arm. “There was no garden, was there?” they say, very low. “Thank you. That was exactly like them.”',
+                                    'garden')]}],
+           'ends': {'plain': 'The boots are at {small}, under a stone with the whole joke on it. People who come from elsewhere do not see what is funny. It is getting to be a '
+                             'reason to visit.',
+                    'garden': 'In the autumn somebody plants a pear tree at {far}, a leaning one. Nobody has said why. {other} waters it, and calls it the shop.'},
+           'undone': 'The boots are still in your pack. You have begun to know the weight of them, and to miss it when you put it down.'},
+ 'house': {'label': 'You have been left a house',
+           'sub': 'By somebody you never met.',
+           'title': 'The House With Your Name',
+           'opening': 'A paper came for you, with a seal and your name spelled right. Someone who died at {far} has left you a house. You have never been to {far}. You have never '
+                      'heard of the person. With the paper came a key, and a list of eleven people who are not to be let in.',
+           'aim': 'The house is near {far}. The paper was drawn up at {mid}.',
+           'stages': [{'at': 'mid',
+                       'text': '{who} wrote the paper out, and remembers it well. “I asked what you were to them, for the form. They said: ‘The one who gave me the bread.’ I said '
+                               'that I couldn’t write that. So I put ‘cousin.’”',
+                       'choices': [('Try to remember the bread',
+                                    'It comes to you slowly. A wet night, a doorway, half a loaf that was stale anyway. You were nineteen. You had forgotten it before you reached '
+                                    'the corner. Somebody else had not.',
+                                    'remember'),
+                                   ('Ask about the eleven people',
+                                    '“Family,” says {who}. “Every one. They came in here in order of age and asked what the house was worth. Not one of them asked what the '
+                                    'illness was.”',
+                                    'family')]},
+                      {'at': 'far',
+                       'text': '{other} is on the list, near the top. They are waiting at the edge of {far} when you arrive, holding a cake. “I am not to be let in,” they say. “I '
+                               'know. I read it upside down. But I kept that garden alive all summer, and I should like to see whether the beans came up.”',
+                       'choices': [('Let them in',
+                                    'You unlock the door for {other}. They go straight through the house without looking at anything and out at the back, and stand among the '
+                                    'beans. It is some time before they turn round.',
+                                    'let'),
+                                   ('Ask what they did',
+                                    '“Nothing,” says {other}. “That’s what I did. There were eleven of us, and each thought that one of the others was going up there.” They hold '
+                                    'out the cake. “It isn’t a very good cake.”',
+                                    'told')]},
+                      {'at': 'small',
+                       'text': 'The list is not the only list. Under a loose board is another, and it leads you to {small}, where the dead person used to sit in the evenings. It '
+                               'is written in the same hand, and has eleven names on it as well: the same eleven. This one is headed: “Who to ask to supper, if I am ever brave '
+                               'enough.”',
+                       'choices': [('Ask all eleven to supper',
+                                    'They come. They stand about in their coats like people in the wrong house. Then {other} lays one place too many, by mistake or not, and '
+                                    'somebody begins to tell a story about it, and at midnight you have to ask them to go home.',
+                                    'supper'),
+                                   ('Give the house to the eleven, together',
+                                    'You leave the key with {other}, and both lists. “You can’t give a house to eleven people who do not speak,” they say. “No,” you say, “I '
+                                    'shouldn’t think that you can.” By the end of the week they are arguing about the roof, all of them, at the same table.',
+                                    'gave')]}],
+           'ends': {'supper': 'You have a house near {far}. On the first night of every month there are twelve for supper, and a thirteenth place. You always make sure that there '
+                              'is bread.',
+                    'gave': 'Eleven people own a house near {far}, and have never agreed about anything in it. It is the noisiest house in the street. You are asked to come and '
+                            'settle something about twice a year.'},
+           'undone': 'The key is still in your pocket. Somewhere there is a house with your name on it, and beans that nobody is picking.'},
+ 'blame': {'label': 'You are looking for whoever let you take the blame',
+           'sub': 'You only want to ask one question.',
+           'title': 'One Question',
+           'opening': 'Three years ago a strongbox was emptied, and you were the one with the key. You were not believed. You lost the work, the room, and the best friend that '
+                      'you had. You have now learned who had the other key. They are living at {far}, under a plain sort of name. You want to ask one question. You have been '
+                      'practicing it.',
+           'aim': 'The person with the other key lives at {far}. Somebody at {mid} sold them the new name.',
+           'stages': [{'at': 'mid',
+                       'text': '“I sell papers,” says {who}. “I don’t sell the people who buy them.” Then they look at you properly. “Oh,” they say. “You are the one with the '
+                               'key. They talked about you. They paid me extra to find out what had become of you, and I told them that you were doing well. I made it up. I '
+                               'thought that it was the kind thing to do.”',
+                       'choices': [('Say that it was not kind',
+                                    '{who} takes that without arguing. They turn to a page in a book, and turn the book to face you, and go out to see to something that does not '
+                                    'need seeing to. You read the name. It is {other}.',
+                                    'hard'),
+                                   ('Say that you see why',
+                                    '{who} rubs their face. “Everybody sees why,” they say. “That’s what is wrong with this trade.” They write a name on a piece of paper and hold '
+                                    'it out: {other}. “Ask your question. Then do let them answer.”',
+                                    'soft')]},
+                      {'at': 'far',
+                       'text': '{other} is thinner than the person you have been shouting at in your head. They know you at once. They put down what they are carrying, carefully, '
+                               'as if it belonged to somebody else. “I thought that you would be taller,” they say, and then: “I’ve got it. Not all. Most. I have been putting it '
+                               'back in every month. I didn’t know where to send it.”',
+                       'choices': [('Ask your question',
+                                    '“Why didn’t you say something?” It took you three years to get it down to that. {other} opens their mouth, and shuts it. “I was going to,” '
+                                    'they say, “the next morning. And then it was the next morning.”',
+                                    'question'),
+                                   ('Say nothing, and let them go on',
+                                    'You find that you do not need to say it. {other} says it for you, quite accurately, and then answers it, and then says that the answer isn’t '
+                                    'good enough. You had been going to say that too.',
+                                    'silence')]},
+                      {'at': 'small',
+                       'text': 'The money is at {small}, in a strongbox. {other} has brought both keys. It is a much smaller box than you remember. “I will come back with you and '
+                               'tell them,” they say. “I’ve packed. Or you can take it and go. I would rather that you chose. I have been choosing for three years, and I’m no '
+                               'good at it.”',
+                       'choices': [('Take them back to tell the truth',
+                                    'It is a long walk to make with somebody, and neither of you is good company. They stand up in front of everyone and say it. No one claps. An '
+                                    'old man who had crossed the street to avoid you crosses it back again.',
+                                    'back'),
+                                   ('Leave the money and the box where they are',
+                                    'You put your key in the lock and leave it there. {other} looks at it for a long time. “What do I do now?” they ask. “I don’t know,” you say, '
+                                    'and it is the lightest thing that you have said in three years. “The next morning, I suppose.”',
+                                    'let go')]}],
+           'ends': {'back': 'Your name is good again in the town where you lost it. You find that you do not want to live there. {other} was given work, by the old man who '
+                            'crossed the street.',
+                    'let go': 'There is a box at {small} with two keys in it. {other} has never opened it again. A well was dug at {far} that winter, and nobody can find out who '
+                              'paid.'},
+           'undone': 'You have not asked your question. You go over it still, at night, and it keeps getting shorter.'}}

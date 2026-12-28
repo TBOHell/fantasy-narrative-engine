@@ -1,0 +1,575 @@
+epic = dict(
+    ERRAND=dict(
+        label="You are carrying the count that can feed the land",
+        sub="The planting begins in twenty four days.",
+        title="The Last Seed Count",
+        opening="If the common seed reserve stays shut through planting, the whole land will run out of bread before winter ends. Planting begins in twenty four days. A storekeeper counted last year’s spoiled seed as sound, so the reserve council thinks there is enough to go around. You mend sacks at {home}. You carry one strip of the true count, with a barley husk sewn beside every tenth entry. Other travelers are carrying the rest.",
+        aim="Take your strip to {mid} to join the counts, then bring the tally to the council at {far}. Carry the council’s order to the reserve at {small}.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} lays your strip beside the others. The spoiled sacks outnumber the sound ones three to one. They show you two ways to certify the tally. The sack workers who counted it have signed, but the storekeepers who hire them can read those names too. Or each strip can be tested against a sample in front of witnesses, which will take a full day.",
+                choices=[
+                    ("File the tally with the signatures",
+                     "{who} ties the signed strips to the tally. You set out for {far} that afternoon, and a witness makes a copy of every name for the public record.",
+                     "signed"),
+                    ("Stay to witness the seed tests",
+                     "You help the witnesses cut sample kernels open and match the spoiled lots to the strips. {who} seals the tally with the test results and keeps the names out of the record. You leave for {far} the next morning.",
+                     "tested"),
+                ],
+            ),
+            dict(
+                at="far",
+                text=dict(
+                    signed="{other} reads the names aloud before the council. One member recognizes a worker who counted seed for them last year and asks to see that strip again. After reading it, the member seconds the motion to open the reserve. The council puts two orders before you and asks which you can carry out at {small}.",
+                    tested="{other} pours the tested kernels onto a plate before the council. A member presses one with a spoon and watches it crumble. The council votes to open the reserve and puts two orders before you, asking which you can carry out at {small}.",
+                ),
+                choices=[
+                    ("Take the order for a levy",
+                     "The council puts its seal on an order to borrow every passing freight cart for one trip. Drivers will be paid after harvest. You leave with the order and a stack of numbered receipts.",
+                     "levy"),
+                    ("Take the order for paid carts",
+                     "The council seals an order that lets the reserve pay drivers in seed. You leave with a list of rates and one cup stamped at the measure a driver earns per load.",
+                     "hire"),
+                ],
+            ),
+            dict(
+                at="small",
+                text=dict(
+                    levy="At {small}, two reserve keepers have the sacks ready. They show you which waybills belong to freight carts carrying flour for families whose bins are already empty. You can take every cart and get all the seed out at once, or spare the flour carts and send the closest districts back for a second load.",
+                    hire="At {small}, two reserve keepers have the sacks ready. Drivers will take seed for their fee, but those bound for the farthest districts want twice the posted rate. The keepers can spare the extra if they hold back seed from districts close enough to share among themselves.",
+                ),
+                choices=[
+                    ("Send full loads to the farthest districts",
+                     "The farthest districts get their full measure on the first carts. The reserve keepers put the nearer districts on short measure and set aside the next available loads for them.",
+                     "distance"),
+                    ("Send a first share to every district",
+                     "The keepers divide the loads so every district can start planting. Drivers take the lighter loads farther for the same fee or receipt, and the keepers post the balance each district is owed.",
+                     "share"),
+                ],
+            ),
+        ],
+        ends=dict(
+            distance="The farthest fields are sown in time. Close to the reserve, neighbors strip seed from their own thin allotments to finish sowing the last plots. When winter comes, the bread ration stays in force, but it lasts.",
+            share="Every district plants by the appointed day. Some of the second loads arrive too late for the largest fields, so the council keeps the bread ration tight through winter. At {home}, you mend the sacks that come back from the first harvest.",
+        ),
+        undone="Your strip never joins the others, and the council leaves the reserve shut through planting. Before winter ends, people across the land queue for bread that has already run out.",
+    ),
+    TRACES=[
+        [
+            "At supper a traveler picks a husk out of the barley. You count the stitches on your strip before you go to sleep.",
+            "Someone shakes the last flour from a bag into the evening pot. You know the sound a full bag makes when it lands.",
+            "By lamplight a driver scratches off another day on a slate. You start a count of your own with the blunt end of a needle.",
+            "A cook sets out the morning grain before turning in. The measure holds less than one line on your strip.",
+        ],
+        [
+            "At supper a traveler asks how much seed the land needs. You can give the number now, but you have to say it twice.",
+            "Someone folds a blanket for the night, and you move the tally before they set it down. Its corners have begun to curl.",
+            "By lamplight a drover works out how much feed the next stretch will take. You ask how many sacks the smallest cart can carry.",
+            "A family divides a loaf into six supper portions. One of them folds the heel in a cloth for breakfast.",
+        ],
+        [
+            "At the evening halt, a driver threads a sound pin through a loose wheel. You stay to see whether the pin fits.",
+            "Someone draws a sowing line in spilled meal after supper. The next person at the table draws another one beside it.",
+            "You lay the order flat under your bowl at supper. By the time you lift the bowl, the fold has gone out of the paper.",
+            "As the lamps go out, two drivers are still counting the trips they can make before planting. You hear one offer to start with an empty cart.",
+        ],
+    ],
+    ASKED=(
+        "Ask how much seed they have left",
+        [
+            "{who} cannot say what is left for planting. The last grain they measured went into a pot for a neighbor who had stopped coming to supper.",
+            "{who} says they have never seen the reserve. Their family always saved seed in the one jar with a lid nobody could open easily.",
+            "{who} used to count sacks by the cartload and still groups everything in twelves. They have heard three different numbers for the reserve and trust none of them.",
+            "{who} has no seed to count. They sold their planting share to pay for a new wheel and have been taking neighbors to market on it ever since.",
+            "{who} knows only what their own plot takes. They hold up a small cup and show you the mark their father cut inside it.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="Four Cups",
+            scene="A seed lender hears that you are taking the count to {mid}. Four families want to borrow from the lender’s own supply tonight. The lender asks you to say what the numbers mean before anyone gives up a share.",
+            choices=[
+                ("Read out the spoiled sack totals",
+                 "The lender stops offering full loans and sets four equal cups on the table. Each family leaves with the same small amount.",
+                 "read"),
+                ("Pledge your pay for one loan",
+                 "The lender measures a full loan for the family with nothing left and pins your promise to the account. The other families keep their places on the list.",
+                 "pledged"),
+            ],
+            ignored="The lender puts the lid back on the grain until a borrower can bring a guarantee. The four families leave with their cups empty.",
+            later=dict(
+                read="Days later, one of the borrowers shows you the cup that has become the measure for everyone’s loan.",
+                pledged="Days later, a sack worker brings you your pay with the amount due to the lender already folded apart.",
+            ),
+        ),
+        dict(
+            title="The Sack Marks",
+            scene="Two sack workers recognize the strip you are taking to {mid}. A hauler has set aside a sound lot because its maker’s mark also appears on spoiled lots. The workers ask you to help them show which sacks are which.",
+            choices=[
+                ("Sort the sacks by lot number",
+                 "You read the smaller numbers while the workers turn the sacks. The hauler takes nine sound sacks and leaves the spoiled ones for feed.",
+                 "sorted"),
+                ("Lend the workers your marking chalk",
+                 "The workers chalk the lot numbers where the hauler can see them. The hauler agrees to come back to check them and leaves room on the next load.",
+                 "marked"),
+            ],
+            ignored="The hauler takes a different load. The workers have to pay for another day’s storage while the disputed sacks sit together.",
+            later=dict(
+                sorted="Days later, you see one of the nine sacks opened for a baker who has been buying flour a bowl at a time.",
+                marked="Days later, a hauler asks if you can spare the sort of chalk that makes a lot number show through dust.",
+            ),
+        ),
+        dict(
+            title="The Price of Flour",
+            scene="On the road to {far}, a baker sees the tally and asks if there will be a harvest at all. Two customers are waiting while the baker decides whether flour has become too dear to sell by the loaf.",
+            choices=[
+                ("Read the tally beside the customers",
+                 "You read what the reserve can cover if it opens. The baker sells one loaf to each customer and puts the rest aside for the morning queue.",
+                 "public"),
+                ("Buy flour for the waiting customers",
+                 "You buy a bowl of flour for each customer at the baker’s current price. The baker weighs it out and takes the loaves off sale.",
+                 "bought"),
+            ],
+            ignored="The baker puts away the unsold bread. One customer catches up with you later and asks where else they can buy supper.",
+            later=dict(
+                public="Days later, a traveler tells you where to stand in the baker’s morning queue and how many loaves it serves.",
+                bought="Days later, one of the customers returns your flour cloth with the corners knotted around a piece of flatbread.",
+            ),
+        ),
+        dict(
+            title="The Empty Return",
+            scene="A wagon crew bound toward {far} asks whether the seed tally means there will be freight on the return trip. They have to choose between waiting for news and taking a sure load in the other direction.",
+            choices=[
+                ("Pay the crew for one day",
+                 "The crew turns down the sure load and sets a day’s feed aside. They give you a receipt that says what they can carry if a job comes.",
+                 "held"),
+                ("Copy the reserve’s freight notice",
+                 "The crew takes the sure load and pins your copy to the lead wagon. They agree to pass it to any empty crews they meet.",
+                 "posted"),
+            ],
+            ignored="The crew takes the sure load. The driver who asked you crosses the return journey off the slate.",
+            later=dict(
+                held="Days later, the crew’s receipt is still under your thumb when you count the freight a single wagon can take.",
+                posted="Days later, a driver you have never met asks whether the notice is right about how the reserve measures a load.",
+            ),
+        ),
+        dict(
+            title="The Split Stitch",
+            scene="Once you have the order for {small}, a driver shows you a sample seed sack that split at the seam. The driver wants you to take a look because the reserve will soon be filling sacks just like it.",
+            choices=[
+                ("Sew the seam with doubled thread",
+                 "You close the seam and fill the sack with the driver’s feed to test it. The driver keeps it as a pattern for the rest.",
+                 "sewn"),
+                ("Cut patches from your spare sack",
+                 "The driver’s crew uses your patches on three weak sacks while you go on. You roll your spare needle and thread into a scrap where the whole sack used to be.",
+                 "patched"),
+            ],
+            ignored="The driver empties the split sack into two smaller ones and leaves the damaged sack with the useless gear.",
+            later=dict(
+                sewn="Days later, the driver shows another crew how to pull the doubled thread tight without cutting the cloth.",
+                patched="Days later, you recognize three patches from your spare sack as a crew tips feed into a trough.",
+            ),
+        ),
+        dict(
+            title="The Extra Row",
+            scene="On the way to {small}, two growers ask you to add their fallow plots to the count now that the reserve is opening. They can sow them in time and would share what they grow. The order already has a fixed total.",
+            choices=[
+                ("Write their acreage on separate paper",
+                 "The growers take the note to the reserve keepers’ tally runner for consideration if any seed is left. They leave the fallow plots off their first request.",
+                 "recorded"),
+                ("Help them measure their own seed",
+                 "You hold the measure while they work out what they can spare from their own plots. Each grower marks out one extra row on a scrap of paper.",
+                 "measured"),
+            ],
+            ignored="The growers make two separate requests for the same plots. The tally runner sends both back for a joint count.",
+            later=dict(
+                recorded="Days later, the tally runner shows you the spare acreage listed in a column of its own.",
+                measured="Days later, one of the growers passes on the measure with a new scratch where a single row’s worth comes to.",
+            ),
+        ),
+    ],
+)
+
+comic = dict(
+    ERRAND=dict(
+        label="You are escorting a goat out of office",
+        sub="The chair is entitled to supper and has eaten the agenda.",
+        title="The Acting Chair",
+        opening="You have to take a goat to three hearings so it can stop chairing the weights committee. At {home}, a clerk put the goat’s entry from a livestock weigh slip into the vacant chair’s line. The clerk caught the mistake after the seal went on. Until the appointment is cleared, nobody can sign off on the market scales. You carry the goat’s lead and a badge that says Acting Chair and has two tooth holes.",
+        aim="Take the appointment to {mid} for a ruling on the title, then to {far} for a hearing. The committee meets at {small} to enter the decision.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} spreads out the weigh slip and the appointment. Both bear the same number. They can prepare a correction based on the slip or certify that the holder of the badge is present and willing to attend a hearing. The goat is present and willing to eat the corner of either paper.",
+                choices=[
+                    ("File the slip as a correction",
+                     "{who} clips the weigh slip to the form. The hearing at {far} is listed as a correction, and you get the goat’s original weight back to the nearest ounce.",
+                     "correction"),
+                    ("Present the goat as the officeholder",
+                     "{who} records the goat’s attendance and issues it a summons. Your copy has a second summons clipped to it in your capacity as the person holding the lead.",
+                     "present"),
+                ],
+            ),
+            dict(
+                at="far",
+                text=dict(
+                    correction="At {far}, {other} lines up the two forms and shows the hearing panel where the number was copied. The panel agrees to let the committee erase the entry or accept a resignation. Either way, the committee must record a vote at {small}.",
+                    present="At {far}, {other} calls the number on the summons. The goat puts a foot on the hearing papers, and they mark it present. The panel agrees that the committee can erase the entry or accept a resignation. Either way, the committee must record a vote at {small}.",
+                ),
+                choices=[
+                    ("Book a private vote for the committee",
+                     "You get the first sitting at {small} and six plain voting slips. A clerk asks you to keep the slips away from the chair until they have been counted.",
+                     "private"),
+                    ("Call the market sellers to witness",
+                     "The panel gives you the public sitting at {small}. The first seller to sign the witness sheet offers to bring a scale so the committee can do some weighing once it is done voting.",
+                     "public"),
+                ],
+            ),
+            dict(
+                at="small",
+                text=dict(
+                    private="Six committee members at {small} fold six slips and put them in a bowl held above the goat. They have agreed to carry whichever motion you put first. Erasing the entry sends the official feed allowance back to the treasury. Accepting a resignation leaves the chair entitled to one last supper.",
+                    public="At {small}, the sellers hold their empty weighing pans while six committee members pass a bowl for the vote. The members have agreed to carry whichever motion you put first. Erasing the entry sends the official feed allowance back to the treasury. Accepting a resignation leaves the chair entitled to one last supper.",
+                ),
+                choices=[
+                    ("Move to erase the goat’s appointment",
+                     "The vote carries. The clerk crosses out the entry, returns the unused feed money, and hands you the badge because it cannot be issued again with those holes in it.",
+                     "erased"),
+                    ("Hand in the goat’s signed resignation",
+                     "You sign as keeper of the lead. The vote carries, and a clerk weighs out one last supper for the goat. The committee uses the same weights to check the first market scale.",
+                     "resigned"),
+                ],
+            ),
+        ],
+        ends=dict(
+            erased="The scales open again, and the goat goes back to being weighed on them. You use the badge to mark the goat’s feed sack because it already has holes for the string.",
+            resigned="The scales open again. The committee invites the former chair to the next sitting, then sends a second invitation specifying that attendance is optional and supper has already been served.",
+        ),
+        undone="The goat remains Acting Chair on paper. Sellers bring their own weights to market and spend the first hour weighing one another’s.",
+    ),
+    TRACES=[
+        [
+            "At supper someone asks whether the chair is free. You look down at the lead before you look for a seat.",
+            "You hang the badge up for the night. The goat stands under it and waits to see if it will come down.",
+            "A cook weighs out the evening oats and writes the number on a scrap. You ask what they usually write in the next space.",
+            "As the lamps are put out, someone asks if the goat sleeps standing up. The person taking the last watch says they would like to know how.",
+        ],
+        [
+            "A traveler rehearses their statement for a hearing after supper. The goat waits through the whole thing and answers only when they sit down.",
+            "You straighten the hearing papers by lamplight. The goat has rounded one corner so evenly that you check the others.",
+            "At supper somebody counts the chairs twice and the people once. You ask them which number goes on the form.",
+            "A drover takes the evening feed out of a hat. The goat stays close to the hat for the rest of the evening.",
+        ],
+        [
+            "Someone spills six beans at supper. You count them into a bowl and practice holding it above the goat.",
+            "Before bed you set out the papers in the order you will need them. You put the one with the least writing nearest the goat.",
+            "A seller weighs the evening cheese and lets a customer see the empty pan first. You picture six officials giving it their full attention.",
+            "The goat finishes its evening feed and gives the empty measure a second look. You have seen the committee do much the same with an account.",
+        ],
+    ],
+    ASKED=(
+        "Ask how a goat can leave office",
+        [
+            "{who} has never had to remove a goat. They once left a committee by volunteering to take its minutes and discovering no one wanted a record.",
+            "{who} cannot help with the title. They called their own goat Little One until it began lifting the feed bucket without waiting for them.",
+            "{who} knows nothing about appointments. They did spend two years returning a borrowed chair to people who insisted it belonged to them.",
+            "{who} has never seen a resignation. They left their last job by asking for a second apron and being told one was plenty.",
+            "{who} cannot tell you how the term ends. They want to know how the goat got anybody to take a turn as chair in the first place.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="The Travel Allowance",
+            scene="A keeper of travel accounts sees the goat’s badge on the way to {mid}. The keeper has to issue the chair’s travel allowance and has one line for cash and one for fodder. Both lines require a receipt.",
+            choices=[
+                ("Accept the allowance in dry oats",
+                 "The keeper weighs out a small sack and takes your signature as the carrier. You have feed for the road and a receipt with the empty sack’s weight on it.",
+                 "oats"),
+                ("Claim the fare for a handcart",
+                 "The keeper pays a cart owner directly. The chair rides as far as the next stop, where the cart owner asks it to step down in the same tone used for every passenger.",
+                 "fare"),
+            ],
+            ignored="The keeper records an unclaimed allowance. At the next stop the goat eats feed you have to buy by the cup.",
+            later=dict(
+                oats="Days later, the keeper sends a revised receipt that allows for a small amount of feed lost during weighing.",
+                fare="Days later, the cart owner asks whether the committee pays for sweeping after business travel.",
+            ),
+        ),
+        dict(
+            title="The Proper Address",
+            scene="A runner catches up with you before {mid}, carrying notices for the chair. The runner has been told to read them aloud if the recipient cannot read. There are nine notices and only one concerns weighing.",
+            choices=[
+                ("Hear the notice about weighing first",
+                 "The runner gets through the relevant notice before the goat walks out of earshot. You learn the market has borrowed a single test weight for use while the scales are closed.",
+                 "heard"),
+                ("Sign for the whole bundle yourself",
+                 "The runner gets back to work and you take all nine notices. At supper you find one offering the chair a discount on ink by the pint.",
+                 "bundle"),
+            ],
+            ignored="The runner reads the notices to the goat while you take your rest. It stays for seven, which the runner enters as a good attendance.",
+            later=dict(
+                heard="Days later, the runner brings a notice with the relevant sentence marked in pencil.",
+                bundle="Days later, the ink seller asks how much the chair uses in an average sitting.",
+            ),
+        ),
+        dict(
+            title="The Chair’s Place",
+            scene="On the way to {far}, a meal steward hears that the chair is coming and sets aside a paid seat at the table. A traveler wants the seat. The steward asks what arrangements the goat requires before taking the traveler’s money.",
+            choices=[
+                ("Give the seat to the traveler",
+                 "The traveler sits down and pays for supper. The steward uses the chair’s place card to label a pan of peelings.",
+                 "seat"),
+                ("Pay for a place beside you",
+                 "The steward clears the next place and brings a pan of greens. You eat sitting down while the rest of the table passes everything the long way around.",
+                 "beside"),
+            ],
+            ignored="The steward keeps the place empty until the meal is over. The waiting traveler buys two rolls and eats them standing up.",
+            later=dict(
+                seat="Days later, the traveler recognizes you and asks whether the chair always takes supper in a pan.",
+                beside="Days later, the steward sends you a bill with a small credit for the spoon the chair did not use.",
+            ),
+        ),
+        dict(
+            title="A Sample Pound",
+            scene="A seller near {far} asks for the goat’s approval of a sample pound of beans. The seller knows approval is out of the question but wants something to show a customer who thinks the closed scales are an excuse to sell short.",
+            choices=[
+                ("Compare the beans against their weight",
+                 "You balance the beans against the seller’s own pound weight and offer to repeat it when the customer comes. The seller sets the sample aside for that purpose.",
+                 "balanced"),
+                ("Write down the customer’s requested measure",
+                 "You make a slip for a future weighing on the market scale. The seller gives the customer half the beans on account and clips the slip to the rest.",
+                 "account"),
+            ],
+            ignored="The seller puts the beans back with the rest of the stock. The customer buys a sealed bag from a passing peddler instead.",
+            later=dict(
+                balanced="Days later, the seller is still showing customers how the two pans hang level, with the goat absent by general agreement.",
+                account="Days later, the customer shows you the slip and asks whether the goat is entitled to the rounding.",
+            ),
+        ),
+        dict(
+            title="The Chair’s Bell",
+            scene="You are on your way to {small} when a committee clerk brings the bell the chair uses to open a sitting. It rings whenever the goat moves. The clerk needs to finish copying the order of business and has lost the line twice.",
+            choices=[
+                ("Wrap the clapper in your cloth",
+                 "The clerk finishes the copy while the goat noses the bell along the ground. You carry the bell the rest of the way with your supper cloth inside it.",
+                 "wrapped"),
+                ("Trade the bell for a raised hand",
+                 "The clerk changes the opening cue on every copy and keeps the bell in its bag. You have to demonstrate the raised hand once for the record.",
+                 "hand"),
+            ],
+            ignored="The clerk takes the work out of earshot and copies the whole page again. The goat keeps finding the bell.",
+            later=dict(
+                wrapped="Days later, a clerk asks why the bell smells faintly of cheese.",
+                hand="Days later, the clerk sees you wave to a driver and puts down the papers before remembering that nothing has been called to order.",
+            ),
+        ),
+        dict(
+            title="A Record of Attendance",
+            scene="Near {small}, an official with a slate asks for an attendance record in case the chair eats the paper copy. The goat has already taken the official’s pencil, which it is holding sideways.",
+            choices=[
+                ("Trade a cabbage leaf for pencil",
+                 "The goat drops the pencil. The official dries it on a sleeve and makes a slate entry for the goat and a paper entry for the pencil.",
+                 "pencil"),
+                ("Mark attendance with your spare chalk",
+                 "The official takes your chalk and marks both of you present. The goat goes off with the pencil, and the official puts in a request for another.",
+                 "chalk"),
+            ],
+            ignored="The official borrows a piece of charcoal to complete the record and leaves a black thumbprint beside each entry.",
+            later=dict(
+                pencil="Days later, the official returns the pencil to its box with the tooth marks facing up so nobody mistakes it for a spare.",
+                chalk="Days later, the official returns your chalk with the chair’s attendance number written on its wrapper.",
+            ),
+        ),
+    ],
+)
+
+grit = dict(
+    ERRAND=dict(
+        label="You are carrying the names of unpaid soldiers",
+        sub="The same pay chest was pledged for the army’s grain.",
+        title="Two Receipts",
+        opening="The war ended six weeks ago. The soldiers came back to {home} without their last pay, and the people who fed them during the retreat still hold receipts for grain the army took. Both were promised the same money. You kept the pay list for your company, and your name is on it. Twelve names are written on the back of a flour sack tag. You carry the list because the others pooled their last coins to send one person.",
+        aim="Verify the pay list at {mid} and bring it to the claims hearing at {far}. The remaining money is to be divided at {small}.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} compares your list with a roll they saved. Twelve entries are hard to verify because the pay column tore off that sheet. Two soldiers waiting nearby can swear to all twelve, but they will miss the cart taking them to paid work if you ask them to stay. The rest of the list can be certified now.",
+                choices=[
+                    ("Keep the witnesses for twelve statements",
+                     "The soldiers miss their cart. {who} seals all twelve statements with the list, and you sign a promise to repay the soldiers for the work they lose that day.",
+                     "sworn"),
+                    ("File the twelve names as disputed",
+                     "{who} certifies the rest and threads the flour tag onto the disputed claims file. The two soldiers catch their cart, and the twelve claims will have to wait for another hearing.",
+                     "disputed"),
+                ],
+            ),
+            dict(
+                at="far",
+                text=dict(
+                    sworn="{other} puts the twelve statements with the rest of the pay list and sets the grain receipts beside them. They read out the promise on each set of papers. Both bear the same seal. The people who supplied the grain have come to ask for enough to buy their seed back.",
+                    disputed="{other} sets the disputed tag aside for the next hearing and puts the certified list beside the grain receipts. They read out the promise on each set of papers. Both bear the same seal. The people who supplied the grain have come to ask for enough to buy their seed back.",
+                ),
+                choices=[
+                    ("Read the grain claims into record",
+                     "The amounts become public. Two suppliers withdraw charges they had added for hauling because they cannot show that the army promised to pay them. Their grain claims still stand.",
+                     "open"),
+                    ("Ask for a joint count in private",
+                     "{other} takes one soldier and one supplier through the accounts with you. The supplier finds a receipt stamped paid and hands it over for removal. The public record gives only the new totals.",
+                     "counted"),
+                ],
+            ),
+            dict(
+                at="small",
+                text="At {small}, the pay keeper opens the chest with a representative of each group watching. It will cover about half the accepted claims. The soldiers have chosen you to speak for their side. The suppliers agree to either a split by the amount owed or an advance to replace the seed grain before anyone takes a share of the rest.",
+                choices=[
+                    ("Sign for equal rates on both debts",
+                     "The keeper pays the same fraction on every accepted claim. Three suppliers pool their coins and still come up short of the price of seed. You put your own share on their pile. They count it and ask what you want written on the receipt.",
+                     "equal"),
+                    ("Sign for seed money to go first",
+                     "The keeper counts out enough to replace the seed, then pays the soldiers from what is left. One soldier who expected enough for a ride home lays the coins on the table and asks you to count them again. You pay for the ride from your own share.",
+                     "seed"),
+                ],
+            ),
+        ],
+        ends=dict(
+            equal="The suppliers buy seed for two of their three plots. They send you a receipt that calls your share a loan. Back at {home}, a soldier puts down the coins the company raised to send you and asks how much of those you can repay.",
+            seed="The seed goes into the ground. One soldier at {home} tears your name from the list of people willing to carry the next claim, then copies the outstanding amounts onto fresh paper. Your own unpaid balance is still there.",
+        ),
+        undone="The hearing goes ahead with the grain receipts and a blank line for the company’s pay. At {home}, the soldiers start asking each other who kept a copy of the names.",
+    ),
+    TRACES=[
+        [
+            "At supper someone turns a flour tag over to see if the weight is written on the back. You take your own tag out and check that the last name still shows.",
+            "You divide the evening bread and remember how many people put a coin toward your fare. There are more of them than there are pieces on the board.",
+            "A traveler counts the day’s wages by lamplight and puts one coin aside for the ride home. You know several people whose whole pay would fit under that coin.",
+            "Someone says a name in their sleep. You find it on your list in the morning, though the person who said it meant somebody else.",
+        ],
+        [
+            "At supper the person serving asks who will pay for a guest who left early. Three people look at the guest’s empty bowl.",
+            "A grower beside the evening fire separates dinner grain from seed grain. The two piles look exactly alike until the cook reaches for one.",
+            "You count the money for the road to {far} before bed. You try doing it with the price of a sack of seed set aside.",
+            "Someone asks what service the army paid you for. You say you kept a list, and they wait for you to say how much.",
+        ],
+        [
+            "A supplier at the evening halt darns the bottom of an empty seed bag. You leave the lamp burning while they finish the second corner.",
+            "Someone pays for half a supper and asks for all the broth. The cook weighs the bread and brings a full bowl.",
+            "Before bed you set out the handful of coins you have left. You make two piles and put them back together without finding a third.",
+            "Two soldiers share a blanket at the evening halt and argue quietly over who gets to carry it tomorrow. The one who loses folds it anyway.",
+        ],
+    ],
+    ASKED=(
+        "Ask who can vouch for the army’s debts",
+        [
+            "{who} never saw a pay chest. Their brother used to bring his wages home in a sock so he and their mother could count them without waking anybody.",
+            "{who} cannot say who signed the receipts. Their family lent a mule and got a different mule back, along with a bill for the difference.",
+            "{who} kept tally for a crew that dug latrines. They can name the people who did the digging and have never seen the name of the person who was supposed to pay.",
+            "{who} does not know any of the witnesses. They took a receipt for three sacks of oats and keep it folded around the one coin the army gave them.",
+            "{who} remembers a soldier paying for eggs out of a boot. They could tell you the price of the eggs, but nobody ever said who owed the soldier.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="The Unsent Coin",
+            scene="A discharged soldier catches you before {mid}. The soldier’s name is on the list and one of the travel coins was theirs. They ask for the coin back because the person who feeds their family will extend credit again only if something is paid tonight.",
+            choices=[
+                ("Give back the soldier’s travel coin",
+                 "The soldier takes it back to the food seller. You count your remaining fare and can pay for only the first part of the ride.",
+                 "returned"),
+                ("Write the seller a personal promise",
+                 "The soldier takes a promise payable from your own wages, separate from the army claim. The seller gives the family another meal and keeps your signed paper.",
+                 "promise"),
+            ],
+            ignored="The soldier walks back without the coin. The seller gives the family a meal on credit and takes their spare pot as security.",
+            later=dict(
+                returned="Days later, a traveler from {home} brings word that the coin bought three more days on the food account.",
+                promise="Days later, the seller sends you the amount due in the same envelope as a list of what the family ate.",
+            ),
+        ),
+        dict(
+            title="The Familiar Hand",
+            scene="A grain supplier sees the army seal on your list case. Their receipt gives the right number of sacks but puts the payment in someone else’s name. They ask you for help before you go to {mid}, since your list is the first army paper they have been allowed to look at.",
+            choices=[
+                ("Copy the receipt beside their statement",
+                 "You write the two names on a separate sheet and record what the supplier says happened. They take it to look for a witness who saw the grain handed over.",
+                 "copied"),
+                ("Find someone who saw the delivery",
+                 "You lose your place in a shared ride while the supplier takes you to a person who helped count the sacks. The witness agrees to go with the supplier to a grain claims clerk.",
+                 "witness"),
+            ],
+            ignored="The supplier takes the receipt to a buyer who trades in doubtful claims. The buyer offers a small coin for the paper and asks them to decide by evening.",
+            later=dict(
+                copied="Days later, the supplier shows you the sheet with a second hand beside yours and their own name written out in full.",
+                witness="Days later, the witness asks if you remember which of them had to miss work to count the sacks the first time.",
+            ),
+        ),
+        dict(
+            title="Cash for a Name",
+            scene="Between {mid} and {far}, a buyer offers to advance money to soldiers on your list in exchange for their right to collect. The buyer wants a copy so they can make offers without waiting at the hearing. One soldier traveling with you would take cash today.",
+            choices=[
+                ("Introduce the buyer to that soldier",
+                 "You let the soldier ask for terms in person. They sell part of their claim for enough cash to buy food and keep the rest in their own name.",
+                 "introduced"),
+                ("Buy the soldier supper from your purse",
+                 "The soldier eats and keeps their claim. The buyer closes the purse and takes the next ride toward {far}.",
+                 "supper"),
+            ],
+            ignored="The buyer asks travelers for the soldiers’ names and gets two of them wrong. One soldier spends an evening untangling an offer made on a different person’s debt.",
+            later=dict(
+                introduced="Days later, the soldier shows you the sale slip and asks you to check the subtraction one more time.",
+                supper="Days later, the soldier brings you a piece of bread from a shift they were able to stay and work.",
+            ),
+        ),
+        dict(
+            title="The Load Going Back",
+            scene="A grain supplier on the way to {far} hears what you are carrying and asks you to take a turn guiding their loaded cart. They have sold their last spare grain to cover the trip to the hearing. The buyer pays on delivery and is already waiting.",
+            choices=[
+                ("Guide the cart to the buyer",
+                 "You take the lead for the last stretch. The buyer pays the supplier in full, and you reach the evening stop after the cheap meals have been sold.",
+                 "guided"),
+                ("Pay a waiting driver to help",
+                 "The driver takes the cart and names the delivery fee in front of the supplier. You pay it and go on with less money for the next day.",
+                 "driver"),
+            ],
+            ignored="The supplier gets the cart through alone. The buyer pays for the grain and deducts the cost of keeping two people waiting to unload it.",
+            later=dict(
+                guided="Days later, the supplier uses the empty grain sack as a seat while waiting to put in their claim.",
+                driver="Days later, the driver brings you a receipt signed by the supplier because both of them want you to know where the money went.",
+            ),
+        ),
+        dict(
+            title="A Meal on the Balance",
+            scene="On the way to {small}, a cook hears that you speak for the soldiers. Several are waiting for the division with nothing to spend. The cook can serve them supper on credit if somebody will sign for the bowls.",
+            choices=[
+                ("Sign for every bowl they take",
+                 "The cook gives each soldier a full bowl and starts an account in your name. One soldier asks for a second helping and you have to say whether that goes on too.",
+                 "signed"),
+                ("Pay for one pot of broth",
+                 "The cook sets out one pot and collects cash from you. The soldiers divide it and save a portion for the person still minding their gear.",
+                 "broth"),
+            ],
+            ignored="The cook sells the hot food in individual bowls. Two soldiers split the last one after the others have left.",
+            later=dict(
+                signed="Days later, the cook brings the account with every helping marked and one crossed out by a soldier who came back to pay.",
+                broth="Days later, the soldier who minded the gear returns the borrowed pot with a little flour inside it.",
+            ),
+        ),
+        dict(
+            title="The Return Fare",
+            scene="Near {small}, a driver asks whether the soldiers on your list will have money to ride home. Several have asked for seats. The driver can hold them if somebody covers the empty places that would otherwise carry paying freight.",
+            choices=[
+                ("Put down a deposit for seats",
+                 "The driver sets aside the places and gives you a receipt. If the soldiers cannot pay the balance, the deposit will still buy them a ride part of the way.",
+                 "deposit"),
+                ("Ask the driver for freight work",
+                 "The driver takes the freight and offers two soldiers passage in exchange for loading and unloading it. Everyone else has to find a fare or walk.",
+                 "freight"),
+            ],
+            ignored="The driver fills the cart with freight and leaves before the division. A soldier who had counted on a seat asks to borrow your spare sack for the walk.",
+            later=dict(
+                deposit="Days later, a soldier sends you the deposit receipt with the distance it bought written on the back.",
+                freight="Days later, one of the two soldiers shows you the loading tally and asks what the same work would have paid before the war.",
+            ),
+        ),
+    ],
+)

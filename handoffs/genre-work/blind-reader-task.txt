@@ -1,0 +1,5 @@
+You are a reader. This folder holds the opening pages of twelve text adventures, j1.md to j12.md, and kinds.md with twelve kinds of story. Read only these files.
+Each adventure was meant to be mostly one kind of story, but other things happen in them too. A kind may appear once, several times or never.
+Read each one fully. Then answer ONLY with twelve lines:
+number | first guess (key) | second guess (key) | how clear 1-5 | what made you think so, quoting a story title or detail | what pulled the other way
+After that, at most six sentences: which journeys least felt like any kind of story, and what on the pages (not how much there is) would have made the kind clear sooner.

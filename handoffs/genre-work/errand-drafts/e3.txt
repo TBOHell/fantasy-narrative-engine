@@ -1,0 +1,313 @@
+court = dict(
+    ERRAND=dict(
+        label="You are carrying the council’s sealed roll",
+        sub="Two heirs have asked for the same paper.",
+        title="The Ninth Vote",
+        opening="At {home} you count chairs for the council. When the ruler died, the chair keeper took a sealed roll from the bottom of your tally box and told you to carry it to the succession hearing. A bent brass tack is stuck in the wax. The elder heir claims the seat by birth. The younger says the council may choose. Both sent people to smile at you before you had put on your coat.",
+        aim="Ask {who} at {mid} to witness the seal, then take the roll to {other} at {far}. The council hears both claims at {small}.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} saw the old council seal the roll. They point to the tack, which fell out of the tally box and stuck while the wax was soft. They can sign a notice for the next public reading or give you a sworn statement to carry under cover.",
+                choices=[
+                    ("Post their account for public reading", "{who} signs the notice and pins it up. By the next reading, both heirs’ agents have copied the line about the tack.", "posted"),
+                    ("Take their statement under cover", "{who} signs a statement and folds it into a plain wrapper. You carry the only copy, and the line about the tack stays inside it.", "covered"),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "posted": "{other} has a copy of the notice at {far}. Both heirs have sent objections to the way it was worded, and neither has seen the roll. The hearing rules allow you to enter under your own signature or have a sitting member bring you in. {other} has found a member willing to do it.",
+                    "covered": "At {far}, {other} reads the outside of the wrapper and hands it back unopened. The hearing rules allow you to enter under your own signature or have a sitting member bring you in. {other} has found one who will vouch for your right to speak without asking to see what you carry.",
+                },
+                choices=[
+                    ("Sign the hearing list yourself", "{other} puts your name on the public list beside both heirs. You get a place at the table and the right to answer in your own words.", "signed"),
+                    ("Enter under the member’s signature", "The member signs for you and takes the seat at the table. You get a place behind them, with the right to hand in the roll yourself when it is called for.", "sponsored"),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "signed": "At {small} the clerk calls your name, and both heirs turn toward your place at the table. The council has accepted the evidence about the seal. Under the hearing rules, you can hand in the roll to be read before the vote or lodge it unopened for review. A review leaves the council chair acting as ruler until the next sitting.",
+                    "sponsored": "At {small} the member who signed for you rises when the clerk calls for the roll. They move their chair aside so you can come forward yourself. The council has accepted the evidence about the seal. The clerk can read the roll before the vote or lodge it unopened for review, which leaves the council chair acting as ruler until the next sitting.",
+                },
+                choices=[
+                    ("Hand the roll up for reading", "The clerk breaks the seal and reads the old rule aloud. Birth gives each heir a claim, but the council chooses between them. The younger heir wins by one vote. The elder asks that the count be read twice, and it is.", "read"),
+                    ("Lodge the roll unopened for review", "The clerk gives you a receipt and locks the roll away. The chair takes the acting oath. Both heirs sign the same request to attend the review, each leaving just enough space for the other.", "lodged"),
+                ],
+            ),
+        ],
+        ends=dict(
+            read="The younger heir takes the oath before the council. You go back to counting chairs, and the clerk now asks you to stay until the votes have been counted too.",
+            lodged="At the next sitting, both heirs accept the seal and hear the old rule read together. In the intervening days the elder has promised to leave council appointments to a vote. That promise carries the ninth vote, and the elder takes the oath.",
+        ),
+        undone="Without the roll the council closes the hearing without a vote. The chair signs orders as acting ruler, and both heirs keep sending back copies with corrections.",
+    ),
+    TRACES=[
+        [
+            "At supper someone pulls a bent tack from a loose cup handle. You put a hand on your tally box before you think about it.",
+            "You count the places at the evening table out of habit. Two people claim the last chair, and a third offers to decide.",
+            "Someone asks who can vouch for a coin with a worn face. You think about how much you are asking {who} to see in a lump of wax.",
+            "A person at supper smiles while asking to move your bag. You move it yourself and keep it against your foot.",
+        ],
+        [
+            "At the evening meal a cup goes around to pay for the salt. You watch how many people look into it before passing it on.",
+            "Somebody reads out the lodging bill before anyone pays. One person objects to being called a guest when their name is right there on the bill.",
+            "You try your name on a scrap after supper. It takes less space than the words used to say whose side people think you are on.",
+            "A traveler from {far} cuts a pie into nine pieces at supper. The last piece is the one everyone watches.",
+        ],
+        [
+            "At supper you hear two people count the same pile of beans and come to different totals. They agree to move each bean as it is counted.",
+            "Someone turns a cup upside down when they have finished for the evening. You think of the clerk setting the roll down either way and what will follow.",
+            "A supper guest asks for the small spoon and gets two. You think of the two heirs bringing their own people to watch a single seat.",
+            "You set out the things you need for the morning. For once the tally box is the only thing you look at twice.",
+        ],
+    ],
+    ASKED=(
+        "Ask who can witness a council seal",
+        [
+            "{who} has no idea. They once witnessed a count of sacks and still remember that the empty sack was counted twice.",
+            "{who} cannot name anyone. They can read a thumbprint in a lump of dough and say it is a pity that skill has so few uses outside their family.",
+            "{who} asks whether a witness needs good eyes. They have been putting off asking a friend to read the small print on their own lease.",
+            "{who} has never seen a council seal. They keep the wax from every jar they finish and have nearly enough to make a candle.",
+            "{who} shakes their head. They used to sit through public votes so a neighbor could keep their place in line for supper.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="The Cost of Waiting",
+            scene="Before you reach {mid}, a supplier asks you to put a bill in with the sealed roll. Both heirs have asked for chairs on credit. The supplier wants whoever gets the seat to pay for the chairs already delivered.",
+            choices=[
+                ("Carry the bill in your pocket", "The supplier gives you the bill and writes your name beside it in the account book. You gain a second delivery and a little packet of chair receipts.", "carried"),
+                ("Pay for the delivered chairs yourself", "The supplier crosses out the bill and gives you a receipt. Paying for the chairs takes the money you had set aside for a ride.", "paid"),
+            ],
+            ignored="The supplier starts asking each heir’s people for cash on delivery. They hear whose bag the bill was meant to go in.",
+            later=dict(
+                carried="Days later the supplier sends you one more receipt, for a chair somebody returned with a cushion that belongs to neither heir.",
+                paid="Days later you get a note from the supplier asking whose account should get credit for the deposit you covered.",
+            ),
+        ),
+        dict(
+            title="The Brass Tack",
+            scene="An agent for the elder heir stops you on the way to {mid}. The agent has heard about the tack and wants to draw it for the heir’s advisers. An argument over whether the seal has been touched could cost the agent a place on the hearing list.",
+            choices=[
+                ("Hold the seal up for sketching", "The agent sketches the tack from two angles while you hold the roll. The drawing goes into a folder with the elder heir’s papers.", "sketched"),
+                ("Write down what you can see", "You give the agent a description in your own hand. The agent writes your name at the top and folds the sheet so that only your name shows.", "described"),
+            ],
+            ignored="The agent makes a drawing from hearsay. It shows a perfectly straight tack and comes back to you with a request for corrections.",
+            later=dict(
+                sketched="Days later you see the sketch passed around with the tack drawn large enough to hang a coat on.",
+                described="Days later a clerk reads your description back to you and asks whether you always write so small.",
+            ),
+        ),
+        dict(
+            title="A Line in the Book",
+            scene="On the way from {mid} to {far}, a lodging keeper brings out a book. Each heir’s party has offered to pay for your supper, provided the keeper writes down who paid. The keeper would like a full page of accounts that add up.",
+            choices=[
+                ("Pay for your own supper", "The keeper writes your payment on its own line. You eat the stew and spend the rest of the meal watching the keeper show the line to two disappointed messengers.", "supper"),
+                ("Trade dishwashing for a bowl of stew", "The keeper puts your name on the work slate instead. You get a bowl and wash both messengers’ plates after they leave.", "washed"),
+            ],
+            ignored="The keeper sells the last bowl. Both messengers leave with their money, and you make supper out of what you have in your bag.",
+            later=dict(
+                supper="Days later one of the messengers offers you the exact cost of the stew as a reward for remembering who offered first.",
+                washed="Days later the keeper sends you back a spoon you washed and put away with your own things.",
+            ),
+        ),
+        dict(
+            title="The Bottom Margin",
+            scene="Before you reach {far}, a person who supplies blank ballots shows you a sample. The younger heir’s people want a line at the bottom for votes to leave the seat empty. The printer wants to quote you in the argument because you are carrying the roll.",
+            choices=[
+                ("Write that you carry sealed paper", "The printer pins your sentence to the sample. Anyone who wants to quote you has to start with the fact that you have never read the roll.", "pinned"),
+                ("Buy the sample from the printer", "The printer takes your coin and hands over the only sample. You fold it into your pocket, where the unused line takes a crease.", "bought"),
+            ],
+            ignored="The printer circulates the sample with a note saying the carrier was asked for a view. People supply one for you.",
+            later=dict(
+                pinned="Days later someone asks whether you would be willing to put the same sentence under a list of entirely different questions.",
+                bought="Days later the printer presses another sample on you in the hope that you have started collecting them.",
+            ),
+        ),
+        dict(
+            title="The Other Tally",
+            scene="Between {far} and {small}, an agent for the younger heir lays out a tally of pledged votes. The agent wants to send a copy with you to show the heir how close the count is. There are two marks beside the name of a member who gets one vote.",
+            choices=[
+                ("Carry a copy showing both marks", "The agent makes a copy as it stands. You agree to hand it over as a list of promises, and the agent has to write that phrase at the top.", "promises"),
+                ("Make the agent deliver it personally", "The agent packs the tally and pays someone else to mind the papers. You go on while the agent practices explaining the second mark.", "personal"),
+            ],
+            ignored="The agent sends the tally with a runner who asks you on the way whether the second mark is a correction.",
+            later=dict(
+                promises="Days later the heir’s people send the sheet back to the agent with the words at the top underlined.",
+                personal="Days later the agent shows you the new tally, on which every promise has a date and there is a great deal of room at the bottom.",
+            ),
+        ),
+        dict(
+            title="Two Places in Front",
+            scene="On the last stretch to {small}, the person keeping the public seating list catches up with you. Each heir’s supporters want the front place closest to the roll. The keeper asks you to initial a plan so there will be somebody else to point to when the complaints start.",
+            choices=[
+                ("Draw lots for the front places", "The keeper draws two folded slips from your tally box and writes the order on the plan. You put your initials by the drawing.", "lots"),
+                ("Mark both front places for witnesses", "The keeper reserves the places for anyone called to speak about the seal and puts both parties one row back. Your initials go beside the empty spaces.", "witnesses"),
+            ],
+            ignored="The keeper gives the places to the first two people to ask. Both have come to hear the count and spend the delay comparing lunches.",
+            later=dict(
+                lots="Days later one supporter asks to keep the losing slip, which is the only thing from the hearing with their handwriting on it.",
+                witnesses="Days later the keeper shows you a complaint about a reserved seat from someone who brought a cushion for it.",
+            ),
+        ),
+    ],
+)
+
+cozy = dict(
+    ERRAND=dict(
+        label="You have promised to make the little soup",
+        sub="Your friend wants one spoonful before the shop opens.",
+        title="The Little Soup",
+        opening="Your friend at {small} is opening a shop and has asked you to make the soup you used to share while counting out change at {home}. You promised one small bowl before the first sale. The recipe in your pocket calls for two taps of the blue spoon. The spoon went away in a box of kitchen odds and ends. Your friend remembers the soup well enough to ask for the nearly burned bit.",
+        aim="Ask {who} about the blue spoon at {mid}, then try the recipe with {other} at {far}. Bring the soup to your friend at {small}.",
+        stages=[
+            dict(
+                at="mid",
+                text="At {mid}, {who} brings out the blue spoon from a box of odds and ends. They use it to fill a salt pot and say you can borrow it if you leave a spoon in its place. They also have paper you can use to take its measure.",
+                choices=[
+                    ("Swap your spoon for the blue one", "{who} tries your spoon in the salt pot, then wraps the blue one in a clean rag for you to take. Yours fits the pot sideways, which they say will do.", "borrowed"),
+                    ("Fold a paper scoop to match", "You fill the blue spoon with dry lentils and fold an end on the paper until it holds the same number. {who} tips the last lentil into the scoop and keeps the spoon for the salt.", "folded"),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "borrowed": "At {far}, {other} puts a kettle on and lends you two little pans for a trial. The blue spoon rings twice against each rim. You brown the onion longer in one pan, and by the time both are ready you know the smell you were looking for.",
+                    "folded": "At {far}, {other} puts a kettle on and lends you two little pans for a trial. They steady the paper scoop while you pour from it. You brown the onion longer in one pan, and by the time both are ready you know the smell you were looking for.",
+                },
+                choices=[
+                    ("Pour the soup into a jar", "{other} lends you a wide jar and holds it while you pour in the darker soup. You wrap it in a towel to carry to {small}, ready to warm.", "jar"),
+                    ("Pack the ingredients for another batch", "You and {other} eat the darker soup. They help you parcel the ingredients for a fresh batch, with the onion in a twist of paper of its own.", "fresh"),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "jar": "Your friend at {small} has set out one bowl and two spoons beside the shop kettle. A cat has taken the chair. While you warm the soup, your friend turns the shop sign around twice to get used to how little effort it takes.",
+                    "fresh": "Your friend at {small} has set out one bowl and two spoons beside the shop kettle. A cat has taken the chair. Your friend minds the first batch of change while you make the soup, and stops counting when the onion starts to smell right.",
+                },
+                choices=[
+                    ("Share the bowl before turning the sign", "Your friend leaves the sign turned to Closed. You sit together and take turns with the bowl. Your friend gets the nearly burned bit, and the cat gives up on getting either of you to move.", "shared"),
+                    ("Set the bowl beside the till", "Your friend turns the sign to Open and eats between counting out the first customer’s coins and folding their parcel. There is time to scrape the nearly burned bit from the bowl while the customer decides about string.", "opened"),
+                ],
+            ),
+        ],
+        ends=dict(
+            shared="Your friend keeps the two spoons together. Whenever you come by for soup, the sign stays turned to Closed for the length of one bowl.",
+            opened="Your friend adds a little soup to the things the shop sells. The first customer comes back for a cup and brings their own string.",
+        ),
+        undone="Your friend opens the shop and has toast beside the till. They keep the little bowl handy for whenever you get there.",
+    ),
+    TRACES=[
+        [
+            "Someone at supper levels salt with the back of a knife. Your friend always used to let the extra fall in.",
+            "You hear a spoon touch a bowl twice at the next place. You wait for the smell of onion before you remember where you are.",
+            "A cat settles beside you after supper with its chin exactly where your spoon ought to go. You finish with the spoon in your hand.",
+            "You unfold the recipe in the evening and find a grain of salt in the crease. You leave it there.",
+        ],
+        [
+            "At supper somebody says the onions have caught and starts to lift the pan. You ask for the spoon with the scrapings on it.",
+            "A kettle is put on for the last cup of the evening. While it heats, you count out how many pinches you can get from a spoonful.",
+            "You help gather the supper bowls. One has a blue rim, and you put it on top where you can see it.",
+            "The person beside you folds a bit of paper to hold their leftover sugar. You ask them to show you the corner that keeps it in.",
+        ],
+        [
+            "You and another traveler reach for the last piece of bread at supper. You break it the way your friend used to, with both pieces held out for choosing.",
+            "Somebody counts the evening’s change into little piles. You remember how your friend used to set the bent coins apart as if they had worked harder.",
+            "The evening kettle takes its time. You practice saying the soup is ready in the same voice you used at {home}.",
+            "A cat tests two empty seats before choosing the one somebody is coming back to. You save the space beside you all the same.",
+        ],
+    ],
+    ASKED=(
+        "Ask where the blue spoon went",
+        [
+            "{who} hasn’t seen it. They paint the ends of their own spoons white because otherwise every picnic costs them one.",
+            "{who} can offer no lead. They once bought six matching spoons and spent a year reaching for the bent one they had meant to replace.",
+            "{who} asks if it was blue all over. They used to let a favorite spoon sit in the kettle to see how much of the handle they could keep dry.",
+            "{who} has no idea where it went. They used to borrow a neighbor’s spoon every time they made pudding until the neighbor started coming over with two bowls.",
+            "{who} says the last blue spoon they saw was in a child’s pile of buttons. They admit they used to sort buttons by how nice they were to hold.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="A Pinch for Printing",
+            scene="Before {mid}, a person making a collection of soup recipes asks to copy yours. They want to print the measures in a neat little column. They have stopped at two taps and are waiting for you to turn it into a number.",
+            choices=[
+                ("Let them copy the two taps", "They leave the words as written and draw a little spoon beside them. Your recipe gets a place on the sheet that goes out that evening.", "printed"),
+                ("Trade them a recipe for toast", "You give them your way of browning bread in a pan. They fill the space with that and give you back the soup recipe with a crumb caught in the fold.", "toast"),
+            ],
+            ignored="They print an empty line for seasoning and leave enough room for readers to write in their own guess.",
+            later=dict(
+                printed="Days later somebody shows you the sheet and demonstrates the two taps on a cup with a wooden spoon.",
+                toast="Days later the collector gives you a piece of your own toast cut into remarkably careful squares.",
+            ),
+        ),
+        dict(
+            title="A Bowl to Take",
+            scene="On the way to {mid}, a bowl seller hears that you are making your friend a first bowl of soup. A shallow cup and a deep bowl are the last two pieces of a set. The seller offers you either at the same price and would like to put the other one away.",
+            choices=[
+                ("Buy the cup for sipping", "The seller wraps the cup with its handle free. You can hook it over a finger when you stop for water.", "cup"),
+                ("Buy the bowl for sharing", "The seller nests the bowl in folded paper. It takes up the flat space in your bag, and you slide the recipe down beside it.", "bowl"),
+            ],
+            ignored="The seller wraps the two pieces together. The next person to stop buys them both and asks for them to be tied with one string.",
+            later=dict(
+                cup="Days later the seller sees you using the cup for water and asks whether the soup has had a turn yet.",
+                bowl="Days later you find the paper has worn through in a neat circle where the bowl rests against your bag.",
+            ),
+        ),
+        dict(
+            title="The Onion End",
+            scene="Between {mid} and {far}, an onion seller hears about the nearly burned bit your friend asked for. The seller puts out two heaps, small onions that brown quickly and fat ones with plenty to spare, and asks you to please decide before the cat sits in either.",
+            choices=[
+                ("Buy three of the small onions", "The seller slips three into a paper bag and takes the rest out of reach. You get enough for soup and have very little peeling to do.", "small_onions"),
+                ("Split a fat onion with them", "The seller cuts one through the root and wraps your half in its own skin. They save the other half for their eggs and charge you for half an onion.", "half"),
+            ],
+            ignored="The seller ties up both heaps and puts an onion in your hand from the one the cat has already rolled aside.",
+            later=dict(
+                small_onions="Days later the seller asks whether you used all three and looks pleased that you can remember each one.",
+                half="Days later the seller tells you the eggs were good and asks how your end of the onion turned out.",
+            ),
+        ),
+        dict(
+            title="The Trial Spoonful",
+            scene="Before you reach {far}, a traveler hears that you are going to try out an old soup recipe. They have brought bread for the road and want to trade a piece for a spoonful from the trial. They are leaving in the other direction as soon as they finish eating.",
+            choices=[
+                ("Trade a pinch of your seasoning", "The traveler rubs the seasoning into the broken face of the bread and gives you half. You eat the first thing that has tasted a little like the soup.", "seasoned"),
+                ("Buy a slice for your friend", "The traveler cuts a thick slice and takes one coin. You wrap the bread whole so your friend can decide how much to dip.", "slice"),
+            ],
+            ignored="The traveler leaves with the bread. A few crumbs fall out of the cloth when they shake it before packing.",
+            later=dict(
+                seasoned="Days later you find a seed from the bread in the fold where you keep the recipe.",
+                slice="Days later you untie the bread cloth and find the traveler tucked a thin heel under the slice for you.",
+            ),
+        ),
+        dict(
+            title="The Shop Sign",
+            scene="Between {far} and {small}, the person carrying your friend’s shop sign stops to adjust the string. They heard about the first bowl and have brought a scrap of card to hang underneath. They want you to write something on it while they hold the sign steady.",
+            choices=[
+                ("Write a wish for good trade", "They tie your card where customers will see it when the sign says Open. Your friend will get your good wishes each time the sign turns.", "wish"),
+                ("Draw a bowl on the card", "They tuck the drawing under the string as a private note. Your friend can take it off before hanging the sign.", "drawing"),
+            ],
+            ignored="They use the card to keep the string from rubbing the painted letters and carry the sign on.",
+            later=dict(
+                wish="Days later your friend asks you to write the wish again on the first page of the shop accounts.",
+                drawing="Days later your friend uses the drawing to mark the page where they wrote down the soup recipe.",
+            ),
+        ),
+        dict(
+            title="A Place for the Cat",
+            scene="Just before {small}, someone bringing your friend a cushion hears about the bowl of soup. They want a drop of broth on the cushion to tempt the cat off the customer’s chair. They have brought a cotton tape too, in case you can think of something else.",
+            choices=[
+                ("Rub your bread wrapper on it", "The cushion picks up the smell of supper without getting wet. The bearer holds it by one corner and says it can go straight onto the floor.", "scent"),
+                ("Tie the tape into a bow", "The bearer trails the bow over the cushion and gets it to twitch with a tug. They roll up the tape to use when your friend has a hand free.", "bow"),
+            ],
+            ignored="The bearer takes the cushion on as it is and asks your friend where to put it. The cat gets a look at it from the chair.",
+            later=dict(
+                scent="Days later the cushion has been accepted as the place to wash after meals.",
+                bow="Days later your friend keeps the bow beside the till and drags it once across the cushion between customers.",
+            ),
+        ),
+    ],
+)

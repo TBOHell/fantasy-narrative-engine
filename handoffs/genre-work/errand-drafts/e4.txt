@@ -1,0 +1,457 @@
+folk = dict(
+    ERRAND=dict(
+        label="You have been asked to turn twelve spoons",
+        sub="The village has sent outside for someone to do it.",
+        title="The Twelfth Spoon",
+        opening="Once a year the people of a village sit down without supper. Twelve spoons are laid out, and somebody turns them over, starting with the one with a hole through its handle. This year they have sent to {home} for a stranger to do it. They offer a fee worth three sacks of grain. You carry the spoon with the hole, wrapped in a clean sock. The people who brought it would tell you how to turn it and nothing else.",
+        aim="Take the spoon to {who} at {mid} and meet {other} at {far}. The turning is to take place at {small}.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} lays out eleven spoons on a cloth at {mid}. They ask you to put yours first. Each handle has a cut across it at the same distance from the end. They say you must be able to show which spoons you received, since by custom the cloth and its contents go on to {far} ahead of you.",
+                choices=[
+                    (
+                        "Take a rubbing of each handle",
+                        "You use the side of a pencil. {who} makes you do the first one again until the hole shows white all the way around. You fold twelve black handles into your pocket.",
+                        "rubbings",
+                    ),
+                    (
+                        "Count the spoons before two witnesses",
+                        "{who} asks two people waiting nearby to watch. They count aloud, each in a different rhythm, and put their initials on the paper tied around the cloth. Both keep a copy of the count.",
+                        "witnesses",
+                    ),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "rubbings": "At {far}, {other} lets you match the handles to your rubbings. Then they show you nine full sacks and three folded ones. Three of the households have had to buy grain themselves this year. {other} gives you the choice of telling the person who collects the sacks or putting the shortage up where the households can see it.",
+                    "witnesses": "At {far}, {other} shows you the two sets of initials, then asks if either witness counted the sacks. There are nine full ones and three folded ones. Three of the households have had to buy grain themselves this year. {other} gives you the choice of telling the person who collects the sacks or putting the shortage up where the households can see it.",
+                },
+                choices=[
+                    (
+                        "Write the shortage on the slate",
+                        "{other} holds the slate while you write nine. Before you set out for {small}, someone has added three small circles beneath the number, one for each sack still due.",
+                        "posted",
+                    ),
+                    (
+                        "Tell the collector about the shortage",
+                        "{other} fetches the collector. In private, the collector opens an account book and asks you to put your initials beside the nine. They cross three sacks off the list they brought to check the load.",
+                        "private",
+                    ),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "posted": "At {small}, the collector sets the slate where all twelve households can see it. They open the account book to a deed. In a hungry year the village took a family’s field for the common store and promised twelve sacks each year in return. The collector is from that family. The spoons stand for the households that took a share. A witness turns one spoon for each sack delivered, so nobody who owes grain can count their own sack. The last witness has moved into a household that owes one. The collector lays your fee beside the nine sacks.",
+                    "private": "At {small}, the collector shows you the deed in the front of the account book before calling the twelve households over. In a hungry year the village took their family’s field for the common store and promised twelve sacks each year in return. Each spoon stands for a household that took a share. A witness turns one spoon for each sack delivered, so nobody who owes grain can count their own sack. The last witness has moved into a household that owes one. The collector lays your fee beside the nine sacks and asks whether to carry the three missing sacks as debt.",
+                },
+                choices=[
+                    (
+                        "Spend your fee on three sacks",
+                        "Two households offer grain from their own bins at the price they paid. You divide your fee between them. When the collector has weighed all twelve sacks, you turn the last three spoons.",
+                        "paid",
+                    ),
+                    (
+                        "Enter three sacks in the book",
+                        "You turn nine spoons and enter the three debts against the households that owe them. The collector signs for nine and asks to have the missing sacks in time for sowing. You take your fee.",
+                        "owed",
+                    ),
+                ],
+            ),
+        ],
+        ends={
+            "paid": "The collector sets aside three sacks for seed. You had meant to use your fee for the ride to {home}. On the second evening of walking, you recognize the saddle blanket of the animal you could have hired.",
+            "owed": "By sowing time, one household has brought its sack. The collector sows two strips fewer than they had marked out. They leave the other two entries open.",
+        },
+        undone="The collector takes nine sacks and asks for a receipt. All twelve spoons are put away facing up.",
+    ),
+    TRACES=[
+        [
+            "At supper, a spoon with a bent handle keeps slipping into the pot. You feel through the sock for the hole in yours.",
+            "Someone turns the cups over to dry. You watch to see if they have an order for doing it.",
+            "You mend a seam in your pack by lamplight. The sock around the spoon has been darned twice in the same place.",
+            "The keeper puts a meal on your account. You work out how many such meals three sacks of grain would buy and stop partway through.",
+        ],
+        [
+            "Two people settle the price of a measure of oats over supper. Both bring a cup of their own.",
+            "You hear someone count a stack of bowls after the meal. They start over when somebody helps.",
+            "A spoon has left a long white space on a floury board. You see how easily you could recognize it by the handle.",
+            "Someone smooths the corners of a receipt against the table. The paper will lie flat for as long as they hold it down.",
+        ],
+        [
+            "The cook shakes the last grain out of a sack. Enough stays in the bottom seam to make a little sound.",
+            "Someone puts away a helping for a person who has yet to arrive. The serving spoon stays in the dish.",
+            "A guest leaves a coin on the table and the keeper slides it back. You hear that the guest has paid for two meals already.",
+            "You watch a hand set a spoon down with the bowl up. It takes hardly any time to turn it the other way.",
+        ],
+    ],
+    ASKED=(
+        "Ask why they turn the spoons at {small}",
+        [
+            "{who} has never heard. They eat with a spoon their brother cut down so it would fit inside a lunch tin.",
+            "{who} says they once kept a place set for a friend who worked late. It took the friend a year to ask whether the place was really theirs.",
+            "{who} can think of no reason. They say their family used to serve the smallest helping first because whoever got it could always ask for more.",
+            "{who} asks if it matters which hand you use. They spent a whole winter learning to write with the hand they never used before, and still address parcels that way.",
+            "{who} knows only that their mother used to polish the backs of spoons first. They still do it in that order and have never found it any quicker.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="A Spoon for the Road",
+            scene="A peddler sees the hole in your spoon when you take it out to check the wrapping. They want to mend it before you carry it to {mid}. A traveling customer who walks off with a damaged spoon is poor advertising, they say, even when the spoon came from somewhere else.",
+            choices=[
+                (
+                    "Buy a sound spoon for supper",
+                    "The peddler takes your coin and hands you a plain spoon. You use it to eat and wrap the other one up again.",
+                    "bought",
+                ),
+                (
+                    "Show the peddler how it hangs",
+                    "You slip a length of thread through the hole and hang the spoon from a finger. The peddler gives up on the repair and asks to borrow the idea for displaying their stock.",
+                    "hung",
+                ),
+            ],
+            ignored="The peddler calls after you with a price for patching the hole, and the person serving supper takes your own spoon away before you can explain.",
+            later={
+                "bought": "Several days later a guest borrows your plain spoon and returns it washed, with a piece of bread on it.",
+                "hung": "Several days later you pass the peddler again and find six ladles strung through their handles.",
+            },
+        ),
+        dict(
+            title="The Second Place",
+            scene="A meal keeper hears you are going to {mid} for the turning and sets a second place. A previous guest from the village paid for another meal and said to leave it for the next person going on village business. The keeper wants the account cleared tonight and asks if you will take both meals.",
+            choices=[
+                (
+                    "Give the second helping to a guest",
+                    "The keeper serves it hot to someone who has been dipping dry bread in water. They draw a line across the old account.",
+                    "shared",
+                ),
+                (
+                    "Pack the second helping for breakfast",
+                    "The keeper folds the bread and cheese in a square of cloth and adds a coin to the account for the cloth. You pay it and put the bundle away.",
+                    "packed",
+                ),
+            ],
+            ignored="The keeper serves the meal to the next person who asks and leaves the account open because they have no recipient to write down.",
+            later={
+                "shared": "Days later the guest catches up and hands you an egg still warm from being carried in a pocket.",
+                "packed": "Days later the cloth is still in your pack, with the old guest’s meal tally inked in a corner.",
+            },
+        ),
+        dict(
+            title="Under the Knot",
+            scene="A carrier who takes parcels toward {far} hears that the spoons have been sent on ahead. They have agreed to take a sack by the same route. Its owner wants to tie a receipt to the spoon bundle so it will reach the right hands, and the carrier asks you for a way to keep the two deliveries straight.",
+            choices=[
+                (
+                    "Make the sack its own tag",
+                    "You cut a tag from spare paper and copy the owner’s tally onto it. The carrier ties it under the sack knot and lets the spoon bundle go on by itself.",
+                    "tagged",
+                ),
+                (
+                    "Carry the receipt in your pocket",
+                    "The carrier takes the sack with a plain tag. You carry the tally and agree to hand it over at their next stop, which costs you your place in line for supper.",
+                    "carried",
+                ),
+            ],
+            ignored="The carrier waits for the sack owner to fetch a tag and charges them for the time.",
+            later={
+                "tagged": "Days later the carrier shows you the tag, returned with the weight written underneath your tally.",
+                "carried": "Days later the sack owner finds you and thanks you for keeping flour out of the folds of the receipt.",
+            },
+        ),
+        dict(
+            title="A Word for the Road",
+            scene="Someone heading for {far} asks you to say that they came with you for the turning. They went away owing their sibling two days of work and think a reason to arrive will make it easier to show their face. They have brought gloves for the work.",
+            choices=[
+                (
+                    "Walk in together for the turning",
+                    "They walk beside you and say at the first stop that they are with you. Their sibling hears where they are and sends word to come straight over in the morning.",
+                    "together",
+                ),
+                (
+                    "Help them write to their sibling",
+                    "They dictate an offer of two days and send it ahead with someone they know. They fold the gloves together and go on alone.",
+                    "offered",
+                ),
+            ],
+            ignored="They turn back at the next meal stop and trade the gloves for their fare.",
+            later={
+                "together": "Days later you see the gloves drying beside a second pair on the sibling’s pack.",
+                "offered": "Days later they show you the reply, which asks for one day of work and a visit on the other.",
+            },
+        ),
+        dict(
+            title="One More Mark",
+            scene="On the way to {small}, a person buying bran recognizes you as the witness. They want you to look at the seller’s weights and sign their receipt. They say the seller will listen to somebody whose count the village is prepared to take.",
+            choices=[
+                (
+                    "Watch the seller weigh the bran",
+                    "The seller puts the empty bag on the scale first and adds a scoop to make up its weight. You sign for the amount you saw.",
+                    "weighed",
+                ),
+                (
+                    "Send them to fetch their neighbor",
+                    "The buyer goes for a neighbor who shops from the same seller. The seller sets the bag aside and serves the rest of the line.",
+                    "neighbor",
+                ),
+            ],
+            ignored="The buyer takes the bran home and borrows a scale the next morning. They have to carry the bag back to ask for the balance.",
+            later={
+                "weighed": "Days later the seller has the weight of an empty bag written on a scrap beside the scale.",
+                "neighbor": "Days later the buyer and the neighbor arrive with one large bag and ask for two equal shares.",
+            },
+        ),
+        dict(
+            title="Supper Held Back",
+            scene="Near {small}, someone with a pot and four bowls asks when you expect the turning to be over. They have promised to hold supper for two people who will be there. They want a time from you because one of the other diners has to leave early.",
+            choices=[
+                (
+                    "Help serve the early bowl now",
+                    "You hold the bowl while the cook ladles it out. The early diner eats and leaves, and the cook puts the lid back on the other servings.",
+                    "served",
+                ),
+                (
+                    "Fetch a jar for the early diner",
+                    "You borrow a jar and wrap it in a towel. The early diner takes supper along, and the cook can fill the other bowls together when everyone comes.",
+                    "jar",
+                ),
+            ],
+            ignored="The cook keeps all four bowls waiting. The early diner leaves with a piece of bread and their share still in the pot.",
+            later={
+                "served": "Days later the early diner puts a clean bowl into the cook’s hands with a knob of butter in it.",
+                "jar": "Days later the borrowed jar comes back with the towel folded small enough to fit inside.",
+            },
+        ),
+    ],
+)
+
+voyage = dict(
+    ERRAND=dict(
+        label="You are going to measure stones that sail",
+        sub="You want to bring back a drawing someone can check.",
+        title="The Distance a Stone Goes",
+        opening="A traveler came through {home} with a drawing of a stone and the track it had made across flat clay. The track turned a square corner. The traveler said the stone was as heavy as a full flour sack and moved without a hand on it. Everybody at the table asked which hand had drawn the track. You asked where to go. You carry a blank book and a measuring cord with a red knot at ten feet.",
+        aim="Compare cords with {who} at {mid} and learn what to watch for from {other} at {far}. Make your record at {small} and bring it back to {home}.",
+        stages=[
+            dict(
+                at="mid",
+                text="At {mid}, {who} stretches your cord beside a ten foot rule. Your red knot comes up two inches short. They show you a new cord with the full distance marked and a scrap of paper on which you could write the correction for the cord you know.",
+                choices=[
+                    (
+                        "Trade your cord for the checked one",
+                        "{who} gives you the checked cord with the marks numbered in ink. Your old cord goes around their rolled rule. You spend an hour learning to wind the new one without losing the end.",
+                        "traded",
+                    ),
+                    (
+                        "Keep your cord and record the difference",
+                        "You draw the rule beside the cord on the first page of your book and enter the two inches. {who} initials the entry and helps you add a white knot at the full ten feet.",
+                        "corrected",
+                    ),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "traded": "At {far}, {other} asks you to stretch the new cord beside a drawing they made at {small}. Two stones have left tracks that turn together. They have seen thin ice gather around the stones and say you should watch for a sheet that has come loose. A person nearby offers to see it with you, and {other} offers paper large enough to make a record of both tracks together.",
+                    "corrected": "At {far}, {other} reads your note about the two inches and fetches a drawing they made at {small}. Two tracks in it make the same turn. They have seen thin ice gather around the stones and say you should watch for a sheet that has come loose. A person nearby offers to see it with you, and {other} offers paper large enough to make a record of both tracks together.",
+                },
+                choices=[
+                    (
+                        "Arrange for a second pair of eyes",
+                        "You agree to meet the volunteer at {small}. You tear a blank leaf from the book for their figures and agree to keep your pages apart until both of you are done.",
+                        "companion",
+                    ),
+                    (
+                        "Rule a grid on the paper",
+                        "You take the large sheet and spend the rest of the evening ruling it in squares. You roll it around a stick so you can carry it flat enough to use.",
+                        "grid",
+                    ),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "companion": "At {small}, you and the volunteer pick out a pale stone split by a dark seam and fix its position by two pegs on firm ground. Water lifts a sheet of ice scarcely thicker than a windowpane. Its edge catches the stone and another one a little way off. Both slide across the soft clay at the pace of a minute hand. The volunteer opens their own page.",
+                    "grid": "At {small}, you rest the gridded paper on its roll and place two fixed pegs on your drawing. Ahead of them, water lifts a sheet of ice scarcely thicker than a windowpane. Its edge catches two stones on the soft clay. Both slide at the pace of a minute hand. You can see the dark seam on the nearer stone change its place against the pegs.",
+                },
+                choices=[
+                    (
+                        "Measure one stone from both pegs",
+                        "You keep the pegs fixed and draw the stone’s position from both of them before and after it moves. Once the ice slips clear, you check the distances with the cord. The stone has gone four feet and three inches. You bring back the two triangles and a drawing of the seam that identified the stone.",
+                        "distance",
+                    ),
+                    (
+                        "Draw both tracks and their shared turn",
+                        "You wait for the ice to swing around and mark where the stones turn with it. Once the sheet breaks loose, you use the cord to put the two tracks on the same scale. You bring back a drawing with the ice edge in three positions and a pair of fresh turns a full stride apart.",
+                        "turn",
+                    ),
+                ],
+            ),
+        ],
+        ends={
+            "distance": "At {home}, someone ties three lengths of string to match the sides of each triangle. They pin the strings down and make the stone move from one pencil mark to the other. Then they ask how long it took you to notice it had started.",
+            "turn": "At {home}, someone lays a scrap of stiff paper over the drawing and turns it by the angle you marked. The corner reaches one track, and the edge reaches the other. The person who asked about the traveler’s hand makes room for your sheet on the table.",
+        },
+        undone="The red knot is still at ten feet by your old reckoning. At {home}, the square corner in the traveler’s drawing gets sharper every time somebody tells the story.",
+    ),
+    TRACES=[
+        [
+            "At supper, a cup leaves a ring and someone slides it sideways. You look for the short wet line between the two rings.",
+            "A guest measures a bench for a bed with a length of string. They lose an inch each time they pinch the end.",
+            "You unwind your cord by lamplight. The red knot looks quite certain of itself.",
+            "Someone asks how much flour a sack holds. By the time three people have answered, you wish the traveler had weighed the stone.",
+        ],
+        [
+            "A thumbprint blurs a number in your book. You copy the number out while you still remember what it was.",
+            "Someone draws a route through a spill of salt. The first turn comes out square, and the next one follows the pull of the finger.",
+            "You wind the cord after supper and leave the first mark showing. You want to be able to start measuring without looking down for long.",
+            "Two diners disagree about how far a bowl was from the edge before it fell. It is the first you hear of the bowl.",
+        ],
+        [
+            "A sliver of ice in your cup turns and brings a floating crumb with it. The crumb stays still when it reaches the side.",
+            "You look at a grain of salt beside a mark in the table. After a while it seems to move, so you look at the mark instead.",
+            "Two people draw the legs of the same stool from opposite seats. You put the drawings together and have to turn one around.",
+            "You lay the book or sheet ready beside your things. By morning you want to be able to find the blank part without taking your eyes off the stones.",
+        ],
+    ],
+    ASKED=(
+        "Ask whether stones can leave tracks by themselves",
+        [
+            "{who} has seen a bar of soap leave a track down a tilted board. They say they got tired of picking it up and finally leveled the board.",
+            "{who} has never watched a stone long enough. They once sat through a whole supper waiting to see which guest was feeding the dog under the table. It turned out to be their father.",
+            "{who} asks what sound a moving stone makes. They can tell who is coming by the way each person drags a chair out to sit down.",
+            "{who} says they would have to see the start of the track. They used to draw the soles of their family’s shoes to settle who had been in the flour.",
+            "{who} would like to believe it. They say they kept a notebook of things to go and see until their work began taking them to the same place every day.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="Sold by the Foot",
+            scene="Before {mid}, a rope seller sees the red knot in your measuring cord and asks to use it for a sale. Their own stick has split at the end. A customer is waiting for ten feet, and the seller offers you a coin to read the length.",
+            choices=[
+                (
+                    "Lend the cord and name its maker",
+                    "The seller takes the length off your cord and gives the customer the maker’s name with the rope. You take the coin and note the sale in case the ruler at {mid} gives a different figure.",
+                    "lent",
+                ),
+                (
+                    "Help fit the broken stick together",
+                    "You hold the two pieces in line while the seller marks a fresh stick. The customer gets the rope by the seller’s measure and you leave with the cord in your pocket.",
+                    "fitted",
+                ),
+            ],
+            ignored="The seller puts the short stick end to end twice and adds a hand’s breadth. The customer makes them put the extra length in writing.",
+            later={
+                "lent": "Days later the customer asks whether the maker sells a rule and shows you a rope with very little left to spare.",
+                "fitted": "Days later a buyer shows you a bundle cut against the new stick, with the length plainly marked on the wrapper.",
+            },
+        ),
+        dict(
+            title="Before the Journey",
+            scene="Someone copying drawings for sale asks to copy the stone track into your blank book as a sample. They heard the traveler describe the square turn at {home} and can reproduce it from memory. In return they want to show your book to people while they take orders.",
+            choices=[
+                (
+                    "Buy a copy on separate paper",
+                    "They draw the turn twice before they are satisfied. You pay for the second sheet and fold it apart from the book you will use for what you see.",
+                    "copy",
+                ),
+                (
+                    "Commission a drawing of the cord",
+                    "They lay the cord out and draw the red knot where it falls. They keep a second drawing to show customers and give you a receipt for work done from the object.",
+                    "cord",
+                ),
+            ],
+            ignored="The copyist puts a square turn on a sample sheet anyway. A buyer catches up to ask where you saw it.",
+            later={
+                "copy": "Days later you unfold the purchased sheet and see a second turn the copyist put in at the edge to fill the space.",
+                "cord": "Days later someone recognizes the red knot and asks how much it cost to have a drawing made of a piece of string.",
+            },
+        ),
+        dict(
+            title="Something to Swear To",
+            scene="On the way to {far}, a person setting out dinner has taken bets on whether your stone will move. They want your signature below the terms. One bettor says a wobble is enough, and the other is holding the coins pending an answer.",
+            choices=[
+                (
+                    "Write a distance beside the terms",
+                    "You write that the stone must shift a foot against a fixed mark. One bettor takes back their coin and the other asks for a copy in case someone else will take the bet.",
+                    "terms",
+                ),
+                (
+                    "Ask them to return the stakes",
+                    "The dinner keeper pushes the coins back across the board. One bettor buys a second helping with theirs and the other puts theirs away.",
+                    "returned",
+                ),
+            ],
+            ignored="The dinner keeper leaves the coins in a cup and tells everyone you will settle it on your way back.",
+            later={
+                "terms": "Days later someone recites your rule using a stride for a foot and pulls out the paper when you ask them to read it.",
+                "returned": "Days later the dinner keeper brings out the empty cup and uses it to serve you water.",
+            },
+        ),
+        dict(
+            title="A Space for a Picture",
+            scene="A paper seller on the way to {far} has heard you mean to bring back a drawing. They offer you a stiff cover for it if you promise them the first chance to make copies. They unfold the cover and ask how much room to leave for the title.",
+            choices=[
+                (
+                    "Buy the cover with your own coin",
+                    "The seller names a price, and you pay it. They trim the cover to the size of your book and leave the title space blank.",
+                    "cover",
+                ),
+                (
+                    "Trade a drawing of the seller’s scales",
+                    "The seller clears the pans and sits still while you draw the scales for their price sheet. They give you the stiff cover when the ink dries and keep the drawing.",
+                    "scales",
+                ),
+            ],
+            ignored="The seller folds the cover away. The next person who offers you something stiff wants to sell you the whole bundle.",
+            later={
+                "cover": "Days later you slide the book under a strap and the stiff cover takes the crease.",
+                "scales": "Days later a bundle of paper passes you with your drawing of the scales printed above the price.",
+            },
+        ),
+        dict(
+            title="A Stone to Carry",
+            scene="On the way to {small}, a seller offers you a smooth stone about as long as a spoon. They know somebody will ask what the moving stones felt like and want you to buy this one to pass around at home. They ask what they ought to put on the tag.",
+            choices=[
+                (
+                    "Buy it and label its source",
+                    "You pay for the stone and write where you bought it. The seller threads the tag around it twice, and you make a separate pocket for it away from the book.",
+                    "sample",
+                ),
+                (
+                    "Trace its outline on the wrapping",
+                    "The seller holds the stone steady while you go around it with a pencil. You pay for the paper. They fold the stone in a fresh sheet for the next buyer.",
+                    "outline",
+                ),
+            ],
+            ignored="The seller wraps the stone and offers it to someone behind you, saying it is the size a person bound for {small} might want.",
+            later={
+                "sample": "Days later someone turns the stone over, reads the tag, and asks to see the drawing of the one that moved.",
+                "outline": "Days later you unfold the trace to answer a question about size and find the seller’s price on the other side.",
+            },
+        ),
+        dict(
+            title="Toward the Mark",
+            scene="Two people catching up to you on the way to {small} have heard you will be watching for stones to move. They bring a folding stool apiece and ask for seats close to the marks so they can see the first inch. You need the clay beside the tracks clear of prints.",
+            choices=[
+                (
+                    "Show them where to watch from firm ground",
+                    "They carry their stools to the place you indicate and test the view with one person standing where you will take your readings. They agree to stay seated while you work.",
+                    "seats",
+                ),
+                (
+                    "Ask them to wait for a drawing",
+                    "They fold the stools and go back to their meal stop. One tears a page in half and gives you a piece for a sketch, with a direction on the back.",
+                    "sketch",
+                ),
+            ],
+            ignored="They follow another traveler to ask where to sit and spend most of the afternoon waiting at the wrong turning.",
+            later={
+                "seats": "Days later one of them tells someone how far away their stool was and stretches both arms out twice to show it.",
+                "sketch": "Days later you see the torn page’s other half held ready on the table when you arrive.",
+            },
+        ),
+    ],
+)

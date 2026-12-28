@@ -86,6 +86,17 @@ class Genres(unittest.TestCase):
         a,b=[told("mystery",s)[0] for s in ("one","two")]
         self.assertLess(len(set(a[0])&set(b[0])),len(a[0])*.8)
 
+    def test_what_a_genre_fills_in_can_be_shown(self):
+        for genre in genres.GENRES:
+            app=Studio(":memory:")
+            brief=world.create_brief("shown","woven","T","The folk",controls=dict(genre=genre))
+            doc,_=app.preview(brief)
+            app.db.close()
+            shown=[label for label,_ in direction.display(doc,brief)]
+            for key,value in genres.GENRES[genre]["society"].items():
+                if key!="era" and not (key=="belief" and brief["godless"]):
+                    self.assertIn(direction.AXES[key][1][value][0],shown,genre)
+
     def test_the_authors_own_outlook_comes_first(self):
         brief=world.create_brief("x","woven","T","The folk",controls=dict(genre="cozy"),tone="bleak")
         self.assertEqual(genres.tone(brief),"bleak")

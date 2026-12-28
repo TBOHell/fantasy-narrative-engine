@@ -1,0 +1,470 @@
+sword = dict(
+    ERRAND=dict(
+        label="You are collecting your share of a haul",
+        sub="Your partner left you seven coppers and a bill for rope.",
+        title="The Eighth Copper",
+        opening="You and your partner hired four hands to clear an old ruin near {far}. The thieves came while you were hauling the last load and took most of it. Your partner ran off with the rest. At {home} you found seven coppers stacked on the bill for rope. The eighth had been drawn in ink. You carry the bill because your cut buys you out of a knife job you were fool enough to take on credit.",
+        aim="Find out where the haul went at {mid}, then catch up with your partner at {far}. Follow the remaining goods to {small}.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} recognizes the bill. They show you a rubbing of the same tally scratched into a bronze pan from the ruin. Your partner tried to sell the pan at {mid} and got as far as naming a price. {who} has the pan and a forwarding slip to {far}. They want their trouble paid for.",
+                choices=[
+                    ("Buy the pan with your coppers", "All seven coppers buy you the pan. {who} tucks the forwarding slip under its handle. You carry the one piece of the haul that anyone has been able to put a price on.", "pan"),
+                    ("Trade the bill for the slip", "{who} takes the bill as proof of where the pan came from. They give you the forwarding slip and put the pan out for sale while you’re still there.", "slip"),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "pan": "At {far} your partner sees the pan under your arm and says you overpaid. Two of the hired hands are sitting close enough to hear. Your partner shows you their signed tally. The crew pooled its pay to buy back one bale from the thieves, and the bale goes to auction at {small}. Your partner put their own name on the sale.",
+                    "slip": "The forwarding slip gets you to your partner at {far} just as two of the hired hands ask to see the tally. Your partner shows it to all three of you. The crew pooled its pay to buy back one bale from the thieves, and the bale goes to auction at {small}. Your partner put their own name on the sale.",
+                },
+                choices=[
+                    ("Write every claim on the tally", "You write the four wages and both shares in full. The hired hands take copies and set out for {small} to stand by their figures. Your partner asks what you had to go and make six copies for.", "claims"),
+                    ("Take the auction ticket as security", "Your partner gives you the ticket in exchange for keeping the figures between you until the sale. The hired hands go to tell the others you’re holding it. Your partner can’t pull the bale from auction without you.", "ticket"),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "claims": "At {small} the four hands stand by the scales with their copies. The high bid covers their wages and half your cut. Your partner says that if you hold out for more, the bidder will walk. The auction caller offers you the bronze weights inside the bale at the same price in place of your cut.",
+                    "ticket": "At {small} the auction caller holds out a hand for your ticket. The high bid covers the four wages and half your cut. Your partner asks you to close the sale before the crew starts counting aloud. The caller offers you the bronze weights inside the bale at the same price in place of your cut.",
+                },
+                choices=[
+                    ("Sell the whole bale for coin", "The bidder counts the money straight onto the scales. You pay the four hands in full and take what’s left. Your partner puts out a palm by habit and uses it to brush the scale clean.", "coin"),
+                    ("Keep the weights and sell the cloth", "The caller splits the lot. The cloth just covers the four wages. You carry away six bronze weights, including one shaped like a duck that nobody can agree weighs a duck.", "weights"),
+                ],
+            ),
+        ],
+        ends=dict(
+            coin="Back at {home} you put the whole sum down against the knife job. It buys you out of doing it alone. You spend the job holding a lantern with a second hired hand and come back with enough to buy supper.",
+            weights="A grain seller buys five weights for enough to clear the knife debt. You keep the duck on top of your next contract while every hired hand counts out an advance.",
+        ),
+        undone="Your partner’s name stays on the sale and the caller pays them. Back at {home}, the person who advanced you money for the knife job comes to see if you’ve packed.",
+    ),
+    TRACES=[
+        [
+            "At supper somebody counts out seven coppers and taps the table for the eighth. You nearly pass them the bill.",
+            "A loop of rope hangs over a peg beside your bedroll. The last rope you paid for came back six feet shorter.",
+            "Someone rattles a bronze cup to see if it’s cracked. You remember the sound the haul made every time your partner said to be quiet.",
+            "You read the rope bill by the last of the lamp. Whoever drew the eighth copper even put a nick in its edge.",
+        ],
+        [
+            "At supper a traveler asks what your partner looks like. You describe the purse first.",
+            "Two people split the cost of a lamp. One keeps the stub and makes sure the other sees.",
+            "A bowl rings against a buckle as someone packs up for the night. You count the stops left to {far} on three fingers.",
+            "A peddler chalks a price on a pan, wipes it off, and writes twice as much.",
+        ],
+        [
+            "Someone uses a soup spoon to show how auction bids go up. The spoon goes back in the bowl a little sooner than you’d hoped.",
+            "By lamplight you work out what half your cut buys at {home}. You work it out again without supper.",
+            "A hired hand at the next seat marks four days of work on a strip of wood. Each notch goes all the way across.",
+            "Someone weighs salt against a row of little brass birds. The smallest tips the scale.",
+        ],
+    ],
+    ASKED=(
+        "Have you heard what bronze from the ruin fetches?",
+        [
+            "{who} hasn’t heard a price. They once wore a bronze buckle to look rich and spent a whole supper holding up their belt when it broke.",
+            "{who} asks whether it’s green yet. They spent a year polishing a cup before deciding they liked it green.",
+            "{who} hasn’t seen the haul. They do know what a seller will give on a hungry afternoon because they once sold their blanket on one.",
+            "{who} says their family weighed everything twice, even when there was only one scale. They can still tell when a pound of flour feels light.",
+            "{who} couldn’t price bronze. They bought what they thought was a fine plate for a parent and got thanked for the best shovel in the house.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="Six Feet Short",
+            scene="The rope seller from {home} catches you reckoning your share on the back of the bill. The washed rope has come back six feet short, and the seller wants those six feet paid for before you start spending the haul.",
+            choices=[
+                ("Pay the seller for six feet", "The seller takes the money and crosses out the shortage. You have enough left for bread if the loaf is yesterday’s.", "paid"),
+                ("Hand over your spare pack strap", "The seller tests the buckle and accepts the strap against the shortage. You tie the pack shut with your belt.", "strap"),
+            ],
+            ignored="The seller adds the shortage to the next bill for anyone who hires rope on your word.",
+            later=dict(
+                paid="A bread seller splits a hard loaf for you with a mallet.",
+                strap="You see your buckle holding shut a bundle of rope priced by the foot.",
+            ),
+        ),
+        dict(
+            title="One Job on Credit",
+            scene="On the way to {mid} the person who advanced your knife money sends a runner. Word of the unpaid share has reached {home}. The runner carries a list of jobs and wants to know where to put yours.",
+            choices=[
+                ("Book the last place on offer", "The runner puts you at the bottom and writes the day of your return beside it. You get a little time and lose the right to pick the job.", "booked"),
+                ("Send back your good knife instead", "The runner wraps the knife in the list as a pledge. Your eating knife is all you have left to cut anything with.", "pledged"),
+            ],
+            ignored="The runner goes back without a pledge, and the next message demands a fee for the extra trip.",
+            later=dict(
+                booked="A copy of the list reaches you with your job squeezed into the margin beside a lantern hire.",
+                pledged="You borrow a blade at supper after your eating knife folds a strip of dried meat in half.",
+            ),
+        ),
+        dict(
+            title="A Price for the Route",
+            scene="Beyond {mid} a thief from the ruin catches up with you. The thief says your partner sold them a bad count of the haul. They want to know which way your partner went so they can ask for the difference.",
+            choices=[
+                ("Tell the thief to try {far}", "The thief pays a copper for the direction and spends the next one to ride ahead. You hear them ask the driver for your partner by description.", "sold"),
+                ("Buy the thief a bowl instead", "The thief sits down to a hot bowl and stops asking while there’s food in it. You use the time to get a start.", "fed"),
+            ],
+            ignored="The thief follows until the next halt and asks everyone there how much your partner owes you.",
+            later=dict(
+                sold="A driver asks if you have any more directions you’d like to sell twice.",
+                fed="A food seller near {far} says somebody has been bragging about getting a hot meal out of the ruin after all.",
+            ),
+        ),
+        dict(
+            title="One Carry Too Many",
+            scene="Before you get to {far}, one of the hired hands calls from a loaded cart with a split sack. They took this job because the ruin wages are still owing, and they’ll lose the day’s pay if the load spills. They ask you to stop.",
+            choices=[
+                ("Help carry the sacks in pairs", "You carry the split sack between you and go back for the rest. The hand keeps the day’s pay, and you reach your next stop after the food is gone.", "carried"),
+                ("Buy a sack from the driver", "The driver sells you the only spare at twice its price. The hired hand pours the grain into it and gets back on the cart while you’re still counting your change.", "replaced"),
+            ],
+            ignored="The split sack gives way, and the driver docks the lost grain from the hand’s pay.",
+            later=dict(
+                carried="The hired hand passes you a heel of bread wrapped in the cloth used to carry the split sack.",
+                replaced="You see the hired hand rolling up the spare sack for the next job with your purchase mark still on it.",
+            ),
+        ),
+        dict(
+            title="Interest in Kind",
+            scene="A lender on the way to {small} lent your partner money for food during the ruin job. Your partner offered the sale as proof they could pay. The lender now wants something small from you to carry back to the people who supplied the food.",
+            choices=[
+                ("Give the lender your supper bread", "The lender takes the bread for the people who supplied it the first time. You get a receipt bearing the actual weight of your supper.", "bread"),
+                ("Copy your partner’s promise for them", "You copy the promise onto a slip the lender can show the suppliers. The lender takes it away, still hungry, and you keep your bread.", "promise"),
+            ],
+            ignored="The lender stops offering food on credit to anyone who worked the ruin.",
+            later=dict(
+                bread="A supplier shows you the receipt and says the lender divided your loaf into four exact pieces.",
+                promise="A supplier holds up your copy and asks which of the two hands on it belongs to the person who owes the money.",
+            ),
+        ),
+        dict(
+            title="The Other Bid",
+            scene="Just short of {small}, an auction regular hears you have a share in the ruin haul. They want to bid on the cloth and have never bought cloth dug out of stone before. They’ll pay for a straight account of how you packed it.",
+            choices=[
+                ("Tell them about the torn wrapping", "They pay for your trouble and put a length of plain wrapping in their cart to bring to the auction.", "wrapping"),
+                ("Sell them your spare wrapping cloth", "They pay for the cloth and test every fold for holes. Your own bundle goes on uncovered.", "uncovered"),
+            ],
+            ignored="The buyer puts off buying wrapping until they see what the auction caller brings out.",
+            later=dict(
+                wrapping="The buyer’s plain wrapping turns up around a bundle of pots, with the corners doubled.",
+                uncovered="You find grit in the fold where your own wrapping used to take it.",
+            ),
+        ),
+    ],
+)
+
+tale = dict(
+    ERRAND=dict(
+        label="You have made a bargain for winter flour",
+        sub="Three gifts, three things laid down, and one door to leave shut.",
+        title="The Door Painted Red",
+        opening="Once, when the last flour at {home} made a loaf no bigger than a saucer, a woman offered you a sack of it. You were to take three gifts in order, a bowl, a candle and the flour. Before lifting each gift you must lay on the ground one thing of your own and leave it there. For the flour it must be your coat. “Leave the red door shut,” she said. “It opens for nothing.”",
+        aim="Take the bowl at {mid} and the candle at {far}. Carry both to {small}, where the flour is due.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} has set a bowl on a mat at {mid}. They show you where to lay down your first belonging, on the bare ground beside the mat. The bowl has three holes along its foot for a carrying cord. You have a cord of your own and a little tin salt box.",
+                choices=[
+                    ("Lay down your tin salt box", "You pour the salt into a corner of cloth and leave the box on the ground. You lift the bowl and thread your cord through its foot so you can carry it tied to your pack.", "box"),
+                    ("Lay down your bowl carrying cord", "You leave the cord on the ground and lift the bowl. Your salt stays dry in its box. You have to carry the bowl in the crook of your arm.", "cord"),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "box": "At {far}, {other} sets out a candle with a flat foot that fits inside your bowl. They ask you to untie the bowl and show that it’s the first gift. There is space on the ground for the second thing you give up. You have a spoon and a thick scarf.",
+                    "cord": "At {far}, {other} sees the bowl in your arm and sets out a candle with a flat foot that fits inside it. They wait for you to place something of your own on the ground. You have a spoon and a thick scarf.",
+                },
+                choices=[
+                    ("Leave your spoon on the ground", "You leave the spoon and lift the candle. You put it in the bowl and pad it with your scarf for the last bit of road.", "spoon"),
+                    ("Leave your scarf on the ground", "You fold the scarf once on the ground and lift the candle. The bowl and candle ride together, wrapped in the cloth you had saved for carrying food.", "scarf"),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "spoon": "At {small} the woman sets a sack outside a red door that stands in a frame of its own. She asks you to put down the bowl with the candle in it so she can see that you brought both. Then she points to the ground beside the sack. On the latch hangs a board that says you may open the door and walk out of the bargain with the coat you came in.",
+                    "scarf": "At {small} the woman helps you peel the cloth from the candle and bowl beside a red door that stands in a frame of its own. She sets a sack outside the door and points to the ground beside it. On the latch hangs a board that says you may open the door and walk out of the bargain with the coat you came in.",
+                },
+                choices=[
+                    ("Lay down your coat for flour", "You lay the coat beside the sack and lift the flour clear of the ground. The woman takes up the coat and hands you the bowl and candle for the road back. The red latch stays down.", "flour"),
+                    ("Open the door and surrender both gifts", "The latch lifts easily. You step through onto bare ground, still wearing your coat. The woman takes back the bowl and candle and lifts the sack onto her own shoulder.", "door"),
+                ],
+            ),
+        ],
+        ends=dict(
+            flour="At {home} the first loaf takes two hands to turn. The candle lights the cutting, and the bowl goes round for the crumbs. Your coat comes back into use on the road, on somebody who has had its long pocket sewn shut.",
+            door="You go back to {home} in your coat and tell everyone what you came back with. Two households bring out barley they were saving to sow. You grind enough for supper, and in the spring you work both lots of ground to make up what was eaten.",
+        ),
+        undone="The woman keeps the flour until the next grinding. By then at {home} people are making the little loaves last by cutting them with thread.",
+    ),
+    TRACES=[
+        [
+            "Someone puts a bowl down upside down for the night. You count the coins you could keep in a bowl that size and remember that coins won’t do at the first stop.",
+            "At supper you shake the salt box and hear the little slide of what’s left.",
+            "You undo your pack cord by lamplight. It has just enough good length between the knots.",
+            "A traveler goes back to pick up a mitten they dropped. You think how strange it will feel to know exactly where you left something and keep walking.",
+        ],
+        [
+            "Someone sets a candle in a saucer and uses a drop of wax to make it stand. You turn the bowl over and look at the shape of its foot.",
+            "At supper a spoon drops. Before anyone picks it up, you imagine leaving yours where it fell.",
+            "A traveler rolls a scarf around a cup before packing it for the night. You listen for the sound it makes afterward.",
+            "The bowl catches the last light as you set your things beside your bed. There is room in it for a thing hardly bigger than a finger.",
+        ],
+        [
+            "You fold your coat for a pillow and find an old crumb in the long pocket.",
+            "Someone opens a door to say good night and lets it swing until the latch catches. The little click brings the woman’s words back whole.",
+            "At supper a person measures flour into a bowl with the flat of a hand. You try to see how many such measures make a sack.",
+            "You pack the candle away without lighting it. Somebody asks what you’re saving it for, and you say bread.",
+        ],
+    ],
+    ASKED=(
+        "Have you heard why the red door must stay shut?",
+        [
+            "{who} hasn’t heard of it. They once painted a latch red so a parent could find it in the dark and had to paint it white the next night.",
+            "{who} can’t tell you. They were the only person in their family allowed to shut the bread tin, because everyone else trapped the cloth under the lid.",
+            "{who} asks which side the hinges are on. They spent a whole morning rehanging a door once and had to eat their dinner on the wrong side of it.",
+            "{who} has heard of shut doors enough. They used to wait outside one while a friend practiced singing and stayed long after they were asked in.",
+            "{who} says nobody told them why a door should stay shut until they had a goat of their own. They offer to show you how a goat lifts a latch.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="A Thing of Your Own",
+            scene="Before {mid}, a peddler hears what you must leave for the bowl. The peddler offers you a brass button to borrow for the bargain and expects it back on the return road. A row of empty threads shows where it came off their cuff.",
+            choices=[
+                ("Buy the button outright for copper", "The peddler snips away the last thread and takes your copper. You have a button of your own and one coin less for the road.", "bought"),
+                ("Sew the button back in place", "The peddler holds still while you mend the cuff. You keep your copper, and the button goes onward on the sleeve it came from.", "sewn"),
+            ],
+            ignored="The peddler keeps the button and calls after you that the loan would have been free.",
+            later=dict(
+                bought="You find one short red thread still caught in the button shank.",
+                sewn="A traveler tells you a peddler with a mended cuff is asking what a proper repair ought to cost.",
+            ),
+        ),
+        dict(
+            title="Turn Out the Purse",
+            scene="Before {mid}, someone from {home} catches up to you with a handful of coins collected for the flour. They want you to take the money and buy a sack if the bargain goes badly. They ask for a receipt because two households put in the same clipped coin and each wants it counted.",
+            choices=[
+                ("Count the coins onto a cloth", "You count each coin and write down the clipped one with its weight. You take the purse and the duty of bringing every unused coin back.", "purse"),
+                ("Send the money back for barley", "The traveler ties the coins into two corners of the cloth to return them separately. You have no common purse to answer for.", "barley"),
+            ],
+            ignored="The traveler brings the coins back loose, and the two households argue over which one gets the clipped coin.",
+            later=dict(
+                purse="At another stop you find yourself counting the purse twice before spending any money of your own.",
+                barley="Someone from {home} tells you there is a bag of barley put by, with both households marked on the tie.",
+            ),
+        ),
+        dict(
+            title="A Taste for the Road",
+            scene="A traveler between {mid} and {far} sees your bowl and hears that it has to reach the flour woman. The traveler has hot broth and wants to fill the bowl for you, but there is soot on the ladle and the traveler cannot spare anything to wipe it with.",
+            choices=[
+                ("Take the broth and scour afterward", "You eat hot broth and spend the next stop rubbing the bowl clean with a pinch of coarse salt.", "broth"),
+                ("Lend your cup for the broth", "The traveler fills your cup and wraps the bowl in a scrap of clean cloth to keep soot off it. The cup takes two fillings to get you fed.", "cup"),
+            ],
+            ignored="The traveler offers the last broth to somebody else, and you eat what you brought cold.",
+            later=dict(
+                broth="You find a grain of the coarse salt lodged in one of the holes in the bowl’s foot.",
+                cup="When the scrap around the bowl comes loose, you see it was once the inside of a good pocket.",
+            ),
+        ),
+        dict(
+            title="A Light for Tonight",
+            scene="Short of {far}, a lamp seller hears you are bound for a candle and asks you to buy a little wick for tonight. The seller would like to go home and can pack up once the last two wicks are gone. A traveler beside you has oil and a wick too short to reach it.",
+            choices=[
+                ("Buy both wicks from the seller", "The seller packs up. You give one wick to the traveler and use the other to check every seam in your pack by light.", "wicks"),
+                ("Share the traveler’s short wick tonight", "The traveler tips the lamp to bring oil to the wick. You each get just enough light to eat, and the seller takes both wicks away unsold.", "shared"),
+            ],
+            ignored="The traveler tries to make the little wick last alone and eats the second half of supper by touch.",
+            later=dict(
+                wicks="The traveler sends you a new wick wrapped around a spoon handle to keep it straight.",
+                shared="You meet the lamp seller again and recognize the two wicks by the knot that still holds them together.",
+            ),
+        ),
+        dict(
+            title="The Good Coat",
+            scene="Near {small}, a mender sees you looking at your coat and hears what the flour will cost. The mender wants to fix a loose pocket before it goes to someone else, and offers to do it if you supply the thread or stay to wind a skein.",
+            choices=[
+                ("Give the mender your strong thread", "The mender puts in six stitches and keeps the rest of the thread. Your pocket will hold something heavier than crumbs now.", "thread"),
+                ("Wind the skein for the mender", "The mender tacks the pocket shut with their own thread while you wind. You get away late with your thread still on its card.", "wound"),
+            ],
+            ignored="The loose pocket catches on your pack, and you have to walk with a hand over the opening to keep it flat.",
+            later=dict(
+                thread="You see your strong thread drawn tight across a split in a traveler’s bag.",
+                wound="A trader pays the mender for a ball of thread and calls it the first one they’ve bought that will unwind cleanly.",
+            ),
+        ),
+        dict(
+            title="Supper in Advance",
+            scene="Before the last stop, a baker traveling toward {home} hears you expect a sack of flour. The baker has two rolls left and wants to know whether to save oven time for you. You can eat a roll now on the strength of the flour or pay for the time with work.",
+            choices=[
+                ("Take a roll against the flour", "The baker gives you the larger roll and writes down one bowl of flour owed. You eat it before you can rub the flour off the crust.", "owed"),
+                ("Stack the baker’s fuel for payment", "You stack the little bundles by length. The baker marks your time paid and sells both rolls to a passing driver.", "stacked"),
+            ],
+            ignored="The baker offers the next free turn at the oven to a person with a full basket of dough.",
+            later=dict(
+                owed="The baker shows you the bowl used for debts and lets you see where the measure is marked inside.",
+                stacked="The baker tells you your turn at the oven is still yours and shows you the smallest bundle of fuel you stacked, saved for the first fire.",
+            ),
+        ),
+    ],
+)
+
+hope = dict(
+    ERRAND=dict(
+        label="You are reopening the common wash",
+        sub="The fire is out. There are still shirts to wash.",
+        title="Two Handles to a Tub",
+        opening="The fire at {home} is out, the hurt are back at work, and every family washes its own bedding a piece at a time. The common wash lost its tubs and its one good wringer. You carry the wringer’s handle, which has a teaspoon screwed over a split in the wood. The people who can make tubs and the people who can fix the wringer have stopped speaking. They both kept lists of who took the last clean blankets.",
+        aim="Arrange for tubs at {mid} and wringer repairs at {far}. Get both groups working at {small}, close enough for the people with the heavy bedding to make the trip.",
+        stages=[
+            dict(
+                at="mid",
+                text="{who} has put two tub makers in touch with you. The makers can spare staves for one deep tub or two shallow ones. They want to know which to cut before they use up the wood. They’ll bring the parts to {small} and put them together there if the wash crew comes.",
+                choices=[
+                    ("Order one tub deep enough for quilts", "The makers set aside the longest staves for a single tub. They give you the iron hoop to carry as proof the order is in.", "deep"),
+                    ("Order two tubs for smaller loads", "The makers cut two sets of short staves and chalk a different mark on each set. They send you on with two hoop measures and enough room left in your pack for lunch.", "shallow"),
+                ],
+            ),
+            dict(
+                at="far",
+                text={
+                    "deep": "{other} puts your handle beside the rescued wringer and confirms it fits. Two people who can fix the rollers have come to look. The deep tub will take a whole quilt, and a quilt will need both rollers turning evenly. The repairers see the hoop you brought and recognize the makers’ work.",
+                    "shallow": "{other} puts your handle beside the rescued wringer and confirms it fits. Two people who can fix the rollers have come to look. The two smaller loads can take turns at one wringer. The repairers read the marks on the hoop measures and recognize the makers’ work.",
+                },
+                choices=[
+                    ("Hire both repairers for a full day", "You put the deposit in their hands. They square the rollers and agree to take the wringer to {small} themselves. You have enough money left for soap, if you buy it in a cake and cut it up.", "hired"),
+                    ("Work beside one repairer for payment", "You spend the afternoon turning the handle while a repairer checks the gap. They show you how to fit the loose roller and agree to come to {small} to help you mount it. The deposit stays in your pocket.", "learned"),
+                ],
+            ),
+            dict(
+                at="small",
+                text={
+                    "hired": "At {small} the makers knock the last hoops into place while the repairers mount the wringer. A tub maker and a repairer both reach for the same wrench and then both let go. The people with the bedding have started to set their bundles down. There’s a stack of plain work aprons and a bundle of sheets from the beds that were lent out after the fire.",
+                    "learned": "At {small} you fit the loose roller while the repairer holds it level. The makers finish the tubs, but the first filled tub shifts. A maker and the repairer both reach to steady it and end up holding it together. The people waiting have brought a stack of plain work aprons and a bundle of sheets from the beds that were lent out after the fire.",
+                },
+                choices=[
+                    ("Start with the borrowed bed sheets", "The makers and repairers take an end each. The long wet cloth pulls sideways until one of them asks the other to ease up. They put six clean sheets on a line and bring out a clean basket for the returns.", "sheets"),
+                    ("Send the work aprons through first", "You give one crew the washing and one the handle, then have them trade halfway through. They get twelve aprons through before supper. Two people who came for their aprons stay to help with the sheets.", "aprons"),
+                ],
+            ),
+        ],
+        ends=dict(
+            sheets="The loaned beds at {home} go back with clean sheets folded on top. At the next wash a tub maker asks a repairer to hold the other handle, and together they carry the tub out for a person who can only come as far as the turning.",
+            aprons="People go back to work in clean aprons the next morning. By the next wash the two crews have written a shared list of people who need bedding collected, and the first bundle comes in tagged with both their marks.",
+        ),
+        undone="At {home} people still wash the big things a corner at a time. The handle with the teaspoon stays in your pack, though you’ve started to lend it out as a weight for holding cloth flat.",
+    ),
+    TRACES=[
+        [
+            "At supper someone folds a towel to hide the gray part. It takes two folds more than they meant it to.",
+            "You tighten the teaspoon on the handle by lamplight. The screw has a grain of soap in its slot.",
+            "Someone doing the evening washing fits a whole shirt into a bowl by leaving both sleeves over the side.",
+            "A traveler spreads out a clean cloth for bread. You remember when there was a pile of cloths that clean for anybody at {home} to use.",
+        ],
+        [
+            "You set the wringer handle beside your plate and turn it a quarter turn whenever somebody goes by.",
+            "Across the table two people open a tight jar together. By the time it opens they’ve each asked the other to hold still.",
+            "You put a damp sock under the strap of your pack to dry. By bedtime the strap is damp too.",
+            "A traveler sets down a bundle with soap tied on top. The soap has worn a square mark through the cloth.",
+        ],
+        [
+            "Someone offers to help fold a sheet before supper. Both people start with the same corner and have to laugh before they can get on.",
+            "At the evening meal you cut a cake of soap into pieces on a scrap of paper. The thinnest piece is the one everybody reaches for.",
+            "You write down the first four loads by lamplight, then add an empty line for anybody who turns up carrying more than they expected.",
+            "Someone turns the wringer handle in the air to see what the spoon is for. You show them how to stop at the end of a turn so the next person can take it.",
+        ],
+    ],
+    ASKED=(
+        "What would make a common wash worth the trip for you?",
+        [
+            "{who} has never used one. They wash their good shirt after supper and wear it before it’s dry because it’s also their only shirt.",
+            "{who} couldn’t say how far they’d carry a load. They once carried a parent’s quilt quite a distance and only found out at the end that a cousin had offered a cart.",
+            "{who} asks whether there will be somewhere to put a clean bundle down. They still remember dropping a whole stack as a favor to somebody who said to take it all at once.",
+            "{who} has always washed alone. They learned to get soap out of thick cloth by listening to the change in the sound it made when squeezed.",
+            "{who} would have to see what the work was like. They’re good at sorting socks and once spent a whole evening sorting a pile they later found out belonged to one person.",
+        ],
+    ),
+    PRESS=[
+        dict(
+            title="Two Lists of Blankets",
+            scene="Before {mid}, a person from the old wash brings you two lists of the blankets lent after the fire. The people who kept them refuse to compare them. The carrier wants either a fresh copy that can travel with you or the old lists back before anyone reads them aloud.",
+            choices=[
+                ("Copy the blanket sizes onto one sheet", "You copy the sizes and quantities and give the originals back. The carrier takes away the names, and you keep a count you can use to reckon loads.", "sizes"),
+                ("Return both lists with their ties", "You roll the lists separately and give them back. The carrier promises to hold them until each keeper asks. You plan the wash without a count.", "returned"),
+            ],
+            ignored="The carrier starts reading from both lists, and two people who were going to offer soap take it home again.",
+            later=dict(
+                sizes="A person offering to carry bedding uses your count to bring enough cord for two extra bundles.",
+                returned="One of the keepers sends you a separate count of the blankets still in use, written on the outside of a soap wrapper.",
+            ),
+        ),
+        dict(
+            title="A Place in the First Load",
+            scene="Before {mid}, a cook who lent blankets after the fire puts a bundle in your path. The cook has been turning the blankets over to make the cleaner sides last. They want you to carry the bundle now or tell them how to manage until the wash opens.",
+            choices=[
+                ("Carry the bundle to the next stop", "The cook ties it for your pack and makes arrangements for someone to collect it at the next stop. The space you had left for supplies is full until then.", "bundle"),
+                ("Help beat the blankets over a rope", "You stay to beat out the dust and fold the blankets for another night. The cook keeps them and gives you a cord to hang the first wash.", "dust"),
+            ],
+            ignored="The cook pulls the cleanest blanket from the bundle and puts the rest away again.",
+            later=dict(
+                bundle="The cook’s collector brings the bundle onward with a scrap tied to it asking where the clean ones should go.",
+                dust="You recognize the cook’s cord when it comes out of your pack by the pale patch where one blanket hung.",
+            ),
+        ),
+        dict(
+            title="Soap by the Cake",
+            scene="Between {mid} and {far}, a soap seller hears you’ve arranged for tubs. The seller offers a lower price if you take a whole crate now. A binding has come loose, and the seller wants either a sale or help getting the crate back onto the cart.",
+            choices=[
+                ("Buy the crate and split the load", "You buy the crate and pay two passing carriers to take half each along your route. They leave with the soap, and you keep both receipts.", "crate"),
+                ("Bind the crate onto the cart", "You tighten the binding and help the seller lift. The cart goes on with the whole crate, and you keep your money for smaller purchases.", "bound"),
+            ],
+            ignored="The seller unloads the cakes one at a time and puts the price up to cover the extra handling.",
+            later=dict(
+                crate="One carrier brings you their receipt tucked into the center of a clean soap wrapper so it won’t tear.",
+                bound="The seller puts two cakes aside for you with a bit of the old binding around them.",
+            ),
+        ),
+        dict(
+            title="The Price of a Handle",
+            scene="Before {far}, a person who shared a wash shift before the fire spots the teaspoon on the handle. It came from a set lent to the old wash, and they want one spoon back because they’re still laying out meals for extra people.",
+            choices=[
+                ("Give them your own eating spoon", "They try your spoon against the lip of a cup and take it. The handle stays whole, and you borrow a spoon at your next meal.", "spoon"),
+                ("Trade a fuel bundle for peace", "They take the fuel for the extra meals and tell you to keep the teaspoon on the handle. You have to find something else for your evening fire.", "fuel"),
+            ],
+            ignored="They ask the old wash volunteers to look through their cutlery, and several people turn out drawers they’ve only just put in order.",
+            later=dict(
+                spoon="The person sends back a cup of stew with your spoon in it and a request to return the spoon when you’re done.",
+                fuel="You see the fuel ties around two parcels of food going out to people still eating away from home.",
+            ),
+        ),
+        dict(
+            title="A Load Nobody Claimed",
+            scene="On the way to {small}, a cart owner asks about a pile of unclaimed bedding from the fire. The bundles are dry and in the way of paying loads. The owner wants help sorting them before agreeing to carry any more wash.",
+            choices=[
+                ("Read the bundle marks out loud", "A passerby recognizes two marks and takes those bundles off the owner’s hands. You copy the remaining marks for people to look through at the wash.", "marks"),
+                ("Pay for another week of storage", "The owner moves the bundles into a borrowed chest and gives you its key. The cart is free, and you have a week to find the owners.", "chest"),
+            ],
+            ignored="The cart owner leaves the dry bundles with a person who agrees to watch them until supper.",
+            later=dict(
+                marks="Someone brings a bundle tie to compare against your copy and finds the mark of a blanket they thought had burned.",
+                chest="Two people come looking for the key together, each able to describe half of the same bundle.",
+            ),
+        ),
+        dict(
+            title="Who Gets to Stop",
+            scene="Just before {small}, a person offering to carry wash asks how long the first shift will run. They have heard the two crews may come, and they can stay for a short shift if someone will say when it ends. They have another person’s supper to see to.",
+            choices=[
+                ("Promise a stop after one basket", "The carrier agrees and sets out the basket they can manage before leaving. Anyone who comes with more will have to wait for another pair of hands.", "basket"),
+                ("Arrange a handoff with another carrier", "You find somebody willing to take the second stretch. Both carriers mark the change on a scrap you pin to the basket, and you spend your last quiet stop making sure each has read it.", "handoff"),
+            ],
+            ignored="The carrier takes the basket back for supper and leaves two bundles tied for someone else to move.",
+            later=dict(
+                basket="The carrier brings the same basket back and asks whether there is another short shift going.",
+                handoff="You see the two carriers using the same scrap to trade off a load of folded blankets.",
+            ),
+        ),
+    ],
+)
