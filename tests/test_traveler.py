@@ -190,6 +190,44 @@ class Window(unittest.TestCase):
         for start,n,line in outcomes.LONG:
             self.assertEqual([outcomes.nights(t) for t in tasks if t.startswith(start)],[(n,line)])
 
+    def test_the_clock_follows_the_page(self):
+        g=walk(Game("clock-1"),6)
+        for before,line,day,part in [(0,"It takes the two of you all afternoon.",0,2),(2,"It takes the two of you all afternoon.",1,2),
+                (0,"They come back that evening.",0,2),(2,"They come back that evening.",0,2),(0,"They shake hands.",0,1)]:
+            g.s["day"]=9
+            g.passes(before)
+            def run(action):
+                g.passes()
+                return g.show("A test",[line],[["Go on","",["place"]]])
+            g.run=run
+            g.s["page"]=dict(g.page,choices=[["Help them carry it home","",["small","x","do",0]]])
+            page=g.choose(0)
+            self.assertEqual((g.s["day"]-9,g.part()),(day,part),line)
+            self.assertTrue(page["where"].startswith(f"Day {9+day}, "))
+            self.assertEqual(len(page["text"]),1+day)
+
+    def test_what_was_noticed_can_be_explained_elsewhere(self):
+        import echoes
+        solved=0
+        for n in range(4):
+            game=walk(Game(f"varied-noticed-{n}"),6)
+            for key in [*game.j.places][:60]:
+                for _,line,there in echoes.found(game.meta,game.rows,game.j.web,key):
+                    if not game.answer(line):
+                        continue
+                    town=game.j.town(there)
+                    game.s.update(leads=[[line,there]],answered=[],town=town,at=there)
+                    before=game.s["day"],game.part()
+                    choice=game.mystery(there)
+                    self.assertEqual(choice[0][2][-2:] if choice[0][2][0]=="answer" else choice[0][2][-1],["answer",line])
+                    page=game.run(["answer",line]); Journeys.sound(self,page)
+                    self.assertIn(line,page["text"][0])
+                    self.assertIn(game.answer(line)[0],page["text"])
+                    self.assertEqual((game.s["day"],game.part()),before)
+                    self.assertEqual((game.s["leads"],game.mystery(there),game.fresh(line)),([],[],False))
+                    solved+=1
+        self.assertGreater(solved,5)
+
     def test_an_old_question_no_longer_travels(self):
         game=walk(Game("old-question"),12)
         who=game.sites[game.s["town"]]["cast"][0]

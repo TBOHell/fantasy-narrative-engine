@@ -293,7 +293,7 @@ class Journal:
                     text=(events.fill("{who}",{"who":self.name(who)})+" will not say more to a stranger. " if who else "Somebody has to vouch for you first. ")+f"See “{title}” through to the end."
                 done=deed and w.get("choice") in (None,deed["choice"])
             elif kind=="place":
-                text=events.fill("What is needed is at {p}. It will not be given up until the story there is settled.",{"p":self.name(item)})
+                text=events.fill("What you need for this is at {p}. The people there will not part with it until their own trouble is over.",{"p":self.name(item)})
                 done=deed
             elif kind=="saga":
                 if "end" in w:
@@ -303,7 +303,7 @@ class Journal:
                 done=deed and w.get("end") in (None,deed["choice"])
             elif kind=="near":
                 count=self.settled(item)
-                text=events.fill("People at {p} are careful with strangers. ",{"p":self.name(item)})+f"Settle any {w['count']} things there or close by ({min(count,w['count'])} so far)."
+                text=events.fill("People at {p} are careful with strangers. ",{"p":self.name(item)})+f"They first want to see you help with {w['count']} things, there or close by ({min(count,w['count'])} so far)."
                 done=count>=w["count"]
             elif kind=="main":
                 text=f"This waits for the main story to reach “{stories.STEPS[int(w['step'])-1]}”."

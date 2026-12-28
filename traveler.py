@@ -64,6 +64,17 @@ ASK=dict(lack="Ask what there is never enough of here",stake="Ask what people he
 TOPICS.update({title:ASK[k] for k,title in {**roots.ALWAYS,**roots.SOMETIMES}.items()})
 
 
+# What a result says about the time that has gone by: work that fills the day, and things that happen in the evening.
+SPENT=re.compile(r"\bthe whole day\b|\ball afternoon\b|\btakes? [^.]{0,30}\b(all day|the (whole )?afternoon)\b|\b(toward|by) (evening|supper|dusk|sunset|dark|nightfall)\b",re.I)
+EVENING=re.compile(r"\b(that|in the|until|before|this) evening\b|\bat (dusk|sunset|nightfall)\b|\b(after|before|until) dark\b|\btonight\b",re.I)
+DOING=("small","meeting","event","story","trouble","main","quarrel","task")
+
+
+def helping(n):
+    """What it takes to be trusted, in words."""
+    return "Help somebody first, here or on your way." if n==1 else f"Help people with {n} other things first, here or on your way."
+
+
 class Traveler(journal.Journal):
     """A journal in which some closed steps have been opened by a favor."""
     def __init__(self,doc,meta,favors=()):
@@ -233,6 +244,24 @@ class Game:
         self.tale=self.j.tales[0]
         self.side={t["id"]:t for t in self.j.tales[1:]}
 
+    def clock(self,page,before):
+        """Let the time of day follow what the page says was done."""
+        told=page["text"][0] if page["text"] else ""
+        spent=SPENT.search(told)
+        if not spent and not EVENING.search(told):
+            return page
+        old=self.stamp()
+        if spent and before==2:
+            self.s["day"]+=1
+            page["text"].insert(0,"It is too late to begin today. You start in the morning.")
+        self.passes(2)
+        if page["where"]==old:
+            page["where"]=self.stamp()
+        return page
+
+    def stamp(self):
+        return f'Day {self.s["day"]}, {PARTS[self.part()]} · {self.j.name(self.s["at"])}' if self.j else ""
+
     def refresh(self):
         self.j=Traveler(self.doc,self.meta,self.s["favors"])
         self.rows=self.j.rows
@@ -241,8 +270,8 @@ class Game:
 
     def show(self,title,text,choices,where=None):
         if where is None:
-            where=f'Day {self.s["day"]}, {PARTS[self.part()]} · {self.j.name(self.s["at"])}' if self.j else ""
-        return dict(title=title,where=where,text=[t for t in text if t],choices=choices)
+            where=self.stamp()
+        return dict(title=title,where=where,text=[t.strip() for t in text if t and t.strip()],choices=choices)
 
     def rng(self,name):
         return Random(f'{self.s["seed"]}:{name}:{self.s["clicks"]}')
@@ -298,7 +327,10 @@ class Game:
         """Something to look into elsewhere."""
         s=self.s
         near=self.j.town(place)==s["town"] and (place==s["at"] or not self.answer(text))
-        if not near and self.fresh(text):
+        new=self.fresh(text)
+        if text not in s.setdefault("noticed",[]):
+            s["noticed"].append(text)
+        if not near and new:
             s["leads"]=[*s["leads"],[text,place]][-8:]
 
     def answer(self,line):
@@ -307,7 +339,7 @@ class Game:
 
     def fresh(self,text):
         """Whether something is still news: neither being looked into nor explained already."""
-        return all(text!=t for t,_ in self.s["leads"]) and all(text not in (a,b) for a,b,_ in self.s.get("answered",[]))
+        return all(text!=t for t,_ in self.s["leads"]) and all(text not in (a,b) for a,b,_ in self.s.get("answered",[])) and text not in self.s.get("noticed",[])
 
     def mystery(self,place,near=False):
         """A choice to look into something noticed elsewhere, when its answer is here."""
@@ -358,7 +390,13 @@ class Game:
         s["clicks"]+=1
         if action[0]=="new":
             return self.begin()
+        before=s["day"],self.part()
+        self.moved=False
         page=self.run(action)
+        if self.moved and action[0] in DOING and s["day"]==before[0]:
+            page=self.clock(page,before[1])
+        if "decide" in action:
+            page["text"]=[line for line in page["text"] if line not in old["text"]] or page["text"]
         s["transcript"].append([old["where"],old["title"],old["text"],label])
         s["under"]=None
         s["page"]=page
@@ -369,10 +407,19 @@ class Game:
         day,n=self.s.get("part",[0,0])
         return n if day==self.s["day"] else 0
 
+    moved=False # whether the last click took any time
+
     def passes(self,n=None):
+        self.moved=True
         self.s["part"]=[self.s["day"],min(2,self.part()+1) if n is None else n]
 
     def light(self):
+        """The light of this part of the day, but not again within a few days."""
+        s,part=self.s,str(self.part())
+        lit=s.setdefault("lit",{})
+        if part in lit and s["day"]-lit[part]<5:
+            return ""
+        lit[part]=s["day"]
         return customs.sky(self.meta)["light"][self.part()]
 
     def sights(self,key):
@@ -486,7 +533,7 @@ class Game:
         step=self.main_next()
         if step:
             wait=NEED.get(s["main"],0)-self.others()
-            line=self.tale["short"]+"." if step[1] else f"People do not trust you with this yet. Settle {wait} more {'thing' if wait==1 else 'things'}, anywhere."
+            line=self.tale["short"]+"." if step[1] else "People do not trust you with this yet. "+helping(wait)
             found.append((self.tale["title"],step[0],["main"],line))
         place=self.errand_next()
         if place:
@@ -580,7 +627,12 @@ class Game:
         night=["Spend the rest of the evening with the people here","",["evening"]] if self.part()==2 else ["Wait here until evening","",["dusk"]]
         return self.show(self.j.name(at),text,choices+[
             ["Talk to somebody who lives here","",["talk"]],["See the smaller places nearby","In the settlement and just outside it.",["around"]],
-            night,["Travel to another settlement","",["roads"]]])
+            night,["Travel to another settlement",self.pull(),["roads"]]])
+
+    def pull(self):
+        """Where the errand would take the traveler, unless that is here."""
+        place=self.errand_next()
+        return self.say("Your errand would take you to {p}, ",p=place)+days(self.far(place))+" away." if place and self.j.town(place)!=self.s["town"] else ""
 
     def subject(self,action):
         """Which story a choice is about."""
@@ -650,7 +702,7 @@ class Game:
         text,choices=news,[]
         town=s["town"]
         if key==self.tale["lair"] and s["main"]<LAIR:
-            text+=[body["story"],body.get("detail",""),f"You cannot do anything here yet. First you have to get further with {quoted(self.tale['title'])}."]
+            text+=[body["story"],body.get("detail",""),f"There is nothing you can do here yet. It has to do with {quoted(self.tale['title'])}, and you do not know enough about that."]
         elif self.finished(key):
             if not news:
                 text.append(self.tell("still"))
@@ -973,7 +1025,7 @@ class Game:
         place,ready=self.main_next()
         if not ready:
             wait=NEED[n]-self.others()
-            return self.show(t["title"],[self.tell("wait"),f"Settle {wait} more {'thing' if wait==1 else 'things'} first. It does not matter where."],self.back())
+            return self.show(t["title"],[self.tell("wait"),helping(wait)],self.back())
         if kind=="turn":
             turn=t["turns"][i]
             if choice is None:
@@ -1015,8 +1067,10 @@ class Game:
         s=self.s
         goal=next(g for g in self.sites[s["town"]]["goals"] if g["status"]!="done")
         s["worked"].append(s["town"])
-        s["day"]+=1
-        return self.show(goal["title"],[goal["reason"],self.tell("work"),*self.earn()],self.back())
+        late=self.part()==2
+        s["day"]+=late
+        self.passes(2)
+        return self.show(goal["title"],[*["It is too late to begin today. You start in the morning."][:late],goal["reason"],self.tell("work"),*self.earn()],self.back())
 
     def do_person(self,who):
         s,j=self.s,self.j
@@ -1095,7 +1149,7 @@ class Game:
             text.append(line)
         if self.errand_next():
             text+=self.reminded()
-        away=[(line,k) for k in self.sites if k!=at for key,_,line in j.book.at(k) if key not in j.deeds and all(line!=t for t,_ in s["leads"])]
+        away=[(line,k) for k in self.sites if k!=at for key,_,line in j.book.at(k) if key not in j.deeds and self.fresh(line)]
         if away:
             line,place=self.rng("news").choice(away)
             text.append(self.tell("carter",p=place)+" "+line)
@@ -1109,6 +1163,9 @@ class Game:
         s,j=self.s,self.j
         s["day"]+=1
         text=[self.tell("mornings"),self.light()]
+        place=self.errand_next()
+        if place and self.j.town(place)!=s["town"]:
+            text.append(self.say(self.pick("errand",["You are no nearer to {p} than you were last night.","You lie there for a moment and count the days to {p}.","While you lace your boots, you think of {p}, and of what you came for.","Somebody asks where you are headed. You say {p}, and hear yourself say it."]),p=place))
         for k,day in s.get("due",{}).items():
             if day<=s["day"] and k not in s.setdefault("heard",[]) and k in j.grown:
                 s["heard"].append(k)
@@ -1150,16 +1207,16 @@ class Game:
         s["trips"]+=1
         s["day"]+=n
         phrase=self.sites[s["town"]].get("crossings",{}).get(near,"").split(" · ")[-1].replace("they use","you use")
-        text=[f"It is {days(n)} to {self.name(town)}, {scenery.land(self.sites[town]['biome'])}."+(f" You {phrase}." if phrase else ""),self.tell("roads")]
+        text=[f"It is {days(n)} to {self.name(dest)}, "+("" if dest==town else f"near {self.name(town)}, ")+f"{scenery.land(self.sites[town]['biome'])}."+(f" You {phrase}." if phrase else ""),self.tell("roads")]
         met=self.company_meets()
         if met:
-            return self.show(met[0],text+[met[1]],met[2],where=f'Day {s["day"]} · On the road')
+            return self.show(met[0],text+[met[1]],met[2],where="On the road")
         text+=self.company_line()
-        choices=[[self.say("Go on to {p}",p=town),"",["arrive"]]]
+        choices=[[self.say("Go on to {p}",p=dest),"",["arrive"]]]
         stop=next((p["id"] for p in self.meta["stops"] if {p["source"],p["target"]}=={s["town"],near} and not self.finished(p["id"])),None)
         if stop:
             choices.append([self.say("Stop at {p}",p=stop),first(payload(self.rows[stop])["story"])[0],["halt",stop]])
-        return self.show("On the road",text,choices,where=f'Day {s["day"]} · On the road')
+        return self.show("On the road",text,choices,where="On the road")
 
     def with_news(self,page,text):
         return dict(page,text=[*text,*page["text"]])
@@ -1214,7 +1271,7 @@ class Game:
         return upper(w["name"]),text,[[a,"",["company",n]] for n,(a,_,_) in enumerate(choices)]
 
     def on(self):
-        return [[self.say("Go on to {p}",p=self.j.town(self.s["bound"][0])),"",["arrive"]]]
+        return [[self.say("Go on to {p}",p=self.s["bound"][0]),"",["arrive"]]]
 
     def do_join(self,key,yes):
         c=self.s["company"]
@@ -1224,7 +1281,7 @@ class Game:
             c["id"]=key
         else:
             c["left"].append(key)
-        return self.show(upper(w["name"]),[w["yes" if yes else "sent"]],self.on(),where=f'Day {self.s["day"]} · On the road')
+        return self.show(upper(w["name"]),[w["yes" if yes else "sent"]],self.on(),where="On the road")
 
     def do_company(self,n):
         c=self.s["company"]
@@ -1233,7 +1290,7 @@ class Game:
         c["stage"]+=1
         c["since"]=self.s["trips"]
         c["gone"]=c["mark"] in ("stay","cross","go")
-        return self.show(upper(w["name"]),[text],self.on(),where=f'Day {self.s["day"]} · On the road')
+        return self.show(upper(w["name"]),[text],self.on(),where="On the road")
 
     # The end, and what is known so far
 
