@@ -7,6 +7,7 @@ from random import Random
 from composer import record,link
 from events import fill
 from semantics import check,payload
+import voices
 
 DENSITY={"few":"A few · half the smaller places","each":"One for every smaller place","many":"Two for every smaller place"}
 TITLES={"mention":"A mention","item":"An object","encounter":"Someone you may meet"}
@@ -70,6 +71,11 @@ ENCOUNTERS=[
  ("{who} of {home} comes here to shout. Afterward they are very gentle and will help with anything.","On still days, shouting can be heard here from the direction of {here}. It is {who} of {home}, and people have agreed not to mention it."),
  ("{who} of {home} is here with a sack of stale bread, a hopeful look and no idea how to fish.","The best angler in the region lives quietly here and has seen {who} of {home} at {here}. It is painful to watch, and they are close to offering."),
 ]
+
+# The writers with a voice of their own.
+MENTIONS+=voices.gather("MENTIONS")
+ITEMS+=voices.gather("ITEMS")
+ENCOUNTERS+=voices.gather("ENCOUNTERS")
 
 
 def generate(doc,brief,sites,wild,local,nooks,homes):

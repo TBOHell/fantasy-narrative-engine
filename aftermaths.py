@@ -1,14 +1,12 @@
 """What grows out of finished stories. None of these is placed in advance: each needs two or more
 things to have happened, to people or places that turn out to be connected.
+The rule `heard` is the exception: it needs only one small thing, which another town has heard about.
 
 {who} {other} are people, {a} is where the newest thing happened and {b} another place that matters.
 {new} and {old} are the titles of the two stories that met, {side} a faction, {said} what was left behind.
 """
-
-
-def G(title,text,one,two):
-    return dict(title=title,text=text,one=list(one),two=list(two))
-
+from story_form import G
+import voices
 
 RULES={
 # The same person took part in both.
@@ -231,3 +229,8 @@ RULES.update({
   ("Bring a basket and join them","They have learned something from the first attempt. This time there are jokes, and a lookout."),
   ("Leave a warning with the soap","The next meeting is a real washing day. The one after that is not."))],
 })
+
+# The writers with a voice of their own.
+for pool in voices.gather("RULES"):
+    for rule,texts in pool.items():
+        RULES[rule]=RULES.get(rule,[])+texts

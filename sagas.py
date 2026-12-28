@@ -7,12 +7,8 @@ Endings are in capitals. `gate` is the step that only another narrative in the w
 
 Needs are written as in `happenings`. Every step has to make sense whichever way it was reached.
 """
-
-
-def S(title,hook,needs,steps,ends,gate,secret,odd=False):
-    return dict(title=title,hook=hook,needs=dict(zip("abcd",needs)),odd=odd,gate=gate,secret=secret,ends=ends,
-                steps={k:dict(at=v[0],text=v[1],choices=[list(c) for c in v[2:]]) for k,v in steps.items()})
-
+from story_form import S
+import voices
 
 SAGAS=[
 S("The Last Good Map",
@@ -416,3 +412,6 @@ S("The Price of the Pass",
 ]
 for entry in SAGAS:  # "return" and "choice_" cannot be written plainly above
     entry["steps"]={k.rstrip("_"):v for k,v in entry["steps"].items()}
+
+# The writers with a voice of their own.
+SAGAS+=voices.gather("SAGAS")

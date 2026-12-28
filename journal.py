@@ -38,6 +38,7 @@ PACE={"none":"Only through their conditions","still":"One ending can open anothe
 # How often something happens by itself after an outcome, and after how many outcomes a story counts as left alone.
 DRIFT={"none":(0,0),"still":(0,0),"normal":(.4,5),"quick":(.8,3)}
 GONE=("fades","stops")
+HEARD=3  # one in so many small things is talked about somewhere else
 
 
 def wording(entry):
@@ -163,7 +164,9 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
             ends=payload(rows[before["id"]])["ends"]
             # Without a world that moves by itself, every ending leads on, so that nothing is missed.
             how=[*ends,*GONE] if not DRIFT[brief["direction"].get("pace","still")][0] else GONE if n%2 else rng.sample(sorted(ends),2)
-            after=dict(item=before["id"],how=list(how))
+            # A hidden way that asks how the earlier story ended must be able to happen.
+            asked=[w["end"] for w in locks["secret"] if w["item"]==before["id"] and w.get("end")]
+            after=dict(item=before["id"],how=[*how,*(k for k in asked if k not in how)])
         rows[key]=record(doc,key,"type.thread",entry["title"],"home",
             {k:entry[k] for k in ("hook","steps","ends","gate","secret")},{"origin":"connections-v1"})
         for k in dict.fromkeys(spots.values()):
@@ -526,14 +529,21 @@ class Journal:
         a=self.town(deed["places"][0])
         base=dict(a=a,new=deed["id"],who=deed["people"][0] if deed["people"] else None)
         found=[]
-        if deed["kind"]=="meeting":
-            return found
         def add(rule,before=None,**more):
             g={**base,**more}
             if before:
                 g.update(old=before["id"],b=more.get("b") or self.town(before["places"][0]))
             g["from"]=[g[k] for k in ("new","old") if g.get(k)]
             found.append((rule,g))
+        # Small things are heard about elsewhere, but not every one of them.
+        small=[d["id"] for d in self.deeds.values() if d["kind"] in ("meeting","place")]
+        if deed["id"] in small and small.index(deed["id"])%HEARD==0 and len(self.towns)>1:
+            here=self.places[a]
+            near=sorted((k for k in self.towns if k!=a),key=lambda k:(self.places[k]["x"]-here["x"])**2+(self.places[k]["y"]-here["y"])**2)
+            for k in near[:3]:
+                add("heard",b=k)
+        if deed["kind"]=="meeting":
+            return found
         if deed["kind"]=="gone":
             add("faded" if deed["choice"]=="fades" else "stopped")
             return found

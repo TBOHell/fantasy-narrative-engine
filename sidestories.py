@@ -5,6 +5,7 @@ truth found by looking closer, two endings that both cost something, and the sor
 character it would test. "{who}" is the resident tied to the site.
 """
 from random import Random
+import voices
 
 FIELDS=("kind","name","ground","odd","story","ask","truth","either","other","grows")
 # An empty ground fits anywhere. Odd stories need magic and are left out of grounded worlds.
@@ -196,7 +197,7 @@ TALES=[dict(zip(FIELDS,row)) for row in [
  "Buy the drawer and burn it. The slips go up, and people find that they still know every word.",
  "Mind the shop for an afternoon. The third customer is the difficult one.",
  "Someone who listens badly, or has never been listened to."),
-("trade","The Honest Forger","",0,
+("trade","The Stall of Honest Copies","",0,
  "The stall sells copies of famous paintings, clearly marked as copies. They are better than the originals.",
  "{who} owns one of the originals and has just learned that it is a copy too.",
  "The forger painted all of them, originals included, for a celebrated master who has not held a brush in twenty years because of shaking hands.",
@@ -649,6 +650,9 @@ ROOMS={
  "The Bog’s Honest Butter":"Peat cut → tarred steps → butter store",
  "The Crystal That Kept a Voice":"Mirror passage → lamp shelf → the laughing stone"}
 
+
+# The writers with a voice of their own.
+TALES+=voices.gather("TALES")
 
 # Left out of worlds that have no gods.
 GODS={"The Smallest God in the Cupboard"}

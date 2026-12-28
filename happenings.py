@@ -5,11 +5,10 @@ independent discovery), sub (any smaller site), out (anywhere but a town), any, 
 site kinds such as "cave mine". {a} {b} {c} are the three places and {who} {other} two people.
 Every step has to make sense to somebody who has only been to that one place.
 """
+from story_form import E
+import voices
+
 FIELDS=("title","odd","steps","behind","either","other","after")
-
-
-def E(title,a,b,c,behind,either,other,after,odd=False):
-    return dict(title=title,odd=odd,steps=[a,b,c],behind=behind,either=either,other=other,after=after)
 
 
 EVENTS=[
@@ -628,3 +627,6 @@ E("Tomorrow’s Newspaper",
  "Set your own name in the gap.","Set {who}’s name, and stand well back.",
  "A person at {b} is kind on a regular basis now, in case.",True),
 ]
+
+# The writers with a voice of their own.
+EVENTS+=voices.gather("EVENTS")

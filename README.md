@@ -157,6 +157,18 @@ Only the list of choices is saved, in the record `progress`, together with what 
 
 The browser version can generate these stories and compile them into a document, but cannot play them yet.
 
+## Writers with a voice of their own
+
+Some of the long stories, events, small places, follow-up stories and links between places come from three writers, each with a manner of telling. The manner was learned from two older books each; the stories, people and places are new.
+
+- **The saga teller** (`voice_saga.py`): short, dry and fateful, after *Grettir's Saga* and *Kwaidan*.
+- **The town gossip** (`voice_gossip.py`): nosy, amused and exact about money, after *Lud-in-the-Mist* and *Strange Stories from a Chinese Studio*.
+- **The evening storyteller** (`voice_evening.py`): gentle and a little homesick, after *The King of Elfland's Daughter* and *Phantastes*.
+
+They are mixed in with everything else. To add a writer, write a file with the same seven lists and add it to `VOICES` in `voices.py`.
+
+**Word gets around.** One in three small things you settle, at a small place or in a meeting, is heard about in a nearby town, and something small comes of it there.
+
 ## Traveler, a text story to click through
 
 Run `python3 desktop_traveler.py`, or `python3 traveler.py` in a terminal, or start Traveler from the application menu after `install_desktop.py`. It is text only. You are a traveler with an errand, in a world the engine makes up when you set out, and every page offers a few numbered choices.
