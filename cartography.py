@@ -8,7 +8,7 @@ import terrain as topo
 import discoveries
 import environments as env
 import gazetteer
-import lore, stories, ties, echoes, events, meetings, patterns
+import lore, roots, stories, ties, echoes, events, meetings, patterns
 
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
@@ -413,10 +413,16 @@ def panel(doc,trace,focus=None,live=True):
             region+=f' · {site["elevation"]:,} m'
         html.append(f'<div class="info" data-site="{key}" hidden><small>{site["kind"]}{region}</small><h2>{escape(site["name"])}</h2><div class="why">{escape(site["description"])}</div>')
         html.append(gazetteer.panel(site,live))
-        life=lore.at(atlas,rows,key)
+        _,life=lore.page(atlas,rows,key,site["description"])
         if life:
             html.append('<details class="life" open><summary>Daily life</summary>'+"".join(
                 f'<p><small>{title}</small><br>{escape(text)} {go(to,rows[to]["label"]) if to else ""}</p>' for title,text,to in life)+"</details>")
+        deeper=roots.at(atlas,rows,key)
+        q=roots.quarrel(atlas,rows,key)
+        if deeper:
+            html.append(f'<details class="life"><summary>{roots.HEAD}</summary>'+"".join(
+                f"<p><small>{title}</small><br>{escape(text)}</p>" for title,text in deeper)
+                +(f'<p><small>{roots.QUARREL}: {escape(q["title"])}</small><br>{escape(q["text"])}</p>'+discoveries.folded(q["kept"]) if q else "")+"</details>")
         if web:
             for t in tales:
                 if key in t["places"]:

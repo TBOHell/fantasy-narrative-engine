@@ -288,6 +288,34 @@ def at(meta,rows,key):
     return out+([(LOOKS," ".join(seen),None)] if seen else [])
 
 
+def page(meta,rows,key,description,told=None):
+    """The description and the daily life of one place, without saying anything twice.
+
+    `told` is for a book that is read from front to back: it remembers which place said what, and later places only point there."""
+    life=at(meta,rows,key)
+    way=livelihoods.of(meta,rows,key)
+    if way and way["how"] in description:
+        life=[(title,way["cost"] if title==livelihoods.TITLES[0] else text,to) for title,text,to in life]
+    if told is None:
+        return description,life
+    first=lambda what: told.setdefault(what,key)
+    label=lambda other: customs.named(rows[other]["label"])
+    if way and first(way["how"])!=key:
+        description=description.replace(way["how"],f"People get by here in the same way as in {label(told[way['how']])}.")
+    people=customs.at(meta,rows,key)
+    people=people["other"] if people else None
+    out=[]
+    for title,text,to in life:
+        if title==customs.SKY:
+            continue
+        if title==customs.OTHERS and people and first(people["name"])!=key:
+            text=f"Some of {people['name']} live here, as they do in {label(told[people['name']])}."
+        elif first(title+text)!=key:
+            continue
+        out.append((title,text,to))
+    return description,out
+
+
 def ordinary(meta,rows,key):
     """What a page of daily life says apart from how people survive there."""
     p=next((p for p in meta.get("lore",[]) if p["place"]==key),None)

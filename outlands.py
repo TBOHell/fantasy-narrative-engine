@@ -270,7 +270,7 @@ tale("coast",0,"The Collapsing Cliff","The cliff is falling, a street at a time"
   ("shrine","The Sexton’s Work","The sexton is moving the graves inland, at night, with a handcart.","They’re doing it alone, in alphabetical order, and are up to F. They have told the families that it’s moles.","Take the other handle.")))
 tale("coast",0,"The Press Gang","Young men are being taken for the navy, and the village has started taking them back",
  "A ship lies in the bay, short of sixty hands. Eleven went from here on the first night. On the second, a boat went out with its oars muffled, and brought home nine and a very surprised midshipman.",
- "By law only sailors can be taken. The navy’s view is that anyone who can see the sea is a sailor.",
+ "The autumn gales drowned or wrecked half the fleet, and the ship can’t sail for home short-handed. By law only sailors can be taken. The navy’s view is that anyone who can see the sea is a sailor.",
  "There is a sudden shortage of men of any age, and a great many tall women with large hands. The midshipman is staying at the bakery.",
  "“He’s fourteen. He was sick in my flour. I can’t hold it against him,” says a baker.","“They’ll be back with sixty marines and they won’t knock,” says a harbor pilot.",
  ("The Net Loft","Nine young men lie flat under the nets with one lantern. A boy in a blue coat sits among them, not tied up, and is losing at cards.","The boy’s orders are in his coat. The ship is bound for the fever coast, and nobody on board has been told.","w"),
@@ -318,7 +318,7 @@ land("coast",("The Cliff Stair","Cut a stair that will outlast the winter","Find
 # Jungle
 tale("jungle",1,"The City That Is Still Being Built","Something is building a city under the leaves, for people who have not come yet",
  "New stones are being laid in the ruins at night. The streets are swept, the cisterns are full, and in every house there’s a bowl of fruit. Nobody lives there. Yesterday a path was finished that leads to the nearest village.",
- "The old builders left in one day. They told their stone servants that they’d be back.",
+ "The rains failed for three years, the cisterns ran dry, and the old builders left in one day. They told their stone servants that they’d be back.",
  "The village gets presents: a bench, a bridge, a well with a very good roof. It’s becoming hard to say no to a neighbor like that.",
  "“Free houses. With windows,” says a canoe builder.","“Whoever they were, they left in a day. I’d like to know what that was about,” says a medicine gatherer.",
  ("The Steward’s Court","In the largest court a servant of stone and moss polishes a throne. It has worn a hollow in it. It bows and presents a list of rooms.","The list has the villagers’ names on it already. One room is marked ‘nursery’.","l"),
@@ -370,7 +370,7 @@ tale("jungle",0,"The Rubber Debts","The tappers can never pay what they owe, and
   ("den","The Guard’s Parrot","The guard under the store has a parrot that recites sums.","It has learned the true totals from the clerk’s muttering. It’s the best witness they’ve got.","Teach it to say ‘your honor’.")))
 tale("jungle",0,"The Missing Expedition","A famous explorer has vanished, and four parties are looking for the reward",
  "The explorer went in for a lost temple and has been missing for a year. Four search parties have followed. The third is looking for the second, and the villages are running out of chickens.",
- "The temple isn’t lost. People here have their weddings in it. Nobody asked.",
+ "The rivers here change their beds with every flood, so each map is wrong within a year, and each party has followed a channel that is no longer there. The temple isn’t lost. People here have their weddings in it. Nobody asked.",
  "Guides can name their price. The markets do a good trade in the explorer’s hats, and there have been some thirty so far.",
  "“I took them to the temple. They said no, a bigger one,” says a path cutter.","“They paid me to be lost for two weeks. Easy money,” says a canoe builder.",
  ("The Explorer’s House","A pleasant house on a river bend, with a hammock and a vegetable patch. A sunburned person in a local shirt is quarreling with a goat.","A chest beneath the bed is full of letters from home, all opened and none of them answered.","w"),
@@ -457,7 +457,7 @@ tale("badlands",0,"The Dry Town","The town has sold its water, and it has only n
   ("ruin","The Old Well","A silted well stands in the square with a wreath on it.","It’s nine feet of sand. It would have cost four days’ digging, and nobody thought of asking the others.","Get a bucket.")))
 tale("badlands",1,"The Stranger at Every Table","The same stranger rode into six towns on the same evening",
  "Gray coat, polite, a scar on the chin. In each town the stranger took a table, ordered two drinks and waited. In each one, somebody got up, went very pale, and sat down across from them.",
- "Twenty years ago six people left a seventh in the desert with one canteen. They swore to tell nobody.",
+ "Twenty years ago a water hole was dry when it should have been full. Six people took what water there was, and left a seventh in the desert with one canteen. They swore to tell nobody.",
  "People have been putting their affairs in order. A great many old debts were paid on Thursday.",
  "“Good manners. Left a tip,” says a bounty clerk.","“I served the same one here, and my cousin did at Red Rock, and that’s forty miles,” says a mule driver.",
  ("The Seventh Canteen","A cairn stands on a flat rock with a rusty canteen on it. The canteen is full, and the water is cold.","Six sets of prints come up to it. They’re all fresh, and all of them stop a few yards short.","h"),
@@ -470,7 +470,7 @@ tale("badlands",1,"The Stranger at Every Table","The same stranger rode into six
   ("shrine","The Two Glasses","In a saloon a table is kept with two glasses on it. One is always empty by morning.","The barkeeper has started to sit down there after closing. He’s got something of his own.","Take the other chair.")))
 tale("badlands",0,"The Wrong Outlaw","The most wanted outlaw in the badlands has never been there",
  "Fourteen robberies, a bridge and a bishop: all of it was the work of one outlaw, according to the posters. The person they’ve arrested for it is a traveling dentist with the same hat.",
- "The first sheriff to be robbed was drunk, and made somebody up. It has been very useful to a great many people since then.",
+ "The bridge went in a flash flood, because the town had never paid to mend it. The first sheriff to be robbed was drunk, and made somebody up. It has been very useful to a great many people since then.",
  "Children play at being the outlaw. The hotel shows the bed, and three separate widows say they danced with them.",
  "“That’s them. I’d know that hat anywhere,” says a claim holder.","“He did my tooth on the day of the bridge. I told them so. They said not to spoil it,” says a clay digger.",
  ("The Jail With a View","One cell, freshly painted, with a queue outside at a penny a look. The dentist sits within and has begun to do the walk.","The sheriff’s desk is full of claims for losses. The bank was robbed of eleven hundred, and claimed for nine thousand.","l"),
@@ -670,7 +670,7 @@ tale("springs",1,"The Steam Has Faces","The steam has begun to take the shape of
   ("camp","The Boiler Room Cat","A cat has carried all her kittens up the hill and is sitting there, looking down.","She’s come back twice for the boilerman, who thinks she wants fish.","Follow the cat.")))
 tale("springs",0,"The Neutral Baths","Two enemies are making peace in the hot springs, and neither has any clothes on",
  "Envoys of both sides sit up to their necks in pool four. No weapons, no papers and no uniforms: it was the town’s condition. They’ve been in there for nine days, and are very wrinkled.",
- "The baths have been neutral for four hundred years. In every war the town has washed both armies, and charged them the same.",
+ "The springs are the only warm ground on the pass, and an army that can’t use them in winter freezes. So the baths have been neutral for four hundred years. In every war the town has washed both armies, and charged them the same.",
  "Uniforms hang in the laundry side by side. The washers have been told to keep them apart and have run out of hangers.",
  "“Without the hats you couldn’t tell which is which,” says a masseur.","“One of them has gone out to use the telegraph every night. In a towel, in the snow,” says a towel washer.",
  ("Pool Four","Seven people sit in the steam around a floating tray with a draft treaty on it, in wax pencil. They’ve got as far as the bridges.","Two sets of soldiers are in the woods above, very cold, each with orders to attack at dawn if nothing has been signed.","w"),
@@ -744,7 +744,7 @@ tale("barrows",0,"The Grave Robbers’ Boom","Half the county is digging up the 
   ("camp","The Lost Sheep","A lost sheep has been living in an opened mound since the whole thing began.","It belongs to the man who found the cup. It’s the only thing he misses.","Take it home to him.")))
 tale("barrows",0,"The Battle They Keep Fighting","Every year two villages act out the old battle, and this year somebody died",
  "The Reds and the Whites have fought on the chalk every midsummer for three hundred years, with wooden swords and a great deal of beer. This time, one of the swords was steel.",
- "Nobody is certain who won the real one. Each village has a monument to its victory.",
+ "The battle was over the only good spring on dry chalk, and both villages still draw their water from it. Nobody is certain who won. Each village has a monument to its victory.",
  "The beer tent is still standing. Half-washed people in red paint and white paint walk on different sides of the street.",
  "“It was an accident. It has to have been. He was my brother-in-law,” says a memorial carver.","“Steel doesn’t get into a prop box by accident,” says a sheep shearer.",
  ("The Prop Barn","Four hundred wooden swords hang on pegs with names over them. Two of the pegs have been swapped, and the paint is still tacky.","The sword was real, and it was old. It came out of the ground here in the spring, along with a dead man’s letter.","l"),

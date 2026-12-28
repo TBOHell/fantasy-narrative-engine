@@ -8,6 +8,7 @@ from random import Random
 import naming
 import voices
 import re
+import roots
 from composer import record,link
 from happenings import EVENTS
 from motifs import plausible
@@ -16,6 +17,7 @@ from semantics import check,payload
 DENSITY={"five":"At least 5 at every place","seven":"At least 7 at every place","ten":"At least 10 at every place"}
 LEAST={"five":5,"seven":7,"ten":10}
 EXTRA=3  # further events at every major place
+STAKE="what the people there stand to lose"
 DRY=re.compile(r"\b(dig|digging|dug|holes?|mud|muddy|landslip|carts?|carters?|goats?|horse|footprints?|road|axle|tree|ground|barrier|mule|riders|spade|frost|bees|stream|fire)\b")
 
 
@@ -131,7 +133,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
 class Book:
     """The events of one world, read back with live names."""
     def __init__(self,rows,meta,web):
-        self.rows,self.web=rows,web
+        self.rows,self.meta,self.web=rows,meta,web
         self.events={e["id"]:e for e in meta.get("events",[])}
         self.series=defaultdict(list)
         for e in self.events.values():
@@ -170,6 +172,9 @@ class Book:
         steps=[(k,fill(t,names)) for k,t in zip(e["places"],body["steps"])]
         kept=[(title,fill(body[k],names)) for k,title in
               (("behind","what is behind it"),("either","one way it could go"),("other","another way"),("after","what stays afterward"))]
+        risk=roots.stake(self.meta,self.rows,e["places"][0])
+        if risk:   # before the last line, which other code reads as what stays afterward
+            kept.insert(3,(STAKE,risk))
         people=[(f"{self.web.of(k)}",self.web.home[k]) for k in e["people"]]
         if len(e["people"])==2:
             people+=[(self.web.sentence(t),None) for t in self.web.edges if {t[0],t[2]}==set(e["people"])]

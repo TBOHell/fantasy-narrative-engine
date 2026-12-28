@@ -196,7 +196,7 @@ W("moor",False,"Bog larder",
   "The rest of it was buried again, with the same words on it.")),
 # Wind steppe
 W("steppe",True,"Wind riding",
- "The wind here never stops, and people have tamed it. Every few families share a wind that they raised from a breeze. It carries their tents, turns their mills and brings them seeds from far away.",
+ "The wind here hardly ever stops, and people have tamed it. Every few families share a wind that they raised from a breeze. It carries their tents, turns their mills and brings them seeds from far away.",
  "A wind that is kept tied up gets sick and turns into a storm. It has to be let out to run every day, and it does not always come back.",
  "Wind keepers call with long flutes, and every wind knows its own tune. The bread is made of whatever seeds have blown in, and it never tastes the same twice.",
  "When somebody dies, their wind is set free. The family stands with their backs to it.",

@@ -29,7 +29,7 @@ SCENES={
  "Camp":("tracker","{a} counts the bedrolls again. There is one more than there are people. Inside it is a coat last seen on {b} at {place}."),
  "Anchorage":("dockmaster","An empty boat bumps against the pilings. {a} recognizes the knots that {b} taught the children of {place}. Someone has cut a new name into the bow."),
  "Sanctuary":("keeper of guests","The visitor book lies open to a page torn nearly in half. {a} smooths it flat. Beneath a message from {b} at {place} is a list of people due to arrive before dark.")}
-OPENINGS={"pass":"By noon, snow has closed the high path.","islands":"The tide is turning, and the warning bells on the reef have gone quiet.",
+OPENINGS={"pass":"Snow has closed the high path.","islands":"The tide is turning, and the warning bells on the reef have gone quiet.",
           "neck":"Both border gates open at once, for the first time in years.","plain":"A line of empty carts blocks the road."}
 
 
@@ -77,7 +77,7 @@ def describe(rows,sites,layout,fitted=False):
         other=rows[dest["cast"][0]]["label"]
         scene=s.get("scene",SCENES[s["kind"]][1]).format(a=first,b=other,place=dest["name"])
         if s["kind"]=="Crossing":
-            opening="By noon, the crossing is blocked at both ends." if fitted and layout=="pass" else OPENINGS[layout]
+            opening="The crossing is blocked at both ends." if fitted and layout=="pass" else OPENINGS[layout]
             scene=opening+" "+scene
         s["opening"]=naming.tidy(scene)
         s["author"]=payload(rows[s["page"]])

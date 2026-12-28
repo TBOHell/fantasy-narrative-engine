@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog,QTreeWidget,QTreeWidgetItem,QToolButton,QMenu,QDialog,QButtonGroup
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,livelihoods,lore,meetings,patterns,stories,terrain,themes,ties,voices,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,livelihoods,lore,meetings,patterns,roots,stories,terrain,themes,ties,voices,world
 import outcomes
 import desktop_book
 from desktop_map import Map
@@ -1068,7 +1068,8 @@ class Editor(QMainWindow):
                 visit(t["id"])
             exits=[]
         elif key in self.sites:
-            put(label(p["description"]))
+            about,life=lore.page(self.meta,self.rows,key,p["description"])
+            put(label(about))
             for t in self.tales:
                 if key in t["places"]:
                     put(label("The story here","caption"))
@@ -1079,7 +1080,6 @@ class Editor(QMainWindow):
                 put(label(p["opening"]))
                 for person in p["characters"]:
                     put(label(person))
-            life=lore.at(self.meta,self.rows,key)
             if life:
                 section("Daily life")
             for title,text,to in life:
@@ -1087,6 +1087,18 @@ class Editor(QMainWindow):
                 put(label(text))
                 if to:
                     visit(to)
+            deeper=roots.at(self.meta,self.rows,key)
+            if deeper:
+                section(roots.HEAD)
+            for title,text in deeper:
+                put(label(title,"caption"))
+                put(label(text))
+            q=roots.quarrel(self.meta,self.rows,key)
+            if q:
+                put(label(roots.QUARREL+": "+q["title"],"caption"))
+                put(label(q["text"]))
+                for w in self.folded(q["kept"]):
+                    put(w)
             if self.local[key]:
                 section("Small places to explore",len(self.local[key]))
                 for site in sorted(self.local[key],key=lambda s:not s.get("aside")):

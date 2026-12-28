@@ -50,7 +50,7 @@ tale("desert",1,"The City That Comes With the Heat","The mirage on the horizon h
   ("camp","The Watcher’s Tent","An old soldier sits facing the gate with propped-open eyelids and a jug of cold tea.","They have kept the city there for nine extra minutes a day. They have a friend in it.","Take a turn at watching.")))
 tale("desert",0,"The Caravan That Paid Twice","The road guards have started robbing the caravans they protect",
  "Every caravan hires guards against bandits. Lately the bandits know the route, the cargo and the hour, and the guards are always sorry and never hurt.",
- "The guild halved the guards’ wages when the road became safe. It stayed safe for about six weeks.",
+ "A guard is paid half in coin and half in water. Two wells on the road went dry this summer, so the guild stopped the water and kept the guards. The road stayed safe for about six weeks.",
  "Salt costs double, and lamp oil can only be had by asking. Merchants travel with an empty chest on top and the real one under the baby.",
  "“They fed the bandits and starved the guards. What did they expect?” says a camel driver.","“I lost a year’s glass on that road. I don’t care whose fault it is,” says a glassblower.",
  ("The Guards’ Second Camp","Behind a dune an hour from the road stand forty tents in tidy rows. The bandits’ scarves hang on the washing line beside the guild uniforms.","A list pinned to the cook tent shows whose turn it is to be the bandit.","l"),
@@ -90,7 +90,7 @@ tale("forest",0,"The Border That Grew","Somebody is moving the border by plantin
  "The Seed Vandals")
 tale("forest",1,"The Wolf Who Keeps the Law","A wolf has begun to judge the villages",
  "People with something on their conscience have been followed home by a gray wolf, which sits outside until they own up. So far it has been right every time, and that has not made it popular.",
- "The last judge on this circuit was a drunk who died on the forest road. No one was sent to replace them.",
+ "The last judge on this circuit was a drunk who died on the forest road in the spring floods. The same flood took the only bridge, so nobody came to look at the body, and no new judge has been sent.",
  "Debts are being paid with odd haste. In the inn, a man who heard scratching at the door confessed to three things before somebody let the cat in.",
  "“Best court we’ve ever had. No fees,” says a beekeeper.","“It sat outside my sister’s for nine days. She was hungry, and she took a loaf,” says a bowl turner.",
  ("The Judge’s Clearing","Tree stumps stand in rows like benches. The wolf lies on a rotting judge’s robe with its chin on a bundle of old case papers.","Every paper in the bundle concerns the same unsolved death.","l"),
@@ -116,7 +116,7 @@ tale("forest",0,"The Company Wood","The forest has been sold and the people in i
   ("mill","The Quiet Saw","A sawmill stands ready, oiled and unused, with a dog asleep on the belt.","The sawyer grew up here. They have reported it broken eleven times.","Break it properly for them.")))
 tale("forest",0,"The Fever Houses","A fever is going from house to house, and people hide it",
  "Doors are being painted with a white stripe, and the families behind them deny that anyone is ill. By the time the healer hears of a case there are three more.",
- "In the last outbreak the sick were taken to a camp in the woods. No one came back from there, and the healer was the one who signed the list.",
+ "The village drinks from a forest spring, and the spring rises just below the old fever camp. In the last outbreak the sick were taken to that camp. No one came back from there, and the healer was the one who signed the list.",
  "Bread is left on gateposts. People have started to talk to each other across the full width of the road, and everybody coughs into a sleeve and says that it’s the smoke.",
  "“I’d hide my own too. I remember the camp,” says a basket weaver.","“If they had told me on Monday, I could have saved two of them,” says a healer’s apprentice.",
  ("The Old Fever Camp","Twelve huts stand in a ring around a well. The beds have been made up with new linen, and a fire is laid in every stove.","Behind the last hut are forty graves with no names, and one freshly dug.","l"),
@@ -237,19 +237,19 @@ tale("isles",0,"The Island That Voted","One island has stopped paying and closed
 # City
 tale("city",1,"The Extra Street","A street has appeared that nobody built, and people move in",
  "The new street has forty houses, lit windows and post waiting. Its tenants are people who went missing from other wards.",
- "Rents have doubled in ten years, and the city clears its poorest streets each spring. The names of the cleared streets are struck off the map in red ink.",
+ "The poorest streets are on the low ground by the river, where the cellars flood every spring. Rents have doubled in ten years, so each year the city clears the flooded streets and builds dearer ones on top. The names of the cleared streets are struck off the map in red ink.",
  "Letter carriers draw lots for the route. Everyone knows a friend of a friend who went to look at a room there, and the room was perfect.",
  "“A dry room and no deposit? I would sing for that,” says a street sweeper.","“My lodger went to look. The lamp’s still on in his window over there,” says a lamplighter.",
  "The Landlord")
 tale("city",0,"The Street on Paper","A whole street exists only on paper, and people are kept in it",
  "The tax office has found forty houses that were never built, all fully let. The witnesses in the great customs trial have all, it appears, moved there.",
- "Half the city council owes its seats to the docks. The trial was meant to be over by now, with a fine and a handshake.",
+ "The river has silted up, and big ships can no longer reach the docks. The dock owners borrowed money on a new street of houses, on mud too soft to build on, and half the city council owes them its seats. The trial was meant to be over by now, with a fine and a handshake.",
  "Printers have doubled their price for official paper. Anyone with a good signature has been asked to dinner lately.",
  "“You keep your head down until the verdict. After that you keep it further down,” says a night porter.","“My name is on one of those leases. I have never been asked,” says a pawnbroker.",
  "The Paper Ward")
 tale("city",1,"The Clock That Took an Hour","An hour is missing from every night, and somebody is using it",
  "The city clock strikes two and then four. Work gets done in between that nobody remembers doing, and people wake with sore hands and mortar under their nails.",
- "The clock was a gift from the merchants’ guild, given in a year when the guild was short of labor.",
+ "The river fog hides the clock from the streets every night from two until four, so nobody sees the hands move. The clock was a gift from the merchants’ guild, given in a year when the guild was short of labor.",
  "Everybody is tired, and the coffee sellers are rich. In the mornings there’s a new stretch of wall behind the old foundry, and the pigeons will not sit on it.",
  "“I’m paid for ten hours and I ache for twelve,” says a roofer.","“We’ve never had so much built so cheaply. I would not look too closely,” says a rent collector.",
  ("The Three O’Clock Works","Behind the foundry stands half of an enormous building with no doors. Its scaffolds are chalked with the names of everyone in the city, by shift.","The plans call for one more year. The drawing has no roof and one very large cradle.","l"),

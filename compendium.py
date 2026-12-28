@@ -2,6 +2,7 @@
 from html import escape
 import atlas
 import connections
+import customs
 import direction
 import discoveries
 import districts
@@ -13,6 +14,7 @@ import meetings
 import lore
 import outcomes
 import patterns
+import roots
 import stories
 import themes
 import ties
@@ -69,6 +71,9 @@ class Book:
             self.html.append(html)
 
 
+PART=("where it begins","where it goes on","where it ends")
+
+
 def height(p):
     return f'{p["elevation"]:,} m' if p["elevation"]>0 else "at sea"
 
@@ -123,7 +128,8 @@ def build(doc,trace,picture=lambda name:""):
         series=book.at(key)
         if series:
             out.label("What can happen here")
-            out.list([f"{t} (Event {numbers[k]}, {title})" for k,title,t in series])
+            # The Events section tells them in full, so a place only says which ones pass through it, and when.
+            out.list([f"{title} (Event {numbers[k]}, {PART[book.events[k]['places'].index(key)]})" for k,title,_ in series])
 
     def features(key):
         """What sets one place apart."""
@@ -221,22 +227,36 @@ def build(doc,trace,picture=lambda name:""):
     out.head(1,"The world")
     for source in (themes.render(doc),world.project(doc),connections.connections(doc)):
         out.say(*source.values())
+    if meta.get("sites"):
+        s=customs.sky(meta)
+        out.titled(customs.SKY,f"{s['what']} {s['why']} {s['living']}")
+    told,stakes={},set()   # what the book has said already
     if sites:
         out.head(1,"The places")
     for n,(key,p) in enumerate(sites.items(),1):
         out.head(2,f'{n}. {p["name"]}',key)
         out.say(", ".join(x for x in (p["kind"],environments.BIOMES[p["biome"]][0] if "biome" in p else "",height(p) if "elevation" in p else "",p.get("way")) if x),note=True)
         out.picture(picture("near:"+key))
-        out.say(p["description"],p.get("opening"))
-        life=lore.at(meta,rows,key)
+        about,life=lore.page(meta,rows,key,p["description"],told)
+        out.say(about,p.get("opening"))
         if life:
             out.label("Daily life")
         for title,text,_ in life:
             out.titled(title,text)
+        deeper=roots.book(meta,rows,key)
+        if deeper:
+            out.label(roots.HEAD)
+        for title,text in deeper:
+            out.titled(title,text)
+        q=roots.quarrel(meta,rows,key)
+        if q:
+            out.titled(roots.QUARREL+": "+q["title"],q["text"])
+            for title,text in q["kept"][1:]:
+                out.titled(title.capitalize(),text)
         features(key)
-        for t in tales:
-            if key in t["places"]:
-                out.titled(t["title"],t["text"])
+        here=[t["title"]+"".join(f" ({title[0].lower()+title[1:]})" for place,title,_ in t["beats"] if place==key) for t in tales if key in t["places"]]
+        if here:
+            out.titled("Stories that pass through here","; ".join(here)+".")   # told in full under The stories
         if p.get("characters"):
             out.label("Local people")
             out.list(p["characters"])
@@ -277,7 +297,10 @@ def build(doc,trace,picture=lambda name:""):
                 out.titled("Who","; ".join(who)+".")
             out.say(*(text for text,home in t["people"] if not home))
             for title,text in t["kept"]:
-                out.titled(title,text)
+                if text not in stakes:
+                    out.titled(title,text)
+                if title==events.STAKE:
+                    stakes.add(text)
             for after,text in t["follows"]:
                 out.say(f"{text} (Event {numbers[after]})",note=True)
     if web:

@@ -6,6 +6,7 @@ import habitats
 import outlands
 import patterns
 import regions
+import roots
 import terrain
 import wilds
 from naming import tidy
@@ -158,6 +159,7 @@ def overview(doc,meta,web):
     """Render every tale from live records: names stay right after a reroll."""
     rows=web.rows
     sites=[p["id"] for p in meta["sites"]]
+    lands={p["id"]:p.get("biome") for p in meta["sites"]}
     home,market,crossing=sites[0],sites[1],sites[4]
     folk,neighbor=web.group("folk"),web.group("neighbor")
     goods=rows["goods"]["label"]
@@ -171,6 +173,12 @@ def overview(doc,meta,web):
         lair=t["lair"] or t["places"][0]
         trouble=("The story people tell: " if body["rumor"] else "")+body["story"]
         item=dict(t,title=rows[t["id"]]["label"],short=body["short"],text=trouble,beats=[],land=motifs.land(t["tale"]),turns=motifs.turns(t["id"]),life=life(body),swap="before" in body)
+        # A lair may be far from any house: then it is the nearest people of the tale who stand to lose something.
+        close=[p for p in (lair,*t["places"]) if p in sites]
+        home_of=next((p for p in close if p==lair or lands[p]==t["tale"]),close[0] if close else lair)
+        risk=roots.stake(meta,rows,home_of)
+        if risk and item["life"]:
+            item["life"].append(("What the people nearby stand to lose",risk))
         others=[p for p in t["places"] if p!=lair]
         if t["main"]:
             short=body["short"][0].lower()+body["short"][1:]
