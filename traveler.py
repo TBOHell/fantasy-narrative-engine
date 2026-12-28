@@ -253,7 +253,7 @@ class Game:
         old=self.stamp()
         if spent and before==2:
             self.s["day"]+=1
-            page["text"].insert(0,"It is too late to begin today. You start in the morning.")
+            page["text"].insert(0,"It is evening already, so you sleep first and begin in the morning.")
         self.passes(2)
         if page["where"]==old:
             page["where"]=self.stamp()
@@ -702,7 +702,7 @@ class Game:
         text,choices=news,[]
         town=s["town"]
         if key==self.tale["lair"] and s["main"]<LAIR:
-            text+=[body["story"],body.get("detail",""),f"There is nothing you can do here yet. It has to do with {quoted(self.tale['title'])}, and you do not know enough about that."]
+            text+=[body["story"],body.get("detail",""),self.say("You cannot get any further here on your own. Somebody at {p} may know more.",p=self.main_next()[0])]
         elif self.finished(key):
             if not news:
                 text.append(self.tell("still"))
@@ -962,7 +962,8 @@ class Game:
         if key in j.deeds:
             return self.show(title,[done+" "+j.deeds[key]["text"],*news,*self.earn(2 if key in j.sagas else 1)],choices[:2]+self.back("Go on"))
         place=self.saga_place(key)
-        return self.show(title,[done+" "+("The story goes on here." if place==self.s["at"] else self.tell("onward",p=place)),*news],self.next_choices(key,title))
+        on="The story goes on here." if place==self.s["at"] else self.tell("onward",p=place)
+        return self.show(title,[done+" "+on,*news],self.next_choices(key,title))
 
     def do_favor(self,key):
         s=self.s
@@ -1070,7 +1071,7 @@ class Game:
         late=self.part()==2
         s["day"]+=late
         self.passes(2)
-        return self.show(goal["title"],[*["It is too late to begin today. You start in the morning."][:late],goal["reason"],self.tell("work"),*self.earn()],self.back())
+        return self.show(goal["title"],[*["It is evening already, so you sleep first and begin in the morning."][:late],goal["reason"],self.tell("work"),*self.earn()],self.back())
 
     def do_person(self,who):
         s,j=self.s,self.j
@@ -1099,7 +1100,20 @@ class Game:
         told=told.get(s["town"],[])+told.get("*",[])
         titles=[t for t,_ in self.told() if t in TOPICS]
         n=3*self.sites[s["town"]]["cast"].index(who)%max(1,len(titles))
-        return [[TOPICS[t],"",["topic",who,t]] for t in titles[n:]+titles[:n] if t not in told][:3]
+        e=s["errand"]
+        own=self.errand_next() and s["town"] not in e.get("asked",[]) and who not in (e["slots"]["who"],e["slots"]["other"])
+        return [[words.ASKED[e["id"]][0],"",["inquire",who]]]*bool(own)+[[TOPICS[t],"",["topic",who,t]] for t in titles[n:]+titles[:n] if t not in told][:3]
+
+    def do_inquire(self,who):
+        """Talking with somebody about one's own errand. It is done once in every town."""
+        s=self.s
+        e=s["errand"]
+        if not self.errand_next():
+            return self.do_place()
+        if s["town"] not in e.setdefault("asked",[]):
+            e["asked"].append(s["town"])
+        text=events.fill(self.pick("asked:"+e["id"],words.ASKED[e["id"]][1]),dict(who=self.name(who)))
+        return self.show(self.j.name(who),[upper(text)],self.topics(who)+[["Talk to somebody else","",["talk"]],*self.back("Say goodbye")])
 
     def do_topic(self,who,title):
         s=self.s
@@ -1165,7 +1179,7 @@ class Game:
         text=[self.tell("mornings"),self.light()]
         place=self.errand_next()
         if place and self.j.town(place)!=s["town"]:
-            text.append(self.say(self.pick("errand",["You are no nearer to {p} than you were last night.","You lie there for a moment and count the days to {p}.","While you lace your boots, you think of {p}, and of what you came for.","Somebody asks where you are headed. You say {p}, and hear yourself say it."]),p=place))
+            text.append(self.say(self.pick("errand",["You are no nearer to {p} than you were last night.","You pack your things, and count the days to {p}.","While you lace your boots, you think of {p}, and of what you came for.","Somebody asks where you are headed. You say {p}, and hear yourself say it."]),p=place))
         for k,day in s.get("due",{}).items():
             if day<=s["day"] and k not in s.setdefault("heard",[]) and k in j.grown:
                 s["heard"].append(k)

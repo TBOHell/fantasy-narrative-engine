@@ -78,6 +78,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
     used=set()
     steps=[f"{n}" for n in range(1,len(stories.STEPS)+1)]
     asides=[p["id"] for p in local if p.get("aside")]
+    roads={frozenset((p["source"],p["target"])) for p in stops}
     labels={r["record_id"]:r["label"] for r in doc["record_snapshot"]}
     out=[]
 
@@ -137,7 +138,9 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
         spots={}
         for slot in sorted(fits,key=lambda s:len(fits[s])):
             taken={root[k] for k in spots.values()}
-            options=[(fits[slot][k]-visits[k]*2-(3 if root[k] in taken else 0)+(3 if before and k in before["places"].values() else 0)+rng.random()*2,k)
+            # A story stays around the place where it began, or goes to the next one. Nobody is sent across the land for it.
+            close=lambda k:0 if not taken else 3 if root[k] in taken else 2 if any(frozenset((root[k],t)) in roads for t in taken) else -4
+            options=[(fits[slot][k]-visits[k]*2+close(k)+(3 if before and k in before["places"].values() else 0)+rng.random()*2,k)
                      for k in fits[slot] if k not in spots.values()]
             if options:
                 spots[slot]=max(options)[1]

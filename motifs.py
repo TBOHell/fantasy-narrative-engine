@@ -237,7 +237,7 @@ TURNS={stage:[dict(zip(TURN,row)) for row in rows] for stage,rows in {
 (0,"The Thief Gives It Back","It ends at {place} the way it began, with something small passing from one hand to another. This time it is returned.","Hand it over with an apology, or without a word."),
 (0,"The Trick at the Last Door","Force has failed at {place}. What works is a joke, a riddle, or a question that nobody thought to ask.","Ask what it wants, or ask what it was told."),
 (1,"The Sacrifice Refused","Everything at {place} has been arranged so that one person must be lost. {who} looks at the arrangement and says that it is badly designed.","Redesign it, though nobody knows what that will do, or pay the old price."),
-(0,"The Return of the Small Kindness","The one who was fed, spared or carried earlier turns up at {place} when it matters most, and has brought friends.","Let them finish it, or finish it side by side."),
+(0,"The Return of the Small Kindness","Somebody runs up to you at {place}, out of breath. You once did them a small kindness, and had almost forgotten it. They have heard that you need help, and they have brought friends.","Let them finish it, or finish it side by side."),
 (0,"The Truth Is Read Aloud","No blow is struck at {place}. {who} reads out what really happened, all of it, with the names.","Stay for the names, or leave them their privacy."),
 (0,"Both Halves Needed","At {place} there are two locks, side by side, and the keys belong to people who will not share a room.","Get them to turn together, or learn to do it with both hands."),
 (0,"The Door Closes Behind You","The way out of {place} works once more, and not for everybody. Someone has already decided, and is smiling.","Argue with them, or make them a promise."),

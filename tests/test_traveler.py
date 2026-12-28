@@ -10,6 +10,7 @@ sys.path.insert(0,str(Path(__file__).parents[1]))
 os.environ.setdefault("QT_QPA_PLATFORM","offscreen")
 import narrators
 import traveler
+import traveler_words
 from traveler import Game
 
 
@@ -205,6 +206,25 @@ class Window(unittest.TestCase):
             self.assertEqual((g.s["day"]-9,g.part()),(day,part),line)
             self.assertTrue(page["where"].startswith(f"Day {9+day}, "))
             self.assertEqual(len(page["text"]),1+day)
+
+    def test_an_errand_can_be_talked_about_once_in_a_town(self):
+        g=walk(Game("an-errand"),6)
+        cast=[p for p in g.sites[g.s["town"]]["cast"] if p not in g.s["errand"]["slots"].values()]
+        who=cast[0]
+        self.assertEqual(g.topics(who)[0][2],["inquire",who])
+        for key,(label,lines) in traveler_words.ASKED.items():
+            self.assertIn(key,traveler_words.ERRANDS)
+            self.assertEqual(len(set(lines)),5)
+        self.assertNotIn("{",g.do_inquire(who)["text"][0])
+        self.assertTrue(all(t[2][0]!="inquire" for t in g.topics(who)))
+
+    def test_a_long_story_stays_in_one_part_of_the_land(self):
+        g=walk(Game("near-by"),6)
+        away=[]
+        for s in g.j.sagas.values():
+            towns=[g.j.town(p) for p in s["places"].values()]
+            away+=[g.distances(a).get(b,4)>1 for a,b in zip(towns,towns[1:])]
+        self.assertLess(sum(away),len(away)/5)
 
     def test_what_was_noticed_can_be_explained_elsewhere(self):
         import echoes

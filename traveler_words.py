@@ -39,6 +39,45 @@ PASTS={
   "You play something that everybody knows. People gather around, and one of them tells you what is going on."),
 }
 
+# What people say when the traveler talks about the errand: what the traveler says, and answers that fit anybody, anywhere.
+ASKED={
+ "letter":("Show them the envelope in your coat",[
+  "{who} wipes both hands before touching it. “Eleven years,” they say. “I have quarreled, made up and buried people in eleven years.” They give it back quickly.",
+  "“Is it good news?” asks {who}. You say that you do not know. “Then it is still both,” they say, and look at it a little longer.",
+  "{who} smells the paper. It smells of mice and plaster. “Somebody paid good money for that seal,” they say. “You don’t pay that for a letter about the weather.”",
+  "{who} tells you that they once waited for a letter too. It came. “I sometimes think that the waiting was the better part,” they say.",
+  "“And you have not opened it,” says {who}. It is not a question. After that they are a good deal friendlier.",
+ ]),
+ "sister":("Ask whether they have seen your sister",[
+  "{who} asks what she looks like. You begin with her coat, and notice that you are describing one she had as a girl. They have not seen her.",
+  "“Is she running away or going somewhere?” asks {who}. You had not thought of it as two different things. They promise to listen when travelers talk.",
+  "{who} has not seen her. “If I had,” they add, “and she had asked me not to say so, I would tell you just the same thing in just this voice. I thought that you should know.”",
+  "“Does she look like you?” asks {who}, and studies your face carefully, so as to know the other one if it ever comes by.",
+  "{who} has a brother who does not write. He lives four streets away. They say that they might go over this evening, now that you mention it.",
+ ]),
+ "boots":("Show them your friend’s boots",[
+  "{who} turns one over. The heel is worn down on the outside. “Walked as if there was always something to see on the other side of the road,” they say. That is right.",
+  "“They would fit you,” says {who}. You say that you know. Neither of you says anything else about that.",
+  "{who} asks whether your friend could play the whistle. You say no, and that it never stopped them. {who} laughs, and for a moment there are three of you.",
+  "{who} takes a rag and some grease, and does the seams without asking. “You can’t bring them home dry,” they say.",
+  "“What did they die of?” asks {who}. Of nothing much, you say. {who} nods. “That is what most people die of,” they say, and pour you something.",
+ ]),
+ "house":("Tell them that a stranger has left you a house",[
+  "“What did you do for them?” asks {who}. You say that you do not know. “Then it was something small,” they say. “People remember what they did that was big.”",
+  "{who} wants to see the key. It is an ordinary key, worn thin where a thumb goes. “Somebody lived there a long time,” they say.",
+  "{who} reads the list of eleven names from top to bottom, twice. “You only write down that many people if you have thought about them a great deal,” they say.",
+  "“I would sell it,” says {who}. A little later, when you are already talking about something else, they say: “No. I would go and look in the cupboards first.”",
+  "{who} asks who is feeding the stove there now. You have no idea. It bothers both of you.",
+ ]),
+ "blame":("Ask what they would say to somebody who wronged them",[
+  "{who} answers at once, and it is a very good answer. Then they say that they had eight years to get it ready, and that the person died in the seventh.",
+  "“I would ask whether they slept well,” says {who}. “And I would want them to say no.” They think about it. “And then I would not know what to do next.”",
+  "{who} asks what you lost. You tell them: the work, the room, and somebody. “In that order?” they ask. You find that you have always said it in that order.",
+  "“I did it once,” says {who}. “I went there and said it all. They cried, and I ended up making the tea.” They do not seem sorry about it.",
+  "“Nothing,” says {who}. “I am the one who did it.” They do not say to whom. They look at you as if you might have been sent.",
+ ]),
+}
+
 # A reason to travel. Each stage: where, text, choices as (label, what comes of it, mark). `ends` is read by the last mark.
 # Slots: {home} where the story starts, {mid} and {far} two other settlements, {small} a smaller place near {far},
 # {who} lives at {mid}, {other} lives at {far}.
