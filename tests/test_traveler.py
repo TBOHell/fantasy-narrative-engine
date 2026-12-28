@@ -25,7 +25,7 @@ def pull(choice):
     return 0 if goal[0]=="main" else 1 if act[0]=="arrive" else 2 if goal[0]=="stage" else 3 if "goes on" in more else 4 if goal[-1]=="decide" or goal[0] not in LOOKS else 5
 
 
-def walk(game,limit,seed=0,check=lambda page:None):
+def walk(game,limit,seed=0,check=lambda page:None,role="help"):
     """Click through a journey, mostly along the main story."""
     rng=Random(seed)
     for _ in range(limit):
@@ -33,7 +33,9 @@ def walk(game,limit,seed=0,check=lambda page:None):
             break
         choices=game.page["choices"]
         k=rng.randrange(len(choices))
-        if rng.random()<.95:
+        if choices[0][2][0]=="role":
+            k=next(n for n,c in enumerate(choices) if c[2][1]==role)
+        elif rng.random()<.95:
             k=min(range(len(choices)),key=lambda n:(pull(choices[n]),n!=k))
         game.choose(k)
         check(game.page)
@@ -106,6 +108,67 @@ class Journeys(unittest.TestCase):
         game.notes()
         game.choose(0)
         self.assertEqual(page,game.page)
+
+
+def own(errand,past,code="grounded-own-1"):
+    """A journey that is the traveler's own story, with the first questions answered."""
+    game=Game(code)
+    game.s["voice"]=""
+    game.do_role("lead")
+    game.do_past(past)
+    game.s["page"]=game.do_errand(errand)
+    return game
+
+
+class Own(unittest.TestCase):
+    sound=Journeys.sound
+
+    def test_every_errand_and_past_can_be_the_story(self):
+        pasts=list(traveler_words.PASTS)
+        for n,errand in enumerate([*traveler_words.ERRANDS,"letter"]):
+            game=walk(own(errand,pasts[n],f"grounded-own-{n}"),600,n,self.sound)
+            self.assertTrue(game.s["over"],errand)
+            self.assertEqual(sorted(game.s["own"]["press"]),list(range(6)))
+            self.assertGreater(game.s["own"]["known"],1)
+            self.assertIn(traveler_words.ERRANDS[errand]["title"]," ".join(game.page["text"]))
+
+    def test_every_scene_can_be_told(self):
+        for errand,scenes in traveler.lead.PRESS.items():
+            self.assertEqual(len(scenes),2*len(traveler_words.ERRANDS[errand]["stages"]))
+            game=own(errand,"clerk")
+            for kind,n,who in [("press",n,None) for n in range(6)]+[("known",n,game.s["errand"]["slots"]["who"]) for n in range(4)]:
+                for past in traveler_words.PASTS if kind=="known" else ["clerk"]:
+                    game.s["past"]=past
+                    m=(traveler.lead.KNOWN[past] if kind=="known" else scenes)[n]
+                    self.assertEqual(set(m["later"]),{c[2] for c in m["choices"]})
+                    for k in range(-1 if "ignored" in m else 0,len(m["choices"])):
+                        game.s["own"].update(scene=[kind,n,who],held=None)
+                        self.sound(game.do_own())
+                        self.sound(game.do_own(k))
+                        self.assertIsNone(re.search("[{}]",game.s["own"]["late"][-1][1]))
+
+    def test_walking_away_is_paid_for_and_the_page_that_was_due_comes_back(self):
+        game=own("letter","healer")
+        game.s["own"]["met"].append(game.s["town"])
+        game.s["page"]=game.run(["go",game.errand_next(),["stage"]])
+        day=game.s["day"]
+        self.assertEqual(game.page["choices"][-1][2],["own",-1])
+        with tempfile.TemporaryDirectory() as d:
+            game.save(d)
+            game=Game.load(d)
+        game.choose(len(game.page["choices"])-1)
+        self.assertEqual(game.page["choices"][0][2],["arrive"])
+        due,told=game.s["own"]["late"][0]
+        self.assertGreater(due,day+1)
+        self.assertEqual(game.late(),[])
+        game.s["day"]=due
+        self.assertEqual(game.late(),[told])
+        self.assertEqual(game.late(),[])
+
+    def test_nothing_comes_to_somebody_who_is_only_passing_through(self):
+        game=walk(Game("grounded-passing-1"),60)
+        self.assertNotIn("own",game.s)
+        self.assertTrue(any(t[2][0]=="main" or "People do not trust" in t[3] for t in game.threads()) or game.s["over"])
 
 
 class Window(unittest.TestCase):

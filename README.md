@@ -189,6 +189,8 @@ Run `python3 desktop_traveler.py`, or `python3 traveler.py` in a terminal, or st
 
 People can be asked why life is as it is in their land: what is scarce, what they fear losing, how they marry, settle quarrels and get through a bad year. Some towns have a quarrel that only their land could start. In the evening the errand comes back to mind, and work that takes the night ends in the morning.
 
+When you set out you choose whose story it is. In your own, the errand is the plot: it puts pressure on you along the road, people who knew you before turn up, and what you walk away from comes back later. In other people's, your errand stays in the background and you step into the lives you meet. The scenes of the first kind are in `traveler_lead.py`.
+
 `traveler.py` decides what is on a page, `narrators.py` has the narrators’ sentences and `traveler_words.py` the errands, `outcomes.py` says what comes of each piece of work, and the engine does the rest.
 
 ## Meetings

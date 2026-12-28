@@ -27,6 +27,7 @@ import nook_ends
 import outcomes
 import roots
 import scenery
+import traveler_lead as lead
 import traveler_words as words
 import world
 from semantics import payload
@@ -173,7 +174,7 @@ class Game:
             log=[],favors=[],spent=0,points=0,seen=[],skipped=[],tasks=[],worked=[],tales={},turns=[],kept=[],told=None,
             leads=[],company=dict(id=None,stage=0,mark=None,gone=False,left=[],since=0),manner=dict(ask=0,look=0,craft=0),
             decks={},bound=None,under=None,transcript=[],page=None)
-        self.s["page"]=self.ask_world() if not kind else self.ask_past() if voice else self.ask_voice()
+        self.s["page"]=self.ask_world() if not kind else self.ask_role() if voice else self.ask_voice()
         return self.page
 
     @property
@@ -204,7 +205,20 @@ class Game:
 
     def do_voice(self,name):
         self.s["voice"]=name or self.pick("voices",list(narrators.NARRATORS))
+        return self.ask_role()
+
+    def ask_role(self):
+        return self.show("Before you set out",["Whose story is it?"],[[a,b,["role",k]] for k,a,b in lead.ROLES]+
+            [["Surprise me","You will notice soon enough.",["role",""]]])
+
+    def do_role(self,key):
+        self.s["role"]=key or self.pick("roles",[k for k,_,_ in lead.ROLES])
         return self.ask_past()
+
+    @property
+    def leads(self):
+        """Whether the story is the traveler's own. Journeys from before there was a choice are about other people."""
+        return self.s.get("role")=="lead"
 
     def ask_past(self):
         return self.show("Before you set out",["What did you do, before you took to the road?"],
@@ -231,6 +245,8 @@ class Game:
         s["errand"]=dict(id=key,stage=0,marks=[],slots=dict(home=s["town"],mid=mid,far=far,small=rng.choice(small),
             who=rng.choice(self.sites[mid]["cast"]),other=rng.choice(self.sites[far]["cast"])))
         e=words.ERRANDS[key]
+        if self.leads:
+            s["own"]=dict(press=[],late=[],met=[],known=0,scene=None,held=None,chain=False)
         s["seen"].append(s["town"])
         return self.show(e["title"],[self.frame["intro"],self.say(e["opening"],**s["errand"]["slots"]),
             self.say("You are at {home}. Nobody is expecting you. "+e["aim"],**s["errand"]["slots"]),
@@ -530,7 +546,8 @@ class Game:
     def threads(self):
         """Everything that the traveler has begun, as (title, place, action, line)."""
         s,found=self.s,[]
-        step=self.main_next()
+        # In a story of one's own, the great story of the region waits until that is over.
+        step=None if self.leads and not s["over"] else self.main_next()
         if step:
             wait=NEED.get(s["main"],0)-self.others()
             line=self.tale["short"]+"." if step[1] else "People do not trust you with this yet. "+helping(wait)
@@ -998,6 +1015,13 @@ class Game:
         s["tales"]["done"]=[*s["tales"].get("done",[]),key]
         return self.show(t["title"],text+self.earn(2),self.back("Go on"))
 
+    def stage_page(self):
+        e=self.s["errand"]
+        data=words.ERRANDS[e["id"]]
+        stage=data["stages"][e["stage"]]
+        text=stage["text"][e["marks"][-1]] if isinstance(stage["text"],dict) else stage["text"]
+        return self.show(data["title"],[self.say(text,**e["slots"])],[[c[0],"",["stage",n]] for n,c in enumerate(stage["choices"])])
+
     def do_stage(self,choice=None):
         """The traveler's own errand."""
         s=self.s
@@ -1007,14 +1031,11 @@ class Game:
             return self.do_place()
         stage=data["stages"][e["stage"]]
         if choice is None:
-            text=stage["text"]
-            if isinstance(text,dict):
-                text=text[e["marks"][-1]]
-            return self.show(data["title"],[self.say(text,**e["slots"])],[[c[0],"",["stage",n]] for n,c in enumerate(stage["choices"])])
+            return self.pressed(self.stage_page(),True)
         _,text,mark=stage["choices"][choice]
         e["marks"].append(mark)
         e["stage"]+=1
-        more=self.next_choices("stage",data["title"]) if self.errand_next() else self.back("Go on")
+        more=self.next_choices("stage",data["title"]) if self.errand_next() else [["Go on","",["end"]]] if self.leads and not s["over"] else self.back("Go on")
         return self.show(data["title"],[self.say(text,**e["slots"]),*self.earn(1 if self.errand_next() else 2)],more)
 
     def do_main(self,choice=None):
@@ -1184,7 +1205,7 @@ class Game:
             if day<=s["day"] and k not in s.setdefault("heard",[]) and k in j.grown:
                 s["heard"].append(k)
                 text.append(self.say("Something has come of what you did. The news is from {p}: ",p=j.grown[k]["a"])+first(j.tell(k)["hook"] or j.tell(k)["text"])[0])
-        return self.do_place(*text)
+        return self.known(self.do_place(*self.late(),*text))
 
     # The road
 
@@ -1215,6 +1236,9 @@ class Game:
             s["at"],s["bound"]=dest,None
             text=self.arrive() if dest not in self.sites else []
             return self.with_news(self.run(then),text) if then else self.do_place(*text)
+        page=self.known(["go",dest,then])
+        if page:
+            return page
         n=self.far(dest)
         near=self.step_toward(town)
         s["bound"]=[dest,then]
@@ -1230,6 +1254,8 @@ class Game:
         stop=next((p["id"] for p in self.meta["stops"] if {p["source"],p["target"]}=={s["town"],near} and not self.finished(p["id"])),None)
         if stop:
             choices.append([self.say("Stop at {p}",p=stop),first(payload(self.rows[stop])["story"])[0],["halt",stop]])
+        if self.press_due(town) is not None:
+            return self.with_news(self.pressed(self.show("On the road",["You are on the road again."],choices,where="On the road"),False),text)
         return self.show("On the road",text,choices,where="On the road")
 
     def with_news(self,page,text):
@@ -1257,7 +1283,79 @@ class Game:
         if dest!=s["at"]:
             s["at"]=dest
             text+=self.arrive()
-        return self.with_news(self.run(then),text) if then else self.do_place(*text)
+        text=[*self.late(),*text]
+        page=self.with_news(self.stage_page() if then==["stage"] and self.errand_next() else self.run(then),text) if then else self.do_place(*text)
+        return page if self.press_due(s["town"]) is None else self.pressed(page,True)
+
+    # A story of one's own: what comes to the traveler, whether or not they go looking for it
+
+    def own(self):
+        """What has happened to the traveler so far, while the errand is still going on."""
+        return self.s.get("own") if not self.s["over"] and self.errand_next() else None
+
+    def late(self):
+        """One trace of something that the traveler did, or walked away from, some days ago."""
+        own=self.own()
+        found=[x for x in own["late"] if x[0]<=self.s["day"]][:1] if own else []
+        for x in found:
+            own["late"].remove(x)
+        return [x[1] for x in found]
+
+    def press_due(self,town=None):
+        """The next trouble with the errand, when the traveler is on the way to the next step of it."""
+        own=self.own()
+        if not own or town and town!=self.j.town(self.errand_next()):
+            return None
+        stage=2*self.s["errand"]["stage"]
+        return next((n for n in (stage,stage+1) if n not in own["press"]),None)
+
+    def pressed(self,page,chain):
+        """Trouble with the errand, and then the page that was due. With chain, everything left before this step comes first."""
+        n=self.press_due()
+        if n is None:
+            return page
+        own=self.s["own"]
+        own["press"].append(n)
+        own.update(scene=["press",n,None],held=page,chain=chain)
+        return self.do_own()
+
+    def known(self,due):
+        """Somebody who knows the traveler from before, once in a settlement. Then the page or the action that was due."""
+        s=self.s
+        own=self.own()
+        cast=self.sites[s["town"]]["cast"]
+        who=next((p for p in cast if p not in (s["errand"]["slots"]["who"],s["errand"]["slots"]["other"])),None)
+        if not own or not who or s["town"] in own["met"] or own["known"]>=len(lead.KNOWN[s["past"]]):
+            return due if isinstance(due,dict) else None
+        own["met"].append(s["town"])
+        own.update(scene=["known",own["known"],who],held=due,chain=False)
+        own["known"]+=1
+        return self.do_own()
+
+    def do_own(self,choice=None):
+        """Something that happens to the traveler. Walking away from it is a choice too, and is paid for later."""
+        s=self.s
+        own=s["own"]
+        kind,n,who=own["scene"]
+        m=(lead.KNOWN[s["past"]] if kind=="known" else lead.PRESS[s["errand"]["id"]])[n]
+        slots=dict(s["errand"]["slots"],**({"who":who} if who else {}))
+        if choice is None:
+            return self.show(m["title"],[self.say(m["scene"],**slots)],[[self.say(a,**slots),"",["own",k]] for k,(a,_,_) in enumerate(m["choices"])]+
+                ([["Walk away from it","",["own",-1]]] if "ignored" in m else []))
+        if choice<0:
+            own["late"].append([s["day"]+2,self.say(m["ignored"],**slots)])
+            return self.do_held()
+        _,text,mark=m["choices"][choice]
+        own["late"].append([s["day"]+2,self.say(m["later"][mark],**slots)])
+        return self.show(m["title"],[self.say(text,**slots)],[["Go on","",["held"]]])
+
+    def do_held(self):
+        """What was put off while something else happened."""
+        own=self.s["own"]
+        due,own["held"]=own["held"],None
+        if not due:
+            return self.do_place()
+        return self.run(due) if isinstance(due,list) else self.pressed(due,True) if own["chain"] else due
 
     # Company
 
@@ -1314,7 +1412,11 @@ class Game:
             return self.show("The last evening",[words.LAST[0]],[["Tell them about "+self.lower(t),"It is about "+w[:1].lower()+w[1:],["end",n]] for n,(t,w,_) in enumerate(s["kept"][-7:])]+
                 [["Say that you are no good at stories","",["end",-1]]])
         s["over"]=True
-        text=[f"That is the end of {quoted(self.tale['title'])}, or as much of an end as such things have. It took you {days(s['day'])}. People will argue about what happened at {self.name(self.tale['lair'])}. You were there."]
+        own=self.leads and s["main"]<len(CHAIN)
+        text=[f"That is the end of {quoted(words.ERRANDS[s['errand']['id']]['title'] if own else self.tale['title'])}, or as much of an end as such things have. It took you {days(s['day'])}."+
+            ("" if own else f" People will argue about what happened at {self.name(self.tale['lair'])}. You were there.")]
+        if own:
+            text+=[t for _,t in s["own"]["late"][:2]]
         if story is not None and story>=0:
             title,_,about=s["kept"][-7:][story]
             text.append(f"You told them about {self.lower(title)}. "+("You told it as if it had happened to somebody else. An old woman across the table was not taken in, and filled your cup." if about=="me" else "Halfway through you saw that it was really about a person you know. In the morning you wrote to them."))
