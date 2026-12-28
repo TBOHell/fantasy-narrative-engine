@@ -141,6 +141,96 @@ SMALL={
 }
 ORDER=("in the morning","in the afternoon","in the evening")
 
+# How a land shapes a settlement: how people build, what the weather does and where the water comes from.
+# For each land: (where it is, houses, weather, water), and the last three as (name, first look, closer look).
+GROUND={
+"desert":("in the desert",
+ ("the thick walls","The walls are of mud brick, as thick as your arm is long, and the windows are only slits.","The bricks take all day to warm through, so the rooms stay cool until evening and are warm at night. There is no timber here to build with, and there is plenty of mud and sun."),
+ ("the sky over the dunes","There is not one cloud. The sky is pale at the edges with dust.","People tell you to be indoors by noon and to own a blanket. With no clouds to keep the heat in, the nights are as cold as the days are hot, and so work is done early and late."),
+ ("the water jars","Every doorway has a covered jar, with a cup tied to it by a string.","The jar sweats, and that keeps the water cool. Anybody may drink one cup. Nobody takes two without asking, because every jar has to be carried here.")),
+"forest":("in the forest",
+ ("the wooden houses","The houses are of logs with moss pushed into the gaps, and the roofs are steep and green.","Wood costs only the work of cutting it. The roofs are steep so that wet leaves slide off, because a roof that stays wet rots in ten years."),
+ ("the drip from the trees","It is not raining, and it drips all the same.","The leaves hold back the rain and let it go hours later. People here do not ask whether it is raining. They ask whether it has finished dripping."),
+ ("the stream","A stream runs past the last houses, brown as tea and quite clear.","The color comes from the leaves and does no harm. Drinking water is taken above the houses and washing is done below them, and a painted stone shows where one ends and the other begins.")),
+"peaks":("high in the mountains",
+ ("the low stone houses","The houses are of stone, dug back into the slope, with flat rocks laid on the roofs.","The rocks keep the wind from taking the roofs. The animals sleep on the lower floor, and their warmth comes up through the boards. Firewood has to be carried up from far below."),
+ ("the clouds below","You are looking down on the tops of clouds.","The weather comes up from below here. When the clouds reach the lowest fence, people bring in the animals, because an hour later you cannot see your own hand."),
+ ("the wooden gutters","Hollowed logs run from the slope above to a stone trough.","They bring down melted snow. It runs in the afternoon, when the sun is on the snow, and stops at night, and so the whole place fetches its water after lunch.")),
+"isles":("out among the islands",
+ ("the roofs held down by nets","Old fishing nets are thrown over the roofs, with stones tied along the edges.","Nothing here stops the wind before it gets to you. Boards come from wrecks and from the beach, so hardly any two are the same color."),
+ ("the sky out at sea","You can see three kinds of weather at once, each over its own piece of water.","A squall takes about as long to arrive as it takes to bring in the washing. Children learn to tell which one is coming here and which will go by."),
+ ("the rain barrels","A barrel stands under every corner of every roof.","The sea is all around and nobody can drink it. Rain is the only sweet water some houses have, and so roofs are scrubbed more often than floors.")),
+"city":("in the great city",
+ ("the crowded houses","The houses have been built upward, story on story, until they nearly meet over the street.","There was no more room inside the walls, so each family that needed a room built it on top. You can read the age of a house from the bottom up."),
+ ("the smoke over the roofs","A brown haze lies over the chimneys, and the sun looks like a coin in it.","On still days the smoke stays, and washing hung out white comes in gray. When the wind turns, people open every window at once."),
+ ("the public pump","People stand in line at a pump with a handle worn thin in the middle.","The river passes too many tanneries to drink from. The pump reaches older and deeper water. This is also where the news is, and some people come twice.")),
+"tundra":("on the frozen plain",
+ ("the turf houses","The houses are low humps of turf, and you see the smoke before you see the roofs.","There are no trees to build with. Turf keeps the heat in, and each house is entered through a low passage, where the cold air stays behind."),
+ ("the low sun","The sun moves sideways along the edge of the land and hardly climbs.","In summer it scarcely sets, and in winter it scarcely rises. People sleep little in one season and a great deal in the other, and do not count that as laziness."),
+ ("the block of ice by the door","A block of clear old ice sits by each door, with a small ax stuck in it.","That is the drinking water. Old ice has lost its salt and dirt. A piece is always melting in a pot by the fire, and whoever empties the pot fills it.")),
+"ash":("in the ash lands",
+ ("the steep black roofs","The roofs are so steep that nobody could stand on them, and they are covered with black stone.","Ash is heavier than snow and does not melt. It has to slide off by itself, or the beams break. Straw would burn, and so nobody uses it."),
+ ("the falling ash","Fine ash comes down so slowly that you only see it against something dark.","People sweep twice a day. When the wind comes from the mountain they tie a wet cloth over the mouth. When it comes from the other side, they do the washing."),
+ ("the cloth over the bucket","Each bucket has a cloth tied over the top, gray in the middle.","Water left open here turns to mud. It is poured through two cloths and one layer of sand before anybody drinks it, and it still tastes a little of matches.")),
+"fungi":("among the great mushrooms",
+ ("the pale round houses","The houses are cut out of old stalks as wide as a barn, with doors set into them.","A dead stalk dries as hard as wood. Real timber rots here within two years. When a house gets soft at the corners, the family moves to the next one."),
+ ("the damp in the air","Everything shines a little, as if it had just been wiped with a wet cloth.","It hardly ever rains and nothing ever dries. Clothes are hung over the stove, and salt has to be broken with a hammer."),
+ ("the dripping stalks","Small cups have been hung under the caps, and each one catches a slow drip.","The caps draw water up from deep down and sweat it out at night. In the morning children go around and empty the cups. Water off the ground is left alone.")),
+"marsh":("in the marsh",
+ ("the reed houses","The houses are woven from reeds and stand on beds of cut branches.","Stone sinks here. A reed house weighs so little that four neighbors can lift it, and when the ground gives way, they do."),
+ ("the mist on the water","Mist lies on the water at about the height of your knees.","It comes when the air cools and the water is still warm. People who go out early carry a bell, so that boats do not run into them."),
+ ("the pots of boiled water","A big pot of water is kept steaming outside the houses.","The water all around looks clean, and it makes people ill. Everything is boiled first, usually with mint, and a guest is given a cup so as not to be tempted by the other.")),
+"salt":("on the salt flats",
+ ("the white blocks","The walls are built of blocks cut from the ground, white and a little rough.","There is no wood, clay or stone for days around, but there is salt without end. It would melt in a wet country. Here a good rain comes once in many years."),
+ ("the shaking air","The far edge of the land trembles, and pieces of it float.","The white ground throws the light back up, so people get sunburned under the chin. They wear a dark cloth over the eyes and do their long walks at night."),
+ ("the locked water","The water is kept under a lid, and there is a mark inside for every day.","Sweet water is worth more here than anything one could buy with it. The mark shows how far it may sink by evening. A guest’s cup is counted like everybody else’s, but nobody mentions it.")),
+"steppe":("on the open steppe",
+ ("the felt tents and low walls","Round felt tents stand between a few low walls of earth.","Trees are rare here, and sheep are not. A tent can turn its back to the wind when the wind changes. The walls are there for the animals."),
+ ("the wind in the grass","You can see each gust long before it arrives, as a dark line in the grass.","The wind hardly ever stops. People stand with their backs to it when they talk, so that everybody in a group faces the same way."),
+ ("the water skins","Filled water skins hang on the shady side of every tent.","Water is far apart out here. People do not ask how many miles it is to a place. They ask how many skins.")),
+"crystal":("in the crystal country",
+ ("the padded doors","The doors are hung with felt, and the walls are of dull gray stone brought from somewhere else.","A slammed door sets every crystal nearby ringing, and it takes an hour to stop. People do not build with crystal, because it lets in the light all night and repeats what you say."),
+ ("the colors on the ground","Small patches of color move across the ground as the sun moves.","The crystals split the light. People tell the hour by which color is lying on the doorstep. On cloudy days they are often late."),
+ ("the slow spring","Water comes out of a crack, one clear drop at a time, into a bowl.","It has run over sharp dust, so it has to stand for a day before anybody drinks from it. The bowls are numbered, and people always drink yesterday’s.")),
+"farmland":("in farm country",
+ ("the thatched houses","The houses are of beams and clay, with thick straw roofs that come down low.","Straw is left over from every harvest, and the clay comes out of the ditch. The dip beside each house is the hole that it was made from, and ducks live in it."),
+ ("the clouds over the fields","White clouds go over, and their shadows run across the fields.","Everybody here looks up before saying good morning. One wet week at harvest time decides what people will eat in winter, and what they will owe."),
+ ("the village well","There is a well with a small roof, and a bucket on a chain.","Rain sinks through the fields and gathers under them, so nobody has to dig far. The dung heaps are kept downhill from it, and there have been quarrels about where downhill begins.")),
+"moor":("on the high moor",
+ ("the houses with their backs turned","All the houses turn a blank wall the same way.","That is where the wind comes from. The doors are on the other side. The walls are of stones cleared from the fields, and peat is stacked against them, to dry and to keep out the draft."),
+ ("the rain coming","A gray curtain of rain is crossing the hills, with sun on both sides of it.","It rains on most days here, and never for long. Nobody runs for shelter. They turn up the collar and finish the sentence."),
+ ("the brown water","The water in the trough is as brown as beer.","It has soaked through peat. It is soft and clean, and good for tea and for washing wool. White shirts are not worn here.")),
+"coast":("on the coast",
+ ("the tarred houses","The houses are black with tar, with white paint around the windows.","Salt air eats bare wood, and tar left over from the boats keeps it out. The white is there so that people can find their own door in a fog."),
+ ("the line of fog","A bank of fog lies out on the water, as straight as a wall.","It comes in when warm wind blows over cold sea. Someone always keeps an eye on it. When it reaches the outer rocks a bell is rung, and the boats turn for home."),
+ ("the well with two marks","There are two marks on the well, and a small board that tells you the tide.","Fresh water floats on the salt water under the ground, and both go up and down with the sea. If you draw too much at low water, you get salt. That is why there is a board.")),
+"jungle":("in the jungle",
+ ("the houses without walls","The houses are open on all sides, raised off the ground, under roofs of wide leaves.","Here a wall would keep in the heat and keep out the wind. The floor is high because of the wet, and because of whatever walks about at night. A leaf roof lasts three years."),
+ ("the afternoon clouds","Dark clouds are piling up above the trees.","It rains nearly every day at about the same time, all at once, and then it stops. People arrange to meet after the rain, and everybody knows when that is."),
+ ("the split bamboo","Split canes lead the rain from the roofs into tall jars.","Rain is safer than the river, where things live that lay their eggs in people. The first rain of each day is allowed to run away, because it washes the roof.")),
+"badlands":("in the badlands",
+ ("the rooms in the rock","The doors lead straight into the cliff.","The rock is soft enough to dig and firm enough to stand, and there is no wood for beams. A family that needs another room makes one, and sells the rubble to whoever is mending the road."),
+ ("the clouds far away","There are rain clouds, a long way off, over the mountains.","It is that rain that is dangerous here. It comes down the dry valleys as a flood, under a blue sky. Nobody sleeps in the bottom of a valley, and strangers are told so at once."),
+ ("the stone basins","Basins are cut into the rock, with little channels leading to them from all sides.","Rain does not sink in here. It runs off, and so people catch it while it runs. Each basin has a flat stone for a lid, against the sun and the goats.")),
+"lakes":("in the lake country",
+ ("the boathouses","The houses have two doors, one to the path and one to the water.","It is quicker to row than to walk around. The ground floor belongs to the boat, and people live over it, because the lake comes in for a week every spring."),
+ ("the weather on the water","Half of the lake is smooth, and the other half is dark and rough.","Wind falls from the hills without any warning. People cross early, when the water is quiet, and those who stay out too late sleep on the other side."),
+ ("the dipping steps","Stone steps go down into the water, and buckets stand on them.","Nobody has to dig a well here. The lake is clean because no one may wash or keep pigs within sight of the steps. The rule is older than the houses.")),
+"springs":("among the hot springs",
+ ("the warm floors","The houses stand on low stone arches, and steam comes out from under them.","Warm water is led under the floors, and so there are few chimneys. Nails rust through in a year in this steam, and the beams are held together with wooden pegs."),
+ ("the steam in the street","The steam thins out, and you see the street, and then it closes again.","On cold days it is thick, and on warm days you hardly notice it. People greet everybody, just in case, because they cannot always see who it is."),
+ ("the cooling troughs","Water goes down through a row of stone troughs, steaming less in each one.","It comes out of the ground too hot to touch. The first trough is for cooking, the middle ones are for washing, and the last is for drinking, when it has lost its smell of eggs.")),
+"barrows":("among the burial mounds",
+ ("the houses with the low doors","The houses are round and covered with grass, and one has to bend to go in.","They are built in the same way as the mounds, because that was the only way of building that lasted. Living people leave a light over the door, so that nobody mistakes the one for the other."),
+ ("the still air","There is hardly any wind down here, though clouds are moving fast above.","The mounds keep the wind off. Frost lies late between them. People follow the sunny side of the path in the morning and the other side in the afternoon."),
+ ("the well at the edge","The well is a good way off from the houses, at the end of a worn path.","No one here would dig near the mounds, out of respect, and also because they drink the water. The path is long enough for a talk, and people seldom go alone.")),
+}
+
+def land(biome):
+    """Where a settlement lies, in a few words, such as “in the desert”."""
+    return GROUND.get(biome,GROUND["farmland"])[0]
+
+
 def rng(meta,name):
     return Random("scenery:"+str(meta.get("topography",{}).get("seed",""))+":"+name)
 
@@ -170,4 +260,6 @@ def things(meta,rows,key,kind=None,biome=None):
     out+=r.sample(LAND.get(site["biome"],LAND["farmland"])[1],2)
     if p:
         out.insert(2,(p["name"],p["look"]+" "+p["origin"],f"You stay near them for a while. {p['food']} {p['night']} {p['rub']}"))
+    # These come last, because journeys remember what has been looked at by its number.
+    out+=GROUND.get(site["biome"],GROUND["farmland"])[1:]
     return out

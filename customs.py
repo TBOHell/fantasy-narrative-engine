@@ -15,7 +15,7 @@ OTHERS="Another people"
 # The sky over the whole world: a short name, what it does, why, how people live with it,
 # and the light in the morning, in the afternoon and in the evening.
 PLAIN_SKIES=[
-("two sleeps","The nights are long here, and people sleep them in two halves.","Lamp oil has always cost more than sleep, so everybody goes to bed at dark and wakes around midnight.","For an hour or so in the middle of the night the whole street is up. People feed the fire, visit next door and settle quarrels, and then they go back to bed.",
+("two sleeps","The nights are long here, and people sleep them in two halves.","Lamp oil has always cost more than sleep, so most people go to bed at dark and wake around midnight.","For an hour or so in the middle of the night the whole street is up. People feed the fire, visit next door and settle quarrels, and then they go back to bed.",
  ("The sun is just over the roofs, and the shadows are long and blue.","The light is plain and strong, and it shows every crack in every wall.","It is getting dark, and one shutter after another is being closed for the first sleep.")),
 ("the dim sun","The sun is paler than it was. At noon you can look straight at it for a moment, and it is the color of a peeled turnip.","A mountain far away burned for a whole year when the oldest people were small, and its dust has never quite come down.","People paint their walls white to make the most of the light, and they plant a month later than the old books say.",
  ("The morning is gray and slow, more like a lamp being turned up than a sunrise.","The sun is a pale disk behind the dust, and nothing has a sharp shadow.","The west has gone a deep, dirty red that covers half the sky.")),

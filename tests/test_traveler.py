@@ -13,11 +13,15 @@ import traveler
 from traveler import Game
 
 
+# Looking around, talking and turning back never bring the end nearer.
+LOOKS=("look","topic","hear","dusk","living","talk","person","place")
+
+
 def pull(choice):
     """How strongly somebody who wants to know how it ends is drawn to a choice."""
     _,more,act=choice
     goal=act[2] if act[0]=="go" and len(act)>2 else act
-    return 0 if goal[0]=="main" else 1 if act[0]=="arrive" else 2 if goal[0]=="stage" else 3 if "goes on" in more else 4
+    return 0 if goal[0]=="main" else 1 if act[0]=="arrive" else 2 if goal[0]=="stage" else 3 if "goes on" in more else 4 if goal[-1]=="decide" or goal[0] not in LOOKS else 5
 
 
 def walk(game,limit,seed=0,check=lambda page:None):
@@ -104,6 +108,58 @@ class Journeys(unittest.TestCase):
 
 
 class Window(unittest.TestCase):
+    def test_looking_and_listening_never_move_the_story(self):
+        """Time, place and deeds stay as they were, and everything can be looked at again."""
+        kept=lambda g:(g.s["day"],g.part(),g.s["at"],g.s["town"],len(g.s["log"]))
+        for code in ("looking-one","looking-two"):
+            game=walk(Game(code),12)
+            game.run(["place"])
+            before=kept(game)
+            place=game.s["at"]
+            game.s["page"]=game.run(["look",place,0])
+            for _ in range(80):
+                looks=[c for c in game.page["choices"] if c[2][0]=="look"]
+                self.assertTrue(looks)
+                self.assertEqual(len(looks),len({json.dumps(c[2]) for c in looks}))
+                game.choose(game.page["choices"].index(looks[0]))
+                self.assertEqual(kept(game),before)
+            self.assertEqual(len(game.s["looked"][place]),2*len(game.sights(place)))
+            for key,e in game.j.book.events.items():
+                if e["people"] and key not in game.j.deeds:
+                    game.run(["hear",key,e["people"][0]])
+                    self.assertEqual(kept(game),before)
+
+    def test_what_grows_out_of_a_deed_takes_days(self):
+        def check(page):
+            for k,day in game.s.get("due",{}).items():
+                if day>game.s["day"]:
+                    self.assertNotIn(["story",k],[t[2] for t in game.threads()])
+        game=Game("slow-growth")
+        walk(game,150,3,check)
+        self.assertTrue(game.s.get("due"))
+
+    def test_the_night_ends_when_you_get_up(self):
+        game=walk(Game("a-night"),12)
+        day=game.s["day"]
+        game.s["page"]=game.run(["evening"])
+        self.assertEqual((game.s["day"],game.part()),(day,2))
+        game.choose(0)
+        self.assertEqual((game.s["day"],game.part()),(day+1,0))
+
+    def test_an_old_question_no_longer_travels(self):
+        game=walk(Game("old-question"),12)
+        who=game.sites[game.s["town"]]["cast"][0]
+        key=next(iter(game.j.book.events))
+        game.s["page"]=dict(title=game.j.name(who),text=[],where="",choices=[["Ask about it","Two days away.",["go",game.s["town"],["event",key]]]])
+        game.mend()
+        self.assertEqual(game.s["page"]["choices"][0][2],["hear",key,who])
+
+    def test_every_land_has_houses_weather_and_water(self):
+        import scenery
+        self.assertEqual(set(scenery.GROUND),set(scenery.LAND))
+        for land in scenery.GROUND.values():
+            self.assertEqual([len(x) for x in land[1:]],[3,3,3])
+
     def test_clicking_starting_again_and_going_back(self):
         from PyQt6.QtCore import QSettings
         from PyQt6.QtWidgets import QApplication
