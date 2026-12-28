@@ -8,7 +8,7 @@ import terrain as topo
 import discoveries
 import environments as env
 import gazetteer
-import lore, stories, ties, echoes, events, patterns
+import lore, stories, ties, echoes, events, meetings, patterns
 
 STYLE = """
 .atlas .extra{cursor:pointer;outline:none}
@@ -259,6 +259,11 @@ def happenings(meta,rows,web,book,key,live):
     if found:
         text+='<div class="nearby"><b>Connections</b>'+"".join(
             f"<p><small>{echoes.TITLES[kind]}</small><br>{escape(line)} {go(p,web.name(p))}</p>" for kind,line,p in found)+"</div>"
+    scenes=meetings.Book(rows,meta)
+    for k in scenes.at(key):
+        m=scenes.tell(k)
+        text+=(f'<details class="nearby"><summary><b>{escape(m["title"])}</b></summary><p>{escape(m["scene"])}</p><p>{escape(m["behind"])}</p>'
+               +"".join(f"<p><b>{escape(label)}.</b> {escape(line)}</p>" for label,line in m["ways"].values())+f'<p>{escape(m["after"])}</p></details>')
     series=book.at(key)
     if series:
         text+=f'<details class="nearby" open><summary><b>What can happen here</b> · {len(series)} events</summary><ol>'+"".join(

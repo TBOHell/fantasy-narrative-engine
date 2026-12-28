@@ -4,7 +4,7 @@ A single-author fantasy world composer built on the Phase 38 SQLite schema. It r
 
 ## Native desktop editor
 
-Run `python3 desktop.py` from source or `python3 Worldbook.pyz --desktop` with PyQt6 and Pillow installed. On Linux, `python3 install_desktop.py` adds a Worldbook launcher to your application menu and desktop. It points to this checkout, so rerun the installer if you move the folder. Launching again activates the existing editor. No browser, server or network connection is needed.
+Run `python3 desktop.py` from source or `python3 Worldbook.pyz --desktop` with PyQt6 and Pillow installed. On Linux, `python3 install_desktop.py` adds launchers for Worldbook and Traveler to your application menu and desktop. It points to this checkout, so rerun the installer if you move the folder. Launching again activates the existing editor. No browser, server or network connection is needed.
 
 The map takes most of the window. Click a place to read about it, scroll to zoom and drag to move.
 
@@ -156,3 +156,17 @@ Only the list of choices is saved, in the record `progress`, together with what 
 `journal.py` also has a world that moves without the player, where stories fade, are stopped or go on alone. It is tested but not offered in the controls yet.
 
 The browser version can generate these stories and compile them into a document, but cannot play them yet.
+
+## Traveler, a text story to click through
+
+Run `python3 desktop_traveler.py`, or `python3 traveler.py` in a terminal, or start Traveler from the application menu after `install_desktop.py`. It is text only. You are a traveler with an errand, in a world the engine makes up when you set out, and every page offers a few numbered choices.
+
+- **Every journey is a new world.** What you know shows a word for it. Give that word to New journey, or to `--seed`, to walk the same world again.
+- **What is in it.** The main story in steps, long stories, events, small stories, meetings with people, and what follows from all of them. The main story asks you to live in the world between its steps, but not to see everything.
+- **Keeping it.** The journey is saved after every click. The one before it is kept too. Save as text writes down everything that has happened.
+
+`traveler.py` decides what is on a page, `traveler_words.py` has its sentences, and the engine does the rest.
+
+## Meetings
+
+Every place has at least one small human scene, and every town has four: an argument, a debt, somebody long lost. Each shows what you see, what is behind it, two ways to act and what stays afterward. They are in the place panel of the desktop program, in the browser, in the compiled document and in Traveler. To add some, add a row to `meetings_love.py`, `meetings_home.py` or `meetings_others.py`.

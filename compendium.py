@@ -9,6 +9,7 @@ import echoes
 import environments
 import events
 import journal
+import meetings
 import lore
 import patterns
 import stories
@@ -81,6 +82,7 @@ def build(doc,trace,picture=lambda name:""):
     web=ties.Web(doc,meta) if meta.get("web") else None
     tales=stories.overview(doc,meta,web) if web else []
     book=events.Book(rows,meta,web) if web else None
+    scenes=meetings.Book(rows,meta)
     motifs=patterns.Reader(rows,meta)
     numbers={k:n for n,k in enumerate(book.events,1)} if book else {}
     name=lambda k:rows[k]["label"]
@@ -113,6 +115,10 @@ def build(doc,trace,picture=lambda name:""):
         if found:
             out.label("Connections")
             out.list([f"{echoes.TITLES[kind]}: {at(t,other)}" for kind,t,other in found])
+        for k in scenes.at(key):
+            m=scenes.tell(k)
+            out.titled(m["title"],m["scene"])
+            out.say(m["behind"],*(f"{label}: {text}" for label,text in m["ways"].values()),m["after"],note=True)
         series=book.at(key)
         if series:
             out.label("What can happen here")

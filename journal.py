@@ -21,6 +21,7 @@ import aftermaths
 import atlas
 import discoveries
 import events
+import meetings
 import patterns
 import stories
 import ties
@@ -188,6 +189,7 @@ class Journal:
         self.sagas={s["id"]:s for s in meta.get("sagas",[])}
         self.places={p["id"]:p for k in ("sites","stops","wild","districts","nooks") for p in meta.get(k,[])}
         self.towns=[p["id"] for p in meta.get("sites",[])]
+        self.scenes=meetings.Book(self.rows,meta)
         self.near,self.both=cache or ({},{})
         self.step=dict.fromkeys(self.sagas,"start")
         self.past=defaultdict(list)
@@ -329,6 +331,8 @@ class Journal:
         return self.both[key]
 
     def parted(self,key):
+        if key in self.scenes.all:
+            return {k:label for k,(label,_) in self.scenes.tell(key)["ways"].items()}
         if key in self.book.events:
             kept=self.book.tell(key)["kept"][1:3]
         else:
@@ -449,6 +453,9 @@ class Journal:
         elif key in self.book.events:
             e=self.book.events[key]
             deed.update(kind="event",after=self.book.tell(key)["kept"][-1][1],people=e["people"],places=e["places"])
+        elif key in self.scenes.all:
+            m=self.scenes.tell(key)
+            deed.update(kind="meeting",text=m["ways"][choice][1],after=m["after"],people=m["people"],places=[m["place"]])
         elif key in self.places:
             contact=self.places[key].get("contact")
             deed.update(kind="place",people=[contact] if contact in self.web.home else [],places=[key])
@@ -519,6 +526,8 @@ class Journal:
         a=self.town(deed["places"][0])
         base=dict(a=a,new=deed["id"],who=deed["people"][0] if deed["people"] else None)
         found=[]
+        if deed["kind"]=="meeting":
+            return found
         def add(rule,before=None,**more):
             g={**base,**more}
             if before:
@@ -702,11 +711,11 @@ def write(doc,log):
     row["body_json"]=encode(dict(log=log))
 
 
-def play(doc,trace,key,choice,pace=None):
+def play(doc,trace,key,choice,pace=None,make=Journal):
     """Settle one thing, or take its latest outcome back when `choice` is "back"."""
     meta=(trace.get("graph") or {}).get("atlas") or {}
     check(meta.get("sagas"),"this world was made before choices were remembered")
-    journal=Journal(doc,meta)
+    journal=make(doc,meta)
     if choice=="back":
         write(doc,journal.without(key).log)
         return doc,trace

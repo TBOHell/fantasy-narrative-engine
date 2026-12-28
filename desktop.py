@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog,QTreeWidget,QTreeWidgetItem,QToolButton,QMenu,QDialog,QButtonGroup
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,lore,patterns,stories,terrain,themes,ties,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,lore,meetings,patterns,stories,terrain,themes,ties,world
 import desktop_book
 from desktop_map import Map
 from graph_view import NAMES,graph_text
@@ -712,6 +712,7 @@ class Editor(QMainWindow):
         # Each major place is followed by its own sites, in lists and exports.
         self.web=ties.Web(doc,self.meta) if self.meta.get("web") else None
         self.book=events.Book(self.rows,self.meta,self.web) if self.meta.get("events") else None
+        self.scenes=meetings.Book(self.rows,self.meta)
         self.tales=stories.overview(doc,self.meta,self.web) if self.web else []
         self.journal=journal.Journal(doc,self.meta,self.web,self.book,self.tales) if self.meta.get("sagas") else None
         self.premise.setVisible(bool(self.tales))
@@ -878,6 +879,8 @@ class Editor(QMainWindow):
 
     def show_item(self,key):
         """Show a long story, an event or a place."""
+        if key in self.scenes.all:
+            key=self.scenes.all[key]["place"]
         if self.journal and (key=="" or key in self.journal.sagas or key in self.journal.grown):
             self.show_saga(key)
         elif self.book and key in self.book.events:
@@ -1164,6 +1167,17 @@ class Editor(QMainWindow):
             for item,title,text in past:
                 put(label(title+". "+text))
                 put(self.go(title,item))
+        scenes=self.scenes.at(key)
+        if scenes:
+            section("Somebody you could meet",len(scenes))
+        for k in scenes:
+            m=self.scenes.tell(k)
+            put(label(m["title"],"caption"))
+            put(label(m["scene"]))
+            kept=[("What is behind it",m["behind"]),*(m["ways"].values()),("What stays afterward",m["after"])]
+            for widget in self.folded(kept):
+                put(widget)
+            self.outcome(put,k)
         series=self.book.at(key) if self.book else []
         if series:
             section("What can happen here",len(series))
@@ -1212,6 +1226,9 @@ class Editor(QMainWindow):
                 text.extend(f"**{title}.** {line}" for title,line,*_ in patterns.Reader(self.rows,self.meta).at(key))
                 if "page" in p:
                     text.extend(payload(self.rows[p["page"]]).values())
+            for key in self.scenes.all:
+                m=self.scenes.tell(key)
+                text.extend(["## "+m["title"],m["scene"],m["behind"],*(f"**{a}.** {b}" for a,b in m["ways"].values()),m["after"]])
             for key in self.book.events if self.book else ():
                 t=self.book.tell(key)
                 text.extend(["## Event: "+t["title"],*(f"{n}. {line}" for n,(_,line) in enumerate(t["steps"],1))])
