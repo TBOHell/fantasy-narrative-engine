@@ -19,6 +19,7 @@ import discoveries
 import echoes
 import events
 import journal
+import livelihoods
 import lore
 import narrators
 import outcomes
@@ -445,8 +446,18 @@ class Game:
         if not text:
             text=[self.tell("busy") if things else "There is nothing left here that needs your help."]
         return self.show(self.j.name(at),text,choices+[
-            ["Talk to somebody who lives here","",["talk"]],["See the smaller places nearby","In the settlement and just outside it.",["around"]],
+            *self.living(at),["Talk to somebody who lives here","",["talk"]],["See the smaller places nearby","In the settlement and just outside it.",["around"]],
             ["Stay the night","Hear the news, and go on in the morning.",["evening"]],["Travel to another settlement","",["roads"]]])
+
+    def living(self,at):
+        """In a harsh land a traveler can ask how anybody manages to live there, once for each land."""
+        way=livelihoods.of(self.meta,self.rows,at)
+        return [["Ask how people survive here","Their way of life is called "+quoted(way["title"])+".",["living"]]] if way and way["id"] not in self.s.get("asked",[]) else []
+
+    def do_living(self):
+        way=livelihoods.of(self.meta,self.rows,self.s["at"])
+        self.s.setdefault("asked",[]).append(way["id"])
+        return self.show(way["title"],[way["how"],way["cost"],way["work"],way["custom"],way["mistake"]],self.back("Thank them and go on"))
 
     def do_more(self,n):
         things=self.things(self.s["at"])
@@ -822,7 +833,7 @@ class Game:
     def do_evening(self):
         s,j=self.s,self.j
         at=s["at"]=s["town"]
-        known=[t for title,t,_ in lore.at(self.meta,self.rows,at) if title in ("On people’s minds","News from elsewhere","What people remember","A local custom")]
+        known=[t for title,t,_ in lore.at(self.meta,self.rows,at) if title in ("On people’s minds","News from elsewhere","What people remember","A local custom",livelihoods.TITLES[1],livelihoods.FROM)]
         text=[self.tell("nights")]
         if known:
             text.append(self.pick("talk:"+at,known))

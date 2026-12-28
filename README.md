@@ -116,6 +116,12 @@ Places and people go by what they are, such as the Ink Market or the patient nig
 
 To add a regional story, add a `tale` to `regions.py`. `environments.py` and `outlands.py` hold the environments.
 
+## Living in harsh lands
+
+Deserts, salt flats, tundra, marshes, fungal forests and ten other harsh lands each have three ways of surviving there: two fantastical, one strange but possible without magic. People herd shadows for shade, lend water to the sky, or drink fog from boards shaped like a beetle's shell. A world gives each of its harsh lands one way, and the way runs through everything around it: the description of its towns, their work and customs, what strangers get wrong, what neighboring towns buy from them, one event across three places and one small scene. In Traveler you can ask people how they survive.
+
+Two controls choose them. "How people survive in harsh lands" matches the kind of fantasy by default, so grounded and low worlds only get ways without magic; it can also be set to fantastical, strange but possible, or ordinary. "One way that has to be there" picks a way and puts its land into the world. Worlds saved earlier do not change. To add a way, add a row to `ways_hot.py`, `ways_cold.py` or `ways_wet.py`.
+
 ## Small stories
 
 Many local sites hold a small story of their own, marked with a gold disc on the map and ❧ in lists. Small stories never touch the main story, a faction or an objective. Each one has a hook, a resident who asks for something, a truth that stays hidden until you choose Look closer, two endings that both cost something, and the sort of character it would test. Every site also has its own writing page.

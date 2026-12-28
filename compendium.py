@@ -225,7 +225,7 @@ def build(doc,trace,picture=lambda name:""):
         out.head(1,"The places")
     for n,(key,p) in enumerate(sites.items(),1):
         out.head(2,f'{n}. {p["name"]}',key)
-        out.say(", ".join(x for x in (p["kind"],environments.BIOMES[p["biome"]][0] if "biome" in p else "",height(p) if "elevation" in p else "") if x),note=True)
+        out.say(", ".join(x for x in (p["kind"],environments.BIOMES[p["biome"]][0] if "biome" in p else "",height(p) if "elevation" in p else "",p.get("way")) if x),note=True)
         out.picture(picture("near:"+key))
         out.say(p["description"],p.get("opening"))
         life=lore.at(meta,rows,key)

@@ -1,6 +1,6 @@
 """Independent author controls for premise, society and narrative threads."""
 from html import escape
-import terrain, discoveries, districts, ties, echoes, events, patterns, journal, voices
+import terrain, discoveries, districts, ties, echoes, events, patterns, journal, voices, livelihoods
 from atlas import SCALES
 import environments as env
 from geography import LAYOUTS
@@ -75,7 +75,7 @@ AXES["landscape"]=("Home environment",{key:(b[0],b[2]) for key,b in env.BIOMES.i
 
 def preferences(form, options):
     result = {k:form[k] for k in AXES if k!="era" and k in form}
-    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal"),("ties","normal"),("echoes","each"),("events","five"),("motifs","normal"),("sagas","normal"),("pace","still"),("theme","open"),("voice","")):
+    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal"),("ties","normal"),("echoes","each"),("events","five"),("motifs","normal"),("sagas","normal"),("pace","still"),("theme","open"),("voice",""),("ways","auto"),("way","")):
         result[field]=form.get(field,default)
     result["diversity"]=form.get("diversity","regional")
     result["boundary"]=form.get("boundary","auto")
@@ -97,6 +97,7 @@ def normalize(raw,options):
             check(data.get(k,"open") in ("open",*choices),"unknown setting")
     check(all(k in THREADS for k in data.get("threads",[])),"unknown thread")
     check(data.get("voice","") in voices.CHOICES,"unknown narrator")
+    check(data.get("ways","auto") in livelihoods.MODES and data.get("way","") in ("",*livelihoods.WAYS),"unknown way of living")
     for k,v in data.get("picks",{}).items():
         check(k in options and v in options[k],"unknown pinned detail")
     return data
@@ -112,6 +113,8 @@ def fields(brief,options,names):
     d=brief.get("direction",{})
     env_fields=select("diversity","Environment variety",env.MODES,d.get("diversity","regional"))
     env_fields+=select("landscape","Home environment",{"open":"Choose from seed",**{k:b[0] for k,b in env.BIOMES.items()}},d.get("landscape","open"))
+    env_fields+=select("ways","How people survive in harsh lands",livelihoods.MODES,d.get("ways","auto"))
+    env_fields+=select("way","One way that has to be there",livelihoods.named(env.BIOMES),d.get("way",""))
     env_fields+='<details class="palette"><summary>Environment palette &amp; borders</summary><div class="hint">Choose any mix. Empty allows all. Your home is always included.</div><div class="threads">'
     for k,b in env.BIOMES.items():
         checked="checked" if k in d.get("biomes",[]) else ""

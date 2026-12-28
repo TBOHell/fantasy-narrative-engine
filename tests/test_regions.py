@@ -6,6 +6,7 @@ sys.path.insert(0,str(Path(__file__).parent))
 import environments
 import habitats
 import happenings
+import livelihoods
 import lore
 import motifs
 import regions
@@ -100,7 +101,7 @@ class Lore(unittest.TestCase):
             seen=[]
             for p in meta["sites"]:
                 life=lore.at(meta,rows,p["id"])
-                self.assertEqual([t for t,_,_ in life][:5],[lore.TITLES[k] for k in ("work","day","custom","past","worry")])
+                self.assertEqual([t for t,_,_ in life if t!=livelihoods.TITLES[0]][:5],[lore.TITLES[k] for k in ("work","day","custom","past","worry")])
                 seen+=[text for title,text,_ in life if title in (lore.TITLES["past"],lore.TITLES["worry"])]
                 for _,text,to in life:
                     self.assertNotRegex(text,r"[{}~]|[a-z,] The ")

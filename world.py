@@ -45,7 +45,7 @@ def create_brief(seed, mode, title, people, godless=False, controls=None, **pref
             slots.append("weather")
     if preferences.get("fantasy")=="grounded":
         settings["price"]="open"
-    return dict(regions=True,lore=True,plain=True,sagas=True,motifs=True,wilds=True,echoes=True,events=True,meetings=True,sidestories=True,habitats=True,districts=True,topography=True,environments=True,atlas=True,direction=settings,seed=seed,mode=mode,title=title,people=people,godless=bool(godless),
+    return dict(ways=True,regions=True,lore=True,plain=True,sagas=True,motifs=True,wilds=True,echoes=True,events=True,meetings=True,sidestories=True,habitats=True,districts=True,topography=True,environments=True,atlas=True,direction=settings,seed=seed,mode=mode,title=title,people=people,godless=bool(godless),
                 themes=themes.normalize(preferences),connections=1,chronicle=mode=="woven",turns={k:0 for k in slots},locked=[k for k in slots if k in settings.get("picks",{})])
 
 

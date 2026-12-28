@@ -1,6 +1,7 @@
 """Seeded environmental regions and the stories behind their borders."""
 from math import sin,cos,hypot
 from random import Random
+import livelihoods
 from semantics import check
 
 MODES={"single":"Single environment","regional":"Broad regions","mosaic":"Dense contrasts"}
@@ -71,6 +72,13 @@ def plan(brief,pins,fact):
     main=data.get("landscape","open")
     if main!="open":
         pool=[main]+[k for k in pool if k!=main]
+    needed=livelihoods.land(data) if brief.get("ways") else None
+    if needed and needed not in pool[:1]:
+        # Somebody asked for a way of living, so its land has to be in the world.
+        pool=[k for k in pool if k!=needed]
+        pool.insert(0 if main=="open" else 1,needed)
+        if mode=="single":
+            pool=[needed]
     size=min(len(pool),len(pins),{"single":1,"regional":3,"mosaic":len(pins)}[mode])
     def distance(a,b):
         return hypot(a["x"]-b["x"],a["y"]-b["y"])

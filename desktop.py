@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog,QTreeWidget,QTreeWidgetItem,QToolButton,QMenu,QDialog,QButtonGroup
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,lore,meetings,patterns,stories,terrain,themes,ties,voices,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,livelihoods,lore,meetings,patterns,stories,terrain,themes,ties,voices,world
 import outcomes
 import desktop_book
 from desktop_map import Map
@@ -71,7 +71,7 @@ QCheckBox {spacing:8px}
 """
 
 # What someone usually wants to decide about a new world. The rest is folded away.
-BASICS=("title","people","fantasy","voice","scale","landscape")
+BASICS=("title","people","fantasy","voice","scale","landscape","ways","way")
 GROUPS=[("Land and travel",("formation","sea","layout","diversity","boundary")),
         ("How much there is",("population","density","discoveries","events","sagas","ties","echoes","motifs")),
         ("Mood and themes",("theme","era","fall","tone","mode","pace"))]
@@ -171,6 +171,8 @@ class Settings(QWidget):
             ("voice","Who tells the stories",voices.CHOICES),
             ("diversity","How much the land varies",environments.MODES),
             ("landscape","Main environment",{"open":"Surprise me",**{k:v[0] for k,v in environments.BIOMES.items()}}),
+            ("ways","How people survive in harsh lands",livelihoods.MODES),
+            ("way","One way that has to be there",livelihoods.named(environments.BIOMES)),
             ("boundary","What divides the regions",environments.CAUSES)]:
             known[key]=(title,values)
         known.update(themes.CONTROLS)

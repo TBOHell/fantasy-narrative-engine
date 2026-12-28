@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).parents[1]))
 sys.path.insert(0,str(Path(__file__).parent))
 import compendium
 import journal
+import livelihoods
 import meetings
 from test_events import places
 from test_sidestories import build
@@ -36,8 +37,12 @@ class Meetings(unittest.TestCase):
                 doc,_,meta,rows=build(f"mt{n}",fantasy=fantasy,**controls)
                 book=meetings.Book(rows,meta)
                 towns={p["id"] for p in meta["sites"]}
+                titles={w["scene"]["title"] for w in livelihoods.WAYS.values()}
+                of_ways={k for k in book.all if book.tell(k)["title"] in titles}
                 for key in places(meta):
-                    self.assertEqual(len(book.at(key)),meetings.TOWN if key in towns else 1,(controls,key))
+                    # The way people live in a harsh land adds one scene to one of its towns.
+                    extra=len(set(book.at(key)) & of_ways)
+                    self.assertEqual(len(book.at(key))-extra,meetings.TOWN if key in towns else 1,(controls,key))
                     titles=[book.tell(k)["title"] for k in book.at(key)]
                     self.assertEqual(len(titles),len(set(titles)))
                 for key in book.all:
