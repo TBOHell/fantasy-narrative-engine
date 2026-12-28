@@ -187,6 +187,8 @@ Run `python3 desktop_traveler.py`, or `python3 traveler.py` in a terminal, or st
 - **What is in it.** The main story in steps, long stories, events, small stories, meetings with people, and what follows from all of them. The main story asks you to live in the world between its steps, but not to see everything.
 - **Keeping it.** The journey is saved after every click. The one before it is kept too. Save as text writes down everything that has happened.
 
+People can be asked why life is as it is in their land: what is scarce, what they fear losing, how they marry, settle quarrels and get through a bad year. Some towns have a quarrel that only their land could start. In the evening the errand comes back to mind, and work that takes the night ends in the morning.
+
 `traveler.py` decides what is on a page, `narrators.py` has the narrators’ sentences and `traveler_words.py` the errands, `outcomes.py` says what comes of each piece of work, and the engine does the rest.
 
 ## Meetings

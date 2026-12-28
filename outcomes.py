@@ -3,6 +3,7 @@
 Each row is the task as older saved worlds have it, the task in plain words, and the outcome.
 An outcome always answers the question that the task asks.
 """
+import re
 
 ROWS=[
 # On the road
@@ -151,3 +152,22 @@ TASKS={key:(new,end) for old,new,end in ROWS for key in (old,new)}
 def task(text):
     """The task in plain words, and what comes of it."""
     return TASKS.get(text,(text,""))
+
+
+# Work that lasts through the night, or longer: how the task begins, how many nights, and how the traveler comes back to the day.
+SLEPT="You sleep for an hour or two. When you get up, it is morning."
+LONG=[("Point the telescope into the gorge",1,SLEPT),("Stay awake tonight and see what drinks",1,SLEPT),("Sit with the charcoal burners for a night",1,SLEPT),
+    ("Hide before dawn and see who climbs",1,"It is still early when you come down again."),("Look among the leaves for the promise",1,"You have hardly slept, and neither has anybody else."),
+    ("Find out why the warning chimes rang",1,"You hear it from your bed. In the morning you go and look."),
+    ("Buy the gray mare and follow her home",4,"You stay to supper. Then it takes you two days to walk back.")]
+
+
+def nights(text):
+    """How many nights a piece of work takes, and a line for the morning after."""
+    label=task(text)[0]
+    return next(((n,line) for start,n,line in LONG if label.startswith(start)),(0,""))
+
+
+def late(text):
+    """Whether it is evening by the time the work is done."""
+    return bool(re.search(r"\b(tonight|dusk|by evening|that evening|until evening|after dark)\b"," ".join(task(text)),re.I))

@@ -146,6 +146,50 @@ class Window(unittest.TestCase):
         game.choose(0)
         self.assertEqual((game.s["day"],game.part()),(day+1,0))
 
+    def test_the_errand_comes_to_mind_in_the_evening(self):
+        for key,data in traveler.words.ERRANDS.items():
+            self.assertEqual([len(x) for x in traveler.words.TRACES[key]],[4]*len(data["stages"]))
+        game=walk(Game("an-errand"),6)
+        told=[game.reminded() for _ in range(5)]
+        self.assertEqual(len({str(t) for t in told[:4]}),4)
+        self.assertEqual(told[4],[])
+
+    def test_a_land_has_its_own_quarrel(self):
+        tried=0
+        for n in range(4):
+            game=walk(Game(f"varied-quarrel-{n}"),6)
+            for place in game.sites:
+                q=game.quarrel(place)
+                if not q:
+                    continue
+                tried+=1
+                game.s.update(town=place,at=place)
+                self.assertIn(["quarrel",place],[t[2] for t in game.things(place)])
+                before=game.s["day"],game.part()
+                page=game.run(["quarrel",place]); Journeys.sound(self,page)
+                page=game.run(["quarrel",place,"why"]); Journeys.sound(self,page)
+                self.assertEqual((game.s["day"],game.part()),before)
+                page=game.run(["quarrel",place,1]); Journeys.sound(self,page)
+                self.assertIn(q["ways"][1][1],page["text"])
+                self.assertNotIn(["quarrel",place],[t[2] for t in game.things(place)])
+        self.assertTrue(tried)
+
+    def test_people_can_say_why_life_is_like_this(self):
+        import roots
+        self.assertLessEqual({*roots.ALWAYS.values(),*roots.SOMETIMES.values()},set(traveler.TOPICS))
+        game=walk(Game("why-like-this"),6)
+        place=next(p for p in game.sites if roots.at(game.meta,game.rows,p))
+        game.s.update(town=place,at=place)
+        who=game.sites[place]["cast"][0]
+        for title,text in roots.at(game.meta,game.rows,place):
+            self.assertIn(text,game.run(["topic",who,title])["text"])
+
+    def test_work_through_the_night_ends_in_the_morning(self):
+        import outcomes
+        tasks={new for new,_ in outcomes.TASKS.values()}
+        for start,n,line in outcomes.LONG:
+            self.assertEqual([outcomes.nights(t) for t in tasks if t.startswith(start)],[(n,line)])
+
     def test_an_old_question_no_longer_travels(self):
         game=walk(Game("old-question"),12)
         who=game.sites[game.s["town"]]["cast"][0]
