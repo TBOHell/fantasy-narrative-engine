@@ -190,7 +190,7 @@ TALES={
  "Send him in for one tide, and go and sit with his mother.",
  "Someone who has always felt slightly wrong where they are.",
  ("camp","The Mending Stool","Needles of fishbone and a basket of patches sit by a stool worn to somebody’s shape.","Humans tear the coats when they try them on. The mender sews a hair of the culprit into each patch, and knows all their names.","Offer to thread the needles, and do not ask to see the names."),
- ("shrine","The Peg With No Coat","One peg on the line is polished and always empty. The others do not mention it.","A coat was burned here by a jealous husband. Its owner still comes on washing days and holds the other end of the sheets.","Take the other end for her.")),
+ ("shrine","The Peg With No Coat","One peg on the line is polished and always empty. The others do not mention it.","A husband burned her coat, for fear that she would leave. Its owner still comes on washing days and holds the other end of the sheets.","Take the other end for her.")),
 "The Bottle Reef":tell(
  "A woman has read four hundred replies and is looking for the one addressed to her. She wrote when she was nine.",
  "The sea answers every message, but it does not know how to deliver. Hers is here. It took thirty years because she had asked a difficult question.",
@@ -329,7 +329,7 @@ TALES={
  "Write tomorrow’s fire in for the company’s own warehouse, and watch who runs.",
  "Someone who has kept a careful record of a wrong and done nothing else.",
  ("mine","The Second Vent","A pipe has been hammered into a crack and stopped with clay. The clay is warm, and has thumbprints in it.","A smuggler plugs it each night. It leads under her sister’s house, and she has told nobody.","Hold the clay while she fetches more, and talk."),
- ("camp","The Roof Seller’s Cart","A cheerful young man sells tin roofs at a fair price from a cart. He has had a very good year.","He does not know why. He thinks that he is good at it, and has just asked somebody to marry him on the strength of it.","Show him a page of the ledger, or buy a roof.")),
+ ("camp","The Roof Seller’s Cart","A cheerful young man sells tin roofs at a fair price from a cart. He has had a very good year.","He does not know why. He thinks that he is good at it, and has just rented a second cart on the strength of it.","Show him a page of the ledger, or buy a roof.")),
 "The Forge With No Smith":tell(
  "A farmer left a broken hinge. It came back mended, with a small flower worked into it. She wants to know whom to thank.",
  "The smith died with one order unfinished and has forgotten which. The hammer is working its way through everything in the district to find it.",
@@ -348,7 +348,7 @@ TALES={
  ("shrine","The Oldest Shell","At the bottom of the heap is a shell gone to stone. Something is scratched on the inside.","The marks are a count of birds, each one crossed out. The latest shell has no marks at all, as though it had given up counting, or had forgiven itself.","Scratch in one more, or leave the wall clean.")),
 "The Sunken Bath":tell(
  "An elderly bather has come every other evening for thirty years. Tonight somebody else’s towel is on the hook.",
- "The rose oil is hers. She leaves it for a woman she met here once, who said that she would come back. The towel belongs to that woman’s son.",
+ "The rose oil is hers. She leaves it for a friend she made here once, who said that she would come back. The towel belongs to that woman’s son.",
  "Tell her what the son has come to say. She will want to be dressed for it.",
  "Let the son and the old bather share the water in silence until one of them asks.",
  "Someone who has waited so long that waiting became the point.",
@@ -590,7 +590,7 @@ TALES={
  "Stand quite still together until it raises its sword again.",
  "Someone who would do better to hesitate.",
  ("ruin","The Fallen Path","The way down from the shard has gone over the edge, quite recently. The dust is still settling.","She would have been on it when it fell. The reflection had no other way to say so.","Go back and bow to it."),
- ("camp","The Mirror Seller’s Rest","A peddler’s pack lies open, full of small mirrors, all of them turned face down.","He chipped a few from the back of the shard. In each one your reflection looks away a moment before you do. He cannot bring himself to sell them to people in love.","Buy the lot, and bury them.")),
+ ("camp","The Mirror Seller’s Rest","A peddler’s pack lies open, full of small mirrors, all of them turned face down.","He chipped a few from the back of the shard. In each one your reflection looks away a moment before you do. He cannot bring himself to sell them to anybody happy.","Buy the lot, and bury them.")),
 "The Absent Choir":tell(
  "A quarryman whispers to the cliff on Sundays. The seats are empty, and he says that they were not always.",
  "The choir left when the quarry owner forbade singing at work. They thought that the quarryman, then sixteen, had told on them. He had. He was offered his father’s job back.",

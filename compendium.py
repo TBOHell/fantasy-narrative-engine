@@ -88,6 +88,9 @@ def build(doc,trace,picture=lambda name:""):
     web=ties.Web(doc,meta) if meta.get("web") else None
     tales=stories.overview(doc,meta,web) if web else []
     book=events.Book(rows,meta,web) if web else None
+    saga=journal.Journal(doc,meta,web,book,tales) if meta.get("sagas") else None
+    if saga and web:   # people as they stand now, after what has happened
+        web,book=saga.web,saga.book
     scenes=meetings.Book(rows,meta)
     motifs=patterns.Reader(rows,meta)
     numbers={k:n for n,k in enumerate(book.events,1)} if book else {}
@@ -186,8 +189,7 @@ def build(doc,trace,picture=lambda name:""):
             for p in t.get("plots",[]):
                 out.titled(p["title"],p["text"])
             writing(t)
-    if meta.get("sagas"):
-        saga=journal.Journal(doc,meta,web,book,tales)
+    if saga:
         if saga.deeds:
             out.head(1,"What has happened")
             out.list(saga.told(),ordered=True)
@@ -222,8 +224,7 @@ def build(doc,trace,picture=lambda name:""):
         if ties_map:
             out.head(2,"Who is tied to whom","map-ties")
             out.picture(ties_map)
-            out.html.append('<p class="note">'+" · ".join(f'<span style="color:{ties.COLORS[k]}">━</span> {t}' for k,t in
-                (("kin","family"),("owes","debt"),("rival","rivals"),("trusts","trust"),("suspects","suspicion"),("teaches","teaching")))+"</p>")
+            out.html.append('<p class="note">'+" · ".join(f'<span style="color:{color}">━</span> {t}' for color,t in web.legend())+"</p>")
     out.head(1,"The world")
     for source in (themes.render(doc),world.project(doc),connections.connections(doc)):
         out.say(*source.values())

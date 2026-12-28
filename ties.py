@@ -24,7 +24,7 @@ KINDS={
  "rival":("{a} and {b} are rivals",[
   "both signed for the same piece of land","each says the other copied the masterwork","one was chosen for the council by a single vote",
   "they were partners until the books were checked","both claim the discovery that made one of them known","neither will sit while the other is in the room",
-  "each has paid for the other’s bad reviews","they courted the same person, who married neither"]),
+  "each has paid for the other’s bad reviews","they wanted the same apprentice, who went to neither"]),
  "trusts":("{a} trusts {b}",[
   "with the only spare key","with a letter to be opened after a funeral","to say plainly when something is a bad idea",
   "with the true story of an old scar","to keep the children if it comes to that","with a map that was supposed to be burned",
@@ -37,7 +37,16 @@ KINDS={
   "to read a ledger that has been altered","the old road signs","how to leave a place without being noticed",
   "a trade the family disapproves of","to copy a signature, for what sounds like a good reason","the names of everyone who is owed an apology",
   "which guides to refuse","the version of the story that is not told to visitors"])}
-COLORS={"kin":"#2f8f5b","owes":"#e0a526","rival":"#c8372d","trusts":"#2f7fc1","suspects":"#8b4bb8","teaches":"#17a2a2","clue":"#fff6d8","echo":"#ffab6b"}
+# These only come about while a world is played, so each has a sentence of its own for what made it so.
+SINCE={
+ "friends":"{a} and {b} have been friends",
+ "parted":"{a} and {b} have not spoken to each other",
+ "rival":"{a} and {b} have been rivals",
+ "trusts":"{a} has trusted {b}",
+ "suspects":"{a} has suspected {b}"}
+COLORS={"kin":"#2f8f5b","owes":"#e0a526","rival":"#c8372d","trusts":"#2f7fc1","suspects":"#8b4bb8","teaches":"#17a2a2","friends":"#3fb6e8","parted":"#8a8a8a","clue":"#fff6d8","echo":"#ffab6b"}
+NAMES={"kin":"family","owes":"debt","rival":"rivals","trusts":"trust","suspects":"suspicion","teaches":"teaching",
+       "friends":"friends","parted":"no longer speaking"}
 ORDER=["owes","kin","rival","trusts","suspects","kin","owes","trusts","rival","teaches"]
 CLUES=[
  "A sketch found at {here} shows {there} from an angle nobody can stand at.",
@@ -142,6 +151,8 @@ class Web:
         a,kind,b,why=edge
         def who(k):
             return self.name(k) if self.home[k]==place else self.of(k)
+        if why.startswith("since “"):
+            return tidy(SINCE[kind].format(a=who(a),b=who(b))+" "+why+".")
         text=KINDS[kind][0].format(a=who(a),b=who(b))
         return tidy(text+(": " if kind in ("kin","rival","owes") else " ")+why+".")
 
@@ -153,6 +164,11 @@ class Web:
             if place in ends:
                 result.append((self.sentence(e,place),ends[ends[0]==place]))
         return result
+
+    def legend(self):
+        """What the colors of the lines mean, as (color, name). What only comes about in play is left out until it does."""
+        there={e[1] for e in self.edges}
+        return [(COLORS[k],name) for k,name in NAMES.items() if k in KINDS or k in there]
 
     def lines(self,place):
         """Relationships and clues that leave a place, as (kind, other place)."""

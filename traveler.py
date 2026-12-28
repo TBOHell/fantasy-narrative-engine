@@ -15,6 +15,7 @@ import os
 import re
 from pathlib import Path
 import atlas
+import bonds
 import customs
 import discoveries
 import echoes
@@ -1100,7 +1101,9 @@ class Game:
         done=[d for d in j.deeds.values() if who in d["people"] and d["kind"]!="main"]
         text=[events.fill(self.pick("frame:known",self.frame["known"]),dict(who=j.name(who),deed=done[-1]["title"])) if done else self.tell("greet",who=who)]
         text.append(site["characters"][site["cast"].index(who)])
-        ties=[(j.web.sentence(e,s["town"]),next(j.web.home[k] for k in (e[0],e[2]) if k!=who)) for e in j.web.edges if who in (e[0],e[2])]
+        edges=[e for e in j.web.edges if who in (e[0],e[2])]
+        # What has changed is on people's minds.
+        ties=[(j.web.sentence(e,s["town"]),next(j.web.home[k] for k in (e[0],e[2]) if k!=who)) for e in [e for e in edges if bonds.news(e)] or edges]
         if ties:
             line,place=self.pick("tie:"+who,ties)
             text.append("You talk for a while, and this comes up. "+line)

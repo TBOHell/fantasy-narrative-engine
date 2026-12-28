@@ -40,7 +40,7 @@ def finish(doc,trace,want=None,seed=0,limit=2000,pace=None):
 
 class Catalogue(unittest.TestCase):
     def test_every_story_holds_together(self):
-        self.assertEqual(len(sagas.SAGAS),47)
+        self.assertEqual(len(sagas.SAGAS),46)
         self.assertEqual(len({e["title"] for e in sagas.SAGAS}),47)
         for e in sagas.SAGAS:
             steps,ends=e["steps"],e["ends"]

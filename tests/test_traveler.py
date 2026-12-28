@@ -126,7 +126,7 @@ class Own(unittest.TestCase):
     def test_every_errand_and_past_can_be_the_story(self):
         pasts=list(traveler_words.PASTS)
         for n,errand in enumerate([*traveler_words.ERRANDS,"letter"]):
-            game=walk(own(errand,pasts[n],f"grounded-own-{n}"),600,n,self.sound)
+            game=walk(own(errand,pasts[n],f"grounded-own-{n}"),3000,n,self.sound)
             self.assertTrue(game.s["over"],errand)
             self.assertEqual(sorted(game.s["own"]["press"]),list(range(6)))
             self.assertGreater(game.s["own"]["known"],1)

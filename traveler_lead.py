@@ -379,7 +379,7 @@ PRESS={
     "blame":[
         dict(
             title="The Room Bundle",
-            scene="A carter with one glove calls your name at a stopping place and lifts a bundle from under the seat. Your old landlord is clearing the last shelf of things you left behind when you lost the room at {home}. The carter wants paying for the weight. A cup sticks out through a tear in the cloth. Its handle is still wrapped in the ribbon from the person you meant to marry.",
+            scene="A carter with one glove calls your name at a stopping place and lifts a bundle from under the seat. Your old landlord is clearing the last shelf of things you left behind when you lost the room at {home}. The carter wants paying for the weight. A cup sticks out through a tear in the cloth. Its handle is still wrapped in the ribbon that your oldest friend tied there.",
             choices=[
                 ("Pay to take the bundle",
                  "The carter cuts the rope and counts your coins on the seat. The cup is whole. Under it are two shirts that smell of the cupboard upstairs. You put one on over the shirt you are wearing and count what is left for the road.",

@@ -151,27 +151,6 @@ S("The Price of the Kiln",
   SHARE=("The Debt in Full","{other} pays after every firing, even the one that comes out cracked. Years later, when the last coin is due, {who} waits by the door. One of the workers brings it. {other} has paid them a penny to come in their place."),
   CREW=("A Share of the Fine","The crew put their savings together and buy the claim for less than the house cost. They take over the kiln and ask {other} to go. {who} comes by in winter to ask for work. The crew have just enough for their own hands.")),
  "court",("court","Ask the crew to buy the claim together","CREW")),
-
-# A love begins over a missed meal. Two people can wait at a cost or part while they can still say why.
-S("Two Cups at the Weighhouse",
- "The keeper of the scales at {a} has started bringing two cups to work.",
- ("town","trade sub","road out","road camp out"),
- dict(
-  start=("a","{who} keeps the scales at {a}. {other} has brought in the last load and missed the meal at the cart yard. {who} pours tea into the spare cup. When {other} takes it, their hands touch, and {who} forgets to tell them what the load weighs. The yard is shutting and {other} still needs to be paid.",
-   ("Carry the weight slip to the yard","slip"),("Bring the yard clerk to the scales","scales")),
-  slip=("b","The clerk pays {other} at {b}. {who} is there with both cups and asks whether {other} would come back when there is no load to weigh. {other} says yes before asking when. The clerk tells them a road crew is hiring for a year. {other} has been trying to get on that crew since they were old enough to draw pay.",
-   ("Take the cups so they can walk","walk"),("Fetch the notice about the road work","walk")),
-  scales=("b","After the clerk pays out at {b}, {other} helps {who} stack the weights. “I stayed to see you,” says {other}. “I could have weighed the load this morning.” {who} asks them to come for supper. {other} has an offer of a year’s work on the road crew and has to give an answer when the crew leaves.",
-   ("Offer to finish stacking the weights","walk"),("Ask when the road crew sets out","walk")),
-  walk=("c","By the time you meet them at {c}, {other} has eaten at {who}’s table for three weeks. {who}’s father can still lay three places, but needs help to stand up after the meal. {other} asks {who} to come with the crew. {who} says they cannot leave their father. They walk as far as the next bend with their hands joined.",
-   ("Find out when the crew comes back","cart"),("Ask the yard about work close by","cart")),
-  cart=("d","At {d} the road crew is loading its cart. The yard can give {other} six months of work close to {a}, unloading sacks. After that the yard has no work to offer. If {other} stays, the crew will give the place away. {who} says they want {other} to stay, and cannot say how long it will be before they can leave. {other} asks you to carry their answer to one foreman or the other.",
-   ("Tell the yard foreman they will stay","STAY"),("Tell the road foreman they will go","PART"))),
- dict(
-  STAY=("The Half Year","{other} works at the yard until the sacks stop coming. In the last week {who} hears them ask a carter what the road crew pays. That evening {who} starts to set out three cups, then puts one back. {other} said they would be late and has stopped saying when they will be home."),
-  PART=("The Separate Keys","{other} takes the road post. Before they climb up, they tell {who} they would spend the whole year waiting for a word to come home, and ask {who} to send no such word. {who} says they had meant to ask the same. Each gives back the key to the other’s room. {who} goes to open the weighhouse before the cart is out of sight."),
-  CART=("The Late Cart","The carter takes {other} on for less pay than either foreman offered. At first there is time for supper at {a} every second run. Then the carter loses a horse and changes the road. The next time {other} pays for a ride back, they get in after {who} has left for work. The gate is bolted from the yard side.")),
- "cart",("cart","Ask the local carter to take them on","CART")),
 ]
 
 EVENTS=[
@@ -260,7 +239,7 @@ E("Two Shares of the Wheel",
  ("town", "Two millers at {a} have brought their lease to the clerk. One wants to sell the mill while the wheel still turns. The other wants to run it alone and pay for the bad axle out of the toll."),
  ("mill sub", "The mill at {b} stops each time the worn axle shifts. One miller sets it back and starts again. The other has stopped taking sacks, afraid there will be no flour to give back."),
  ("road", "At {c}, a grain buyer waits for word from two millers. The buyer will take the whole lease today. They have their own miller and need an answer before they buy grain for another mill."),
- "The two millers took the lease the year they set up house together. One has put aside enough to live on until the next harvest. The other has agreed to take a share of that money or the mill, and says that either way they mean to live apart.",
+ "The two millers are brother and sister. They took the lease the year their father died. One has put aside enough to live on until the next harvest. The other has agreed to take a share of that money or the mill, and says that either way they mean to live apart.",
  "Carry both marks to the grain buyer. The sale goes through. The buyer’s miller takes the key and asks the old millers to leave. They count their shares on the sill and go to separate houses for good.",
  "Carry the sole lease to the mill. The miller who stays signs it and takes on the cost of the axle. The other takes the small cash share and leaves town. Years later, when the mill is sold, the clerk sends word to one house only.",
  "The flour sacks from {b} once bore two small marks joined by a stroke."),

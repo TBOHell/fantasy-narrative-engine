@@ -15,10 +15,12 @@ main story, or a long story with a lower number, and all but the hidden endings 
 does not depend on how the other story went.
 """
 from collections import defaultdict
+from copy import copy
 from random import Random
 import re
 import aftermaths
 import atlas
+import bonds
 import discoveries
 import events
 import meetings
@@ -150,7 +152,12 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
             continue
         near=cast.get(root[spots["a"]]) or list(busy)
         who=rng.choice(before["people"]) if before else min(near,key=lambda p:busy[p]+rng.random())
-        other=min([p for p in tied[who] if p!=who] or [p for p in busy if p!=who],key=lambda p:busy[p]+rng.random())
+        known=[p for p in tied[who] if p!=who]
+        if brief.get("moods"):
+            # Another two people every time, where there are any.
+            met_before={frozenset(s["people"]) for s in out}
+            known=[p for p in known if frozenset((who,p)) not in met_before] or known
+        other=min(known or [p for p in busy if p!=who],key=lambda p:busy[p]+rng.random())
         for k in spots.values():
             visits[k]+=1
         for p in (who,other):
@@ -192,9 +199,11 @@ class Journal:
     """One world as it stands: what is open, what is closed, what has ended and what has grown."""
     def __init__(self,doc,meta,web=None,book=None,tales=None,log=None,cache=None):
         self.meta=meta
-        self.web=web or ties.Web(doc,meta)
+        self.base=web or ties.Web(doc,meta)
+        self.web=copy(self.base)  # what happens may change the ties between people, here and not in the world itself
         self.rows=self.web.rows
-        self.book=book or events.Book(self.rows,meta,self.web)
+        self.book=copy(book) if book else events.Book(self.rows,meta,self.web)
+        self.book.web=self.web
         self.tales=tales if tales is not None else stories.overview(doc,meta,self.web)
         self.sagas={s["id"]:s for s in meta.get("sagas",[])}
         self.places={p["id"]:p for k in ("sites","stops","wild","districts","nooks") for p in meta.get(k,[])}
@@ -475,6 +484,8 @@ class Journal:
             deed.update(id=key+":"+choice,kind="main",title=title,text=text,people=who[:1],places=[place])
         if deed:
             self.deeds[deed["id"]]=deed
+            raw=self.grown[key]["title"] if key in self.grown else self.name(key)
+            self.web.edges=bonds.apply(self.web.edges,raw,deed["choice"],deed["people"])
         return deed
 
     # What the world does by itself, and what grows
@@ -509,7 +520,7 @@ class Journal:
                 change(self.tales[0]["id"],"pushes")
             elif touching:
                 key=rng.choice(touching)
-                against=any({a,b}&set(deed["people"]) and {a,b}&set(self.sagas[key]["people"]) and kind in ("rival","suspects") for a,kind,b,_ in self.web.edges)
+                against=any({a,b}&set(deed["people"]) and {a,b}&set(self.sagas[key]["people"]) and kind in ("rival","suspects","parted") for a,kind,b,_ in self.web.edges)
                 # Among rivals one story tends to stop another. Among friends it helps.
                 if not self.past[key] and spare(key) and rng.random()<(.8 if against else .4):
                     change(key,"stops")
@@ -566,7 +577,7 @@ class Journal:
             for x,kind,y,_ in web.edges:
                 if (x,y) in both:
                     add(kind,d,who=x,other=y)
-                elif (y,x) in both and kind in ("kin","rival"):
+                elif (y,x) in both and kind in ("kin","rival","friends","parted"):
                     add(kind,d,who=y,other=x)
             for p,q in both:
                 if p!=q and p in web.side and q in web.side:
@@ -592,14 +603,16 @@ class Journal:
                 add("clue",a=self.town(here),b=there,said=["clue",n])
         return found
 
-    def grow(self,deed,done,seed,voice=""):
+    def grow(self,deed,done,seed,voice="",cozy=False):
         """Choose what follows. Each text appears once in a world, and kinds take turns."""
         rng=Random(f'{seed}:{deed["id"]}:{deed["choice"]}:{len(self.log)}')
         told={g["title"] for g in self.grown.values()}
         times=defaultdict(int)
         for g in self.grown.values():
             times[g["rule"]]+=1
-        found=self.seeds(deed,done)
+        # What is still open between two people is settled before anything else comes between them.
+        busy={frozenset((g["who"],g["other"])) for k,g in self.grown.items() if k not in self.deeds and g["rule"] in ties.COLORS and g.get("other")}
+        found=[(r,g) for r,g in self.seeds(deed,done) if r not in ties.COLORS or frozenset((g.get("who"),g.get("other"))) not in busy]
         special=("endings","power","main","talk")
         serial=max([int(k.split(".")[1]) for k in self.grown],default=-1)
         out=[]
@@ -608,7 +621,7 @@ class Journal:
             rule=min(rules,key=lambda r:times[r]-(1.5 if r in special else 0)+rng.random())
             details=[g for r,g in found if r==rule]
             found=[(r,g) for r,g in found if r!=rule]
-            texts=[t for t in voices.allowed(voice,aftermaths.RULES[rule]) if t["title"] not in told]
+            texts=[t for t in voices.allowed(voice,aftermaths.RULES[rule]) if t["title"] not in told and not (cozy and t["title"] in bonds.HARSH)]
             rng.shuffle(texts)
             texts.sort(key=lambda t:not voices.own(voice,t))
             rng.shuffle(details)
@@ -717,7 +730,7 @@ class Journal:
     def without(self,key):
         at=max((n for n,e in enumerate(self.log) if e["id"]==key),default=None)
         check(at is not None,"nothing to take back")
-        return Journal(dict(record_snapshot=[],record_link=[]),self.meta,self.web,self.book,self.tales,self.log[:at]+self.log[at+1:],(self.near,self.both))
+        return Journal(dict(record_snapshot=[],record_link=[]),self.meta,self.base,self.book,self.tales,self.log[:at]+self.log[at+1:],(self.near,self.both))
 
     def told(self):
         """The whole playthrough in order."""
@@ -747,7 +760,7 @@ def play(doc,trace,key,choice,pace=None,make=Journal):
         entry=journal.log[-1]
         entry["world"]=journal.stir(deed,seed,pace or trace["brief"]["direction"].get("pace","still"))
         for d in [deed,*(journal.deeds[c["id"]] for c in entry["world"] if c["how"] in GONE)]:
-            new=journal.grow(d,done,seed,voices.chosen(trace["brief"]))
+            new=journal.grow(d,done,seed,voices.chosen(trace["brief"]),trace["brief"].get("themes",{}).get("tone")=="warm")
             entry["grown"]+=new
             journal.grown.update({g["id"]:g for g in new})
     write(doc,journal.log)

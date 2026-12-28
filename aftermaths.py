@@ -33,7 +33,10 @@ RULES={
   ("Ask each of them alone what to do","Both give you the same answer. You have it carried out, and tell each of them that it was their idea.")),
  G("A Rival’s Reference","People at {a} do not believe what {who} says they did in “{new}”. The only witness is {other}, who is {who}’s rival and does not want to help.",
   ("Ask {other} to tell what they saw","{other} tells the exact truth, and hates every word. Everybody believes it, because it comes from a rival."),
-  ("Look for other proof","You find a torn sleeve and a boot print that fit {who}’s story. {other} is offended that nobody called them as a witness."))],
+  ("Look for other proof","You find a torn sleeve and a boot print that fit {who}’s story. {other} is offended that nobody called them as a witness.")),
+ G("The Last Word","{who} and {other} are rivals. After “{new}” {who} said something about {other} at {a} in front of everybody, and people laughed. {other} has not left the house since.",
+  ("Bring {who} to {other}’s door","{who} stands there for a long time before knocking. They say that it was not true, and that they had known it was not. {other} lets them in."),
+  ("Tell {who} that it will blow over","It does, for everybody else. {other} moves to a table at the far end of the room, and gets up when {who} comes in."))],
 # Family.
 "kin":[
  G("Two Versions at Supper","{who} and {other} belong to one family. {who} has told the family about “{new}”, and {other} about “{old}”. Both left out that they were in real danger, and you know it.",
@@ -55,7 +58,10 @@ RULES={
   ("Advise {other} to sell","{other} is paid double. Soon afterward the new owner asks {who} to leave a gate unlocked one night, and {who} comes to you for help.")),
  G("Quits","{who} owed {other} a favor. {who} says that it was paid back in “{new}”. {other} says that it was already paid in “{old}”, and that now they are the one who owes a favor. They ask you to decide.",
   ("Say that they are even","Both grumble, and shake hands on it. An hour later they are arguing about who pays for the drinks."),
-  ("Tell them to flip a coin","The coin rolls into a crack in the floor and is lost. They agree that they now both owe you a coin."))],
+  ("Tell them to flip a coin","The coin rolls into a crack in the floor and is lost. They agree that they now both owe you a coin.")),
+ G("The Same Favor Again","{who} still owes {other} for an old favor. After “{new}” they have come to ask for another one, and did not mention the first. {other} has said neither yes nor no, and asks what you would do.",
+  ("Advise {other} to say no","{other} says no, and then says everything else as well. {who} puts what they owe on the step the next morning, wrapped in paper, and does not knock."),
+  ("Ask {who} why they need it","{who} had been too ashamed to say. {other} hears it through to the end, gets their coat, and goes along to help."))],
 # Trust.
 "trusts":[
  G("The Spare Key","{who} trusts {other}, and after “{new}” gave them a locked box to look after. {other} is afraid to ask what is in it, and has not slept well since.",
@@ -63,7 +69,29 @@ RULES={
   ("Tell {other} to give the box back","{who} takes it without a question, and offers {other} a spare key to the house instead. {other} accepts that.")),
  G("One Honest Opinion","Everybody at {a} praises {who} for “{new}”. Only {other}, whose opinion matters most to {who}, has said nothing. {who} is hurt.",
   ("Ask {other} to say what they think","“You could have been killed,” {other} tells {who}. “I was too frightened to be proud.” The two of them walk home together."),
-  ("Tell {who} to let it go","{who} tries for a day, and then asks {other} anyway. They have a loud quarrel, and a very good supper."))],
+  ("Tell {who} to let it go","{who} tries for a day, and then asks {other} anyway. They have a loud quarrel, and a very good supper.")),
+ G("What Was Told at Night","{who} once told {other} something that nobody else was to know. Since “{new}” people at {a} have been repeating it. {who} has asked you whether it came from {other}.",
+  ("Ask {other} to tell {who} themselves","It did. {other} had told one person, who was ill and frightened, because it might help. {who} is angry for a week. Then they ask how the ill person is."),
+  ("Find out from the people who repeat it","It goes back from one to the next, and stops at {other}. You tell {who}. They thank you, and change the lock."))],
+# Two who have become friends.
+"friends":[
+ G("The Usual Table","{who} and {other} have supper together at {a} every week now. Since “{new}” people keep coming to the table to ask about it, and the two of them never get to finish a sentence.",
+  ("Sit at the next table and answer for them","You tell it eleven times. Behind you {who} and {other} are arguing happily about soup."),
+  ("Find them a quieter place","There is a bench behind the bakery, and it is warm there from the oven. By the next week they have brought cushions.")),
+ G("Half of the Praise","{who} is being thanked at {a} for “{new}”, and keeps saying that {other} did half of it. {other} did nothing of the kind, and does not know where to look.",
+  ("Ask {who} why they say it","“I would not have dared to, without {other},” says {who}. {other} hears it, and has to go and look out of the window."),
+  ("Tell people how it really was","They nod, and thank {other} all the same. In the end {other} gives up, and bows."))],
+# Two who no longer speak to each other.
+"parted":[
+ G("Two Ways Round the Square","{who} and {other} no longer speak to each other. Since “{new}” both have business at {a}, and each goes the long way round so as not to meet the other. Today both have chosen the same long way.",
+  ("Stay, and say good morning to both","They answer you, and then there is nobody left to look at. “You look tired,” says {who}. “So do you,” says {other}. They walk on together, slowly."),
+  ("Call {who} over to ask the way","{who} is glad of it, and explains the way to you twice. When you look round {other} has gone.")),
+ G("The Thing Left Behind","While {who} was busy with “{new}”, a coat of {other}’s turned up in a chest. The two of them do not speak any more. {who} has washed it and folded it, and does not know how to send it back.",
+  ("Say that {who} should take it there","{who} is gone all afternoon, and comes home still carrying the coat. {other} has told them to keep it for when it rains, and to come back on a day when it does."),
+  ("Offer to carry it","{other} takes the coat and feels in the pockets. There is a note in one of them. They read it when they think that you have gone, and do not send an answer.")),
+ G("Asked About by Name","{who} hears you mention “{new}”, and asks whether {other} is well. It is the first time in a long while that {who} has said the name.",
+  ("Say that {other} is well","“Good,” says {who}, and goes on sweeping the same piece of floor. They do not ask anything else."),
+  ("Say that they could ask {other} that","{who} leaves the broom against the wall. {other} opens the door before the second knock, and for a while neither of them can think of how it started."))],
 # Suspicion.
 "suspects":[
  G("A Pattern of Behavior","{who} has suspected {other} for a long time. After “{old}” and “{new}” they have covered a wall with notes that are supposed to prove it, and they want to show you.",
@@ -71,7 +99,10 @@ RULES={
   ("Tell {who} to stop spying on {other}","{who} adds a note about you to the wall. A week later they take all of it down, and say that they needed the space.")),
  G("Cleared","“{new}” has proved that {other} did not do what {who} suspected. {who} accused them in front of the whole of {a}, and does not know what to do now.",
   ("Tell {who} to apologize in public","{who} does it in the square, stiffly and too quietly. {other} asks to hear it again, louder, and then accepts it."),
-  ("Tell {who} to apologize in private","{who} goes to {other}’s house after dark. {other} accepts the apology, and tells the whole town about it in the morning."))],
+  ("Tell {who} to apologize in private","{who} goes to {other}’s house after dark. {other} accepts the apology, and tells the whole town about it in the morning.")),
+ G("Said Aloud","{who} suspects {other}, and after “{new}” somebody has told {other} so. Now {other} is waiting outside {who}’s house at {a}, and wants to hear it from {who}.",
+  ("Ask {who} to go out and say it","{who} says it badly, and {other} answers it point by point. It takes until dark. At the end {who} has no more questions, and fetches a second chair."),
+  ("Tell {other} that {who} is not at home","There is a light in the window, and {other} can see it as well as you can. “Then tell them that I came,” says {other}. They do not come again."))],
 # Teacher and pupil.
 "teaches":[
  G("The Lesson Nobody Planned","{who} is {other}’s teacher. But in “{new}” it was {other} who knew what to do, and since then {who} has been asking the questions in every lesson. Neither of them has mentioned it.",
@@ -98,7 +129,7 @@ RULES={
 # Several things have now happened at one place.
 "gathering":[
  G("The Place Where Things Happen","Three stories have ended at or near {b}, the latest of them “{new}”. Now visitors come every day and stand in the street, waiting for something else to happen.",
-  ("Put up a bench for them","The visitors sit down and begin to talk to one another. Within a month two of them are engaged, and the bench has been stolen once."),
+  ("Put up a bench for them","The visitors sit down and begin to talk to one another. Within a month two of them have opened a shop together, and the bench has been stolen once."),
   ("Send them home","They leave, disappointed. The baker, who sold them all their lunch, is even more disappointed.")),
  G("A Guide to {b}","Somebody at {b} sells guided walks to the places where “{old}” and “{new}” happened. Most of what the guide says is wrong. You were there, and you are standing in the crowd.",
   ("Correct the guide","The guide thanks you and writes it all down. The next day the walk is right, and costs twice as much."),

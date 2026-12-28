@@ -292,7 +292,7 @@ ENDS={
   "She says that it is none of your business. Then she says that he was only nine, that he cried, and that she has made the stitches loose enough to come out.",
  ),
  "The Peg With No Coat":(
-  "This peg belonged to a selkie whose husband burned her sealskin out of jealousy. She cannot go back to the sea. She still comes on washing days to help the others fold the sheets.",
+  "This peg belonged to a selkie whose husband burned her sealskin, for fear that she would leave. She cannot go back to the sea. She still comes on washing days to help the others fold the sheets.",
   "Take the other end of the sheet",
   "You fold for an hour together. She tells you that the water is warm this year. She had it from her sister, she says, and looks at the peg only once.",
   "Ask the others whether a new skin could be made",
@@ -565,14 +565,14 @@ ENDS={
   "You put it back at the bottom, where it was. If the bird has made its peace with it, you do not need to add anything.",
  ),
  "The Steam Garden":(
-  "Two women have been pruning these roses for years, on different days. Each of them hoped that the other would notice. Neither has been sure.",
+  "Two old friends have been pruning these roses for years, on different days. Each of them hoped that the other would notice. Neither has been sure.",
   "Show the old bather the two ways of pruning",
   "She looks from one bush to the other. She had thought that it was the gardener. She sits down on the wall and asks you which days the other woman comes.",
   "Leave one rose tied across both halves",
   "The next day it has been tied again with a different thread. The day after that there are two cups on the wall.",
  ),
  "The Changing Room":(
-  "Two people came here for years to meet each other, and always missed by one day. The caretaker saw it happen, and did not think that it was his place to speak.",
+  "Two old friends came here for years to meet each other, and always missed by one day. The caretaker saw it happen, and did not think that it was his place to speak.",
   "Ask the caretaker why he never told them",
   "He says that he has been ashamed of it for thirty years. He gives you a letter that one of them left with him, and asks you to do what he did not.",
   "Write tomorrow’s date beside both names",
@@ -593,7 +593,7 @@ ENDS={
   "You fill every cup, for those who came and those who did not. The children go round and clink each of them. Nobody tells them to stop.",
  ),
  "The Waiting Room":(
-  "A forest fungus has put a hundred people to sleep. Their families wait here. Some of the people waiting have fallen in love with one another, and will have to explain it when the sleepers wake.",
+  "A forest fungus has put a hundred people to sleep. Their families wait here. Some of the people waiting have sold the sleepers’ things to pay for food, and will have to explain it when they wake.",
   "Help them to practice what they will say",
   "You play the sleeper who has just woken. By the fourth try they can get through it without crying. By the sixth, one of them is laughing.",
   "Join in the knitting",
@@ -978,7 +978,7 @@ ENDS={
   "You find a goat track on the far side and set up stones along it. When you look at the shard, your own reflection has already gone down safely, and is waving.",
  ),
  "The Mirror Seller’s Rest":(
-  "These mirrors are chips of the shard that shows things a moment early. In them your own reflection looks away before you do. The peddler thinks that they would make lovers unhappy.",
+  "These mirrors are chips of the shard that shows things a moment early. In them your own reflection looks away before you do. The peddler thinks that they would make people unhappy.",
   "Buy all of them and bury them",
   "You dig a deep hole. The last mirror shows you patting down the earth, before you have done it. The peddler goes off whistling, with a much lighter pack.",
   "Ask to look into one of them",
@@ -1405,7 +1405,7 @@ ENDS={
   "He stands very straight and she takes her time. They talk about the neighbors. When he leaves, he says that the left sleeve may need looking at tomorrow.",
  ),
  "The Boundary Creek":(
-  "Two trapping companies are fighting over this creek. Each has put a guard on its own bank. The two guards were going to marry in the spring, and each asked for this post in order to be near the other.",
+  "Two trapping companies are fighting over this creek. Each has put a guard on its own bank. The two guards are sisters, and each asked for this post in order to be near the other.",
   "Carry a pot of coffee across to the other guard",
   "The guard asks who sent it, although there is only one other person here. You carry back the empty pot and a pair of dry socks.",
   "Offer to watch both banks for an hour",
@@ -1516,12 +1516,12 @@ ENDS={
   "Judge the masks and announce a winner in both villages",
   "You give the prize to two masks, one from each side. The parents have to come to the same fence to see them. They stand a long way apart, but they stay until dark.",
  ),
- "The Wedding Raft":(
-  "A woman here wants to marry a light from the marsh. The neighbors are not sure that this is right. They are building her a wedding raft all the same, and they argue while they do it.",
+ "The Welcome Raft":(
+  "A light from the marsh has come to live with the ferry keeper, who was alone for ten years. The neighbors are not sure that this is right. They are building a raft to welcome it all the same, and they argue while they do it.",
   "Tie a garland to the raft",
   "Someone tells you that it is crooked. Someone else says that it’s the only straight one. While they argue about it, the raft gets finished.",
   "Ask the neighbors what worries them",
-  "They all answer at once. It turns out that they are not afraid of the light. They are afraid that it won’t last, and that she will be alone again. Nobody had said so until now.",
+  "They all answer at once. It turns out that they are not afraid of the light. They are afraid that it won’t last, and that the ferry keeper will be alone again. Nobody had said so until now.",
  ),
  "The Lost Nephew":(
   "People are searching the fog for this young man. He is not lost at all. He has an exam today, and he is hiding from it.",
@@ -1636,7 +1636,7 @@ ENDS={
   "You cut the sheep very thin and the bread very thick. One cook shows you how to serve soup so that it looks like a course. It will do for four more days.",
  ),
  "The Groom’s Tent":(
-  "The bride has run away, because she was promised to the wrong brother or sister of the one she loves. The groom has known this for a year. He is only waiting for someone to ask him.",
+  "The bride has run away, because she never wanted to be married. The groom does not want it either. He has known how she feels for a year. He is only waiting for someone to ask him.",
   "Ask the groom whether he knows",
   "Yes, he says, and closes the book. He would like it to be over, and he would like to keep bees. He gets up to tell them so, and he looks better than he has all week.",
   "Ask him about the bees instead",
@@ -1696,7 +1696,7 @@ ENDS={
   "Look for a hat that you have lost",
   "You find it in the third row, although you lost it a long way from here. It has been brushed. The handkerchief has your initials on it, sewn with straw.",
   "Take a hat back to its owner",
-  "The name is inside the band. The owner is an old man who says that he lost it when he was courting. He puts it on at once, and goes to look in the mirror.",
+  "The name is inside the band. The owner is an old man who says that he lost it on the day he left home. He puts it on at once, and goes to look in the mirror.",
  ),
  "The Miller in Between":(
   "The tenants and their landlord are fighting over the rent. Both have forbidden the miller to grind for the other side. He grinds for everyone at night, and lets each side believe that he is on theirs.",
@@ -1778,7 +1778,7 @@ ENDS={
  "The Shoe Box":(
   "Every year a bride is made out of corn for the harvest dance, and she wears out her straw shoes in one night. The first pair is not worn at all. Her first partner is still alive, and he is ninety.",
   "Look for the old man and show him the shoes",
-  "He was too shy to ask her, he says, so they sat and talked all night. He has regretted it for seventy years. Then he asks you what day the dance is.",
+  "He could not dance, he says, and was ashamed to tell her, so they sat and talked all night. He has regretted it for seventy years. Then he asks you what day the dance is.",
   "Take the first pair to this year’s bride",
   "She holds them as if they weighed something. She remembers him, she says. He told her about his dog. She puts them on, and asks whether he can still walk as far as the barn.",
  ),
@@ -2555,8 +2555,8 @@ ENDS={
  "The Apprentices’ Pool":(
   "Every new apprentice at the laundry is sent to fetch a towel that isn’t there. It is a joke, and a kind one. Whoever walks to the end of the line finds this pool, and gets the rest of the day off.",
   "Scratch your name into the rock",
-  "There is a flat place left under last year’s. You notice the manager’s name, close to the top, with a heart around it. The heart was scratched by somebody else.",
-  "Show the heart to the manager",
+  "There is a flat place left under last year’s. You notice the manager’s name, close to the top, with “the kindest of us” under it. That was scratched by somebody else.",
+  "Show the words to the manager",
   "The manager goes stiff, and asks whether it can still be read. The next day there’s a notice in the laundry. Everyone is to have a half day off, and there is no reason given.",
  ),
  "The Line Mender":(

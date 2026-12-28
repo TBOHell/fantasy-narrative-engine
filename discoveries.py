@@ -22,7 +22,7 @@ WILD=[
  ("The Borrowed Moon","A pond reflects two moons. One of them follows the first visitor to draw water, shining from the bottom of the pail.","low"),
  ("The Bone Nursery","A family of feathered drakes tends a nest of skulls. From time to time one of the skulls sneezes, and a parent hurries over with a worm.","high"),
  ("Glass Orchard","The fruit of these clear trees contains tiny storms. One cracked pear has kept a patch of grass green through thirty dry years.","any"),
- ("The Long Echo","A voice in this hollow repeats whatever it hears a year later. Today it is rehearsing a very bad marriage proposal.","high"),
+ ("The Long Echo","A voice in this hollow repeats whatever it hears a year later. Today it is rehearsing a very bad excuse for missing a wedding.","high"),
  ("The Sleeper’s Cairn","The stones grow warm when someone nearby falls asleep. Under one of them is a drawing of the dream you had last night.","high"),
  ("The Upside Well","Water climbs out of a broken well and vanishes overhead. Little silver fish swim down against the current to spawn.","any")]
 ORDINARY=[

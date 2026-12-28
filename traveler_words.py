@@ -90,14 +90,14 @@ ERRANDS={
    dict(at="mid",text="You show the envelope to {who}, without the name. {who} holds it at arm’s length and goes quiet. They know the hand. The one who wrote it lodged with them for a winter, paid in advance, and used to stand at the window when the post went by.",
     choices=[("Ask what became of them","“They stopped standing at the window,” says {who}. “Then they were cheerful for a week, and then they left. I have often thought about that week.”","asked"),
              ("Ask whether you should deliver it","{who} thinks for so long that the kettle boils. “I would want it,” they say. “I would not thank you.”","warned")]),
-   dict(at="far",text="{other} takes the letter, reads the front, and puts it on the table between you. “I know what it says,” they say. “I waited for it for two years. When it didn’t come I took that for the answer, and I built a life on it. It’s a good life. What if it says yes?”",
+   dict(at="far",text="{other} takes the letter, reads the front, and puts it on the table between you. “I know who it is from,” they say. “I did my brother a wrong, and I wrote to ask whether I could come home. I waited two years. When nothing came I took that for the answer, and I built a life on it. It’s a good life. What if it says yes?”",
     choices=[("Leave it on the table","You leave it on the table. As you go, you see {other} move the salt, and set the letter where the salt was, like something that lives there now.","left"),
              ("Offer to read it first","You read it, standing up, with your back turned. It takes one minute. Then you fold it, and {other} looks at your face, and that takes longer.","read")]),
    dict(at="small",text={"left":"{other} has asked you to come to {small}. They have the letter with them, still sealed, and a small fire, and have plainly been sitting there since morning. “I thought that I should do it with a witness,” they say. “I haven’t decided what.”",
                          "read":"{other} has asked you to come to {small}, away from the house. “You know,” they say. “You have known all this time, and you have been kind to me the whole time, and I can’t tell which way you are being kind.”"},
     choices=[("Tell them to read it","{other} reads it, slowly. It says yes, and it says why it took so long to say it, and it asks for an answer by spring. {other} laughs until they have to sit down. “Eleven springs,” they say. “Well. I had better write back.”","opened"),
              ("Tell them that they answered it long ago","The letter goes into the fire unopened, and nobody hurries it. “I had a good life on the strength of that,” says {other}, watching it. “It would be rude to argue with it now.” They walk home a little faster than they came.","burned")])],
-  ends={"opened":"A letter goes out from {far}, in answer to one that was eleven years late. There is no telling whether anybody still lives at the address. {other} has begun to stand at the window when the post goes by.",
+  ends={"opened":"A letter goes out from {far}, in answer to one that was eleven years late. There is no telling whether the brother still lives at the address. {other} has begun to stand at the window when the post goes by.",
         "burned":"{other} never asks what was in the letter. Once a year, on no particular day, a bottle of something good reaches you, wherever you are. There is no note."},
   undone="The letter is still in your coat. It has begun to take the shape of your ribs."),
  "sister":dict(
@@ -155,7 +155,7 @@ ERRANDS={
   undone="The key is still in your pocket. Somewhere there is a house with your name on it, and beans that nobody is picking."),
  "blame":dict(
   label="You are looking for whoever let you take the blame",sub="You only want to ask one question.",title="One Question",
-  opening="Three years ago a strongbox was emptied, and you were the one with the key. You were not believed. You lost the work, the room, and a person who had been going to marry you. You have now learned who had the other key. They are living at {far}, under a plain sort of name. You want to ask one question. You have been practicing it.",
+  opening="Three years ago a strongbox was emptied, and you were the one with the key. You were not believed. You lost the work, the room, and the best friend that you had. You have now learned who had the other key. They are living at {far}, under a plain sort of name. You want to ask one question. You have been practicing it.",
   aim="The person with the other key lives at {far}. Somebody at {mid} sold them the new name.",
   stages=[
    dict(at="mid",text="“I sell papers,” says {who}. “I don’t sell the people who buy them.” Then they look at you properly. “Oh,” they say. “You are the one with the key. They talked about you. They paid me extra to find out what had become of you, and I told them that you were doing well. I made it up. I thought that it was the kind thing to do.”",

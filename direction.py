@@ -58,7 +58,8 @@ THREADS = {
  "adventure":("Exploration","A survey party has returned with a second map folded inside the first. It shows a road beyond the last known settlement."),
  "intrigue":("Political intrigue","Two messengers arrive carrying the same seal and opposite instructions for the next public gathering."),
  "horror":("Horror","Every household receives a list of its missing relatives. Someone has written tomorrow’s date beside one name."),
- "romance":("Romance","Two lovers on opposite ends of the trade road have been adding a sentence to the same letter for seven years."),
+ # The key is an old one, and is stored in saved worlds.
+ "romance":("Friendship","Two old friends on opposite ends of the trade road have been adding a sentence to the same letter for seven years."),
  "mystery":("Mystery","A child recognizes the handwriting on a sealed archive box that predates the settlement."),
  "nature":("Wilderness","A migrating herd has returned to a trail that now runs through the middle of the market."),
  "rebellion":("Rebellion","A forbidden song turns up in the first letters of the market prices. By noon everyone is humming it."),

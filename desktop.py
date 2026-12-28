@@ -387,8 +387,6 @@ class Editor(QMainWindow):
         inside.addWidget(self.filter)
         self.key=label("")
         self.key.setTextFormat(Qt.TextFormat.RichText)
-        self.key.setText("Lines:  "+"  ".join(f'<span style="color:{ties.COLORS[k]}">━</span> {name}' for k,name in
-            [("kin","family"),("owes","debt"),("rival","rivals"),("trusts","trust"),("suspects","suspicion"),("teaches","teaching")])+"  ┄ clue or link")
         inside.addWidget(self.key)
         self.canvas.selected.connect(self.visit)
         self.canvas.reading.connect(lambda s:self.altitude.setText(s))
@@ -719,8 +717,12 @@ class Editor(QMainWindow):
         self.scenes=meetings.Book(self.rows,self.meta)
         self.tales=stories.overview(doc,self.meta,self.web) if self.web else []
         self.journal=journal.Journal(doc,self.meta,self.web,self.book,self.tales) if self.meta.get("sagas") else None
+        if self.journal and self.web:   # people as they stand now, after what has happened
+            self.web=self.journal.web
+            self.book=self.journal.book if self.book else None
         self.premise.setVisible(bool(self.tales))
         self.key.setVisible(bool(self.web))
+        self.key.setText("Lines:  "+"  ".join(f'<span style="color:{color}">━</span> {name}' for color,name in self.web.legend())+"  ┄ clue or link" if self.web else "")
         self.premise.setText(self.tales[0]["title"]+": "+self.tales[0]["short"]+"." if self.tales else "")
         # The stories come first: they explain why the rest of the map matters.
         self.pages={t["id"]:t for t in self.tales}

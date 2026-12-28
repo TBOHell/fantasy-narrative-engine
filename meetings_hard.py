@@ -18,10 +18,10 @@ S("The Space in the Cart", "road",
   ("Carry the chest back to the forge", "The smith gets back in time to take an order. By the time the customer leaves, there is nobody at the roadside."),
   "The smith sends one letter to the sister’s house. The tinker returns it with the seal whole."),
 
-# Parting for good. Two sweethearts give up a life on the water together.
+# Parting for good. Two old friends give up a life on the water together.
 S("The Float Line", "out",
   "Two fishers at {p} are untying the floats from a net. One has sold their boat to pay for a place inland for their child, who has been ill. The other still has a right to fish here.",
-  "They meant to marry after the next good catch. The sale will pay for a room near the child’s aunt. The fisher who means to stay sends half each catch to a parent who can no longer work.",
+  "They have fished from the same boat since they were twelve. The sale will pay for a room near the child’s aunt. The fisher who means to stay sends half each catch to a parent who can no longer work.",
   ("Take the inland fisher’s bundle to the road", "The fisher follows you and catches the cart with the child on it. The other fisher is still at the water with a float in each hand."),
   ("Help the two fishers divide the gear", "The inland fisher takes a share they can sell. The cart goes on with the child and the aunt before the last knot comes loose."),
   "The fisher who stays takes a new mate on the water. The one who left never comes down to the landing again."),
@@ -34,13 +34,13 @@ S("A Bench for One", "watch",
   ("Ask the warden for a test at dusk", "The keeper gets one more watch with a hand beside them. They miss the far light and hear the friend call it out. They put down the key themselves."),
   "The keeper goes to live with a niece and sends word that the friend is never to call."),
 
-# Parting for good. Two weavers lose their marriage and split the work they shared.
+# Parting for good. Two sisters lose their shop and split the work they shared.
 S("The Spare Shutter", "trade",
-  "A weaver at {p} takes a shutter off the shop while their spouse holds the ladder. The rent has gone up. One wants to take work across the hills and the other means to stay.",
-  "The spouse who stays looks after a child from an earlier marriage. The one who leaves has passed up three jobs already. A buyer will take the looms together or buy just the sound one for less.",
+  "A weaver at {p} takes a shutter off the shop while her sister holds the ladder. The rent has gone up. One wants to take work across the hills and the other means to stay.",
+  "The sister who stays has a child to look after. The one who leaves has passed up three jobs already. A buyer will take the looms together or buy just the sound one for less.",
   ("Bring the buyer in to see both looms", "The sale pays what they owe. The weaver who stays has to ask for work at a bench they used to own."),
   ("Show the buyer only the sound loom", "The buyer takes it. The one who leaves gives up their share of the sale to clear the shop rent and goes away with the clothes they stand in."),
-  "They sign the papers to end the marriage in two towns. They never sit at a loom together again."),
+  "They sign the papers to close the shop in two towns. They never sit at a loom together again."),
 
 # Parting for good. A gardener cuts ties with the cousin who sold their lease.
 S("The Bent Dibble", "garden",
@@ -50,10 +50,10 @@ S("The Bent Dibble", "garden",
   ("Ask the new tenant to buy the plants", "The tenant offers enough for a week of care. The gardener takes it to the father and leaves before the cousin gets there."),
   "The cousins see each other at the father’s burial. After that they take turns visiting the grave."),
 
-# Parting for good. Two drovers end their life together over where to raise a child.
+# Parting for good. Two drovers end years on the road together over where to raise a child.
 S("Two Ways Through the Gate", "gate",
   "At {p}, two drovers are cutting the cords that tie their packs together. One has a child who needs a place to stay through the cold months. The other has a herd due over the pass.",
-  "The child was born on the road and has begun to beg to stay in one house. The herd belongs to six families who have already spent the money they expect for it. The drovers have been sweethearts since they could lift a pail.",
+  "The child was born on the road and has begun to beg to stay in one house. The herd belongs to six families who have already spent the money they expect for it. The drovers have walked together since they could lift a pail.",
   ("Help the parent take the child inside", "The parent rents a room with the money set aside for feed. The other drover takes the herd out and leaves a good coat to pay for oats."),
   ("Walk with the herd to the fork", "The drover gets the first mile done with your help. At the fork the parent takes the child and turns back. They reach the gate after the rooms are let."),
   "In spring the drover comes for the rest of their things. The parent hands the pack out through the door."),

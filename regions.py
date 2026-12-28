@@ -324,7 +324,7 @@ tale("tundra",0,"The Trapline War","Somebody is emptying the traps and leaving c
   "Send the pelts. Both families would be paid, and the keeper would be allowed to go home.",
   "Let the foxes go when the fashion changes. That could be months, and there’s nothing left to feed them with.",
   "Someone whose soft heart has got them into deep trouble.",
-  ("camp","The Boundary Creek","Two tents face each other across a frozen creek. In each, someone is keeping watch on the other.","They were going to be married in the spring. Each took this watch to be near the other one.","Carry a pot of coffee over."),
+  ("camp","The Boundary Creek","Two tents face each other across a frozen creek. In each, someone is keeping watch on the other.","They are sisters. Each took this watch to be near the other one.","Carry a pot of coffee over."),
   ("trade","The Queen’s Cape","A torn page from a fashion paper is nailed to a tree, much stabbed.","The date shows that it is two years old. The fashion has been over since last winter.","Decide who should read it first.")))
 tale("tundra",0,"The Relief Sleds","The relief supplies set out three weeks ago and have not arrived",
  "Nine sleds of flour and medicine left the coast in good weather. Their tracks run straight for four days and then turn north, where nobody lives.",
@@ -459,18 +459,18 @@ tale("marsh",0,"The Debt Collectors’ Marsh","People with old debts are being c
  "Everybody is polite to everybody, in case it’s them. Old receipts are being hunted for in mattresses.",
  "“I paid that. My mother paid that. Where’s it written? In a swamp,” says a duck keeper.","“They knew the sum to the penny. That’s no ghost,” says a punt maker.",
  "The Sunken Ledger House")
-tale("marsh",1,"The Lantern Marriage","A light in the marsh has fallen in love, and the fog will not lift",
+tale("marsh",1,"The Lantern Guest","A light from the marsh has moved in with the ferry keeper, and the fog will not lift",
  "Marsh lights lead people astray, as everybody knows. One of them has led the same ferry keeper safely home every night for a year, and last week it followed them indoors. Since then the marsh has been dark and white with fog.",
  "The lights and the marsh people have an old arrangement: they get the careless ones, and leave the locals be. Nobody ever thought about what the lights might want.",
  "Boats go out on a string. The ferry keeper’s windows glow all night, and the neighbors are trying to be happy for them.",
  "“They laugh in there. I haven’t heard laughing from that house in ten years,” says a leech gatherer.","“My nephew’s out in that fog. I wish them well, and I want it out,” says a peat cutter.",
  ("The Dark Pool","Hundreds of small lights sit on the reeds around a black pool, very low and blue, like a family waiting for news.","One space has been left empty in the ring. The reeds there are bent toward the ferry.","w"),
- tell("The ferry keeper has rowed out here to ask for a blessing and does not know who to speak to.",
+ tell("The ferry keeper has rowed out here to ask whether the light may stay, and does not know who to speak to.",
   "A light that stays indoors lasts for about a year. It knows that, and has not said so. The fog is the others, holding their breath.",
   "Send it home. It would live for another thousand years, and be a light like any other.",
   "Let it choose. The marsh would need somebody to carry a lamp each night in its place, for as long as there are ferries.",
-  "Someone who has not told the person they love how little time there is.",
-  ("shrine","The Wedding Raft","A raft has been hung with reed garlands and jam jars, half finished.","The neighbors are making it. They argue all the time about whether they approve.","Tie on a garland."),
+  "Someone who has not told a friend how little time there is.",
+  ("shrine","The Welcome Raft","A raft has been hung with reed garlands and jam jars, half finished.","The neighbors are making it. They argue all the time about whether they approve.","Tie on a garland."),
   ("camp","The Lost Nephew","A young man sits on a tussock in the thick of the fog, quite comfortable, with a fire.","He is not lost. He is hiding from his exam, and the fog came at the perfect moment.","Row him to school.")))
 tale("marsh",0,"The Draining","Engineers are draining the marsh, and half the people here want them to",
  "A long ditch is coming through the reeds, dead straight, a hundred yards a day. Behind it lies black soil fit for wheat. In front of it is everything the marsh people live on.",
@@ -591,19 +591,19 @@ tale("steppe",0,"The Fence","Somebody is fencing the grazing land, post by post"
   "Someone who has found that the enemy is a tired family.",
   ("den","The Worn Path","Along the fence the ground is trodden to dust. A foal stands on the wrong side of the wire from its mother.","The settlers’ youngest has been feeding it through the gap with a spoon.","Lift the wire."),
   ("watch","The Land Office Tent","A clerk with a very clean collar stamps deeds from a box. He has never been outside the tent.","He believes there is a river. He has a painting of it.","Take him for a walk.")))
-tale("steppe",0,"The Two Brides","A wedding was meant to end the feud, and the bride has ridden off",
+tale("steppe",0,"The Bride’s Spade","A wedding was meant to end the feud, and the bride has ridden off",
  "Two camps have fought for three generations. The marriage was arranged, the tents were raised, and on the morning the bride’s horse was gone. Each camp says that the other one has her.",
  "The feud began over a well that has since dried up. Nineteen people have died for it.",
  "A thousand guests have nowhere to go and are eating the feast in silence, with their weapons under the table. The musicians have been told to keep playing.",
  "“If she isn’t back by Friday, it’ll be knives,” says a felt maker.","“I sold her the horse. Best sale I ever made,” says a horse breeder.",
- ("The Dry Well","A ring of stones in a hollow, with grass in it. Two horses graze beside it, and two people are sitting back to back against the wall, arguing cheerfully.","The second one is the groom’s sister. She was meant to be watching her.","l"),
+ ("The Dry Well","A ring of stones in a hollow, with grass in it. Two horses graze beside it, and two people are sitting back to back against the wall, arguing cheerfully.","One is the bride. The other is the groom’s sister, who was sent to watch her, and has brought a spade.","l"),
  tell("The two of them want somebody to carry a message to both camps, and can’t agree on the wording.",
-  "The bride did not run from the marriage as such. She was promised to the wrong one of two siblings, and it seemed too late to mention it.",
-  "Take her back for the wedding. Peace will be made, and two people will be very well behaved about it for the rest of their lives.",
-  "Tell both camps that the wedding is on with one alteration. The feud might end in laughter, or it might not.",
+  "There is still water under the old well, much deeper down. The bride is a well digger’s daughter, and has known it for a year. Nobody asked her about anything except the dress.",
+  "Take her back for the wedding. Peace will be made, and two people who did not want each other will be very polite about it for the rest of their lives.",
+  "Tell both camps that there will be no wedding, and that there is water if they dig for it together. It will take both of them, and they might not.",
   "Someone who has said yes to be useful.",
   ("trade","The Endless Feast","The cooks are down to the third-best sheep. One of them has started to serve everything in very small bowls.","The cooks of the two camps have worked out that they have a grandmother in common, from her dumplings.","Seat the elders and serve the dumplings."),
-  ("camp","The Groom’s Tent","The groom sits in his finery and is reading a book about bees.","He knows. He has known for a year, and he has been waiting for someone to ask him.","Ask him.")))
+  ("camp","The Groom’s Tent","The groom sits in his finery and is reading a book about bees.","He knows why she went. He does not want to be married either, and he has been waiting for someone to ask him.","Ask him.")))
 
 # Crystal
 tale("crystal",1,"The Note That Breaks Things","One clear note grows louder and glass shatters for miles",
