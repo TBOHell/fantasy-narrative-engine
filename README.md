@@ -197,4 +197,4 @@ When you set out you choose whose story it is. In your own, the errand is the pl
 
 ## Meetings
 
-Every place has at least one small human scene, and every town has four: an argument, a debt, somebody long lost. Each shows what you see, what is behind it, two ways to act and what stays afterward. They are in the place panel of the desktop program, in the browser, in the compiled document and in Traveler. To add some, add a row to `meetings_love.py`, `meetings_home.py` or `meetings_others.py`.
+Every place has at least one small human scene, and every town has four: an argument, a debt, somebody long lost. Each shows what you see, what is behind it, two ways to act and what stays afterward. They are in the place panel of the desktop program, in the browser, in the compiled document and in Traveler. To add some, add a row to `meetings_love.py`, `meetings_home.py` or `meetings_others.py`, or to `genre_scenes.py` for one that belongs to a kind of story.

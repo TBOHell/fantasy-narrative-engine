@@ -8,6 +8,7 @@ Worlds made before all this do not have "moods" in their brief, and stay as they
 """
 from math import exp
 from random import Random
+import genre_scenes
 import genres
 import hard_stories
 import kinds
@@ -24,6 +25,7 @@ OPEN=24  # but only so many of them, so that there is room for the rest
 LONG=3   # the same for the long stories
 KINDS=("love","family","quarrel","riddle","feast","work","road","land","wonder")
 SCENES={id(e):kind for kind,file in (("love",meetings_love),("family",meetings_home),("road",meetings_others)) for e in file.SCENES}
+SCENES.update((id(e),kind) for _,kind,e in genre_scenes.ROWS)
 TITLES={title:kind for table in (kinds.SAGAS,kinds.EVENTS) for kind,titles in table.items() for title in titles}
 
 

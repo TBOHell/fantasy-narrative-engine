@@ -78,6 +78,10 @@ class Genres(unittest.TestCase):
             self.assertTrue(own,key)
             self.assertFalse([t for some in titles for t in some if key in genre_fits.CLASH.get(t,())],key)
 
+    def test_every_genre_has_scenes_of_its_own(self):
+        for key in genres.GENRES:
+            self.assertGreaterEqual(sum(key in genre_fits.HOME.get(e["title"],()) for e in meetings.SCENES),8,key)
+
     def test_two_worlds_of_a_genre_differ(self):
         a,b=[told("mystery",s)[0] for s in ("one","two")]
         self.assertLess(len(set(a[0])&set(b[0])),len(a[0])*.8)

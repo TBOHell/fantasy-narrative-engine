@@ -9,13 +9,14 @@ from random import Random
 import events
 import moods
 from composer import record,link
+from genre_scenes import SCENES as GENRE
 from meetings_hard import SCENES as HARD
 from meetings_home import SCENES as HOME
 from meetings_love import SCENES as LOVE
 from meetings_others import SCENES as OTHERS
 from semantics import payload
 
-SCENES=LOVE+HOME+OTHERS+HARD
+SCENES=LOVE+HOME+OTHERS+GENRE+HARD
 TOWN=4  # scenes in every settlement
 
 
