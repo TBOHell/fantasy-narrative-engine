@@ -22,6 +22,7 @@ import journal
 import livelihoods
 import lore
 import narrators
+import nook_ends
 import outcomes
 import traveler_words as words
 import world
@@ -640,6 +641,13 @@ class Game:
 
     def do_nook(self,key,done):
         body=payload(self.rows[key])
+        end=nook_ends.ENDS.get(self.rows[key]["label"])
+        if end:
+            truth,one,first_end,two,second_end=end
+            if not done:
+                return self.show(self.j.name(key),[truth],[[one,"",["nook",key,1]],[two,"",["nook",key,2]]]+self.back("Leave it as it is"))
+            self.s["tasks"].append(key)
+            return self.show(self.j.name(key),[second_end if done==2 else first_end],[["Go on","",["go",self.s["town"]]]])
         if not done:
             ways=either(body["choice"]) if ", or " in body["choice"] else [button(body["choice"])[0]]
             more="" if len(ways)>1 else button(body["choice"])[1]

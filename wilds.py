@@ -5,6 +5,7 @@ end and the sort of character it would test. Two smaller places nearby each hold
 their own that throws a different light on the first.
 """
 from math import cos,hypot,pi,sin
+import nook_ends
 import terrain
 from composer import link,record
 from semantics import payload
@@ -747,6 +748,9 @@ def parts(p,rows):
     """What a visitor sees at once, then what is kept back until asked for."""
     content=payload(rows[p["id"]])
     if p.get("nook"):
+        end=nook_ends.ENDS.get(rows[p["id"]]["label"])
+        if end:
+            return [],[("behind it",end[0]),("one way it could go",f"{end[1]}. {end[2]}"),("another way",f"{end[3]}. {end[4]}")]
         return [],[("behind it",content["truth"]),("a choice",content["choice"])]
     if "ask" not in content:
         return [],[]
