@@ -82,7 +82,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
         if most<=0:
             break
         place=rng.choice([k for k in order if need[k]==most])
-        choices=[((moods.worn(pool[n],used[n])+wait[n])*3-first[n]-fits[n][s][place]+rng.random()*1.5,n,s) for n in range(len(pool)) if n not in told[place]
+        choices=[(moods.turn(pool[n],used[n],wait[n])*3-first[n]-fits[n][s][place]+rng.random()*1.5,n,s) for n in range(len(pool)) if n not in told[place]
                  for s in range(3) if place in fits[n][s]]
         chosen=None
         for _,n,s in sorted(choices):

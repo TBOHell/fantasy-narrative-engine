@@ -6,6 +6,7 @@ site kinds such as "cave mine". {a} {b} {c} are the three places and {who} {othe
 Every step has to make sense to somebody who has only been to that one place.
 """
 from story_form import E
+import genre_stories
 import hard_stories
 import voices
 
@@ -629,4 +630,4 @@ E("Tomorrow’s Newspaper",
 
 # The writers with a voice of their own.
 EVENTS+=voices.gather("EVENTS")
-EVENTS+=hard_stories.EVENTS
+EVENTS+=hard_stories.EVENTS+genre_stories.EVENTS

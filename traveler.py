@@ -20,6 +20,7 @@ import customs
 import discoveries
 import echoes
 import events
+import genres
 import journal
 import livelihoods
 import lore
@@ -142,10 +143,10 @@ def new_seed(rng=None):
     return f"{rng.choice(words.FIRST)}-{rng.choice(words.SECOND)}-{rng.randrange(100,1000)}"
 
 
-def generate(seed,kind,voice=""):
+def generate(seed,kind,voice="",genre="open"):
     rng=Random("traveler:"+seed)
     brief=world.create_brief(seed,"woven","A journey",rng.choice(words.PEOPLE),fantasy=kind,
-        controls=dict(formation=rng.choice(FORMATIONS),density="dense",scale="region",population="three",voice=voice))
+        controls=dict(formation=rng.choice(FORMATIONS),density="dense",scale="region",population="three",voice=voice,genre=genre))
     studio=Studio(":memory:")
     try:
         return studio.preview(brief)
@@ -164,6 +165,9 @@ class Game:
     def begin(self,seed=None):
         seed="-".join((seed or "").lower().split())[:60] or new_seed()
         kinds=[k for k,_,_ in words.WORLDS]
+        genre=next((g for g in genres.GENRES if any(seed.startswith(f"{g}-{k}-") for k in kinds)),"open")
+        if genre!="open":
+            seed=seed[len(genre)+1:]
         kind=next((k for k in kinds if seed.startswith(k+"-") and len(seed)>len(k)+1),None)
         if kind:
             seed=seed[len(kind)+1:]
@@ -171,11 +175,11 @@ class Game:
         if voice:
             seed=seed.split("-",1)[1]
         self.doc=self.trace=self.j=None
-        self.s=dict(seed=seed,kind=kind,voice=voice,clicks=0,past=None,errand=None,at=None,town=None,day=1,trips=0,main=0,over=False,
+        self.s=dict(seed=seed,genre=genre,kind=kind,voice=voice,clicks=0,past=None,errand=None,at=None,town=None,day=1,trips=0,main=0,over=False,
             log=[],favors=[],spent=0,points=0,seen=[],skipped=[],tasks=[],worked=[],tales={},turns=[],kept=[],told=None,
             leads=[],company=dict(id=None,stage=0,mark=None,gone=False,left=[],since=0),manner=dict(ask=0,look=0,craft=0),
             decks={},bound=None,under=None,transcript=[],page=None)
-        self.s["page"]=self.ask_world() if not kind else self.ask_role() if voice else self.ask_voice()
+        self.s["page"]=self.ask_genre() if not kind else self.ask_role() if voice else self.ask_voice()
         return self.page
 
     @property
@@ -186,18 +190,39 @@ class Game:
     def code(self):
         """What to type in to get this world again."""
         voice=next((k for k,v in narrators.KEYS.items() if v==self.s.get("voice")),None)
-        return "-".join(x for x in (self.s["kind"],voice,self.s["seed"]) if x)
+        genre=self.s.get("genre","open")
+        return "-".join(x for x in ("" if genre=="open" else genre,self.s["kind"],voice,self.s["seed"]) if x)
 
     @property
     def started(self):
         return self.j is not None
 
+    def ask_genre(self,part=0):
+        """Half of the genres at a time, so that the page stays short."""
+        some=list(genres.GENRES.items())[part*6:part*6+6]
+        return self.show("Before you set out",["What kind of story would you like?","Other things will happen too. This is only what there is most of."],
+            [[g["label"],g["line"],["genre",k]] for k,g in some]+[["See the first ones again" if part else "See the other kinds","",["genres",1-part]],
+             [genres.CHOICES["open"],"No kind in particular.",["genre","open"]],["Surprise me","You will find out what it is as you go.",["genre",""]]])
+
+    def do_genres(self,part):
+        return self.ask_genre(part)
+
+    def do_genre(self,key):
+        self.s["genre"]=key or self.pick("genres",list(genres.GENRES))
+        return self.ask_world()
+
+    @property
+    def worlds(self):
+        """The kinds of world that suit the genre."""
+        some=genres.GENRES.get(self.s.get("genre"))
+        return [w for w in words.WORLDS if not some or w[0] in some["magic"]]
+
     def ask_world(self):
-        return self.show("Before you set out",["What kind of world is it?"],[[a,b,["world",k]] for k,a,b in words.WORLDS]+
+        return self.show("Before you set out",["What kind of world is it?"],[[a,b,["world",k]] for k,a,b in self.worlds]+
             [["Surprise me","Somebody else decides, as usual.",["world",""]]])
 
     def do_world(self,kind):
-        self.s["kind"]=kind or self.pick("kinds",[k for k,_,_ in words.WORLDS])
+        self.s["kind"]=kind or self.pick("kinds",[k for k,_,_ in self.worlds])
         return self.ask_voice()
 
     def ask_voice(self):
@@ -233,7 +258,7 @@ class Game:
     def do_errand(self,key):
         s=self.s
         key=key or self.pick("errands",list(words.ERRANDS))
-        self.doc,self.trace=generate(s["seed"],s["kind"],s["voice"])
+        self.doc,self.trace=generate(s["seed"],s["kind"],s["voice"],s.get("genre","open"))
         self.read_world()
         rng=self.rng("start")
         beat=self.tale["beats"][0][0]

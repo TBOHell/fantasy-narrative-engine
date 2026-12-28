@@ -189,6 +189,8 @@ Run `python3 desktop_traveler.py`, or `python3 traveler.py` in a terminal, or st
 
 People can be asked why life is as it is in their land: what is scarce, what they fear losing, how they marry, settle quarrels and get through a bad year. Some towns have a quarrel that only their land could start. In the evening the errand comes back to mind, and work that takes the night ends in the morning.
 
+You can also choose what kind of story it is before you set out: an epic quest, a cozy tale, a gothic one, court intrigue and eight others, or leave it open. The choice leans and does not fence: such stories come first and most often, and others still turn up where they fit. `genres.py` describes the kinds, `genre_fits.py` says which stories are at home in which, and `research/fantasy-genres.md` is what it is based on.
+
 When you set out you choose whose story it is. In your own, the errand is the plot: it puts pressure on you along the road, people who knew you before turn up, and what you walk away from comes back later. In other people's, your errand stays in the background and you step into the lives you meet. The scenes of the first kind are in `traveler_lead.py`.
 
 `traveler.py` decides what is on a page, `narrators.py` has the narrators’ sentences and `traveler_words.py` the errands, `outcomes.py` says what comes of each piece of work, and the engine does the rest.

@@ -1,6 +1,7 @@
 """The main story of a world, the regional tales around it, and how they meet."""
 from math import hypot
 from random import Random
+import genres
 import environments
 import habitats
 import outlands
@@ -58,16 +59,19 @@ def chosen(brief,tales):
         return {}
     fantasy=brief["themes"]["fantasy"]
     result={}
+    def draw(rng,pool):
+        """Those that are at home in the genre, if there are any, and otherwise those that do not spoil it."""
+        return rng.choice([t for t in pool if genres.home(brief,t)] or [t for t in pool if not genres.breaks(brief,t)] or pool)
     for biome in tales:
         rng=Random("regional:"+brief["seed"]+":"+biome)
         odd=rng.random()<ODDS[fantasy]
-        result[biome]=rng.choice([t for t in regions.TALES if t["biome"]==biome and bool(t["odd"])==odd])
+        result[biome]=draw(rng,[t for t in regions.TALES if t["biome"]==biome and bool(t["odd"])==odd])
     if fantasy=="low" and len(tales)>1:
         # One real wonder at most, and never at the heart of the main story.
         rng=Random("wonder:"+brief["seed"])
         biome=rng.choice(tales[1:])
         if rng.random()<.6:
-            result[biome]=rng.choice([t for t in regions.TALES if t["biome"]==biome and t["odd"]])
+            result[biome]=draw(rng,[t for t in regions.TALES if t["biome"]==biome and t["odd"]])
     for biome,title in brief.get("told",{}).items():
         result.update({biome:t for t in regions.TALES if biome in result and t["biome"]==biome and t["title"]==title})
     return result

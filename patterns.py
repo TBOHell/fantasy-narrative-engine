@@ -7,6 +7,7 @@ from collections import defaultdict
 from random import Random
 import re
 from composer import record,link
+import genres
 from events import fill
 from motifs import plausible,THEMES,STAGES,TURNS,LANDS,PLACES
 from repository import encode
@@ -152,6 +153,11 @@ def generate(doc,brief,sites,tales,web):
     if pinned!="open":
         first=next(t for t in THEMES if slug(t["name"])==pinned)
         chosen=[first]+[t for t in chosen if t is not first][:count-1]
+    else:
+        fitting=[t for t in allowed(THEMES) if slug(t["name"]) in genres.chosen(brief)["themes"]]
+        if fitting:
+            first=Random("genre theme:"+brief["seed"]).choice(fitting)
+            chosen=[first]+[t for t in chosen if t is not first][:count-1]
     for n,theme in enumerate(chosen):
         # The leading theme shows itself where the main story happens.
         first=quiet(main["places"] if not n else list(biome))

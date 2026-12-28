@@ -1,6 +1,6 @@
 """Independent author controls for premise, society and narrative threads."""
 from html import escape
-import terrain, discoveries, districts, ties, echoes, events, patterns, journal, voices, livelihoods
+import terrain, genres, discoveries, districts, ties, echoes, events, patterns, journal, voices, livelihoods
 from atlas import SCALES
 import environments as env
 from geography import LAYOUTS
@@ -76,7 +76,7 @@ AXES["landscape"]=("Home environment",{key:(b[0],b[2]) for key,b in env.BIOMES.i
 
 def preferences(form, options):
     result = {k:form[k] for k in AXES if k!="era" and k in form}
-    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal"),("ties","normal"),("echoes","each"),("events","five"),("motifs","normal"),("sagas","normal"),("pace","still"),("theme","open"),("voice",""),("ways","auto"),("way","")):
+    for field,default in (("density","dense"),("formation","mainland"),("sea","normal"),("discoveries","normal"),("ties","normal"),("echoes","each"),("events","five"),("motifs","normal"),("sagas","normal"),("pace","still"),("theme","open"),("genre","open"),("voice",""),("ways","auto"),("way","")):
         result[field]=form.get(field,default)
     result["diversity"]=form.get("diversity","regional")
     result["boundary"]=form.get("boundary","auto")
@@ -98,6 +98,7 @@ def normalize(raw,options):
             check(data.get(k,"open") in ("open",*choices),"unknown setting")
     check(all(k in THREADS for k in data.get("threads",[])),"unknown thread")
     check(data.get("voice","") in voices.CHOICES,"unknown narrator")
+    check(data.get("genre","open") in genres.CHOICES,"unknown genre")
     check(data.get("ways","auto") in livelihoods.MODES and data.get("way","") in ("",*livelihoods.WAYS),"unknown way of living")
     for k,v in data.get("picks",{}).items():
         check(k in options and v in options[k],"unknown pinned detail")
@@ -133,7 +134,7 @@ def fields(brief,options,names):
     topo+=select("voice","Who tells the stories",voices.CHOICES,d.get("voice",""))
     topo+=select("motifs","Themes and story turns",patterns.DENSITY,d.get("motifs","normal"))
     topo+=select("theme","Main theme",patterns.CHOICES,d.get("theme","open"))
-    html=select("layout","Map layout",LAYOUTS,d.get("layout","auto"))+select("scale","Map size",SCALES,d.get("scale","region"))+topo+env_fields+select("population","Population",COUNT,d.get("population","one"))+'<details open><summary>Story themes · mix freely</summary><div class="threads">'
+    html=select("genre","Kind of story",genres.CHOICES,d.get("genre","open"))+select("layout","Map layout",LAYOUTS,d.get("layout","auto"))+select("scale","Map size",SCALES,d.get("scale","region"))+topo+env_fields+select("population","Population",COUNT,d.get("population","one"))+'<details open><summary>Story themes · mix freely</summary><div class="threads">'
     for key,(title,_) in THREADS.items():
         checked = "checked" if key in d.get("threads",[]) else ""
         html+=f'<label><input type=checkbox name="thread_{key}" {checked}>{title}</label>'
@@ -150,8 +151,11 @@ def fields(brief,options,names):
 def generate(doc,brief,fact,record):
     data=brief.get("direction",{})
     opts=brief.get("themes",{})
+    society=genres.chosen(brief)["society"]
     for key,(_,choices) in AXES.items():
-        chosen = opts.get("era") if key=="era" else data.get(key)
+        chosen = opts.get("era") if key=="era" else data.get(key,"open")
+        if chosen=="open" and not (key=="belief" and brief["godless"]):
+            chosen = society.get(key)
         if chosen in choices:
             label,practice=choices[chosen]
             fact("setting."+key,"practices",["local.place.folk"],community="folk",practice=practice)

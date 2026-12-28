@@ -8,6 +8,7 @@ Endings are in capitals. `gate` is the step that only another narrative in the w
 Needs are written as in `happenings`. Every step has to make sense whichever way it was reached.
 """
 from story_form import S
+import genre_stories
 import hard_stories
 import voices
 
@@ -416,4 +417,4 @@ for entry in SAGAS:  # "return" and "choice_" cannot be written plainly above
 
 # The writers with a voice of their own.
 SAGAS+=voices.gather("SAGAS")
-SAGAS+=hard_stories.SAGAS
+SAGAS+=hard_stories.SAGAS+genre_stories.SAGAS

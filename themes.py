@@ -1,6 +1,7 @@
 """Composable world premises. Each is independent of the requested brief size."""
 from html import escape
 from direction import AXES
+import genres
 from composer import record, link
 from semantics import check, roles, payload
 
@@ -101,8 +102,9 @@ def generate(doc,brief,rows,fact,select):
         practice = ("save a single healing charm for the worst illness of the winter" if opts["fantasy"]=="low"
                     else "teach children to charm the laundry dry and call lost keys home")
         fact("high","practices",sources,community="folk",practice=practice)
-    if opts["tone"] in TONES:
-        practice = TONES[opts["tone"]][select("outlook",range(2))]
+    tone = genres.tone(dict(brief,themes=opts))
+    if tone in TONES:
+        practice = TONES[tone][select("outlook",range(2))]
         fact("outlook","practices",sources,community="folk",practice=practice)
     return dict(opts,fall=cause if after else None)
 

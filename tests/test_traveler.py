@@ -25,9 +25,11 @@ def pull(choice):
     return 0 if goal[0]=="main" else 1 if act[0]=="arrive" else 2 if goal[0]=="stage" else 3 if "goes on" in more else 4 if goal[-1]=="decide" or goal[0] not in LOOKS else 5
 
 
-def walk(game,limit,seed=0,check=lambda page:None,role="help"):
+def walk(game,limit,seed=0,check=lambda page:None,role="help",genre="open"):
     """Click through a journey, mostly along the main story."""
     rng=Random(seed)
+    if game.page["choices"][0][2][0]=="genre":
+        game.choose(next(n for n,c in enumerate(game.page["choices"]) if c[2]==["genre",genre]))
     for _ in range(limit):
         if game.s["over"]:
             break

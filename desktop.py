@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog,QTreeWidget,QTreeWidgetItem,QToolButton,QMenu,QDialog,QButtonGroup
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,livelihoods,lore,meetings,patterns,roots,stories,terrain,themes,ties,voices,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,genres,geography,journal,livelihoods,lore,meetings,patterns,roots,stories,terrain,themes,ties,voices,world
 import outcomes
 import desktop_book
 from desktop_map import Map
@@ -71,7 +71,7 @@ QCheckBox {spacing:8px}
 """
 
 # What someone usually wants to decide about a new world. The rest is folded away.
-BASICS=("title","people","fantasy","voice","scale","landscape","ways","way")
+BASICS=("title","people","genre","fantasy","voice","scale","landscape","ways","way")
 GROUPS=[("Land and travel",("formation","sea","layout","diversity","boundary")),
         ("How much there is",("population","density","discoveries","events","sagas","ties","echoes","motifs")),
         ("Mood and themes",("theme","era","fall","tone","mode","pace"))]
@@ -167,6 +167,7 @@ class Settings(QWidget):
             ("sagas","Long stories",journal.DENSITY),
             ("pace","How long stories affect each other",journal.PACE),
             ("motifs","Themes and story turns",patterns.DENSITY),
+            ("genre","Kind of story",genres.CHOICES),
             ("theme","Main theme",patterns.CHOICES),
             ("voice","Who tells the stories",voices.CHOICES),
             ("diversity","How much the land varies",environments.MODES),
@@ -176,7 +177,7 @@ class Settings(QWidget):
             ("boundary","What divides the regions",environments.CAUSES)]:
             known[key]=(title,values)
         known.update(themes.CONTROLS)
-        known["fantasy"]=("Kind of fantasy",known["fantasy"][1])
+        known["fantasy"]=("How much magic",known["fantasy"][1])
         self.box=page
         for key in BASICS:
             self.add(key,*known[key])

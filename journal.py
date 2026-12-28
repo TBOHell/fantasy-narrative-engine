@@ -23,6 +23,7 @@ import atlas
 import bonds
 import discoveries
 import events
+import genres
 import meetings
 import moods
 import patterns
@@ -121,6 +122,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
     pool=permitted(brief)
     rng.shuffle(pool)
     pool=moods.weave(brief,moods.order(brief,pool,"sagas"),rng)
+    pool=moods.front(brief,pool)
     pool.sort(key=lambda e:not voices.own(voices.chosen(brief),e))
     # The first stories can be found by anybody. The later ones each come out of an earlier one.
     first=min(AMOUNT[density],len(pool)*2//3)
@@ -760,7 +762,7 @@ def play(doc,trace,key,choice,pace=None,make=Journal):
         entry=journal.log[-1]
         entry["world"]=journal.stir(deed,seed,pace or trace["brief"]["direction"].get("pace","still"))
         for d in [deed,*(journal.deeds[c["id"]] for c in entry["world"] if c["how"] in GONE)]:
-            new=journal.grow(d,done,seed,voices.chosen(trace["brief"]),trace["brief"].get("themes",{}).get("tone")=="warm")
+            new=journal.grow(d,done,seed,voices.chosen(trace["brief"]),genres.tone(trace["brief"])=="warm")
             entry["grown"]+=new
             journal.grown.update({g["id"]:g for g in new})
     write(doc,journal.log)

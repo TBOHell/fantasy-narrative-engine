@@ -53,7 +53,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
     for p in need:
         key=p["id"]
         fit=fits[group[key],key in wet]
-        options=[((moods.worn(scenes[n],used[n])+wait[n])*6-fit[n]+rng.random()*2,n) for n in range(len(scenes)) if fit[n] and n not in told[key]]
+        options=[(moods.turn(scenes[n],used[n],wait[n])*6-fit[n]+rng.random()*2,n) for n in range(len(scenes)) if fit[n] and n not in told[key]]
         if not options:
             continue
         n=min(options)[1]
