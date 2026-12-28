@@ -144,3 +144,12 @@ def found(meta,rows,web,place):
         text=fill(payload(rows[e["id"]])["near" if near else "far"],names)
         result.append((e["kind"],text,e["there"] if near else e["here"]))
     return result
+
+
+def answer(meta,rows,web,line):
+    """What explains something noticed earlier, as (text, where the answer is, where it was noticed)."""
+    for e in meta.get("echoes",[]):
+        for here,there in ((e["here"],e["there"]),(e["there"],e["here"])):
+            if any(text==line and other==there for _,text,other in found(dict(echoes=[e]),rows,web,here)):
+                return next(text for _,text,other in found(dict(echoes=[e]),rows,web,there) if other==here),there,here
+    return None

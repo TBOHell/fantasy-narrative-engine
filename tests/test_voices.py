@@ -48,7 +48,7 @@ class Voices(unittest.TestCase):
 
     def test_each_narrator_has_every_line(self):
         self.assertEqual(set(narrators.NARRATORS),{voices.PLAIN,*voices.VOICES})
-        slots=dict(carter={"p"},greet={"who"},known={"who","deed"},onward={"p"},aside_ask={"p"},aside_look={"p"})
+        slots=dict(carter={"p"},greet={"who"},known={"who","deed"},onward={"p"},aside_ask={"p"},aside_look=set(),aside_more={"p"},aside_near={"p"})
         for name,frame in narrators.NARRATORS.items():
             self.assertEqual(set(frame),{"label","sub","intro",*narrators.LINES})
             for line in narrators.LINES:

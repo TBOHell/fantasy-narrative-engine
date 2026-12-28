@@ -48,13 +48,13 @@ class Journeys(unittest.TestCase):
 
     def test_every_kind_of_world_can_be_played_to_an_end(self):
         for n,(kind,_,_) in enumerate(traveler.words.WORLDS):
-            game=walk(Game(f"{kind}-ends-{n}"),900,n,self.sound)
+            game=walk(Game(f"{kind}-ends-{n}"),2000,n,self.sound)
             self.assertTrue(game.s["over"],(kind,game.s["main"]))
             self.assertGreater(len(game.account()),5000)
 
     def test_each_narrator_can_tell_a_whole_journey(self):
         for n,(short,name) in enumerate(narrators.KEYS.items()):
-            game=walk(Game(f"grounded-{short}-voice-{n}"),900,n,self.sound)
+            game=walk(Game(f"grounded-{short}-voice-{n}"),2000,n,self.sound)
             self.assertEqual(game.s["voice"],name)
             self.assertTrue(game.s["over"],name)
             self.assertTrue(game.code.startswith(f"grounded-{short}-"))

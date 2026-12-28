@@ -7,7 +7,7 @@ player has to act on it. {p} is a place, {who} a person, {deed} the title of som
 import voices
 
 LINES=("roads","nights","mornings","back","busy","still","work","helped","favor","leave","wait","carter","greet","known",
-       "onward","ask","look","sides","small","heard","aside_ask","aside_look")
+       "onward","ask","look","sides","small","heard","aside_ask","aside_look","aside_more","aside_near")
 
 NARRATORS={
 voices.PLAIN:dict(
@@ -43,7 +43,7 @@ voices.PLAIN:dict(
  sides="There is more to it than you can see from here.",
  small=["That is done now. It did not take long.", "It is a small thing, but it is settled."],
  heard="You had already heard something about this place:",
- aside_ask="While you are asking, you also hear some news about {p}.",aside_look="You also notice something that has to do with {p}."),
+ aside_ask="While you are asking, you also hear some news about {p}.",aside_look="There is something else here.",aside_near="You ask where that is, and hear that it is near {p}.",aside_more="If you want to know more, people here say, ask at {p}."),
 
 "the saga teller":dict(
  label="A saga teller",sub="Short and dry. People do things, and then they pay for them.",
@@ -78,7 +78,7 @@ voices.PLAIN:dict(
  sides="That is only one part of it. This is the rest.",
  small=["That was all. It was soon done.", "It is done, and you go on your way."],
  heard="You had been told something about this place:",
- aside_ask="One of them also has something to say about {p}.",aside_look="You see something else, and it has to do with {p}."),
+ aside_ask="One of them also has something to say about {p}.",aside_look="Then you see something else.",aside_near="They tell you that it lies near {p}.",aside_more="The people here say that the rest of it is known at {p}."),
 
 "the town gossip":dict(
  label="A town gossip",sub="Amused, nosy, and always sure of the price.",
@@ -113,7 +113,7 @@ voices.PLAIN:dict(
  sides="And that is only half of it. This is what I heard from the others.",
  small=["It took no time at all, and nobody even charged you for it.", "A small matter, but I thought that you handled it rather well."],
  heard="You had already been told something about this place, in confidence:",
- aside_ask="And while they are talking, you also pick up some news about {p}.",aside_look="You could not help noticing something else, and it has to do with {p}."),
+ aside_ask="And while they are talking, you also pick up some news about {p}.",aside_look="And there was something else, which you could not help noticing.",aside_near="That place, it turns out, is near {p}.",aside_more="If you want the rest of it, somebody tells you, you will have to ask at {p}."),
 
 "the evening storyteller":dict(
  label="An evening storyteller",sub="Gentle and a little homesick. It takes its time with the light.",
@@ -148,7 +148,7 @@ voices.PLAIN:dict(
  sides="It is not the whole story. Other people are part of it too, farther away.",
  small=["It was only a small thing, and you are glad that you did it.", "It is done, and the place seems a little warmer for it."],
  heard="You remember something that you were told about this place:",
- aside_ask="Before you go, somebody also tells you something about {p}.",aside_look="Something else catches your eye, and it has to do with {p}."),
+ aside_ask="Before you go, somebody also tells you something about {p}.",aside_look="Something else catches your eye.",aside_near="The place they mean is near {p}.",aside_more="Somebody tells you that they know more about it at {p}."),
 }
 
 # What stands for a narrator in the word for a world.

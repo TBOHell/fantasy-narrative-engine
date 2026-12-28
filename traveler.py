@@ -290,8 +290,40 @@ class Game:
     def lead(self,text,place):
         """Something to look into elsewhere."""
         s=self.s
-        if self.j.town(place)!=s["town"] and all(text!=t for t,_ in s["leads"]):
+        near=self.j.town(place)==s["town"] and (place==s["at"] or not self.answer(text))
+        if not near and self.fresh(text):
             s["leads"]=[*s["leads"],[text,place]][-8:]
+
+    def answer(self,line):
+        """What explains a thing noticed earlier, if anything does."""
+        return echoes.answer(self.meta,self.rows,self.j.web,line)
+
+    def fresh(self,text):
+        """Whether something is still news: neither being looked into nor explained already."""
+        return all(text!=t for t,_ in self.s["leads"]) and all(text not in (a,b) for a,b,_ in self.s.get("answered",[]))
+
+    def mystery(self,place,near=False):
+        """A choice to look into something noticed elsewhere, when its answer is here."""
+        for line,there in self.s["leads"]:
+            if there==place or near and self.j.town(there)==place:
+                known=self.answer(line)
+                if known:
+                    return [self.toward("Look into what you noticed at "+self.name(known[2]),there,["answer",line])]
+        return []
+
+    def explain(self,line):
+        """Put a thing noticed earlier together with what explains it."""
+        s=self.s
+        text,there,noticed=self.answer(line)
+        s["leads"]=[l for l in s["leads"] if l[0]!=line]
+        s.setdefault("answered",[]).append([line,text,there])
+        return [self.say("You think back to {p}, and to what you noticed there.",p=noticed)+" "+line,text]
+
+    def do_answer(self,line):
+        """Looking into it takes no time, and decides nothing."""
+        if all(line!=t for t,_ in self.s["leads"]) or not self.answer(line):
+            return self.do_place()
+        return self.show("Something you noticed before",self.explain(line),self.back("Go on"))
 
     def others(self):
         """How many things have been settled besides the main story."""
@@ -359,16 +391,28 @@ class Game:
         """Whether something that grew out of a deed has not come to anything yet."""
         return self.s.get("due",{}).get(key,0)>self.s["day"]
 
+    def aside(self,line,place):
+        """Something noticed here that leads elsewhere. Unless it names the other place, say how you learn of it."""
+        there=self.j.town(place)
+        names=lambda key:re.sub(r"^the ","",self.rows[key]["label"],flags=re.I).lower() in line.lower()
+        text=[self.tell("aside_look"),line]
+        if not names(there):
+            text.append(self.tell("aside_near" if names(place) else "aside_more",p=there))
+        return " ".join(text)
+
     def do_look(self,place,n,close=0):
         """Looking only ever looks: no time passes and nothing is decided."""
         name,glance,closer=self.sights(place)[n]
         looked=self.s.setdefault("looked",{}).setdefault(place,[])
         text=[closer if close else glance]
         if close and not any(k%2 for k in looked):
-            found=[f for f in echoes.found(self.meta,self.rows,self.j.web,place) if all(f[1]!=t for t,_ in self.s["leads"])]
-            if found:
+            found=[f for f in echoes.found(self.meta,self.rows,self.j.web,place) if self.fresh(f[1])]
+            held=[t for t,p in self.s["leads"] if p==place and self.answer(t)]
+            if held:
+                text+=self.explain(held[0])
+            elif found:
                 _,line,there=self.rng("look").choice(found)
-                text.append(self.tell("aside_look",p=self.j.town(there))+" "+line)
+                text.append(self.aside(line,there))
                 self.lead(line,there)
         if 2*n+close not in looked:
             looked.append(2*n+close)
@@ -496,9 +540,9 @@ class Game:
             view,air=scenery.view(self.meta,at)
             text+=[self.sites[at]["description"],view+" "+self.light(),air,self.sites[at]["opening"]] if new else [self.tell("back")+" "+self.light()]
             for t,p in s["leads"]:
-                if self.j.town(p)==at:
+                if self.j.town(p)==at and not self.answer(t):
                     text.append(self.tell("heard")+" "+t)
-            s["leads"]=[l for l in s["leads"] if self.j.town(l[1])!=at]
+            s["leads"]=[l for l in s["leads"] if self.j.town(l[1])!=at or self.answer(l[0])]
         if new:
             s["seen"].append(at)
         else:
@@ -518,7 +562,9 @@ class Game:
         begun=[t for t in things[1:] if self.subject(t[2]) in self.s.get("known",{})][:1]
         shown=things[:1]+begun
         text=news or [scenery.view(self.meta,at)[0],self.light()+" "+(self.tell("busy") if things else "There is nothing left here that needs your help.")]
-        choices=(self.unseen(at,4-len(shown) if shown else 3)[:3] or [["Look around again","",["look",at,0]]])+shown
+        old=self.mystery(at,True)
+        looks=self.unseen(at,(4-len(shown) if shown else 3)-len(old))
+        choices=(old+looks or [["Look around again","",["look",at,0]]])+shown
         if len(things)>len(shown):
             choices.append(["See what else is going on here","",["more",1]])
         night=["Go to bed, and go on in the morning","",["evening"]] if self.part()==2 else ["Wait here until evening","",["dusk"]]
@@ -578,7 +624,7 @@ class Game:
         seen=echoes.found(self.meta,self.rows,self.j.web,town)
         if seen:
             _,line,place=self.pick("echo:"+town,seen)
-            text.append(self.tell("aside_look",p=self.j.town(place))+" "+line)
+            text.append(self.aside(line,place))
             self.lead(line,place)
         text.append("Where do you want to go?")
         choices=[]
@@ -613,7 +659,8 @@ class Game:
             if body.get("task"):
                 choices.append([*button(outcomes.task(body["task"])[0]),["task",key]])
         nooks=[[j.name(n["id"]),first(payload(self.rows[n["id"]])["story"])[0],["go",n["id"]]] for n in self.meta["nooks"] if n["parent"]==key and not self.finished(n["id"])]
-        choices+=self.unseen(key,2)+self.things(key)[:2]+nooks[:1]
+        old=self.mystery(key)
+        choices+=old+self.unseen(key,2-len(old))+self.things(key)[:2]+nooks[:1]
         return self.show(j.name(key),text,choices+[["Walk on","",["arrive"]] if s["bound"] else [self.say("Go back to {p}",p=town),"",["go",town]]])
 
     def ways(self,key):
@@ -647,7 +694,7 @@ class Game:
             found=[(web.sentence(e,web.home[p]),next(web.home[k] for k in (e[0],e[2]) if k!=p)) for p in people for e in web.edges if p in (e[0],e[2])]
         else:
             found=[(t,p) for _,t,p in echoes.found(self.meta,self.rows,web,place)]+web.leads(place)
-        found=[f for f in found if all(f[0]!=t for t,_ in s["leads"])]
+        found=[f for f in found if self.fresh(f[0])]
         if not found:
             return line,[]
         text,there=self.rng("notice").choice(found)
@@ -769,13 +816,13 @@ class Game:
 
     def do_task(self,key):
         self.s["tasks"].append(key)
-        found=echoes.found(self.meta,self.rows,self.j.web,key)
+        found=[f for f in echoes.found(self.meta,self.rows,self.j.web,key) if self.fresh(f[1])]
         task=payload(self.rows[key])["task"]
         self.passes(2 if re.search(r"\b(tonight|dusk|evening|night|dawn)\b",task) else None)
         text=[outcomes.task(task)[1] or "You do it, and it takes most of the afternoon."]
         if found:
             _,line,place=self.rng("task").choice(found)
-            text.append(self.tell("aside_look",p=self.j.town(place))+" "+line)
+            text.append(self.aside(line,place))
             self.lead(line,place)
         return self.show(self.j.name(key),text+self.earn(),self.back())
 
@@ -1171,6 +1218,8 @@ class Game:
             text.append(f"{title}. {line} Next: {self.name(place)}"+("" if place in self.sites else self.say(", near {p}",p=j.town(place)))+".")
         for line,place in s["leads"]:
             text.append(f"You heard this about {self.name(j.town(place))}: {line}")
+        for line,answer,place in s.get("answered",[])[-4:]:
+            text.append(f"You found this out at {self.name(place)}: {answer}")
         if s["kept"]:
             text.append("Stories you carry with you: "+", ".join(self.lower(t) for t,_,_ in s["kept"])+".")
         text.append(f"Settled so far: {self.others()+min(s['main'],len(CHAIN))}. Favors that you are owed: {max(0,self.owed)}.")
