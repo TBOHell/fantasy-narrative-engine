@@ -5,7 +5,9 @@ None of this is a quest. It is what was going on before anybody arrived and what
 the trouble of another region. Rows that need magic are marked with ODD and stay out of plain worlds.
 """
 from random import Random
+import customs
 import livelihoods
+import scenery
 from composer import link,record
 from naming import tidy
 from patterns import GODS
@@ -277,9 +279,13 @@ def generate(doc,brief,sites,roads,tales):
     return out
 
 
+LOOKS="What it looks like"
+
 def at(meta,rows,key):
     """Daily life at one place, as (title, text, where it points to), with names as they are now."""
-    return livelihoods.daily(meta,rows,key,ordinary(meta,rows,key))
+    out=livelihoods.daily(meta,rows,key,ordinary(meta,rows,key))+customs.daily(meta,rows,key)
+    seen=scenery.view(meta,key)
+    return out+([(LOOKS," ".join(seen),None)] if seen else [])
 
 
 def ordinary(meta,rows,key):

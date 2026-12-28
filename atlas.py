@@ -194,7 +194,7 @@ def generate(doc,brief,rows,fact,anchor):
             if brief.get("ways"):
                 ways=livelihoods.generate(doc,brief,pins,[(ids[a],ids[b]) for a,b in (map(int,k.split(".")[-2:]) for k in roads)],stops,wild,local,happenings,scenes)
         discoveries.pages(doc,stops+wild+local+nooks+tales)
-    return dict(version=6,**({"lore":life} if life else {}),**({"ways":ways} if ways else {}),**({"meetings":scenes} if scenes else {}),nooks=nooks,echoes=threads,events=happenings,motifs=motifs,sagas=sagas,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
+    return dict(version=6,**({"themes":dict(brief["themes"])} if brief.get("themes") else {}),**({"lore":life} if life else {}),**({"ways":ways} if ways else {}),**({"meetings":scenes} if scenes else {}),nooks=nooks,echoes=threads,events=happenings,motifs=motifs,sagas=sagas,stories=tales,web=web,districts=local,beyond=exits,topography=relief,stops=stops,wild=wild,regions=regions,layout=layout,sites=pins,roads=roads,goals=goals,terrain=terrain,
                 opposed=[passage] if tension in ("rivals","war","uneasy") else [])
 
 

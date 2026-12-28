@@ -202,6 +202,7 @@ class Game:
 
     def read_world(self):
         self.meta=self.trace["graph"]["atlas"]
+        self.meta.setdefault("themes",self.trace["brief"].get("themes") or {})
         self.sites,_=atlas.resolve(self.doc,self.meta)
         self.refresh()
         self.tale=self.j.tales[0]
