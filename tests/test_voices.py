@@ -7,6 +7,9 @@ import aftermaths
 import echoes
 import happenings
 import journal
+import narrators
+import outcomes
+import districts
 import sagas
 import sidestories
 import voices
@@ -34,6 +37,23 @@ class Voices(unittest.TestCase):
         for pool,extra in ((echoes.MENTIONS,()),(echoes.ITEMS,()),(echoes.ENCOUNTERS,("who","home"))):
             for near,far in pool:
                 self.assertLessEqual(set(re.findall(r"\{(\w+)\}",near+far)),{"here","there",*extra})
+
+    def test_a_world_can_keep_to_one_voice(self):
+        for name in [voices.PLAIN,*voices.VOICES]:
+            doc,_,meta,rows=build("reed",voice=name)
+            labels={r["label"] for r in rows.values()}
+            for writer,file in voices.VOICES.items():
+                found={e["title"] for e in file.EVENTS+file.SAGAS}&labels
+                self.assertEqual(bool(found),writer==name,(name,writer,found))
+
+    def test_each_narrator_has_every_line(self):
+        self.assertEqual(set(narrators.NARRATORS),{voices.PLAIN,*voices.VOICES})
+        slots=dict(carter={"p"},greet={"who"},known={"who","deed"},onward={"p"},aside_ask={"p"},aside_look={"p"})
+        for name,frame in narrators.NARRATORS.items():
+            self.assertEqual(set(frame),{"label","sub","intro",*narrators.LINES})
+            for line in narrators.LINES:
+                for text in ([frame[line]] if isinstance(frame[line],str) else frame[line]):
+                    self.assertEqual(set(re.findall(r"\{(\w+)\}",text)),slots.get(line,set()),(name,line))
 
     def test_all_voices_are_heard_in_one_world(self):
         doc,_,meta,rows=build("reed")

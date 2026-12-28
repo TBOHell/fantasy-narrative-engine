@@ -197,7 +197,7 @@ NEWS={
  "ends":["“{it}” has come to its end without you.","You hear how “{it}” ended from somebody who was there."],
  "pushes":["Because of “{by}”, things have begun to move in “{it}”.","“{by}” was the push that “{it}” needed.",
            "{who} heard about “{by}”, and it was enough to get “{it}” going again."],
- "opens":["After “{by}”, people have started to talk about “{it}”. You can go and see for yourself now.","“{by}” has opened a door that you did not know was there: “{it}”.",
+ "opens":["After “{by}”, people have started to talk about “{it}”. You can go and see for yourself now.","Because of how “{by}” ended, people will now talk to you about “{it}”.",
           "{who} has heard about “{by}”, and is ready to tell you about “{it}”."],
  "fades":["“{it}” has come to nothing. {who} went home, and the rest of them forgot to be upset.","Nobody took up “{it}”. By now even {who} tells it as something that nearly happened.",
           "“{it}” has fizzled out. At {a} they have moved on to other things.","The moment for “{it}” has passed. {who} says that it is for the best, twice."],

@@ -11,6 +11,7 @@ import events
 import journal
 import meetings
 import lore
+import outcomes
 import patterns
 import stories
 import themes
@@ -141,7 +142,7 @@ def build(doc,trace,picture=lambda name:""):
             line="Independent discovery"
         out.say(line+", "+height(p),note=True)
         body=payload(rows[key])
-        out.say(body["story"],"" if "owner" in p else body.get("task"))
+        out.say(body["story"],"" if "owner" in p else outcomes.task(body.get("task") or "")[0])
         shown,kept=discoveries.parts(p,rows)
         out.say(*(t for _,t in shown))
         if "owner" in p:

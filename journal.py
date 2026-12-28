@@ -25,6 +25,7 @@ import meetings
 import patterns
 import stories
 import ties
+import voices
 from composer import record,link
 from repository import encode
 from sagas import SAGAS
@@ -51,7 +52,7 @@ def wording(entry):
 
 def permitted(brief):
     magic=brief["themes"]["fantasy"] not in ("grounded","low")
-    return [e for e in SAGAS if (magic or not e["odd"]) and not (brief["godless"] and patterns.GODS.search(" ".join(wording(e))))]
+    return [e for e in voices.allowed(voices.chosen(brief),SAGAS) if (magic or not e["odd"]) and not (brief["godless"] and patterns.GODS.search(" ".join(wording(e))))]
 
 
 def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout):
@@ -115,6 +116,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
 
     pool=permitted(brief)
     rng.shuffle(pool)
+    pool.sort(key=lambda e:not voices.own(voices.chosen(brief),e))
     # The first stories can be found by anybody. The later ones each come out of an earlier one.
     first=min(AMOUNT[density],len(pool)*2//3)
     rows={}
@@ -585,7 +587,7 @@ class Journal:
                 add("clue",a=self.town(here),b=there,said=["clue",n])
         return found
 
-    def grow(self,deed,done,seed):
+    def grow(self,deed,done,seed,voice=""):
         """Choose what follows. Each text appears once in a world, and kinds take turns."""
         rng=Random(f'{seed}:{deed["id"]}:{deed["choice"]}:{len(self.log)}')
         told={g["title"] for g in self.grown.values()}
@@ -601,8 +603,9 @@ class Journal:
             rule=min(rules,key=lambda r:times[r]-(1.5 if r in special else 0)+rng.random())
             details=[g for r,g in found if r==rule]
             found=[(r,g) for r,g in found if r!=rule]
-            texts=[t for t in aftermaths.RULES[rule] if t["title"] not in told]
+            texts=[t for t in voices.allowed(voice,aftermaths.RULES[rule]) if t["title"] not in told]
             rng.shuffle(texts)
+            texts.sort(key=lambda t:not voices.own(voice,t))
             rng.shuffle(details)
             pick=next(((t,g) for t in texts for g in details
                        if all(g.get(slot) for slot in re.findall(r"\{(\w+)\}",str(t)))),None)
@@ -739,7 +742,7 @@ def play(doc,trace,key,choice,pace=None,make=Journal):
         entry=journal.log[-1]
         entry["world"]=journal.stir(deed,seed,pace or trace["brief"]["direction"].get("pace","still"))
         for d in [deed,*(journal.deeds[c["id"]] for c in entry["world"] if c["how"] in GONE)]:
-            new=journal.grow(d,done,seed)
+            new=journal.grow(d,done,seed,voices.chosen(trace["brief"]))
             entry["grown"]+=new
             journal.grown.update({g["id"]:g for g in new})
     write(doc,journal.log)

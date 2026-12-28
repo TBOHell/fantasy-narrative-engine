@@ -11,10 +11,10 @@ PASS_EDGES=[(0,4),(4,1),(0,2),(0,3),(1,5),(0,6),(2,6),(1,7),(5,7),(3,8),(8,2),(1
 NECK_EDGES=[(0,4),(4,1),(0,2),(0,3),(1,5),(1,6),(5,7),(8,3),(7,9),(5,9),(1,10),(10,6)]
 ISLE_EDGES=[(2,3),(3,0),(0,4),(4,1),(1,5),(6,4),(7,5),(8,2),(9,1),(10,6),(3,5)]
 CROSSINGS={
- "pass":("Windglass Pass","Survey a winter trail","Find a shelf below the snow line so pack trains can cross without taking the high saddle."),
- "islands":("Lantern Strait","Chart a night channel","Sound the reef at low tide and mark a route between the two watch fires."),
- "neck":("Treaty Narrows","Map the unmarked ford","Find a crossing that families on both sides can use when the border gates close."),
- "plain":("","Survey a second crossing","Mark a detour for travelers when the regular passage closes.")}
+ "pass":("Windglass Pass","Survey a winter trail","Snow blocks the high path in winter. Somebody has to find a lower one that pack animals can use."),
+ "islands":("Lantern Strait","Chart a night channel","Ships cannot pass the reef in the dark. Somebody has to measure the depth at low tide and mark a safe way through."),
+ "neck":("Treaty Narrows","Map the unmarked ford","When the border gates close, families are cut off from each other. There is said to be a shallow place where they could cross."),
+ "plain":("","Survey a second crossing","When the usual way is closed, travelers are stuck. Somebody has to find a way around and mark it.")}
 TRAVEL={"pass":"ridge trail","neck":"border road","islands":"sea lane","plain":"country road"}
 
 

@@ -55,7 +55,7 @@ class AtlasTests(unittest.TestCase):
         goals=[g for s in sites.values() for g in s["goals"]]
         self.assertEqual(len([g for g in goals if g["title"].startswith("Investigate")]),2)
         self.assertEqual(sum(e["relation"]=="Competes with" for g in goals for e in g["related"]),2)
-        self.assertIn("still unknown",sites["gen.ruin.ruin"]["goals"][0]["reason"])
+        self.assertIn("see whether it is true",sites["gen.ruin.ruin"]["goals"][0]["reason"])
         self.assertEqual(len(owners),5)
 
     def test_legacy(self):

@@ -7,48 +7,50 @@ from semantics import check,payload
 import habitats
 import naming
 import sidestories
+import voices
+import outcomes
 import terrain
 
 DENSITY={"light":"Light · 3 per place","dense":"Dense · 5 per place","packed":"Packed · 8 per place"}
 # A signature site for each settlement or landmark type.
 SIGNATURE={
- "Home":("gate","The Understreet","A second set of house numbers runs along a buried street beneath the settlement.","Find the doorstep where the numbering starts again."),
- "Market":("trade","False Bottom Row","A row of market stalls shares one cellar. Every stallholder claims a different door is the only entrance.","Trace a missing delivery between the trapdoors."),
- "Mill":("mill","The Tailrace","A disused wheel turns against the current when the mill gates close.","Follow the channel to the hidden sluice."),
- "Storehouse":("trade","The Cold Rooms","A line of numbered shelves disappears beneath the storeroom floor.","Recover the inventory hidden behind the frost."),
- "Ruin":("ruin","The Lower Gallery","Fresh scaffolds surround an arch set inside a much older wall. No one agrees which side was the entrance.","Take a rubbing without disturbing the mortar."),
- "Lookout":("watch","The Signal Pit","From below the watch platform, a polished disc can flash a message beyond the horizon line.","Find the station answering after the watch ends."),
- "Crossing":("gate","The Third Passage","A line of boot prints leaves the official route just before the toll station.","Find the crossing used by those who cannot pay."),
- "Observatory":("watch","The Blind Lens","A shuttered telescope points down into a narrow gorge. Its log records a single bright light every winter.","Set a watch and test the last observer’s calculation."),
- "Resource":("mine","The Claim Steps","Old boundary marks run down a stair cut into the exposed ground.","Locate the missing corner of the last claim."),
- "Outpost":("watch","The Pigeon Loft","Half the message tubes bear the name of an outpost absent from every chart.","Follow a returning bird to its roost."),
- "Camp":("camp","The Abandoned Ring","The ashes are cold but the cooking pots have been freshly scrubbed.","Read the tally marks beneath the largest pot."),
- "Anchorage":("trade","The Dry Berth","The outline of a hull is pressed into a platform well above the waterline.","Find the ramp that carried it here."),
- "Sanctuary":("shrine","The Quiet Chamber","The inner door is worn smooth at the height of a child’s hand.","Find the children’s names in the oldest guest register.")}
+ "Home":("gate","The Understreet","A second set of house numbers runs along a buried street beneath the settlement.","Follow the buried street and find where its house numbers begin."),
+ "Market":("trade","False Bottom Row","A row of market stalls shares one cellar. Every stallholder claims a different door is the only entrance.","Go down to the shared cellar and look for a delivery that went missing."),
+ "Mill":("mill","The Tailrace","A disused wheel turns against the current when the mill gates close.","Follow the water to find out what turns the wheel at night."),
+ "Storehouse":("trade","The Cold Rooms","A line of numbered shelves disappears beneath the storeroom floor.","Scrape the frost from the shelves and read the storage list behind it."),
+ "Ruin":("ruin","The Lower Gallery","Fresh scaffolds surround an arch set inside a much older wall. No one agrees which side was the entrance.","Make a charcoal rubbing of the arch to find out which side was the entrance."),
+ "Lookout":("watch","The Signal Pit","From below the watch platform, a polished disc can flash a message beyond the horizon line.","Stay after the watch ends and find out who is answering the signals."),
+ "Crossing":("gate","The Third Passage","A line of boot prints leaves the official route just before the toll station.","Follow the boot prints to see how people avoid the toll."),
+ "Observatory":("watch","The Blind Lens","A shuttered telescope points down into a narrow gorge. Its log records a single bright light every winter.","Point the telescope into the gorge at night and look for the light."),
+ "Resource":("mine","The Claim Steps","Old boundary marks run down a stair cut into the exposed ground.","Follow the boundary marks and find the one that is missing."),
+ "Outpost":("watch","The Pigeon Loft","Half the message tubes bear the name of an outpost absent from every chart.","Follow a pigeon to the outpost that is on no chart."),
+ "Camp":("camp","The Abandoned Ring","The ashes are cold but the cooking pots have been freshly scrubbed.","Turn over the largest pot and read the marks on the bottom."),
+ "Anchorage":("trade","The Dry Berth","The outline of a hull is pressed into a platform well above the waterline.","Find out how a ship was brought so far above the water."),
+ "Sanctuary":("shrine","The Quiet Chamber","The inner door is worn smooth at the height of a child’s hand.","Look in the oldest guest book for the children who used this door.")}
 EXTRA=[
- ("mine","Saltworks","White crystals outline a sealed door at the end of a disused shaft.","Find a way past the brine without breaking the seal."),
- ("camp","Wayhouse","Three beds are made for a party that has never arrived.","Discover who still pays for the rooms."),
- ("watch","Watchtower","A signal flag is sewn from pieces of two rival banners.","Decode the message stitched into its hem."),
- ("garden","Physic Garden","Half the plants are labeled with the names of illnesses nobody remembers.","Identify the unlabeled root before it flowers."),
- ("gate","Floodgate","The gatekeeper has chained one wheel open, even through the dry season.","Inspect the foundations beneath the gate."),
- ("ruin","Sunken Court","The benches face a chair buried to the armrests in silt.","Recover the verdict carved into the underside of the seat."),
- ("trade","Counting House","All the ledgers list a small payment to the same absent worker.","Locate the counterfoil in the old pay chest."),
- ("den","Hollow Den","A trail of shed fur leads under a wall into a warm nest of stolen blankets.","Recover the collar without waking the litter."),
- ("camp","Bathhouse","A bitter mineral spring has turned the public baths green overnight.","Track the new spring back to its source."),
- ("garden","Apiary","The bees have sealed one empty hive with a thick layer of red wax.","Find where the bees gather the red resin."),
- ("watch","Bell Foundry","A cracked bell hangs from an iron frame beside a stack of rejected molds.","Match the crack to a defect in the casting pit."),
- ("ruin","Archive Vault","A sealed shelf contains letters addressed to houses lost generations ago.","Reconstruct the street from the order of the letters.")]
+ ("mine","Saltworks","White crystals outline a sealed door at the end of a disused shaft.","Find another way round to see what is behind the sealed door."),
+ ("camp","Wayhouse","Three beds are made for a party that has never arrived.","Ask who has been paying for the three empty beds."),
+ ("watch","Watchtower","A signal flag is sewn from pieces of two rival banners.","Read the message sewn into the edge of the flag."),
+ ("garden","Physic Garden","Half the plants are labeled with the names of illnesses nobody remembers.","Ask an old gardener what the unlabeled plant is."),
+ ("gate","Floodgate","The gatekeeper has chained one wheel open, even through the dry season.","Climb down and see why the gatekeeper leaves one wheel open."),
+ ("ruin","Sunken Court","The benches face a chair buried to the armrests in silt.","Dig out the judge’s chair and read what is carved under it."),
+ ("trade","Counting House","All the ledgers list a small payment to the same absent worker.","Search the old pay chest to learn who the absent worker is."),
+ ("den","Hollow Den","A trail of shed fur leads under a wall into a warm nest of stolen blankets.","Look at the collar in the nest without waking the pups."),
+ ("camp","Bathhouse","A bitter mineral spring has turned the public baths green overnight.","Follow the green water uphill to where it comes from."),
+ ("garden","Apiary","The bees have sealed one empty hive with a thick layer of red wax.","Follow the bees to find out where the red wax comes from."),
+ ("watch","Bell Foundry","A cracked bell hangs from an iron frame beside a stack of rejected molds.","Compare the crack in the bell with the molds, to find out why it broke."),
+ ("ruin","Archive Vault","A sealed shelf contains letters addressed to houses lost generations ago.","Put the undelivered letters in order and work out which street they were for.")]
 ROOTS="Ember Briar Juniper Hollow Green Ash Pale Quartz Heron Blue Silver Drift Amber Thorn Salt Copper Flint Crow Raven Willow Frost Dusk Wren Wolf Dawn Fox Iron Red Glass Honey Moth Fern".split()
 CAVES=[
- ("Vein","A cold draft blows from a seam in the limestone.","Chalk vestibule → rope descent → flooded gallery","Find the air shaft above the flooded gallery."),
- ("Mouth","The entrance narrows to a crawl beneath a shelf of stone.","Fox crawl → root chamber → echoing well","Discover where the voices at the bottom come from."),
- ("Deep","A broken winch hangs over a deep vertical shaft.","Winch platform → hanging bridge → crystal grotto","Bring back a sample of the blue mineral without cutting the bridge ropes."),
- ("Warren","Small paw prints disappear through a gap in a collapse.","Bone chamber → narrow chimney → nest ledge","Find a quiet exit before the adult returns.")]
+ ("Vein","A cold draft blows from a seam in the limestone.","Chalk vestibule → rope descent → flooded gallery","Follow the cold draft to find a second way out of the cave."),
+ ("Mouth","The entrance narrows to a crawl beneath a shelf of stone.","Fox crawl → root chamber → echoing well","Climb down to the well and find out whose voices you can hear."),
+ ("Deep","A broken winch hangs over a deep vertical shaft.","Winch platform → hanging bridge → crystal grotto","Cross the hanging bridge and bring back a piece of the blue mineral."),
+ ("Warren","Small paw prints disappear through a gap in a collapse.","Bone chamber → narrow chimney → nest ledge","Look at the nest, and find a way out before the mother comes back.")]
 SHRINES=[
- ("Lantern","A flame suspended in an empty lantern burns brighter when someone tells a lie.","Find the one vow that keeps the lantern burning."),
- ("Mirror","The shrine pool reflects the streets as they appeared a hundred years ago.","Copy the vanished doorway before the water ripples."),
- ("Thread","A red thread runs between the names of strangers who will meet tomorrow.","Follow the loose end to the last name on the wall."),
- ("Rain","Rain falls upward from a basin into a cloud trapped beneath the dome.","Collect a drop before it reaches the ceiling.")]
+ ("Lantern","A flame suspended in an empty lantern burns brighter when someone tells a lie.","Find out which promise keeps the lantern alight."),
+ ("Mirror","The shrine pool reflects the streets as they appeared a hundred years ago.","Draw the lost doorway that shows in the pool."),
+ ("Thread","A red thread runs between the names of strangers who will meet tomorrow.","Follow the red thread to its end and read the last name."),
+ ("Rain","Rain falls upward from a basin into a cloud trapped beneath the dome.","Catch one drop of the rising rain in a cup.")]
 
 
 def assign_positions(parent,pins,occupied,count,z,rng):
@@ -117,7 +119,7 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
             land=habitats.LAND[p["biome"]]
             fresh[p["biome"]]=([s for s in land["sites"] if magic or s[1] not in habitats.UNCANNY],[land["cave"]])
             Random("sites:"+brief["seed"]+p["biome"]).shuffle(fresh[p["biome"]][0])
-    pile=sidestories.Pile(brief["seed"],magic,brief["godless"]) if fitted and brief.get("sidestories") else None
+    pile=sidestories.Pile(brief["seed"],magic,brief["godless"],voices.chosen(brief)) if fitted and brief.get("sidestories") else None
     seen,spent=set(),set()
     for i,p in enumerate(pins):
         rng=Random("district-v1:"+brief["seed"]+":"+p["id"])
@@ -133,7 +135,7 @@ def generate(doc,brief,pins,stops,wild,settings,fact,fitted=False):
         shrine,shrine_story,shrine_task=rng.choice(SHRINES)
         if not magic:
             shrine_story="Generations of travelers have left a token here in exchange for safe passage."
-            shrine_task="Match a newly left token to its twin in the shrine register."
+            shrine_task="Look in the shrine’s book for the owner of a token that was left here today."
         options=[(kind,name,story,task,""),
                  ("cave",roots[1]+" "+cave,cave_story,cave_task,rooms),
                  ("shrine",roots[2]+(" "+shrine if magic else "")+" Shrine" if brief.get("plain") else "Shrine of the "+roots[2]+" "+shrine,shrine_story,shrine_task,"")]
@@ -227,7 +229,7 @@ def context(p,rows):
     owner=rows[p["owner"]]["label"]
     contact=rows[p["contact"]]["label"]
     goal=rows[p["goal"]]["label"]
-    return [s for s in (body.get("rooms"),f"Local contact · {contact}",f"{owner} · {goal}",body["task"]) if s]
+    return [s for s in (body.get("rooms"),f"Local contact · {contact}",f"{owner} · {goal}",outcomes.task(body["task"])[0]) if s]
 
 
 def aside(p,rows):

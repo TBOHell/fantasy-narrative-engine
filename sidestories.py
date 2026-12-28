@@ -660,8 +660,9 @@ GODS={"The Smallest God in the Cupboard"}
 
 class Pile:
     """Tells each story at most once in a world, and those of the local ground first."""
-    def __init__(self,seed,magic,godless=False):
-        self.left=[t for t in TALES if (magic or not t["odd"]) and not (godless and t["name"] in GODS)]
+    def __init__(self,seed,magic,godless=False,voice=""):
+        self.voice=voice
+        self.left=[t for t in voices.allowed(voice,TALES) if (magic or not t["odd"]) and not (godless and t["name"] in GODS)]
         Random("sidestories:"+seed).shuffle(self.left)
 
     def draw(self,biome,kinds=None,avoid=()):
@@ -669,7 +670,7 @@ class Pile:
         if not options:
             return None
         # A place shows a mix of sites where it can. The sort is stable, so the seed decides the rest.
-        best=min(options,key=lambda t:(t["kind"] in avoid,not t["ground"]))
+        best=min(options,key=lambda t:(t["kind"] in avoid,not voices.own(self.voice,t),not t["ground"]))
         self.left.remove(best)
         return best
 

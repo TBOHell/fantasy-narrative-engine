@@ -115,47 +115,47 @@ def generate(doc,brief,rows,fact,anchor):
         goals.append(key)
         return key
     goals=[]
-    home_goal=goal("folk",0,"Secure the next delivery","Find two carriers for the supplies used in this local custom.","local.use")
-    delivery=goal("neighbor",1,"Reopen the market road","Confirm the route condition before dispatching the next shipment.","local.exchange")
+    home_goal=goal("folk",0,"Find carriers for the next delivery","Supplies are running low, and two people are needed to carry the next load in.","local.use")
+    delivery=goal("neighbor",1,"Reopen the market road","Goods are waiting to be sent. Somebody has to walk the road first and see that carts can get through.","local.exchange")
     if use_mill:
-        goal("millers",2,"Prepare the mill","Arrange tools and workers to carry out the current charter.","local.duty")
-        goal("fair.council",1,"Collect testimony","Interview witnesses to the event that brought the council together. Keep the accounts separate.","local.incident")
+        goal("millers",2,"Get the mill ready","The mill has to be cleaned and its tools sharpened before the grain comes in.","local.duty")
+        goal("fair.council",1,"Write down what the witnesses saw","The council wants to know what really happened. Each witness has to be heard alone, so that they do not copy one another.","local.incident")
     else:
-        goal("folk",2,"Stock the storehouse","Put aside enough trade goods to cover a missed delivery.","local.exchange")
+        goal("folk",2,"Stock the storehouse","If a delivery fails, people here will go short. Enough has to be put aside to last until the next one.","local.exchange")
     if use_ruin:
-        goal(scout,3,"Survey the ruins","Compare the masonry with the ferry keepers’ account. The builder is still unknown.","gen.maker.0")
+        goal(scout,3,"Find out who built the ruins","The ferry keepers tell one story about the builders. Somebody has to look at the stones and see whether it is true.","gen.maker.0")
     else:
-        goal(scout,3,"Watch the horizon","Record the first sign of the weather the harvest depends on.","gen.weather.1")
+        goal(scout,3,"Watch for the change in the weather","The harvest depends on it. Somebody has to keep watch and give word at the first sign.","gen.weather.1")
     crossing=geography.CROSSINGS[layout]
     if fitted and layout in ("pass","plain"):
         crossing=habitats.LAND[pins[4]["biome"]]["crossing"]
     survey=goal(scout,4,*crossing[1:],"local.route")
     tension=data.get("tension","open")
     if tension in ("rivals","war","uneasy"):
-        passage=goal("neighbor",4,"Restrict passage","Keep the survey private and allow only registered caravans across.","local.setting.tension")
+        passage=goal("neighbor",4,"Close the crossing to strangers","Only caravans on the list are to be let across, and nobody is to be told about the new route.","local.setting.tension")
     else:
-        passage=goal("neighbor",4,"Supply the survey party","Bring materials for shared waymarks along the detour.","local.exchange")
+        passage=goal("neighbor",4,"Bring supplies to the path makers","They are marking a way around, and they need posts, paint and food.","local.exchange")
     link(doc,delivery,"affects",home_goal)
     link(doc,passage,"affects",survey)
     if count>=8:
-        beacon=goal("folk",5,"Keep the beacon lit","Organize a watch to signal when the passage opens.","local.route")
+        beacon=goal("folk",5,"Keep the beacon lit","The beacon tells travelers when the way is open. People are needed to take turns looking after it at night.","local.route")
         if "local.fall" in rows:
-            goal(scout,6,"Recover the old charts","Locate a surviving survey marker from before the disaster.","local.legacy")
+            goal(scout,6,"Find the old boundary stones","The disaster destroyed the maps. If one of the old stones can be found, the land can be measured again.","local.legacy")
         else:
-            goal("folk",6,"Protect the commons","Agree on a gathering limit before the next market.","local.response.practice")
-        relay=goal("neighbor",7,"Establish a relay","Recruit a courier to meet crews arriving from the outpost.","local.journey")
+            goal("folk",6,"Protect the common land","People are taking more from it than grows back. They need to agree on how much each household may gather.","local.response.practice")
+        relay=goal("neighbor",7,"Find a courier","Messages from the outpost arrive late. Somebody is needed to meet the riders and carry the letters on.","local.journey")
         link(doc,beacon,"affects",delivery)
         link(doc,relay,"affects",delivery)
     if count==11:
-        goal(scout,8,"Find the missing patrol","Follow the boundary stones and return with the patrol log.")
-        goal("neighbor",9,"Open a new supply line","Negotiate storage space for the next consignment.","local.exchange")
-        goal("folk",10,"Shelter travelers","Equip the refuge with provisions and leave a register for visitors.")
+        goal(scout,8,"Find the missing patrol","A patrol went out along the boundary stones and has not come back. Somebody has to follow the same path.")
+        goal("neighbor",9,"Find room for the next cargo","A load of goods is on its way, and there is nowhere dry to put it. Somebody has to ask for the use of a warehouse.","local.exchange")
+        goal("folk",10,"Get the travelers’ house ready","It needs food, blankets and a guest book before the bad weather comes.")
     if regions:
         for i in (0,4,6,9):
             if i>=count:
                 continue
             b=env.BIOMES[pins[i]["biome"]]
-            goal([scout,"neighbor","folk"][i%3],i,b[4],f"Organize a work party. Local guides advise travelers to {b[3]}.",pins[i]["environment"])
+            goal([scout,"neighbor","folk"][i%3],i,b[4],f"It is too much for one person, so everybody who can help is asked to come. The guides here tell travelers to {b[3]}.",pins[i]["environment"])
     for i,thread in enumerate(data.get("threads",[])):
         hook=rows["thread."+thread]
         goal([scout,"folk","neighbor"][i%3],rng.randrange(count),"Investigate "+hook["label"].lower(),
@@ -252,7 +252,7 @@ def resolve(doc,atlas):
             elif ref=="gen.maker.0":
                 context=f'{payload(rows[ref])["attribution"]} credit {rows[v["builder"]]["label"]}.'
             elif ref=="local.route":
-                context="The passage opens "+v["condition"]+"."
+                context="The way through opens "+v["condition"]+"."
             elif "practice" in v:
                 context=rows[v["community"]]["label"]+" "+v["practice"]+"."
             elif "condition" in v:
@@ -276,19 +276,19 @@ def resolve(doc,atlas):
                     relation="Competes with" if opposed else title,owner=groups[goals[b]["owner"]],
                     done=goals[b]["status"]=="done"))
     descriptions = {
-        "Home": f'The home of {re.sub("^The ","the ",rows["folk"]["label"])}.',
-        "Market": f'{rows["neighbor"]["label"]} bring {rows["goods"]["label"]} to this market.',
-        "Mill": "This mill takes a share of the silver barley harvest in exchange for flour.",
-        "Storehouse": "A loft above the trade road holds the settlement’s emergency supplies.",
-        "Ruin": "The builders remain unknown. The ferry keepers preserve one account.",
-        "Lookout": "A high platform overlooking the silver barley fields.",
-        "Crossing": "The regular passage opens "+args["local.route"]["condition"]+".",
-        "Observatory": "A watchtower with a clear view of the approach to the market.",
-        "Resource": args["local.legacy"].get("value","A gathering ground used by households from several settlements."),
-        "Outpost": "A relay station for the market caravans.",
-        "Camp": "The last patrol camp before the boundary stones.",
-        "Anchorage": "A sheltered landing with empty warehouses.",
-        "Sanctuary": "A waystation for travelers beyond the settled roads."
+        "Home": f'This is the home of {re.sub("^The ","the ",rows["folk"]["label"])}.',
+        "Market": f'This is a market town. {rows["neighbor"]["label"]} bring {rows["goods"]["label"]} here to sell.',
+        "Mill": "There is a mill here. It grinds the silver barley into flour, and keeps a part of the flour as its fee.",
+        "Storehouse": "There is a storehouse here, above the trade road. It holds the food that people will need if a harvest fails.",
+        "Ruin": "There are old ruins here. Nobody is certain who built them, although the ferry keepers have a story about it.",
+        "Lookout": "There is a high platform here, where somebody always keeps watch over the silver barley fields.",
+        "Crossing": "This is where people cross from one side of the region to the other. The way through opens "+args["local.route"]["condition"]+".",
+        "Observatory": "There is a watchtower here. From the top you can see everybody who is on the way to the market.",
+        "Resource": args["local.legacy"].get("value","Families from several settlements come here to gather food and wood."),
+        "Outpost": "This is a relay station. The market caravans stop here to rest, and to pass on letters.",
+        "Camp": "This is a patrol camp, the last one before the border.",
+        "Anchorage": "Boats can land here out of the wind. There are warehouses along the shore, and most of them are empty.",
+        "Sanctuary": "This is a travelers’ house. It takes in anybody who has gone farther than the regular roads."
     }
     for site in sites.values():
         site["description"]=naming.tidy(descriptions[site["kind"]])

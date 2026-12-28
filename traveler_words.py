@@ -15,40 +15,28 @@ WORLDS=[
 PASTS={
  "letters":("You carried letters","You know how people sound when they are waiting for something.",
   "For nine years you carried letters. You learned to walk in the rain, to sleep anywhere, and not to look at people’s faces while they read.",
-  "Look at it as a letter carrier would",
-  ["You have stood on enough doorsteps to know the difference between a person with nothing to say and a person who has been told not to say it.",
-   "You read it the way you used to read an address: what is written, what was written first, and what was rubbed out.",
-   "People tell letter carriers things. You put your bag down, look at the sky and wait, and it works again."]),
+  "Ask to see anything that was written down",
+  "From your years with the letters you know how to read a page. You ask what was written down about this, and you compare it with what people say."),
  "healer":("You looked after the sick","You know what people look like when they say that it is nothing.",
   "You looked after the sick, in a town with one street and two winters. You were good at it. One night you were not, and in spring you left.",
-  "Look at it as a healer would",
-  ["You ask where it hurts. It is a silly question to ask here, and it gets an answer.",
-   "You look at the hands first. Hands are bad at keeping secrets.",
-   "You have learned to notice what a person stands in front of. You go and look behind it."]),
+  "Find out whether anybody is hurt or ill",
+  "You ask first whether anybody is hurt or ill. People trust a healer, and tell you the rest."),
  "soldier":("You were a soldier","You know what it looks like when somebody has orders.",
   "You were a soldier for as long as the pay lasted, and for a month after that. You kept the boots. You do not sit with your back to a door.",
-  "Look at it as a soldier would",
-  ["You look for the way out first, out of habit. Somebody has been using it.",
-   "You have stood guard over enough empty rooms to know when a room only looks empty.",
-   "You ask who gave the order. There is a pause, and it is exactly the pause you expected."]),
+  "Ask who gave the order, and who was on watch",
+  "You ask, as a soldier would, who was there and who gave the order. The answers lead you to the truth."),
  "mender":("You mended things","You know where things break, and that it is seldom where they are cracked.",
   "You mended things: pots, hinges, clocks, once a wooden leg. You still cannot pass a door that squeaks.",
-  "Look at it as a mender would",
-  ["You turn it over. People take trouble with the front of a thing. The truth is usually on the back.",
-   "There is an old repair here, done in a hurry by somebody who was upset. You follow it to where it began.",
-   "You ask to hold it, whatever it is, and go on holding it until somebody explains."]),
+  "Examine the thing itself for signs of damage and repair",
+  "You look at how things were broken and put together again, as you did in your trade. It tells you what happened."),
  "clerk":("You kept accounts","You know that numbers do not lie, and who does.",
   "You kept other people’s accounts, in ink, in a room without a window. One day a sum came out right that should not have. You asked about it, and here you are on the road.",
-  "Look at it as a clerk would",
-  ["You add it up. It comes out one too many. It generally does, and the one is generally the person talking.",
-   "You ask when, and then what day that was, and then who else was there. By the third question it has come loose.",
-   "You look for what has been left out. There is a gap the size of a name."]),
+  "Go through the dates and the sums",
+  "You write down who was where, and when, and what was paid. One thing does not add up, and you follow it."),
  "player":("You played at weddings","You know which people at the table are not speaking.",
   "You played at weddings. You know four hundred songs, and what happens in a family toward midnight. Your fingers are not what they were.",
-  "Look at it as a wedding player would",
-  ["You hum something. It is an old trick. After a verse, people stop guarding what they say.",
-   "At a wedding you learn to watch the person nobody is watching. There is one here too.",
-   "You have seen this quarrel before, at a hundred tables. You know which uncle to ask."]),
+  "Play a song, and see who comes to talk",
+  "You play something that everybody knows. People gather around, and one of them tells you what is going on."),
 }
 
 # A reason to travel. Each stage: where, text, choices as (label, what comes of it, mark). `ends` is read by the last mark.
@@ -211,78 +199,6 @@ COMPANY={
         "walk":"The man with no badge still sits facing the door. He has begun to take off his boots."}),
 }
 
-ROADS=["It rains, and then it stops, and then it rains in a different direction.",
- "You share the road for an hour with a woman who is moving house by wheelbarrow. She has kept the clock for last.",
- "Somebody has built a small wall beside the road, beautifully, for no reason that you can find. You sit on it. Perhaps that is the reason.",
- "You pass a wedding going one way, and later a funeral going the other. They have the same fiddler.",
- "A flock of geese is being walked to market in little tarred shoes. They look as if they have been told about it.",
- "The road forks around a tree that nobody wanted to cut down. The two halves are worn exactly the same.",
- "You sleep in a barn, by permission. In the morning a child is sitting on the ladder, watching you, with an apple held out at arm’s length.",
- "At a well a man lets you drink first, and then his donkey, and then himself. He says that it goes by how far you have come.",
- "There are fresh cart tracks for half a day, and then there are none, in the middle of a field. You think about that for longer than you would like.",
- "You walk into the evening with your shadow going on ahead. It gets there first.",
- "Two boys try to charge you a toll. You pay them a button. They hold a whispered council, and give you change.",
- "A milestone has been turned to face the other way. You do the sum twice, and decide to believe your feet.",
- "You eat your bread under a gallows. It has not been used for so long that somebody has hung a swing from it.",
- "A peddler shows you everything in his pack, for the pleasure of it, and sells you nothing. You part as friends.",
- "Smoke is standing straight up from some chimney over the hill. You steer by it all afternoon, and never find the house.",
- "It is one of those days when the road does the walking. You remember nothing about it afterward except a blue gate."]
-
-NIGHTS=["You get a bench near the fire. The talk goes round you, and then it goes over you, and then it includes you.",
- "There is soup, and a chair with a short leg. Whoever sits in it, it seems, has to hear the news.",
- "The room is full, and it has been raining, and everybody steams a little.",
- "Somebody is mending a net in the corner. Somebody else is unpicking it, by mistake, from the other end.",
- "You are given the good cup, because you are a guest, and you are told that it is the good cup.",
- "There are four old people at the long table who have not finished an argument since you came in, or possibly since they were married."]
-
-MORNINGS=["You sleep like something put away in a drawer.","You sleep badly, and wake up knowing the answer to something you had not asked.",
- "In the morning there is frost on the inside of the window, and somebody has left you a hot brick.","You wake up late. Nobody has let you, exactly. They have only been quiet."]
-
-GREET=["{who} looks you over and goes on working. That appears to be permission.","{who} makes room for you without being asked.",
- "“You’re not from here,” says {who}. It is not a complaint.","{who} has been hoping for somebody to talk to who will be gone by the end of the week.",
- "“Sit,” says {who}. “You make the place look unfinished.”","{who} is pleased to be interrupted, and says so twice."]
-KNOWN=["{who} puts down what they are doing when they see you. “I still think about it,” they say. They mean “{deed}.”",
- "{who} has told everyone about “{deed},” and in some of the versions you are taller.",
- "“It’s you,” says {who}, and gets out the good cup. Neither of you mentions “{deed}” for quite some time, and then you both do at once."]
-
-# How you look closer, before the truth of a thing is told.
-ASK=["You ask. You ask again, and leave the silence alone, and in the end somebody steps into it.","You ask a child, since the grown-ups have agreed on an answer.",
- "You ask the wrong question on purpose, and are put right at some length.","You ask who would know. Three people look at the same door.",
- "It takes two cups of something hot. Then it comes out all at once, in the wrong order."]
-BUSY=["There is always something going on.","Doors open and shut. Somebody laughs, two streets away.","You are getting to know the sounds of the place.",
-  "People go by with their hands full. One or two of them nod.","It is an ordinary sort of day here, as far as anybody will say.","You stand where you can see who comes and who goes.",
-  "Somebody is sweeping. Somebody else is watching them do it.","Nobody is in a hurry, except for the one who always is."]
-STILL=["You have been here before. It is a little quieter now.","It is much as you left it.","Not much moves here. You find that you do not mind.",
-  "You know where to put your feet by now."]
-LOOK=["You wait until it is quiet. Then you go in.","You look at the thing next to the thing that everyone is looking at.",
- "You go round to the back.","You sit down where you can see, and keep still until people forget that you are there.","You come back after dark, without a lamp."]
-
-# After a choice whose outcome the engine leaves open.
-DONE=["You do it. It takes less time than you had expected, and you think about it for longer.",
- "It is done by evening. Nobody makes a speech. One person holds the gate for you as you leave.",
- "It is not neat, and you are not sure of it even while you are doing it. You do it all the same.",
- "Afterward you wash your hands at the pump. Somebody works the handle for you, and does not say why.",
- "There is a moment when you could still have done the other thing. You notice it going by.",
- "You do it plainly, in front of people, so that nobody will have to wonder who it was.",
- "When it is over, somebody asks your name. You find that you would rather not say, and they nod.",
- "It is done. A door that had been shut all day is standing open when you walk back past it.",
- "You had meant to stay out of it. You think about that, with dirty hands, on the way back.",
- "It goes about as well as such things go. The dog next door has stopped barking.",
- "You do it, and then you stay for a while, because leaving at once would look like running.",
- "Two people thank you and one does not. It is the third that you remember."]
-SMALL=["It is a small thing to have done. You feel unreasonably well for the rest of the day.","Nobody saw you do it. That seems to be part of it.",
- "You do it, and nothing happens, in a satisfied sort of way.","Whoever comes here next will find it a little different, and will not know why.",
- "It makes no difference to anybody. You would do it again."]
-TASK=["You give it the whole afternoon. You find a good part of it, and enough to be sure that somebody else has been looking too.",
- "It takes patience and a borrowed ladder. By dusk you have your answer, and it is smaller and sadder than the question.",
- "You do what you can. You write down what you have found and leave the paper under a stone, for whoever comes next.",
- "You find it in the end, in the place where you looked first. You decide not to mention that to anybody.",
- "You get halfway, and an old man who has been watching finishes it for you. He says he had been waiting for somebody to start.",
- "It comes out at last. The person who first asked for it has moved away, and nobody has thought to stop looking."]
-WORK=["You work until your hands hurt. You are paid in soup, and in being called by a nickname.",
- "It is dull work, among people who are good at it. By noon they have stopped explaining things to you, which is a compliment.",
- "You carry things from one place to another place. Around the fortieth, somebody starts to sing, and it goes faster."]
-
 # What comes of each turn in the main story: the outcome of the first choice, then of the second.
 TURNS={
 "The Summons Meant for Someone Else":("You answer in the dead hero’s name. An answer comes back within the week, very relieved. You are going to have to be somebody.",
@@ -408,29 +324,10 @@ TURNS={
 }
 
 # What people say of you afterward, by how you went about things.
-MANNER={"ask":"People remember that you asked, and that you waited for the answer.",
- "look":"People remember somebody quiet, who had generally gone round to the back and looked.",
- "craft":"People remember what you were before you were a traveler. It kept showing."}
+MANNER={"ask":"People remember that you always asked them first, and that you listened to the answer.",
+ "look":"People remember that you were quiet, and that you went to see things for yourself.",
+ "craft":"People remember you for what you did before you were a traveler. You used it to help them."}
 
-# Connecting lines.
-RETURN=["You are back. A dog remembers you, or says that it does.","The same three people are leaning on the same wall. One of them nods.",
- "You come in by the road that you left by. It looks shorter from this side.","Somebody has moved the bench. Otherwise it is as you left it.",
- "A child tells you everything that has happened since you left. It is mostly about a duck.","You are given your old corner without having to ask."]
-ONWARD=["That settles where to go next.","So that is the next thing.","You turn it over in your mind, and it keeps pointing the same way.",
- "There is nothing more to be done about it here.","It is only half a story so far. The other half is somewhere else."]
-WAIT=["You ask about it, and the talk moves to the weather. They do not know you here yet.",
- "People look at one another. “You’ve not been here long,” somebody says, and it is not unkind.",
- "Somebody nearly tells you. You can see them decide not to. It would be different if they had heard of you."]
-HELPED=["Word gets round. Somebody you have never met says that you are owed a favor, and that they are the one who owes it.",
- "You find that people have begun to save you a seat. There is a favor in it, if you should ever need one.",
- "“If you want a door opened,” somebody tells you, “say who sent you.” That is a favor. You put it away for later."]
-FAVOR=["You say a name. It is not a big name, but it is the right one. A bolt goes back.",
- "You ask for what you are owed. It turns out to have been waiting for you, and to be glad to be spent.",
- "Somebody speaks for you, briefly, in the next room. When they come out, nobody asks you anything more."]
-LEAVE=["You leave it alone. It is not yours, or not today.","You walk on. It is still there when you look back, going on without you.",
- "You let it be. There are people whose business it is, and you hope that they know."]
-CARTER=["Somebody has come in from {p} with news, and is made to tell it twice.","At the next table they are talking about {p}.",
- "The one who sweeps the floor has a cousin at {p}, and the cousin writes."]
 LAST=["On the last evening there is a long table, and more people at it than there are chairs. Somebody turns to you. “You’ve been about,” they say. “Tell us one.”"]
 
 FIRST=["amber","quiet","crooked","early","copper","second","lost","narrow","winter","patient","borrowed","hollow","salt","plain","late","wide","green","broken","seven","kind"]

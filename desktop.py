@@ -16,7 +16,8 @@ from PyQt6.QtWidgets import (
     QFileDialog,QMessageBox,QInputDialog,QTreeWidget,QTreeWidgetItem,QToolButton,QMenu,QDialog,QButtonGroup
 )
 
-import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,lore,meetings,patterns,stories,terrain,themes,ties,world
+import atlas,chronicle,connections,direction,discoveries,districts,echoes,environments,events,gazetteer,geography,journal,lore,meetings,patterns,stories,terrain,themes,ties,voices,world
+import outcomes
 import desktop_book
 from desktop_map import Map
 from graph_view import NAMES,graph_text
@@ -70,7 +71,7 @@ QCheckBox {spacing:8px}
 """
 
 # What someone usually wants to decide about a new world. The rest is folded away.
-BASICS=("title","people","fantasy","scale","landscape")
+BASICS=("title","people","fantasy","voice","scale","landscape")
 GROUPS=[("Land and travel",("formation","sea","layout","diversity","boundary")),
         ("How much there is",("population","density","discoveries","events","sagas","ties","echoes","motifs")),
         ("Mood and themes",("theme","era","fall","tone","mode","pace"))]
@@ -167,6 +168,7 @@ class Settings(QWidget):
             ("pace","How long stories affect each other",journal.PACE),
             ("motifs","Themes and story turns",patterns.DENSITY),
             ("theme","Main theme",patterns.CHOICES),
+            ("voice","Who tells the stories",voices.CHOICES),
             ("diversity","How much the land varies",environments.MODES),
             ("landscape","Main environment",{"open":"Surprise me",**{k:v[0] for k,v in environments.BIOMES.items()}}),
             ("boundary","What divides the regions",environments.CAUSES)]:
@@ -1117,7 +1119,7 @@ class Editor(QMainWindow):
             elif "task" in content:
                 dest=self.sites[p["target"]]
                 g=dest["goals"][0]
-                put(label(content["task"]))
+                put(label(outcomes.task(content["task"])[0]))
                 put(label(self.groups[g["owner"]]+" · "+g["title"],"caption"))
                 put(label(g["context"] or g["reason"]))
                 exits=[p["source"],p["target"]]

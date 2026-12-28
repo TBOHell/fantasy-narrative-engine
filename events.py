@@ -6,6 +6,7 @@ Which event happens where depends on the seed only, so new terrain never rewrite
 from collections import defaultdict
 from random import Random
 import naming
+import voices
 import re
 from composer import record,link
 from happenings import EVENTS
@@ -45,7 +46,10 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
     density=brief["direction"].get("events","five")
     check(density in DENSITY,"unknown number of events")
     rng=Random("events:"+brief["seed"])
-    pool=[e for e in EVENTS if plausible(brief,e)]
+    voice=voices.chosen(brief)
+    pool=[e for e in voices.allowed(voice,EVENTS) if plausible(brief,e)]
+    # A narrator starts with their own.
+    first=[2 if voices.own(voice,e) else 0 for e in pool]
     group={p["id"]:"town" for p in sites}
     group.update({p["id"]:"road" for p in stops})
     group.update({p["id"]:"wild" for p in wild})
@@ -73,7 +77,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
         if most<=0:
             break
         place=rng.choice([k for k in order if need[k]==most])
-        choices=[(used[n]*3-fits[n][s][place]+rng.random()*1.5,n,s) for n in range(len(pool)) if n not in told[place]
+        choices=[(used[n]*3-first[n]-fits[n][s][place]+rng.random()*1.5,n,s) for n in range(len(pool)) if n not in told[place]
                  for s in range(3) if place in fits[n][s]]
         chosen=None
         for _,n,s in sorted(choices):

@@ -165,7 +165,9 @@ Some of the long stories, events, small places, follow-up stories and links betw
 - **The town gossip** (`voice_gossip.py`): nosy, amused and exact about money, after *Lud-in-the-Mist* and *Strange Stories from a Chinese Studio*.
 - **The evening storyteller** (`voice_evening.py`): gentle and a little homesick, after *The King of Elfland's Daughter* and *Phantastes*.
 
-They are mixed in with everything else. To add a writer, write a file with the same seven lists and add it to `VOICES` in `voices.py`.
+“Who tells the stories” in the controls keeps a world to one of them. Then nothing from the others is used, that writer’s own stories come first, and the plain ones that belong to nobody fill the gaps. The default is all of them, mixed.
+
+To add a writer, write a file with the same seven lists, add it to `VOICES` in `voices.py`, and give it the sentences a journey needs in `narrators.py`.
 
 **Word gets around.** One in three small things you settle, at a small place or in a meeting, is heard about in a nearby town, and something small comes of it there.
 
@@ -174,10 +176,12 @@ They are mixed in with everything else. To add a writer, write a file with the s
 Run `python3 desktop_traveler.py`, or `python3 traveler.py` in a terminal, or start Traveler from the application menu after `install_desktop.py`. It is text only. You are a traveler with an errand, in a world the engine makes up when you set out, and every page offers a few numbered choices.
 
 - **Every journey is a new world.** What you know shows a word for it. Give that word to New journey, or to `--seed`, to walk the same world again.
+- **One narrator.** At the start you choose who tells it: a plain teller, the saga teller, the town gossip or the evening storyteller. The stories and the sentences between them keep to that voice.
+- **Clear pages.** A scene says who is there and what is wrong, a choice says what you will do, and the next page says what you did and what came of it.
 - **What is in it.** The main story in steps, long stories, events, small stories, meetings with people, and what follows from all of them. The main story asks you to live in the world between its steps, but not to see everything.
 - **Keeping it.** The journey is saved after every click. The one before it is kept too. Save as text writes down everything that has happened.
 
-`traveler.py` decides what is on a page, `traveler_words.py` has its sentences, and the engine does the rest.
+`traveler.py` decides what is on a page, `narrators.py` has the narrators’ sentences and `traveler_words.py` the errands, `outcomes.py` says what comes of each piece of work, and the engine does the rest.
 
 ## Meetings
 

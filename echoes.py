@@ -95,7 +95,8 @@ def generate(doc,brief,sites,wild,local,nooks,homes):
     people=list(homes)
     rng.shuffle(people)
     piles={"mention":[],"item":[],"encounter":[]}
-    pools=dict(mention=MENTIONS,item=ITEMS,encounter=ENCOUNTERS)
+    voice=voices.chosen(brief)
+    pools={k:voices.allowed(voice,v) for k,v in dict(mention=MENTIONS,item=ITEMS,encounter=ENCOUNTERS).items()}
     met,pairs,load,out=0,set(),dict.fromkeys(ends,0),[]
     for n,here in enumerate(sources):
         root=parent[here]
@@ -116,6 +117,7 @@ def generate(doc,brief,sites,wild,local,nooks,homes):
                 met+=1
         if not piles[kind]:
             piles[kind]=rng.sample(pools[kind],len(pools[kind]))
+            piles[kind].sort(key=lambda e:voices.own(voice,e))
         near,far=piles[kind].pop()
         key=f"echo.{n}"
         record(doc,key,"type.concept",TITLES[kind],"home",dict(near=near,far=far),{"origin":"connections-v1"})

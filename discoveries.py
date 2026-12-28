@@ -6,6 +6,7 @@ import districts
 import environments
 import habitats
 import wilds
+import outcomes
 from composer import record,link
 from semantics import check,payload
 from html import escape
@@ -228,7 +229,7 @@ def panel(doc,meta,sites,groups,live,extra=lambda key:""):
         for k in near:
             text+=f'<button type="button" class="small" data-go="{k}">{escape(rows[k]["label"])} ↗</button> '
         if road:
-            text+=f'<p>{escape(body["task"])}</p><div class="scene"><small>{escape(groups[goal["owner"]])} · {escape(goal["title"])}</small><p>{escape(goal["context"] or goal["reason"])}</p></div>'
+            text+=f'<p>{escape(outcomes.task(body["task"])[0])}</p><div class="scene"><small>{escape(groups[goal["owner"]])} · {escape(goal["title"])}</small><p>{escape(goal["context"] or goal["reason"])}</p></div>'
             for site in (a,b):
                 text+=f'<button type="button" class="small" data-go="{site["id"]}">{escape(site["name"])} ↗</button> '
         if parent:
