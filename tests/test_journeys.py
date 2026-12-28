@@ -40,8 +40,8 @@ def finish(doc,trace,want=None,seed=0,limit=2000,pace=None):
 
 class Catalogue(unittest.TestCase):
     def test_every_story_holds_together(self):
-        self.assertEqual(len(sagas.SAGAS),39)
-        self.assertEqual(len({e["title"] for e in sagas.SAGAS}),39)
+        self.assertEqual(len(sagas.SAGAS),47)
+        self.assertEqual(len({e["title"] for e in sagas.SAGAS}),47)
         for e in sagas.SAGAS:
             steps,ends=e["steps"],e["ends"]
             step,_,hidden=e["secret"]
@@ -193,7 +193,7 @@ class Playing(unittest.TestCase):
                 for before,after in zip(chain,chain[1:]):
                     if before["id"] in Journal(doc,meta).deeds:
                         continue
-                    asked=[w["end"] for w in after["locks"]["secret"] if w["item"]==before["id"] and w.get("end")]
+                    asked=[w["end"] for s in chain[chain.index(after):] for w in s["locks"]["secret"] if w["item"]==before["id"] and w.get("end")]
                     if "fades" in after["after"]["how"] and not asked:
                         used={w.get("item") for s in chain for ways in s["locks"].values() for w in ways}
                         spare=next(k for k in Journal(doc,meta).book.events if k not in used and Journal(doc,meta).choices(k))

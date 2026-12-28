@@ -22,6 +22,7 @@ import atlas
 import discoveries
 import events
 import meetings
+import moods
 import patterns
 import stories
 import ties
@@ -52,7 +53,7 @@ def wording(entry):
 
 def permitted(brief):
     magic=brief["themes"]["fantasy"] not in ("grounded","low")
-    return [e for e in voices.allowed(voices.chosen(brief),SAGAS) if (magic or not e["odd"]) and not (brief["godless"] and patterns.GODS.search(" ".join(wording(e))))]
+    return [e for e in moods.allowed(brief,voices.allowed(voices.chosen(brief),SAGAS)) if (magic or not e["odd"]) and not (brief["godless"] and patterns.GODS.search(" ".join(wording(e))))]
 
 
 def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout):
@@ -117,6 +118,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,happenings,tales,layout)
 
     pool=permitted(brief)
     rng.shuffle(pool)
+    pool=moods.weave(brief,moods.order(brief,pool,"sagas"),rng)
     pool.sort(key=lambda e:not voices.own(voices.chosen(brief),e))
     # The first stories can be found by anybody. The later ones each come out of an earlier one.
     first=min(AMOUNT[density],len(pool)*2//3)

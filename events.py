@@ -5,6 +5,7 @@ Which event happens where depends on the seed only, so new terrain never rewrite
 """
 from collections import defaultdict
 from random import Random
+import moods
 import naming
 import voices
 import re
@@ -49,7 +50,9 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
     check(density in DENSITY,"unknown number of events")
     rng=Random("events:"+brief["seed"])
     voice=voices.chosen(brief)
-    pool=[e for e in voices.allowed(voice,EVENTS) if plausible(brief,e)]
+    size=LEAST[density]*(len(sites)+len(stops)+len(wild)+len(local)+len(nooks))+EXTRA*len(sites)
+    pool=moods.pick(brief,[e for e in voices.allowed(voice,EVENTS) if plausible(brief,e)],size//3,"events")
+    wait=moods.later(brief,pool,len(pool)*3//5,"events")
     # A narrator starts with their own.
     first=[2 if voices.own(voice,e) else 0 for e in pool]
     group={p["id"]:"town" for p in sites}
@@ -79,7 +82,7 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
         if most<=0:
             break
         place=rng.choice([k for k in order if need[k]==most])
-        choices=[(used[n]*3-first[n]-fits[n][s][place]+rng.random()*1.5,n,s) for n in range(len(pool)) if n not in told[place]
+        choices=[((moods.worn(pool[n],used[n])+wait[n])*3-first[n]-fits[n][s][place]+rng.random()*1.5,n,s) for n in range(len(pool)) if n not in told[place]
                  for s in range(3) if place in fits[n][s]]
         chosen=None
         for _,n,s in sorted(choices):

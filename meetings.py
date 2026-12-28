@@ -7,13 +7,15 @@ where depends on the seed only.
 from collections import defaultdict
 from random import Random
 import events
+import moods
 from composer import record,link
+from meetings_hard import SCENES as HARD
 from meetings_home import SCENES as HOME
 from meetings_love import SCENES as LOVE
 from meetings_others import SCENES as OTHERS
 from semantics import payload
 
-SCENES=LOVE+HOME+OTHERS
+SCENES=LOVE+HOME+OTHERS+HARD
 TOWN=4  # scenes in every settlement
 
 
@@ -35,13 +37,15 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
             home=min(cast,key=lambda k:((spot[k]["x"]-at["x"])**2+(spot[k]["y"]-at["y"])**2,k))
         return cast[home] or sorted(web.home)
     busy=dict.fromkeys(sorted(web.home),0)
-    used=[0]*len(SCENES)
     need=[p for p in places for _ in range(TOWN if p["id"] in cast else 1)]
+    scenes=moods.pick(brief,SCENES,len(need),"meetings")
+    wait=moods.later(brief,scenes,len(need),"meetings")
+    used=[0]*len(scenes)
     rng.shuffle(need)
     fits={}
     for p in places:
         kind=group[p["id"]]
-        fits.setdefault((kind,p["id"] in wet),[events.fit(s["where"],kind," ".join((s["scene"],s["behind"],s["one"][1],s["two"][1])),p["id"] in wet) for s in SCENES])
+        fits.setdefault((kind,p["id"] in wet),[events.fit(s["where"],kind," ".join((s["scene"],s["behind"],s["one"][1],s["two"][1])),p["id"] in wet) for s in scenes])
     # Places with few scenes to choose from go first, so that the general ones are left for the rest.
     need.sort(key=lambda p:sum(f>0 for f in fits[group[p["id"]],p["id"] in wet]))
     told=defaultdict(set)
@@ -49,11 +53,11 @@ def generate(doc,brief,sites,stops,wild,local,nooks,web,layout):
     for p in need:
         key=p["id"]
         fit=fits[group[key],key in wet]
-        options=[(used[n]*6-fit[n]+rng.random()*2,n) for n in range(len(SCENES)) if fit[n] and n not in told[key]]
+        options=[((moods.worn(scenes[n],used[n])+wait[n])*6-fit[n]+rng.random()*2,n) for n in range(len(scenes)) if fit[n] and n not in told[key]]
         if not options:
             continue
         n=min(options)[1]
-        scene=SCENES[n]
+        scene=scenes[n]
         used[n]+=1
         told[key].add(n)
         who=None
