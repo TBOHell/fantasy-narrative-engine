@@ -26,7 +26,7 @@ class Meetings(unittest.TestCase):
             for text in (s["scene"],s["behind"],s["after"],s["one"][1],s["two"][1]):
                 self.assertRegex(text,r"[.!?]”?$",s["title"])
             self.assertNotEqual(s["one"][0],s["two"][0])
-            if "{who}" in " ".join((s["behind"],s["after"],s["one"][1],s["two"][1])):
+            if "{who}" in " ".join((s["behind"],s["after"],*s["one"],*s["two"])):
                 self.assertIn("{who}",s["scene"],s["title"])
         self.assertGreaterEqual(len(meetings.SCENES),200)
 

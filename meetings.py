@@ -87,4 +87,4 @@ class Book:
         said=lambda text:events.fill(text,names)
         return dict(id=key,place=m["place"],people=[m["who"]] if "who" in m else [],title=self.rows[key]["label"],
             scene=said(body["scene"]),behind=said(body["behind"]),after=said(body["after"]),
-            ways={k:(body[k][0],said(body[k][1])) for k in ("one","two")})
+            ways={k:(said(body[k][0]),said(body[k][1])) for k in ("one","two")})
